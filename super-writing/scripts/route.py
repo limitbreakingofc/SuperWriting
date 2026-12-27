@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Resolve rotas de módulos da SuperWriting a partir de graph.json.
 
-Uso: route.py ENTRADA [ENTRADA...] [--condicao NOME]... [--explain] [--json]
+Uso: route.py ENTRADA [ENTRADA...] [--condicao NOME]... [--compact|--explain|--json]
 Sinais simples, sem texto privado: a entrada nomeia a operação e cada
 condição marca um fato do pedido (narrado, comparar_formatos...).
 Correção pontual é ajuste_local e não abre referência, mesmo que o
@@ -62,10 +62,17 @@ def resolver(grafo, entradas, condicoes=()):
             "motivos": motivos, "excluidos": excluidos,
             "bloqueios": bloqueios, "verificacoes": verificacoes}
 
+def compacto(resultado):
+    """Saída de produção: arquivos, bloqueios e verificações, sem motivos."""
+    linhas = list(resultado["arquivos"]) or ["(só o núcleo)"]
+    linhas.append("bloqueios: " + (", ".join(resultado["bloqueios"]) or "nenhum"))
+    linhas.append("verificações: " + (", ".join(resultado["verificacoes"]) or "nenhuma"))
+    return "\n".join(linhas)
+
 def indice_texto(grafo):
     """Índice curto de rotas para o SKILL.md, gerado do manifesto."""
     linhas = ["<!-- rotas:inicio (gerado de graph.json; não editar à mão) -->",
-              "Rotas por tarefa (obrigatório primeiro; complemento só com a condição):"]
+              "Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições a cada módulo aberto, sem repetir; bloqueio e verificação de módulo aberto valem):"]
     for entrada, mods in grafo["entradas"].items():
         if not mods:
             linhas.append(f"- `{entrada}`: só o núcleo, nenhuma referência.")
@@ -73,11 +80,31 @@ def indice_texto(grafo):
         links = " + ".join(f"[{grafo['modulos'][m]['caminho']}]"
                             f"({grafo['modulos'][m]['caminho']})" for m in mods)
         extras = []
-        for lig in grafo["ligacoes"]:
-            if lig["origem"] in mods and lig["tipo"] in ("requer", "ativa_se"):
-                destino = grafo["modulos"][lig["destino"]]["caminho"]
-                rotulo = "requer" if lig["tipo"] == "requer" else f"se {lig['condicao']}"
-                extras.append(f"{rotulo}: [{destino}]({destino})")
+        # Fecho transitivo: ligação de módulo alcançado (ex.: spoken -> voice)
+        # aparece na entrada, marcada com a origem, para a rota manual não omitir.
+        alcancaveis, fila = list(mods), list(mods)
+        while fila:
+            atual = fila.pop(0)
+            for lig in grafo["ligacoes"]:
+                if lig["origem"] != atual:
+                    continue
+                if lig["tipo"] in ("requer", "ativa_se"):
+                    destino = grafo["modulos"][lig["destino"]]["caminho"]
+                    rotulo = "requer" if lig["tipo"] == "requer" else f"se {lig['condicao']}"
+                    via = "" if atual in mods else f" (via {atual})"
+                    item = f"{rotulo}: [{destino}]({destino}){via}"
+                    if lig["destino"] in mods and lig["tipo"] == "requer":
+                        pass  # já é obrigatório da entrada
+                    elif item not in extras:
+                        extras.append(item)
+                    if lig["destino"] not in alcancaveis:
+                        alcancaveis.append(lig["destino"]); fila.append(lig["destino"])
+                elif lig["tipo"] in ("impede", "valida"):
+                    rotulo = "bloqueio" if lig["tipo"] == "impede" else "verificação"
+                    cond = f" se {lig['condicao']}" if lig.get("condicao") else ""
+                    item = f"{rotulo}{cond}: {lig['destino']}"
+                    if item not in extras:
+                        extras.append(item)
         linhas.append(f"- `{entrada}`: {links}" + ("; " + "; ".join(extras) if extras else "") + ".")
     linhas.append("<!-- rotas:fim -->")
     return "\n".join(linhas)
@@ -87,6 +114,8 @@ def main():
     ap.add_argument("entradas", nargs="+")
     ap.add_argument("--condicao", action="append", default=[])
     ap.add_argument("--explain", action="store_true")
+    ap.add_argument("--compact", action="store_true",
+                    help="arquivos, bloqueios e verificações, sem motivos nem excluídos")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     try:
@@ -95,7 +124,9 @@ def main():
         print(f"erro: manifesto indisponível ou inválido ({e}); use o índice do SKILL.md",
               file=sys.stderr)
         return 1
-    if a.json:
+    if a.compact:
+        print(compacto(resultado))
+    elif a.json:
         print(json.dumps(resultado, ensure_ascii=False, indent=2))
     elif a.explain:
         print("tarefa:", ", ".join(resultado["entradas"]),

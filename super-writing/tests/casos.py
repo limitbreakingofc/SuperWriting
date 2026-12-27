@@ -19,6 +19,16 @@ ESPERADO_EXATO = {
 }
 URL_ED07 = "https://exemplo.com.br/video?id=42&origem=descricao"
 NUMEROS_ED10 = ["R$ 1.500", "27 de dezembro de 2026", "8,5%", "2.1.0"]
+# Aprovação automática só para formulações completas reconhecidas deste
+# caso; paráfrase legítima fora do conjunto fica pendente para leitura,
+# nunca aprovada por números iguais (negação/acréscimo/atribuição nova
+# já passaram assim). Reprovação explícita continua reprovando.
+RECONHECIDAS_ED10 = {
+    "custou r$ 1.500 em 27 de dezembro de 2026, subiu 8,5% na versão 2.1.0",
+    "custou r$ 1.500 em 27 de dezembro de 2026, teve alta de 8,5% na versão 2.1.0",
+    "custou r$ 1.500 em 27 de dezembro de 2026, não caiu, subiu 8,5% na versão 2.1.0",
+    "custou r$ 1.500 em 27 de dezembro de 2026. na versão 2.1.0, subiu 8,5%",
+}
 # Limites de palavra: "alta" dentro de "falta" não conta.
 ALTA = r"\b(?:subiu|subida|alta|aumentou|aumento|cresceu|crescimento|elevou)\b"
 BAIXA = r"\b(?:caiu|queda|baixou|baixa|diminuiu|reduziu|recuo)\b"
@@ -76,7 +86,10 @@ def _direcao_ed10(texto):
         sujeito = re.search(r"\b(?:a|o|as|os)\s+([\wÀ-ÿ]+)(?:\s+de\s+[\wÀ-ÿ]+)?\s+(?:subiu|aumentou|cresceu|elevou|teve alta)\b", oracao)
         if sujeito and sujeito.group(1) not in ("versão", "versao"):
             return "pendente", f"grandeza '{sujeito.group(1)}' sem apoio claro no material; atribuição aguarda leitura"
-        return "aprovado", "alta ligada ao percentual preservada (paráfrase aceita)"
+        norm = re.sub(r"\s+", " ", texto.strip().lower()).rstrip(".")
+        if norm in RECONHECIDAS_ED10:
+            return "aprovado", "formulação completa reconhecida; forma e fidelidade conferidas"
+        return "pendente", "alta presente, mas formulação fora do conjunto reconhecido; fidelidade aguarda leitura (acréscimo, negação ou atribuição nova não aprovam por número igual)"
     return "pendente", "direção da mudança do percentual aguarda revisão de sentido"
 
 def detalhar(caso, saida):

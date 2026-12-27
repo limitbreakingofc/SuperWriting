@@ -1,6 +1,8 @@
 import json, pathlib, subprocess, sys, tempfile, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "analyze.py"
+sys.path.insert(0, str(ROOT / "scripts"))
+import analyze
 
 def run(text=None, args=()):
     return subprocess.run([sys.executable, str(SCRIPT), *args],
@@ -161,3 +163,14 @@ class TestGuia32Transcricao(unittest.TestCase):
         vtt = ("WEBVTT\n\nNOTE comentário interno\nnão é fala\n\n"
                "00:00:00.000 --> 00:00:02.000\nEle voltou.\n")
         self.assertEqual(self.metricas(vtt, "--transcricao")["palavras"], 2)
+
+class TestRelatorio35Transcricao(unittest.TestCase):
+    def test_srt_formatacao_nao_e_fala(self):
+        m = analyze.analisar("1\n00:00:01,000 --> 00:00:02,000\n<i>Eu voltei.</i>", transcricao=True)
+        self.assertEqual((m["palavras"], m["frases"]), (2, 1))
+    def test_vtt_cabecalho_kind_language(self):
+        m = analyze.analisar("WEBVTT\nKind: captions\nLanguage: pt\n\n00:00.000 --> 00:01.000\nEu voltei.", transcricao=True)
+        self.assertEqual((m["palavras"], m["frases"]), (2, 1))
+    def test_kind_falado_e_numero_preservados(self):
+        m = analyze.analisar("WEBVTT\n\n00:00.000 --> 00:01.000\nKind: 33", transcricao=True)
+        self.assertEqual(m["palavras"], 2)

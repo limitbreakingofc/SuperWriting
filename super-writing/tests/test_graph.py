@@ -49,3 +49,32 @@ class TestGrafo(unittest.TestCase):
         self.assertIn(route.indice_texto(self.grafo), skill)
 if __name__ == "__main__":
     unittest.main()
+
+class TestRelatorio35Rota(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.grafo = route.carregar()
+    def test_compacto_coincide_com_resolvedor(self):
+        combos = [(["ajuste_local"], []),
+                  (["selecionar_gancho_real"], []),
+                  (["diagnosticar_abertura"], ["somente_diagnostico"]),
+                  (["escrever_roteiro"], ["narrado", "calibrar_com_amostra"])]
+        for entradas, conds in combos:
+            r = route.resolver(self.grafo, entradas, conds)
+            linhas = route.compacto(r).splitlines()
+            arquivos = linhas[:-2] if r["arquivos"] else []
+            self.assertEqual(arquivos, r["arquivos"])
+            self.assertEqual(linhas[-2], "bloqueios: " + (", ".join(r["bloqueios"]) or "nenhum"))
+            self.assertEqual(linhas[-1], "verificações: " + (", ".join(r["verificacoes"]) or "nenhuma"))
+    def test_compacto_menor_que_explain(self):
+        r = route.resolver(self.grafo, ["selecionar_gancho_real"])
+        self.assertLess(len(route.compacto(r)), 200)
+        self.assertIn("fabricar_fala", route.compacto(r))
+        self.assertIn("conferir_origem", route.compacto(r))
+    def test_indice_transitivo_bloqueios_verificacoes(self):
+        idx = route.indice_texto(self.grafo)
+        self.assertIn("reaplicar condições", idx)
+        self.assertIn("voice.md](references/voice.md) (via spoken)", idx)
+        self.assertIn("bloqueio: fabricar_fala", idx)
+        self.assertIn("verificação: conferir_origem", idx)
+        self.assertIn("bloqueio se somente_diagnostico: reescrever", idx)

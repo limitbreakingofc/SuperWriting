@@ -91,19 +91,26 @@ def limpar_transcricao(texto):
         if not linhas:
             continue
         if eh_vtt and linhas[0].lstrip("\ufeff").startswith("WEBVTT"):
-            linhas = linhas[1:]
+            # Kind/Language só são metadado neste cabeçalho inicial.
+            linhas = [l for l in linhas[1:]
+                      if not re.match(r"(Kind|Language)\s*:", l)]
             if not linhas:
                 continue
         if eh_vtt and re.match(r"(NOTE|STYLE|REGION)\b", linhas[0]):
             continue
+        temporizado = False
         for i in (0, 1):
             if i < len(linhas) and TEMPO_LEGENDA.fullmatch(linhas[i].strip()):
                 linhas = linhas[i + 1:]
+                temporizado = True
                 break
         linhas = [re.sub(r"^\[\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\]\s*", "", l)
                   for l in linhas]
-        if eh_vtt:
-            linhas = [re.sub(r"</?[a-zA-Z][^>]*>|<\d{1,2}:\d{2}[^>]*>", "", l)
+        if temporizado:
+            # Formatação de legenda (SRT ou WebVTT) não é fala; fora de
+            # bloco temporizado, o mesmo sinal pode ser texto legítimo.
+            linhas = [re.sub(r"</?(?:i|b|u|font|v|c|ruby|rt)(?:\s[^>]*)?>"
+                             r"|<\d{1,2}:\d{2}[^>]*>", "", l)
                       for l in linhas]
         if linhas:
             falas.append(" ".join(l.strip() for l in linhas))

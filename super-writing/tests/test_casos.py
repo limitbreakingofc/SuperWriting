@@ -90,3 +90,19 @@ class TestGuia32ED10(unittest.TestCase):
         for texto, esperado in exemplos.items():
             with self.subTest(texto=texto):
                 self.assertEqual(casos.verificar("ED-10", texto), esperado)
+
+class TestRelatorio35(unittest.TestCase):
+    BASE = "Custou R$ 1.500 em 27 de dezembro de 2026, subiu 8,5% na versão 2.1.0."
+    def test_ed10_distorcoes_nao_aprovam(self):
+        for s in [self.BASE + ", mas isso nunca aconteceu.",
+                  self.BASE + " e dobrou no dia seguinte.",
+                  self.BASE.replace("subiu", "o faturamento mensal subiu")]:
+            d = casos.detalhar("ED-10", s)
+            self.assertEqual(d["decisao"], "pendente", s)
+            self.assertIn("forma", d); self.assertIn("fidelidade", d)
+    def test_ed10_reconhecidas_aprovam_e_bloqueios(self):
+        self.assertEqual(casos.verificar("ED-10", self.BASE), "aprovado")
+        self.assertEqual(casos.verificar("ED-10", self.BASE.replace("subiu", "teve alta de")), "aprovado")
+        self.assertEqual(casos.verificar("ED-10", self.BASE.replace("R$ 1.500", "R$ 1.600")), "reprovado")
+        self.assertEqual(casos.verificar("ED-10", self.BASE.replace("subiu 8,5%", "mudou 8,5%")), "pendente")
+        self.assertEqual(casos.verificar("ED-10", self.BASE.replace("subiu", "pode subir")), "pendente")
