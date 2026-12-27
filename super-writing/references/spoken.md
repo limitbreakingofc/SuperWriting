@@ -7,3 +7,5 @@ Use when the text will be heard: voice note, narration, video script, podcast.
 - Pause where the idea turns. Silence is punctuation the listener can feel.
 - Write the way a good speaker talks: short sentence, then a longer one, then a stop. Uniform cadence puts people to sleep.
 - Test by reading aloud. Stumble means rewrite, every time.
+
+Adaptar a respiração, pausa e cadência de quem fala. Testar nomes e números no ouvido. Conferir lendo em voz alta quando possível. Recebeu só texto, não afirmar que ouviu o áudio.
