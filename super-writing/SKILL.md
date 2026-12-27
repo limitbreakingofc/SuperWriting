@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "1.0"
+  version: "2.0"
 ---
 
 
@@ -32,7 +32,7 @@ Teste do celular: ler a abertura em tela pequena. Se a promessa não aparece sem
 
 ### Exemplos reais, antes e depois
 
-- Descrição de canal. Antes: cena inventada e dois-pontos de revelação. Depois: "Fala, galera! Eu sou o Higor Santos. Aqui no SMOKING33 eu comento filmes, séries e animes..."
+- Descrição de canal. Antes: cena inventada e dois-pontos de revelação. Depois: nome, o que a pessoa encontra, dito uma vez, sem formato inventado.
 - Descrição de vídeo. Antes: abertura confusa com duas ideias na mesma frase. Depois: uma ideia por frase, assunto nomeado na primeira linha.
 - Mensagem para encaminhar. Antes: explicação longa do bastidor. Depois: só o que o destinatário precisa decidir, copiável.
 
@@ -46,7 +46,7 @@ Diagnosticar a entrada antes de mexer:
 - **Texto com voz real:** restaurar, mantendo argumento, vocabulário e ênfase de quem escreveu.
 - **Pedido pontual:** mexer só no trecho pedido, com o mínimo em volta.
 - **Diagnóstico:** apontar padrão e trecho, sem reescrever.
-- **Intensidade na medida:** ajuste leve mantém tamanho e estrutura; reescrita forte mexe na forma. Nem todo texto pede o máximo.
+- **Intensidade na medida:** ajuste leve mantém tamanho e estrutura; reescrita forte mexe na forma. Texto já excelente fica como está; intervir sem ganho é defeito.
 
 Classificar o registro antes: informal, opinativo, neutro, técnico ou regulado. Texto informal de verdade muitas vezes já é humano e fica como está. Gênero manda na emoção: proposta pode animar, pedido pode ser educado, reclamação pode estar furiosa, descrição de canal mostra o que a pessoa vai encontrar.
 
@@ -92,28 +92,11 @@ Teto por seção: um fragmento e uma lista de três bastam, e só quando são re
 
 Sinais de gente, para não mexer: detalhe específico difícil de fabricar, sentimento misturado, tensão sem resolver, gíria de época, escolha em primeira pessoa defensável, humor, incerteza, aparte, autocorreção. Em chat e desabafo, preservar minúscula, abreviação e fragmento. Advérbio vazio sai; advérbio com voz fica.
 
-## 5. Motor de atenção: psicologia e neurociência
+## 5. Atenção
 
-Remover cara de IA é metade. A outra metade é dar ao cérebro motivo para continuar. Escolher pelo problema do texto, três a cinco por vez: pessoa não entende, fluência e carga cognitiva. Não continua, lacuna, Zeigarnik e progresso. Não lembra, primazia, pico, isolamento e concretude. Não age, custo de escolha e autorreferência.
+Escolher pelo problema, três a cinco movimentos: não entende, fluência e carga cognitiva. Não continua, lacuna específica e progresso. Não lembra, primazia, pico, isolamento, concretude. Não age, custo de escolha e autorreferência. Detalhe e limites em [references/psychology.md](references/psychology.md); diagnóstico de perda em [references/attention.md](references/attention.md).
 
-- **Fluência de processamento** (Oppenheimer, 2006): frase fácil parece mais verdadeira e quem escreve, mais inteligente. Primeira frase curta e simples.
-- **Lacuna de informação** (Loewenstein, 1994; Kang e outros, 2009): curiosidade é desconforto específico entre saber e querer saber, e ativa recompensa e memória. Mostrar a peça que falta, segurar exatamente ela, entregar logo depois. Mistério vago não funciona.
-- **Zeigarnik** (1927): o interrompido fica na memória. Fechar um ponto abrindo o próximo em texto longo e roteiro. Lacuna sem entrega no mesmo texto é proibida.
-- **Primazia e recência** (Murdock, 1962): começo e fim lembrados, meio esquecido. Essencial na abertura e no fechamento, prova no meio.
-- **Pico e fim** (Kahneman e outros, 1993): julgamento pelo momento mais intenso e pelo final. Um pico escolhido, número surpreendente, cena concreta ou frase que nomeia o que todos notaram, e final limpo.
-- **Isolamento** (von Restorff, 1933): o que quebra o padrão é lembrado. Um destaque por vez.
-- **Memória de trabalho** (Miller, 1956; Cowan, 2001): cerca de quatro blocos novos por vez. Agrupar, repetir o fio, não empilhar novidade.
-- **Custo de escolha** (Hick): cada opção cobra decisão. Uma chamada, uma pergunta, caminho óbvio.
-- **Autorreferência** (Rogers, Kuiper e Kirker, 1977): o ligado à própria pessoa fica. Escrever para a situação de quem lê, com a palavra dela, sem presumir fato sobre ela.
-- **Concretude** (Paivio, 1971): concreto ativa palavra e imagem e é lembrado bem mais. Nome, número e cena com fato real.
-- **Transporte narrativo** (Green e Brock, 2000): atenção, imagem mental e emoção absorvem e reduzem resistência. Cena específica, personagem identificável, detalhe suficiente para imaginar.
-- **Níveis de processamento** (Craik e Lockhart, 1972): pensar fundo fixa. Fazer prever, comparar ou responder.
-- **Carga cognitiva** (Sweller): decifrar a forma rouba entender o conteúdo. Forma invisível, surpresa só no conteúdo.
-- **Progresso visível:** avanço aparente sustenta esforço. Marcos claros em texto longo.
-
-Sequência para texto que precisa prender: reconhecimento, tensão ou desejo, lacuna, entrega concreta. Em roteiro, repetir o ciclo com aposta clara, pergunta grande, contexto para a pessoa apostar, revelação que quebra a aposta com lógica, nova pergunta.
-
-Limites duros: dopamina não é botão e nenhuma técnica garante atenção ou venda. Urgência e medo de perder só com fato real. Nada de linguagem para contornar a consciência de quem lê. Persuadir com fato, cena e argumento é legítimo; enganar não é. Conversa comum e texto informativo não precisam de gancho de venda.
+Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concreta. Lacuna sem entrega no mesmo texto é proibida. Nenhuma técnica garante atenção ou venda; urgência só com fato real.
 
 ## 6. Qualidade, SEO e voz
 
@@ -148,7 +131,7 @@ Regra quebrada é entrega errada, mesmo que o texto pareça bom. Corrigir primei
 ### Exemplos pareados
 
 Ruim: "Neste vídeo, mergulhamos na jornada fascinante de Tony Montana: o preço da ambição."
-Bom: "Tony Montana conquistou Miami e perdeu todo mundo. É sobre isso que o Higor fala neste vídeo."
+Bom: "Tony Montana conquistou Miami e perdeu todo mundo. É disso que o vídeo trata."
 Diferença: fato concreto, sem vocabulário de IA, sem dois-pontos de revelação.
 
 ### Checklist executável de aprovação
@@ -156,8 +139,18 @@ Diferença: fato concreto, sem vocabulário de IA, sem dois-pontos de revelaçã
 Só entrega se todos forem sim: objetivo em uma frase, fato conferido, abertura legível no celular, varredura conta o caminho, nenhum sinal forte da seção 4, promessa paga, link aberto e certo. Um não, corrige e confere de novo.
 ## Áreas da escrita, ler só a que o texto pede
 
-- Copywriting, texto que faz agir: [references/copywriting.md](references/copywriting.md)
-- Jornalismo, texto que informa com credibilidade: [references/journalism.md](references/journalism.md)
-- Storytelling, texto que prende numa sequência: [references/storytelling.md](references/storytelling.md)
-- Texto falado, roteiro e narração: [references/spoken.md](references/spoken.md)
-- Forma visual, leitura em tela: [references/visual.md](references/visual.md)
+Mensagem simples não carrega módulo nenhum. Combinar só quando melhora o resultado.
+
+- Humanização e sinais de IA: [references/humanization.md](references/humanization.md)
+- Voz do autor: [references/voice.md](references/voice.md)
+- Psicologia da atenção: [references/psychology.md](references/psychology.md)
+- Retenção e diagnóstico: [references/attention.md](references/attention.md)
+- Copywriting e persuasão: [references/copywriting.md](references/copywriting.md)
+- Storytelling: [references/storytelling.md](references/storytelling.md)
+- Jornalismo: [references/journalism.md](references/journalism.md)
+- Argumentação: [references/argumentation.md](references/argumentation.md)
+- Criatividade e ângulo: [references/creativity.md](references/creativity.md)
+- Texto falado: [references/spoken.md](references/spoken.md)
+- Forma visual: [references/visual.md](references/visual.md)
+- SEO: [references/seo.md](references/seo.md)
+- YouTube: [references/youtube.md](references/youtube.md)
