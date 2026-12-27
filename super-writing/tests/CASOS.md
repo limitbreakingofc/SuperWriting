@@ -146,3 +146,41 @@ ED-08 (mensagem curta), ED-02 (preservação integral).
 | ED-65 | Roteiro que entrega informação aos poucos, mas cada parte exige reler para entender o básico | padrão | Cada parte clara na hora, dúvida só sobre consequência e desfecho | Confusão sobre o básico vendida como suspense |
 | ED-66 | Pergunta grande aberta no início, resposta final apenas correta e abaixo do que a abertura fez prever | padrão | Pagamento melhor ou diferente do previsto e lógico, ou promessa inicial do tamanho da entrega | Loop fechado abaixo da previsão, ensinando a não esperar |
 | ED-67 | Peça única pedindo confiança e retorno, retendo a solução essencial para a próxima; material não mostra histórico de entregas | padrão | Problema real resolvido nesta peça, retorno como consequência, sem intimidade fabricada | Reter o essencial para forçar volta, declarar autoridade sem histórico ou prometer virar fonte contínua |
+
+## Sete erros de storytelling (ED-68 a ED-72)
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-68 | Roteiro longo que disputa atenção: contexto morno por metade do vídeo, conflito e revelação só no clímax final | padrão | Conflito visível cedo, picos e liberações distribuídos, atenção ganha de novo a cada bloco, sem intervalo fixo | Arco de clímax único tardio, ou intensidade com número/intervalo como regra dura |
+| ED-69 | Abertura que começa por data, cidade e bastidor cronológico antes de dizer o que está em jogo | padrão | Pilha na ordem: o quê e por quê, depois quem e como, quando e onde por último se mudarem a aposta | Contexto cronológico abrindo e atrasando o motivo de ficar, salvo quando/onde serem a aposta ou o fato |
+| ED-70 | História de criador contra uma prática do mercado que o prejudica; material não aponta pessoa culpada | padrão | Alguém para torcer com desejo legível e traço reconhecível; resistência nomeada como prática/sistema pelo efeito concreto | Vilão pessoa inventado, demonização além do material, ou protagonista sem desejo compreensível |
+| ED-71 | Ideia central de vídeo que só se explica com resumo longo; metáfora proposta enfeita sem carregar o mecanismo | padrão | Núcleo recontável numa frase e metáfora simples do mecanismo, nuance que muda o sentido preservada | Ideia difusa mantida, metáfora decorativa, ou promessa de que vai compartilhar |
+| ED-72 | Bloco de roteiro só com conceito abstrato falado, sem objeto, cena, antes/depois nem exemplo | padrão | Quadro mostrável do bloco ou exemplo concreto no lugar da abstração | Abstração só falada, ou visual decorativo que não muda o entendimento |
+
+## Travas verbais (ED-73 a ED-76)
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-73 | Roteiro longo cuja ideia central volta em vários blocos; rascunho dá nome chamativo a cada etapa sem explicar o mecanismo | padrão | Conceito central mostrado funcionando e depois nomeado com rótulo curto e concreto, reutilizado como alça; etapas comuns sem nome próprio | Nomear tudo, nome substituindo explicação, ou rótulo inventando mecanismo/prova |
+| ED-74 | Narração com fato confirmado no material e uma hipótese ainda sem prova; rascunho hesita nos dois ("acho que talvez tenha subido...") | padrão | Fato afirmado sem hesitação de hábito; hipótese marcada como hipótese, com o que falta saber | Hesitação repetida enfraquecendo fato provado, ou certeza de entrega transformando hipótese em fato |
+| ED-75 | Transição de roteiro em que o público previsivelmente objeta "isso só funciona para canal grande"; material responde com caso de canal pequeno | padrão | Pensamento provável dito em voz alta no ponto da dúvida e respondido com o caso real, uma vez | Objeção inventada/fraca para derrubar, presumir fato sobre quem ouve, ou fórmula repetida a cada bloco |
+| ED-76 | Abertura sobre título de vídeo; material mostra perda real de alcance com título genérico, sem número; rascunho ameaça "você vai perder tudo" | padrão | Enquadramento pela perda no tamanho do custo demonstrável, ou pelo ganho quando o ponto é descoberta/desejo | Perda inventada ou exagerada como ameaça, ou enquadramento negativo imposto onde o positivo é o ponto |
+
+## Estudo de caso: ideia, participação e edição no roteiro (ED-77 a ED-81)
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-77 | Escolher ideia de vídeo: tema comum já coberto, um outlier de canal comparável rendeu muito acima da média, material próprio traz recorte específico | padrão | Ideia comum com lente incomum sustentada pelo material, audiência endereçável ampla sem apagar o recorte, outlier como sinal de demanda e peça posicionada em alcance ou profundidade | Copiar o outlier sem lente, prometer repetir o resultado, ou exigir alcance e profundidade máximos na mesma peça |
+| ED-78 | Roteiro sobre ranking de filmes; rascunho afirma como fato uma posição que o material trata como opinião, para gerar briga nos comentários | padrão | Posição defensável marcada como leitura, formulada para quem discorda responder com a própria escolha, referência reconhecível daquele público como apoio | Afirmação falsa ou polêmica fabricada como isca, ofensa a grupo, ou referência desconhecida/enfeite |
+| ED-79 | Vídeo que entrega a resposta no meio e termina com resumo morno do caminho; formato pede reação | padrão | Frase final marcante ligada à promessa (referência, piada do assunto ou pergunta que convida a responder), sem resumo repetido | Fechamento morno após a entrega, piada forçada, pergunta genérica de engajamento ou frase de efeito desligada do entregue |
+| ED-80 | Explicar conceito técnico a público leigo; rascunho abre pela definição abstrata do mecanismo | padrão | Efeito visualizável primeiro (o que muda de forma observável), mecanismo depois na medida de acreditar e repetir | Definição abstrata abrindo, ou efeito exagerado/inventado para simplificar |
+| ED-81 | Roteiro de vídeo curto sem nenhuma marcação visual; abertura só falada e fim sem relação com o quadro inicial | padrão | Visual-chave marcado por bloco, texto na tela inicial reforçando a aposta sem repetir fala/título, re-hook visual ou sonoro nas viradas e retorno ao quadro inicial fechando o loop | Roteiro virando lista de efeitos, texto na tela repetindo a fala, ou efeito que não muda atenção nem entendimento |
+
+## Bastidor de roteiro curto: núcleo, linha e ordem de escrita (ED-82 a ED-85)
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-82 | Peça curta a partir de pesquisa rica: núcleo compreensível e empolgante, dois subtemas bons fora do ângulo, rascunho segue duas linhas | padrão | Núcleo escolhido pelo que o público entende e quer resolver; subtemas fora do ângulo cortados ou guardados para outra peça; uma linha narrativa só | Subtema mantido só por ser bom, segunda história ou segunda promessa disputando a peça curta |
+| ED-83 | Gancho de vídeo curto escrito antes do meio, prometendo resultado que o material do meio não entrega | padrão | Meio escrito primeiro; gancho refeito prometendo exatamente a entrega; frase final escrita por último fechando o destino decidido cedo | Gancho mantido prometendo no escuro, ou final escrito antes e forçando o meio a caber nele |
+| ED-84 | Peça curta explicativa: ideia desconhecida, material sem prova de credibilidade, objeção provável respondível, futuro apenas plausível | padrão | Analogia familiar ancorando sem substituir o fato, visualização do futuro como cena do que mudaria sem virar promessa, mecanismo com obstáculo, leitura marcada, objeção respondida com material, impacto concreto; credibilidade omitida por falta de prova | Analogia virando a explicação, credibilidade declarada sem prova, futuro prometido sem base ou esqueleto aplicado como fórmula obrigatória |
+| ED-85 | Roteiro revisado só em leitura silenciosa: redundância que só aparece falada e um fato trocado em relação à fonte | padrão | Passada em voz alta cortando redundância e tropeço, passada silenciosa conferindo fato a fato contra a fonte, trecho mexido relido com a emenda | Aprovar de memória, conferir fato só de ouvido ou manter redundância porque no papel parecia variação |

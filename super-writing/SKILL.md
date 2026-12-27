@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "3.0"
+  version: "3.1"
 ---
 
 
@@ -97,7 +97,7 @@ Sinais de gente, para não mexer: detalhe específico difícil de fabricar, sent
 
 Escolher pelo problema, só o movimento que o texto pede, podendo ser nenhum: não entende, fluência e carga cognitiva. Não continua, lacuna específica e progresso. Não lembra, primazia, pico, isolamento, concretude. Não age, custo de escolha e autorreferência. Detalhe e limites em [references/psychology.md](references/psychology.md); diagnóstico de perda em [references/attention.md](references/attention.md).
 
-Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concreta. Lacuna sem entrega no mesmo texto é proibida. Nenhuma técnica garante atenção ou venda; urgência só com fato real. Abertura que precisa fazer continuar segue [references/ganchos.md](references/ganchos.md); história em sequência, [references/storytelling.md](references/storytelling.md); fazer agir, [references/copywriting.md](references/copywriting.md).
+Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concreta. Lacuna sem entrega no mesmo texto é proibida. Nenhuma técnica garante atenção ou venda; urgência só com fato real. Abertura que precisa fazer continuar segue [references/ganchos.md](references/ganchos.md); montagem de roteiro, [references/roteiro.md](references/roteiro.md); história em sequência, [references/storytelling.md](references/storytelling.md); escolher ideia ou ângulo, [references/creativity.md](references/creativity.md); fazer agir, [references/copywriting.md](references/copywriting.md).
 
 ## 6. Qualidade, SEO e voz
 
@@ -136,7 +136,7 @@ Diferença: fato concreto, sem vocabulário de IA nem dois-pontos de revelação
 
 ## Áreas da escrita, ler só a que o texto pede
 
-Combinações frequentes, nesta ordem: roteiro de vídeo, [references/roteiro.md](references/roteiro.md) + [references/ganchos.md](references/ganchos.md) + [references/spoken.md](references/spoken.md), e [references/youtube.md](references/youtube.md) só para título, miniatura e descrição; descrição de vídeo ou canal, [references/youtube.md](references/youtube.md), com gancho só na abertura; texto que deve converter, [references/copywriting.md](references/copywriting.md), com [references/ganchos.md](references/ganchos.md) só se a abertura disputa atenção; narrativa ou cena, [references/storytelling.md](references/storytelling.md), e [references/creativity.md](references/creativity.md) se o tema já é muito coberto. Diagnóstico de onde perde, [references/attention.md](references/attention.md); efeito por problema, [references/psychology.md](references/psychology.md).
+Combinações frequentes, nesta ordem: escolher ideia ou ângulo de peça, [references/creativity.md](references/creativity.md) antes do roteiro; roteiro de vídeo, [references/roteiro.md](references/roteiro.md) + [references/ganchos.md](references/ganchos.md) + [references/spoken.md](references/spoken.md), e [references/youtube.md](references/youtube.md) só para título, miniatura e descrição; descrição de vídeo ou canal, [references/youtube.md](references/youtube.md), com gancho só na abertura; texto que deve converter, [references/copywriting.md](references/copywriting.md), com [references/ganchos.md](references/ganchos.md) só se a abertura disputa atenção; narrativa ou cena, [references/storytelling.md](references/storytelling.md), e [references/creativity.md](references/creativity.md) se o tema já é muito coberto. Diagnóstico de onde perde, [references/attention.md](references/attention.md); efeito por problema, [references/psychology.md](references/psychology.md).
 
 - Humanização e sinais de IA: [references/humanization.md](references/humanization.md)
 - Voz do autor: [references/voice.md](references/voice.md)
