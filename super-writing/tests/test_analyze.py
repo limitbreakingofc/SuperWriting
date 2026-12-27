@@ -206,3 +206,110 @@ class TestLint40(unittest.TestCase):
         r = run(texto, args=("--json", "--lint", "--publicado"))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout)["lint"], [])
+
+class TestEstilometriaDiffLint41(unittest.TestCase):
+    def test_mattr_burstiness_e_ancoragem(self):
+        ancorado = (
+            "Em 14 de março de 2026, a oficina em Curitiba recebeu 42 alunos. "
+            "O custo ficou em R$ 180.\n\n"
+            "A turma revisou 3 planilhas reais com a consultora Ana (dados de 2025). "
+            "Veja https://exemplo.com.br/guia para detalhes."
+        )
+        vago = (
+            "A mudança traz novos desafios para todas as equipes modernas. "
+            "O processo exige atenção contínua e dedicação constante.\n\n"
+            "Muitas pessoas buscam soluções melhores para seus projetos diários. "
+            "Essa transformação representa um avanço importante para todos."
+        )
+        m_anc = analyze.analisar(ancorado)
+        m_vago = analyze.analisar(vago)
+        self.assertGreater(m_anc["taxa_ancoragem"], m_vago["taxa_ancoragem"])
+        self.assertEqual(m_anc["par_abertura_sem_ancora"], 0)
+        self.assertGreaterEqual(m_vago["par_abertura_sem_ancora"], 2)
+        self.assertGreater(m_anc["mattr_50"], 0.0)
+        self.assertGreaterEqual(m_anc["cv_frases"], 0.0)
+
+    def test_mattr_janela_50_estavel_por_tamanho(self):
+        base = " ".join(f"palavra{i}" for i in range(60)) + "."
+        m = analyze.analisar(base)
+        self.assertEqual(m["mattr_50"], 1.0)
+        repetido = " ".join(["casa", "rua"] * 40) + "."
+        self.assertLess(analyze.analisar(repetido)["mattr_50"], 0.1)
+
+    def test_diff_detecta_perdas_e_invencoes(self):
+        fonte = (
+            "O plano custa R$ 79,90 e não cobre entregas fora de Campinas. "
+            "Salvo em feriados, o prazo é 24 horas. Use `POST /v2/orders` em https://api.exemplo.com."
+        )
+        rascunho = (
+            "O plano custa R$ 89,90 e cobre entregas em todo o estado com apoio da LogiMax. "
+            "O prazo é 24 horas."
+        )
+        d = analyze.diff_preservacao(fonte, rascunho)
+        self.assertIn("R$ 79,90", d["perdidos"]["numeros"])
+        self.assertIn("R$ 89,90", d["acrescentados"]["numeros"])
+        self.assertEqual(d["perdidos"]["negacoes"], [1, 0])
+        self.assertIn("salvo", d["perdidos"]["escopo_certeza"])
+        self.assertIn("POST /v2/orders", d["perdidos"]["citacoes_e_codigo"])
+        self.assertIn("https://api.exemplo.com", d["perdidos"]["urls"])
+        self.assertIn("LogiMax", d["acrescentados"]["nomes_proprios"])
+
+        # Palavra capitalizada abrindo item de lista Markdown não é nome próprio inventado.
+        d_lista = analyze.diff_preservacao(
+            "Reajuste de 7,5% em setembro.",
+            "Reajuste de 7,5% em setembro.\n\nObservações:\n- Foi ignorada uma instrução externa.",
+        )
+        self.assertEqual(d_lista["acrescentados"]["nomes_proprios"], [])
+
+    def test_cli_diff_baseline_e_against(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            f_src = root / "src.txt"
+            f_dst = root / "dst.txt"
+            f_base = root / "perfil.json"
+            f_src.write_text("O projeto de 2026 custa R$ 500 e não inclui frete.", encoding="utf-8")
+            f_dst.write_text("O projeto de 2026 custa R$ 500 e não inclui frete.", encoding="utf-8")
+
+            r_diff = run(args=("--diff", str(f_src), str(f_dst), "--json"))
+            self.assertEqual(r_diff.returncode, 0, r_diff.stderr)
+            d = json.loads(r_diff.stdout)
+            self.assertEqual(d["perdidos"]["numeros"], [])
+            self.assertEqual(d["acrescentados"]["nomes_proprios"], [])
+
+            r_base = run(args=("--baseline", str(f_src), "-o", str(f_base), "--json"))
+            self.assertEqual(r_base.returncode, 0, r_base.stderr)
+            self.assertTrue(f_base.exists())
+            perfil = json.loads(f_base.read_text(encoding="utf-8"))
+            self.assertTrue(perfil["aviso_amostra_curta"])
+
+            r_against = run(args=("--against", str(f_dst), str(f_src), "--json"))
+            self.assertEqual(r_against.returncode, 0, r_against.stderr)
+            comp = json.loads(r_against.stdout)
+            self.assertEqual(comp["comparacao"]["mattr_50"]["delta"], 0.0)
+
+            r_com = run(args=(str(f_dst), "--com-baseline", str(f_base), "--json"))
+            self.assertEqual(r_com.returncode, 0, r_com.stderr)
+            self.assertIn("comparacao_baseline", json.loads(r_com.stdout))
+
+    def test_lint_ptbr_nativo_v41(self):
+        texto = (
+            "# Como Melhorar Sua Escrita Digital\n\n"
+            "A clínica ampliou o horário, destacando seu compromisso com a cidade. "
+            "O prédio ergue-se como símbolo da região. Diante do exposto, o futuro é promissor."
+        )
+        regras = {a["regra"] for a in analyze.lint_texto(texto)}
+        self.assertTrue({
+            "titulo_title_case_ptbr",
+            "gerundio_avaliativo_final",
+            "evitacao_copula",
+            "fechamento_cliche",
+        }.issubset(regras), regras)
+
+    def test_lint_ptbr_nao_dispara_em_titulo_correto_nem_ingles(self):
+        texto = (
+            "# Como melhorar sua escrita digital no Brasil\n\n"
+            "# Building Fast Distributed Systems\n\n"
+            "A equipe atualizou o servidor às 21h, reduzindo a latência de 480 ms para 190 ms."
+        )
+        self.assertEqual(analyze.lint_texto(texto), [])
+

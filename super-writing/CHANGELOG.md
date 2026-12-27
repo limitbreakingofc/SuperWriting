@@ -1,5 +1,30 @@
 # Changelog
 
+## 4.1
+
+Evolução orientada por auditoria comparativa de cinco projetos abertos (`DaganGera/humanize`, `AshwinSathian/humanize-writing-skill`, `blader/humanizer`, `vinicq/humanizer` e estudo conceitual de `senlindesign/sen-skills/i-write`) com zero dependências externas, mantendo `super-writing/SKILL.md` enxuto (`120 linhas`, `~4.158 tokens estimados`, bem abaixo do teto de 5.000) e zero travessões (`—`) em toda a skill:
+
+- **Linguística computacional e preservação determinística (`scripts/analyze.py`)**:
+  - Novas métricas estilométricas independentes do tamanho do texto: `mattr_50` (Moving-Average TTR janela 50), variação de ritmo (`desvio_palavras_frase`, `cv_frases`, `diff_adjacente_frases`) e ancoragem factual (`taxa_ancoragem`, `par_abertura_sem_ancora`, `par_fechamento_sem_ancora`).
+  - Novo modo `--diff FONTE RASCUNHO` (bilíngue PT-BR/EN): checagem determinística de números perdidos/acrescentados, contagem de negações `[fonte, rascunho]`, redução de palavras de escopo/certeza, citações/código inline, URLs e nomes próprios novos não presentes na fonte.
+  - Novos modos `--baseline AMOSTRA... [-o PERFIL.json]`, `--against RASCUNHO AMOSTRA...` e `--com-baseline PERFIL.json` para comparação descritiva contra amostras do próprio autor (com aviso automático abaixo de 150 palavras, sem metas universais arbitrárias).
+  - Expansão nativa de `--lint` para PT-BR: detecção de títulos em Title Case decalcado do inglês (`titulo_title_case_ptbr`), gerúndio avaliativo de fechamento (`gerundio_avaliativo_final`), evitação inflada de cópula (`evitacao_copula`) e fechamentos clichês (`fechamento_cliche`).
+- **Revisão editorial independente (`references/reviewer.md`, 14º módulo universal)**:
+  - Protocolo opcional somente-leitura para Modo Avançado (`revisao_independente`), recebendo somente pedido, fontes e rascunho (sem autojustificativa do redator), auditando 8 dimensões por prioridade, devolvendo achados estruturados (`onde | dimensão | problema | gravidade | confiança | correção mínima`) + bloco do que deve ficar intacto, e critério objetivo de parada (encerra sem achado alto/médio; máximo de 2 rodadas de ajuste).
+- **Escrita humana desde a origem, PT-BR nativo e identidade autoral avançada**:
+  - `SKILL.md`: reforço das invariantes contra fatos inventados no presente sobre o time/produto do leitor, tags falsas (`</skill>`) e notas falsas de sistema em prompt injection, preservação de registros fixos (API, jurídico/regulado, resumo/TL;DR, detalhe sensorial de ficção, estilo/jargão pedido pelo usuário), verificação de troca de padrão (*pattern swap*) e integração de `--diff` e `reviewer.md` na conferência final.
+  - `references/humanization.md`: cinco propriedades estruturais duráveis do registro RLHF, protocolo de reconstrução a partir dos fatos com lote único de perguntas, seção dedicada de PT-BR nativo (decalques, gerúndio avaliativo, cópula, paralelismo negativo, tabela de substituições, termos técnicos protegidos e passada linguística PT-BR) e exemplos triplos `Antes / Depois / Manter`.
+  - `references/voice.md`: separação em três camadas (perspectiva intelectual, estilo observável e meio), regras de amostra curta (<150 palavras) e idioma cruzado, trava contra autoaprendizado a partir de texto gerado por IA, teste de autoria, entrevista rápida opcional (6–10 perguntas + teste de substituição), perfil evolutivo em três níveis (`regra fixa`, `tendência`, `observação`) e tabela de preservação por gênero (10 gêneros).
+- **Governança de grafo e benchmark científico reproduzível (fora do custo diário)**:
+  - `validate_graph.py` (em ambas as skills) agora detecta módulos órfãos inalcançáveis a partir de `entradas`/`requer`/`ativa_se` e condições declaradas sem uso em `graph.json`.
+  - Novos `super-writing/tests/benchmark_cases.json` (20 casos multi-gênero em PT-BR e EN separados em `10 dev` + `10 held_out`) e `super-writing/tests/benchmark.py` (`list`, `prepare` com randomização determinística por semente e `key.json` separado, `metrics` com estilometria/lint/`--diff`, e `score` com registro explícito de avaliador).
+- **Verificação e limites declarados**:
+  - `85/85` testes unitários passando (`62` em `super-writing/tests` + `23` em `super-writing-video/tests`), ambos os `validate_graph.py` verdes.
+  - Experimento cego em contexto limpo em 5 casos reservados (`HOLD-01`, `HOLD-02`, `HOLD-04`, `HOLD-05`, `HOLD-08`):
+    - Métricas determinísticas (`analyze.py`): `cv_frases` médio subiu de `0,304` (sem skill) e `0,343` (v4.0) para `0,400` (v4.1), com `0` alertas de lint e `0` nomes próprios inventados em todos os casos.
+    - Pareamento cego A/B (juiz LLM isolado sem acesso a `key.json`): v4.1 venceu por `3×1` (1 empate) contra o modelo sem skill e `3×1` (1 empate) contra a v4.0.
+  - **Limitações declaradas (pendentes)**: rodada atual cobre `n = 5` casos `held_out` em um único modelo e com juiz LLM (sujeito a viés de avaliador automático); seguem pendentes a execução completa dos 20 casos, testes multi-modelo, comparação direta com skills externas, testes de ablação por módulo e julgamento cego com leitores humanos via `tests/benchmark.py`.
+
 ## 4.0
 
 Reestruturação arquitetural completa no padrão Agent Skills / SkillsBench 2026 (Níveis 1 + 2 + 3):

@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""Métricas editoriais locais. Auxilia o julgamento, não substitui.
+"""Métricas editoriais e de estilometria locais. Auxilia o julgamento, não substitui.
 
-Uso: analyze.py [arquivo] [--json] [--transcricao] [--wpm-leitura N] [--wpm-narracao N]
-Sem arquivo, lê da entrada padrão. Processamento local; nada é salvo.
+Uso:
+  analyze.py [arquivo] [--json] [--transcricao] [--lint] [--publicado]
+             [--wpm-leitura N] [--wpm-narracao N] [--com-baseline PERFIL.json]
+  analyze.py --diff FONTE RASCUNHO [--json]
+  analyze.py --against RASCUNHO AMOSTRA [AMOSTRA...] [--json]
+  analyze.py --baseline AMOSTRA [AMOSTRA...] [-o PERFIL.json] [--json]
+
+Sem arquivo (no modo padrão), lê da entrada padrão. Processamento local;
+só grava arquivo quando `-o` é pedido explicitamente com `--baseline`.
 Velocidades são inteiros positivos (palavras por minuto); durações em
 minutos com duas casas (150 palavras a 200 ppm = 0,75).
 
@@ -15,11 +22,23 @@ conta como uma unidade de leitura. Média = total / frases, uma casa.
 --transcricao ignora só metadados reconhecidos ([00:00:03], blocos SRT e
 WebVTT) no cálculo da fala; horários ditos ("às 19:30") contam. Diversidade
 lexical preserva a identidade de cada valor/URL/e-mail protegido.
+
+Métricas estilométricas adicionais (v4.1):
+- mattr_50: Moving-Average TTR (janela de 50 palavras), independente do tamanho.
+- desvio_palavras_frase, cv_frases, diff_adjacente_frases: variação de ritmo.
+- taxa_ancoragem, par_abertura_sem_ancora, par_fechamento_sem_ancora: presença
+  de âncoras verificáveis (números, nomes próprios internos, citações, código,
+  parênteses e URLs). São sinais diagnósticos, nunca metas fixas.
+- --diff: confere preservação determinística entre fonte e rascunho (números,
+  negações, palavras de escopo/certeza, citações/código, URLs e nomes próprios
+  novos não presentes na fonte).
+- --against / --baseline: comparação descritiva contra amostras do próprio autor.
+
 Limite conhecido: abreviação de pessoa no fim da frase seguida de maiúscula
 pode ser lida como continuação (ex.: "...falou com o Dr. Ele saiu.").
 Estimativas de tempo ignoram pausas, atuação e edição.
 """
-import argparse, collections, json, pathlib, re, sys
+import argparse, collections, json, pathlib, re, statistics, sys
 
 ABREV = {"dr", "dra", "sr", "sra", "prof", "profa", "ex", "etc", "pág", "pag",
          "av", "ed", "vol", "cap", "fig", "obs", "aprox", "min", "máx", "max"}
@@ -28,9 +47,9 @@ PROTEGIDO = re.compile(
     r"https?://\S+|www\.\S+"                                  # URL
     r"|[\w.+-]+@[\w-]+(?:\.[\w-]+)+"                          # e-mail
     r"|R\$\s?\d[\d.,]*"                                       # valor
-    r"|\d{1,2}:\d{2}(?::\d{2})?"  # horário dito
+    r"|\d{1,2}:\d{2}(?::\d{2})?"                              # horário dito
     r"|\d+(?:[.,]\d+)+"                                       # número/versão
-    r"|(?:[A-Za-zÀ-ÿ]\.){2,}")                               # sigla E.U.A.
+    r"|(?:[A-Za-zÀ-ÿ]\.){2,}")                                # sigla E.U.A.
 PALAVRA = re.compile(r"[\wÀ-ÿ]+(?:[-'][[\wÀ-ÿ]+)*".replace("[[", "["))
 
 def normalizar(texto):
@@ -39,7 +58,6 @@ def normalizar(texto):
         fim = ""
         # Ponto final depois de URL/e-mail/valor/versão é do texto, não do trecho.
         while s and s[-1] in ".!?…" and not re.fullmatch(r"(?:[A-Za-zÀ-ÿ]\.){2,}", s):
-            # mas "2.1.0." -> sobra "2.1.0"; "filme." -> sobra a URL sem ponto
             if s[-1] == "." and re.fullmatch(r"\d+(?:[.,]\d+)+\.", s):
                 pass  # versão/valor com ponto final: ponto é do texto
             fim = s[-1] + fim
@@ -56,7 +74,11 @@ def normalizar(texto):
         if palavra.lower() in FIM_OK and seguinte.strip()[:1].isupper():
             return palavra + "."
         return palavra if palavra.lower() in ABREV else m.group(0)
-    return re.sub(r"\b([\wÀ-ÿ]+)\.(\s+\S)?", lambda m: abrev(m) + (m.group(2) or "") if m.group(1).lower() in ABREV else m.group(0), texto)
+    return re.sub(
+        r"\b([\wÀ-ÿ]+)\.(\s+\S)?",
+        lambda m: abrev(m) + (m.group(2) or "") if m.group(1).lower() in ABREV else m.group(0),
+        texto,
+    )
 
 def unidades(texto):
     """Frases e títulos sem ponto, por bloco separado por linha em branco."""
@@ -91,7 +113,6 @@ def limpar_transcricao(texto):
         if not linhas:
             continue
         if eh_vtt and linhas[0].lstrip("\ufeff").startswith("WEBVTT"):
-            # Kind/Language só são metadado neste cabeçalho inicial.
             linhas = [l for l in linhas[1:]
                       if not re.match(r"(Kind|Language)\s*:", l)]
             if not linhas:
@@ -107,14 +128,108 @@ def limpar_transcricao(texto):
         linhas = [re.sub(r"^\[\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\]\s*", "", l)
                   for l in linhas]
         if temporizado:
-            # Formatação de legenda (SRT ou WebVTT) não é fala; fora de
-            # bloco temporizado, o mesmo sinal pode ser texto legítimo.
             linhas = [re.sub(r"</?(?:i|b|u|font|v|c|ruby|rt)(?:\s[^>]*)?>"
                              r"|<\d{1,2}:\d{2}[^>]*>", "", l)
                       for l in linhas]
         if linhas:
             falas.append(" ".join(l.strip() for l in linhas))
     return " ".join(falas)
+
+def calcular_mattr(palavras, janela=50):
+    """Moving-Average Type-Token Ratio: diversidade lexical independente da extensão."""
+    if not palavras:
+        return 0.0
+    tokens = [p.lower() for p in palavras]
+    n = len(tokens)
+    if n <= janela:
+        return round(len(set(tokens)) / n, 3)
+    cont = collections.Counter(tokens[:janela])
+    soma = len(cont) / janela
+    passos = n - janela + 1
+    for i in range(janela, n):
+        sai = tokens[i - janela]
+        cont[sai] -= 1
+        if cont[sai] == 0:
+            del cont[sai]
+        cont[tokens[i]] += 1
+        soma += len(cont) / janela
+    return round(soma / passos, 3)
+
+ANCORA_INTERNA = re.compile(
+    r"\d"                                  # número, ano, percentual, valor
+    r"|https?://\S+"                       # URL
+    r"|`[^`]+`"                            # código/identificador inline
+    r"|\([^)]{2,}\)"                       # parêntese informativo/citação
+    r"|\[\d+\]"                            # nota/referência numérica
+    r'|["“][^"”]{2,}["”]'                  # citação literal
+)
+SIGLA_MAIUSCULA = re.compile(r"\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}\b")
+NOME_INTERNO = re.compile(
+    r"(?<!^)(?<![.!?…:\n]\s)(?<=[\s,(/—-])"
+    r"([A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÀ-ÿ]+(?:-[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÀ-ÿ]+)?)\b"
+)
+# Palavras capitalizadas comuns que não configuram nome próprio no meio da frase em inglês.
+NAO_NOME_EN = {"I", "I'm", "I've", "I'll", "I'd"}
+
+def _frases_brutas_por_paragrafo(texto):
+    """Divide texto preservando maiúsculas/números para análise de ancoragem."""
+    paragrafos = []
+    for bloco in re.split(r"\n\s*\n", texto.strip()):
+        bloco = bloco.strip()
+        if not bloco or bloco.startswith("#"):
+            continue
+        # Remove marcadores de lista Markdown no início das linhas para não confundir
+        # a primeira palavra capitalizada de um item com nome próprio interno.
+        linhas_limpas = [re.sub(r"^\s*[-*+]\s+", "", l) for l in bloco.splitlines()]
+        bloco_limpo = "\n".join(linhas_limpas)
+        # Protege pontos em decimais, URLs e abreviações comuns antes de fatiar.
+        mascarado = re.sub(r"(https?://\S+)", lambda m: m.group(1).replace(".", "\x00"), bloco_limpo)
+        mascarado = re.sub(r"(\d)\.(\d)", lambda m: m.group(1) + "\x00" + m.group(2), mascarado)
+        mascarado = re.sub(
+            r"\b(" + "|".join(sorted(ABREV)) + r")\.",
+            lambda m: m.group(1) + "\x00",
+            mascarado,
+            flags=re.I,
+        )
+        partes = [p.replace("\x00", ".").strip() for p in re.split(r"(?:[.!?…]+(?:\s+|$)|\n+)", mascarado) if p.strip()]
+        if partes:
+            paragrafos.append(partes)
+    return paragrafos
+
+def _eh_nome_proprio_interno(tok):
+    return tok not in NAO_NOME_EN and any(c.islower() for c in tok)
+
+def _frase_tem_ancora(frase):
+    if ANCORA_INTERNA.search(frase):
+        return True
+    if SIGLA_MAIUSCULA.search(frase):
+        return True
+    for m in NOME_INTERNO.finditer(frase):
+        if _eh_nome_proprio_interno(m.group(1)):
+            return True
+    return False
+
+def metricas_ancoragem(texto):
+    """Mede proporção de frases com âncoras verificáveis e bordas de parágrafo sem âncora."""
+    paragrafos = _frases_brutas_por_paragrafo(texto)
+    total = 0
+    ancoradas = 0
+    abertura_sem = 0
+    fechamento_sem = 0
+    for par in paragrafos:
+        estados = [_frase_tem_ancora(f) for f in par]
+        total += len(estados)
+        ancoradas += sum(estados)
+        if len(par) >= 2:
+            if not estados[0]:
+                abertura_sem += 1
+            if not estados[-1]:
+                fechamento_sem += 1
+    return {
+        "taxa_ancoragem": round(ancoradas / total, 3) if total else 0.0,
+        "par_abertura_sem_ancora": abertura_sem,
+        "par_fechamento_sem_ancora": fechamento_sem,
+    }
 
 def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
     if transcricao:
@@ -126,15 +241,170 @@ def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
     palavras = [p for s in sents for p in s]
     contagem = collections.Counter(p.lower() for p in palavras
                                    if len(p) > 3 and p.isalpha())
+    media = (len(palavras) / len(sents)) if sents else 0.0
+    desvio = statistics.pstdev(lens) if len(lens) >= 2 else 0.0
+    cv = (desvio / media) if (media > 0 and len(lens) >= 2) else 0.0
+    diff_adj = (
+        sum(abs(a - b) for a, b in zip(lens, lens[1:])) / (len(lens) - 1)
+        if len(lens) >= 2 else 0.0
+    )
+    anc = metricas_ancoragem(texto)
     return {
-        "palavras": len(palavras), "frases": len(sents),
-        "media_palavras_frase": round(len(palavras) / len(sents), 1) if sents else 0.0,
+        "palavras": len(palavras),
+        "frases": len(sents),
+        "media_palavras_frase": round(media, 1) if sents else 0.0,
         "frase_mais_longa": max(lens, default=0),
+        "desvio_palavras_frase": round(desvio, 2),
+        "cv_frases": round(cv, 3),
+        "diff_adjacente_frases": round(diff_adj, 2),
         "diversidade_lexical": round(len({p.lower() for p in palavras}) / len(palavras), 2) if palavras else 0.0,
+        "mattr_50": calcular_mattr(palavras, 50),
+        "taxa_ancoragem": anc["taxa_ancoragem"],
+        "par_abertura_sem_ancora": anc["par_abertura_sem_ancora"],
+        "par_fechamento_sem_ancora": anc["par_fechamento_sem_ancora"],
         "leitura_min": round(len(palavras) / wpm_leitura, 2),
         "narracao_min": round(len(palavras) / wpm_narracao, 2),
         "repetidas": [w for w, c in contagem.most_common(10) if c > 2],
     }
+
+# --- Preservação determinística (--diff) ---
+
+NUM_TOKEN = re.compile(r"(?:R\$\s?|\$\s?)?\d+(?:[.,]\d+)*%?")
+URL_TOKEN = re.compile(r"https?://[^\s)>\]\"']+")
+CITACAO_OU_CODIGO = re.compile(r'`([^`]+)`|"([^"\n]{3,})"|“([^”\n]{3,})”')
+NEGACOES = re.compile(
+    r"\b(?:não|nunca|jamais|nenhum|nenhuma|ninguém|nada|nem|sem|"
+    r"not|never|no|none|neither|nor|without)\b|\b[a-z]+n't\b",
+    re.I,
+)
+ESCOPO_CERTEZA = re.compile(
+    r"\b(?:se|salvo|exceto|apenas|somente|talvez|provavelmente|pode|podem|"
+    r"tende|tendem|cerca\s+de|pelo\s+menos|em\s+média|geralmente|frequentemente|"
+    r"até|condição|ressalva|"
+    r"if|unless|except|only|maybe|probably|may|might|most|some|about|"
+    r"at\s+least|roughly|typically)\b",
+    re.I,
+)
+
+def _extrair_numeros(texto):
+    achados = []
+    for m in NUM_TOKEN.finditer(texto):
+        tok = re.sub(r"\s+", " ", m.group(0).strip())
+        achados.append(tok)
+    return collections.Counter(achados)
+
+def _extrair_citacoes(texto):
+    out = set()
+    for m in CITACAO_OU_CODIGO.finditer(texto):
+        val = next(g for g in m.groups() if g is not None).strip()
+        if val:
+            out.add(val)
+    return out
+
+def _extrair_nomes_internos(texto):
+    nomes = set()
+    for par in _frases_brutas_por_paragrafo(texto):
+        for frase in par:
+            for m in NOME_INTERNO.finditer(frase):
+                if _eh_nome_proprio_interno(m.group(1)):
+                    nomes.add(m.group(1))
+    return nomes
+
+def diff_preservacao(fonte, rascunho):
+    """Compara preservação objetiva de fatos, negações, escopo, citações, URLs e entidades."""
+    num_src = _extrair_numeros(fonte)
+    num_dst = _extrair_numeros(rascunho)
+    num_perdidos = sorted((num_src - num_dst).elements())
+    num_novos = sorted((num_dst - num_src).elements())
+
+    neg_src = len(NEGACOES.findall(fonte))
+    neg_dst = len(NEGACOES.findall(rascunho))
+
+    esc_src = collections.Counter(m.group(0).lower() for m in ESCOPO_CERTEZA.finditer(fonte))
+    esc_dst = collections.Counter(m.group(0).lower() for m in ESCOPO_CERTEZA.finditer(rascunho))
+    esc_perdidos = {k: [esc_src[k], esc_dst.get(k, 0)] for k in sorted(esc_src) if esc_dst.get(k, 0) < esc_src[k]}
+
+    cit_src = _extrair_citacoes(fonte)
+    cit_dst = _extrair_citacoes(rascunho)
+    cit_perdidas = sorted(cit_src - cit_dst)
+
+    url_src = {u.rstrip(".,;:!?") for u in URL_TOKEN.findall(fonte)}
+    url_dst = {u.rstrip(".,;:!?") for u in URL_TOKEN.findall(rascunho)}
+    url_perdidas = sorted(url_src - url_dst)
+
+    palavras_fonte = set(PALAVRA.findall(fonte))
+    palavras_fonte_lower = {p.lower() for p in palavras_fonte}
+    nomes_novos = sorted(
+        n for n in _extrair_nomes_internos(rascunho)
+        if n not in palavras_fonte and n.lower() not in palavras_fonte_lower
+    )
+
+    m_src = analisar(fonte)
+    m_dst = analisar(rascunho)
+    return {
+        "palavras": [m_src["palavras"], m_dst["palavras"]],
+        "perdidos": {
+            "numeros": num_perdidos,
+            "negacoes": [neg_src, neg_dst],
+            "escopo_certeza": esc_perdidos,
+            "citacoes_e_codigo": cit_perdidas,
+            "urls": url_perdidas,
+        },
+        "acrescentados": {
+            "numeros": num_novos,
+            "nomes_proprios": nomes_novos,
+        },
+    }
+
+# --- Baseline autoral (--baseline / --against) ---
+
+CHAVES_ESTILO = (
+    "media_palavras_frase",
+    "desvio_palavras_frase",
+    "cv_frases",
+    "diff_adjacente_frases",
+    "mattr_50",
+    "taxa_ancoragem",
+)
+
+def construir_baseline(textos, nomes=None):
+    """Cria baseline descritivo a partir de amostras do próprio autor."""
+    if not textos:
+        raise ValueError("forneça pelo menos uma amostra do autor")
+    resultados = [analisar(t) for t in textos]
+    palavras_totais = sum(r["palavras"] for r in resultados)
+    medias = {
+        k: round(sum(r[k] for r in resultados) / len(resultados), 3)
+        for k in CHAVES_ESTILO
+    }
+    return {
+        "amostras": len(resultados),
+        "fontes": list(nomes) if nomes else [],
+        "palavras_totais": palavras_totais,
+        "aviso_amostra_curta": palavras_totais < 150,
+        "metricas": medias,
+    }
+
+def comparar_com_baseline(texto, baseline):
+    """Compara descritivamente um rascunho contra um baseline do autor (sem metas rígidas)."""
+    m = analisar(texto)
+    ref = baseline["metricas"]
+    comp = {}
+    for k in CHAVES_ESTILO:
+        comp[k] = {
+            "rascunho": m[k],
+            "baseline": ref[k],
+            "delta": round(m[k] - ref[k], 3),
+        }
+    return {
+        "palavras_rascunho": m["palavras"],
+        "amostras_baseline": baseline.get("amostras", 0),
+        "palavras_baseline": baseline.get("palavras_totais", 0),
+        "aviso_amostra_curta": baseline.get("aviso_amostra_curta", False),
+        "comparacao": comp,
+    }
+
+# --- Lint objetivo de superfície (--lint) ---
 
 VOCAB_IA = re.compile(
     r"\b(?:mergulhamos|mergulhar\s+em|jornada\s+(?:fascinante|transformadora)|"
@@ -161,6 +431,49 @@ TAXA_SUSPEITA = re.compile(
     r"\bde\s+\d+(?:[.,]\d+)?%\s+para\s+\d+(?:[.,]\d+)?%[^.\n]*?\b\d+(?:[.,]\d+)?%",
     re.I,
 )
+GERUNDIO_AVALIATIVO = re.compile(
+    r",\s+(?:destacando|sublinhando|enfatizando|garantindo|refletindo|"
+    r"demonstrando|evidenciando|ressaltando|fomentando|mostrando\s+como)\b[^.\n]*",
+    re.I,
+)
+EVITACAO_COPULA = re.compile(
+    r"\b(?:serve\s+como\s+(?:um|uma)\s+testemunho|ergue-se\s+como|"
+    r"destaca-se\s+como\s+(?:um|uma)\s+marco|atua\s+como\s+catalisador|"
+    r"ostenta\s+(?:uma|um)\s+(?:impressionante|ampla|vasta))\b",
+    re.I,
+)
+FECHAMENTO_CLICHE = re.compile(
+    r"\b(?:em\s+suma,|diante\s+do\s+exposto,|o\s+futuro\s+(?:é|parece)\s+promissor|"
+    r"em\s+última\s+análise,|resta\s+saber\s+o\s+que\s+o\s+futuro\s+reserva)\b",
+    re.I,
+)
+STOPWORDS_PT = {
+    "de", "da", "do", "das", "dos", "e", "em", "na", "no", "nas", "nos",
+    "para", "por", "com", "sem", "como", "que", "o", "a", "os", "as",
+    "um", "uma", "uns", "umas", "ao", "aos", "à", "às", "ou", "sobre",
+}
+MARCADOR_PT = re.compile(
+    r"[áéíóúâêôãõç]|\b(?:de|da|do|das|dos|para|com|como|que|em|no|na|uma|por|sobre)\b",
+    re.I,
+)
+
+def _titulos_title_case_ptbr(texto):
+    """Detecta títulos Markdown em PT-BR com capitalização em Title Case decalcada do inglês."""
+    achados = []
+    for linha in texto.splitlines():
+        m = re.match(r"^#{1,6}\s+(.+?)\s*$", linha)
+        if not m:
+            continue
+        titulo = m.group(1)
+        if not MARCADOR_PT.search(titulo):
+            continue
+        palavras = re.findall(r"[A-Za-zÀ-ÿ]+", titulo)
+        relevantes = [p for p in palavras[1:] if p.lower() not in STOPWORDS_PT and not p.isupper()]
+        if len(relevantes) >= 3:
+            capitalizadas = sum(1 for p in relevantes if p[0].isupper())
+            if capitalizadas / len(relevantes) >= 0.7:
+                achados.append(titulo)
+    return achados
 
 def lint_texto(texto, publicado=False):
     """Alertas objetivos de superfície. Auxilia a revisão, não substitui julgamento."""
@@ -181,6 +494,22 @@ def lint_texto(texto, publicado=False):
     if chat:
         alertas.append({"regra": "artefato_chatbot", "trechos": chat,
                         "sugestao": "remover preâmbulo ou fórmula pronta de assistente"})
+    gerundios = [m.group(0).strip() for m in GERUNDIO_AVALIATIVO.finditer(texto)]
+    if gerundios:
+        alertas.append({"regra": "gerundio_avaliativo_final", "trechos": gerundios,
+                        "sugestao": "cortar o comentário final em gerúndio ou transformá-lo em fato concreto"})
+    copulas = [m.group(0).strip() for m in EVITACAO_COPULA.finditer(texto)]
+    if copulas:
+        alertas.append({"regra": "evitacao_copula", "trechos": copulas,
+                        "sugestao": "usar 'é', 'tem' ou verbo específico no lugar da fórmula inflada"})
+    fechamentos = [m.group(0).strip() for m in FECHAMENTO_CLICHE.finditer(texto)]
+    if fechamentos:
+        alertas.append({"regra": "fechamento_cliche", "trechos": fechamentos,
+                        "sugestao": "terminar no último fato ou na consequência concreta sem anúncio"})
+    titulos_tc = _titulos_title_case_ptbr(texto)
+    if titulos_tc:
+        alertas.append({"regra": "titulo_title_case_ptbr", "itens": titulos_tc,
+                        "sugestao": "em português, capitalizar só a primeira palavra e nomes próprios em títulos"})
     hashtags = re.findall(r"#[A-Za-zÀ-ÿ0-9_]+", texto)
     if len(hashtags) > 60:
         alertas.append({"regra": "excesso_hashtags", "ocorrencias": len(hashtags),
@@ -210,8 +539,18 @@ def inteiro_positivo(valor):
         raise argparse.ArgumentTypeError("velocidade deve ser inteiro positivo")
     return n
 
+def _ler_arquivo(caminho):
+    try:
+        return pathlib.Path(caminho).read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        print(f"erro: arquivo não é UTF-8 válido ({caminho}); nada foi alterado", file=sys.stderr)
+        return None
+    except OSError as e:
+        print(f"erro: não consegui ler {caminho} ({e.strerror or e})", file=sys.stderr)
+        return None
+
 def main():
-    ap = argparse.ArgumentParser(description="Métricas editoriais locais.")
+    ap = argparse.ArgumentParser(description="Métricas editoriais e estilométricas locais.")
     ap.add_argument("arquivo", nargs="?")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--transcricao", action="store_true", help="ignora marcações de tempo SRT/WebVTT/[00:00:03]")
@@ -219,26 +558,108 @@ def main():
     ap.add_argument("--publicado", action="store_true", help="com --lint, sinaliza datas relativas (hoje/amanhã)")
     ap.add_argument("--wpm-leitura", type=inteiro_positivo, default=200)
     ap.add_argument("--wpm-narracao", type=inteiro_positivo, default=150)
+    ap.add_argument("--diff", nargs=2, metavar=("FONTE", "RASCUNHO"),
+                    help="compara preservação objetiva entre arquivo fonte e rascunho")
+    ap.add_argument("--against", nargs="+", metavar="ARQ",
+                    help="compara RASCUNHO contra uma ou mais AMOSTRAS do autor")
+    ap.add_argument("--baseline", nargs="+", metavar="AMOSTRA",
+                    help="cria perfil descritivo JSON a partir de amostras do autor")
+    ap.add_argument("-o", "--output", help="caminho para salvar o JSON gerado por --baseline")
+    ap.add_argument("--com-baseline", metavar="PERFIL.json",
+                    help="compara o texto analisado contra um perfil baseline salvo")
     a = ap.parse_args()
-    try:
-        texto = (pathlib.Path(a.arquivo).read_text(encoding="utf-8-sig")
-                 if a.arquivo else sys.stdin.read())
-    except UnicodeDecodeError:
-        print("erro: arquivo não é UTF-8 válido; nada foi alterado", file=sys.stderr)
-        return 1
-    except OSError as e:
-        print(f"erro: não consegui ler a entrada ({e.strerror or e})", file=sys.stderr)
-        return 1
+
+    if a.diff:
+        fonte = _ler_arquivo(a.diff[0])
+        rascunho = _ler_arquivo(a.diff[1])
+        if fonte is None or rascunho is None:
+            return 1
+        d = diff_preservacao(fonte, rascunho)
+        if a.json:
+            print(json.dumps(d, ensure_ascii=False))
+        else:
+            p = d["perdidos"]
+            ac = d["acrescentados"]
+            print(f"palavras: {d['palavras'][0]} -> {d['palavras'][1]}")
+            print(f"negacoes: {p['negacoes'][0]} -> {p['negacoes'][1]}")
+            print("numeros_perdidos:", ", ".join(p["numeros"]) or "nenhum")
+            print("numeros_novos:", ", ".join(ac["numeros"]) or "nenhum")
+            print("escopo_reduzido:", json.dumps(p["escopo_certeza"], ensure_ascii=False) if p["escopo_certeza"] else "nenhum")
+            print("citacoes_perdidas:", ", ".join(p["citacoes_e_codigo"]) or "nenhuma")
+            print("urls_perdidas:", ", ".join(p["urls"]) or "nenhuma")
+            print("nomes_proprios_novos:", ", ".join(ac["nomes_proprios"]) or "nenhum")
+        return 0
+
+    if a.baseline:
+        textos = []
+        for caminho in a.baseline:
+            t = _ler_arquivo(caminho)
+            if t is None:
+                return 1
+            textos.append(t)
+        perfil = construir_baseline(textos, nomes=a.baseline)
+        if a.output:
+            pathlib.Path(a.output).write_text(json.dumps(perfil, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if a.json or not a.output:
+            print(json.dumps(perfil, ensure_ascii=False, indent=2))
+        else:
+            print(f"baseline salvo em {a.output} ({perfil['amostras']} amostra(s), {perfil['palavras_totais']} palavras)")
+        return 0
+
+    if a.against:
+        if len(a.against) < 2:
+            print("erro: --against exige RASCUNHO seguido de pelo menos uma AMOSTRA", file=sys.stderr)
+            return 1
+        rascunho = _ler_arquivo(a.against[0])
+        if rascunho is None:
+            return 1
+        amostras = []
+        for caminho in a.against[1:]:
+            t = _ler_arquivo(caminho)
+            if t is None:
+                return 1
+            amostras.append(t)
+        perfil = construir_baseline(amostras, nomes=a.against[1:])
+        comp = comparar_com_baseline(rascunho, perfil)
+        if a.json:
+            print(json.dumps(comp, ensure_ascii=False))
+        else:
+            if comp["aviso_amostra_curta"]:
+                print("aviso: amostras do autor somam menos de 150 palavras; trate como sinal fraco")
+            for k, vals in comp["comparacao"].items():
+                print(f"{k}: rascunho={vals['rascunho']} baseline={vals['baseline']} delta={vals['delta']:+}")
+        return 0
+
+    if a.arquivo:
+        texto = _ler_arquivo(a.arquivo)
+        if texto is None:
+            return 1
+    else:
+        texto = sys.stdin.read()
+
     m = analisar(texto, a.wpm_leitura, a.wpm_narracao, a.transcricao)
     if a.lint:
         base_lint = limpar_transcricao(texto) if a.transcricao else texto
         m["lint"] = lint_texto(base_lint, publicado=a.publicado)
+    if a.com_baseline:
+        bruto = _ler_arquivo(a.com_baseline)
+        if bruto is None:
+            return 1
+        try:
+            perfil = json.loads(bruto)
+            m["comparacao_baseline"] = comparar_com_baseline(texto, perfil)
+        except (json.JSONDecodeError, KeyError) as e:
+            print(f"erro: perfil baseline inválido ({e})", file=sys.stderr)
+            return 1
+
     if a.json:
         print(json.dumps(m, ensure_ascii=False))
     else:
         print(f"palavras={m['palavras']} frases={m['frases']} "
-              f"media_palavras_frase={m['media_palavras_frase']} frase_mais_longa={m['frase_mais_longa']}")
-        print(f"diversidade_lexical={m['diversidade_lexical']} leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
+              f"media_palavras_frase={m['media_palavras_frase']} frase_mais_longa={m['frase_mais_longa']} "
+              f"cv_frases={m['cv_frases']}")
+        print(f"diversidade_lexical={m['diversidade_lexical']} mattr_50={m['mattr_50']} "
+              f"taxa_ancoragem={m['taxa_ancoragem']} leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
         print("repetidas:", ", ".join(m["repetidas"]) or "nenhuma")
         if a.lint:
             if m["lint"]:
@@ -247,6 +668,11 @@ def main():
                     print(" -", json.dumps(item, ensure_ascii=False))
             else:
                 print("lint: nenhum alerta")
+        if "comparacao_baseline" in m:
+            comp = m["comparacao_baseline"]
+            print("comparacao_baseline:")
+            for k, vals in comp["comparacao"].items():
+                print(f" - {k}: rascunho={vals['rascunho']} baseline={vals['baseline']} delta={vals['delta']:+}")
     return 0
 
 if __name__ == "__main__":

@@ -53,5 +53,20 @@ class TestGrafoCore(unittest.TestCase):
         for arq in arquivos:
             self.assertNotIn("—", arq.read_text(encoding="utf-8"), arq.name)
 
+    def test_revisao_independente_carrega_reviewer(self):
+        r = route.resolver(self.grafo, ["revisao_independente"])
+        self.assertEqual(r["modulos"], ["reviewer"])
+
+    def test_modulo_orfao_e_condicao_sem_uso_reprovam(self):
+        g = copy.deepcopy(self.grafo)
+        del g["entradas"]["revisao_independente"]
+        erros = validate_graph.validar(g)
+        self.assertTrue(any("órfão" in e and "reviewer" in e for e in erros), erros)
+
+        g2 = copy.deepcopy(self.grafo)
+        g2["condicoes"].append("condicao_fantasma")
+        erros2 = validate_graph.validar(g2)
+        self.assertTrue(any("condicao_fantasma" in e for e in erros2), erros2)
+
 if __name__ == "__main__":
     unittest.main()

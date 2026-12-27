@@ -19,12 +19,17 @@ python3 scripts/route.py texto_falado --condicao calibrar_com_amostra --compact
 python3 scripts/validate_graph.py
 python3 scripts/validate_graph.py --write-index
 
-# Analisar ritmo, duração, transcrições SRT/WebVTT e lint editorial objetivo
+# Analisar ritmo (cv_frases), MATTR-50, ancoragem, transcrições e lint PT-BR
 python3 scripts/analyze.py arquivo.md --lint --publicado --json
+python3 scripts/analyze.py --diff fonte.txt rascunho.txt --json
+python3 scripts/analyze.py --against rascunho.txt amostra1.txt amostra2.txt
 python3 scripts/analyze.py arquivo.srt --transcricao --json
 
-# Rodar a bateria de testes (inclui eval de triggers e casos automatizados)
+# Rodar a bateria de testes (62 testes: estilometria, diff, grafo, triggers e benchmark)
 python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+# Listar casos do benchmark científico (10 dev + 10 held_out)
+python3 tests/benchmark.py list
 ```
 
-`tests/` e `research/` servem para manutenção e rastreabilidade e ficam fora do carregamento diário da skill.
+`tests/` e `research/` servem para manutenção, avaliação científica e rastreabilidade e ficam fora do carregamento diário da skill.

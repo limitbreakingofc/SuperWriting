@@ -5,20 +5,20 @@
 **Suíte modular de escrita humana para agentes de IA em duas skills complementares.**  
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.0-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.1-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
-[![Skills](https://img.shields.io/badge/skills-2%20pacotes%20(23%20módulos)-1f2937?style=flat-square)](super-writing/graph.json)
+[![Skills](https://img.shields.io/badge/skills-2%20pacotes%20(24%20módulos)-1f2937?style=flat-square)](super-writing/graph.json)
 [![Python](https://img.shields.io/badge/scripts-Python%203%20(stdlib)-3776ab?style=flat-square)](super-writing/scripts/)
 
 </div>
 
 ---
 
-A **SuperWriting 4.0** segue o padrão aberto **Agent Skills** (*progressive disclosure* + separação de domínios inspirada no *SkillsBench 2026*), dividida em **duas skills complementares e 100% autocontidas**:
+A **SuperWriting 4.1** segue o padrão aberto **Agent Skills** (*progressive disclosure* + separação de domínios inspirada no *SkillsBench 2026*), dividida em **duas skills complementares e 100% autocontidas**:
 
 | Skill | Foco | Núcleo (`SKILL.md`) | Módulos | Scripts e Assets |
 | :--- | :--- | :--- | :--- | :--- |
-| **[`super-writing`](super-writing/SKILL.md)** | Escrita universal: mensagens, e-mails, copy ética, jornalismo, storytelling, argumentação, SEO, voz e humanização. | 119 linhas · ~3.839 tokens | 13 módulos universais | `route.py`, `validate_graph.py`, `analyze.py` (`--transcricao`, `--lint`) |
+| **[`super-writing`](super-writing/SKILL.md)** | Escrita universal: mensagens, e-mails, copy ética, jornalismo, storytelling, argumentação, SEO, voz, humanização PT-BR e revisão independente. | 120 linhas · ~4.158 tokens | 14 módulos universais | `route.py`, `validate_graph.py`, `analyze.py` (`--lint`, `--diff`, `--against`, `--baseline`) |
 | **[`super-writing-video`](super-writing-video/SKILL.md)** | Produção de vídeo e áudio: roteiros, ganchos de retenção, YouTube, transcrições, par diretor/narração e teleprompter. | 70 linhas · ~1.999 tokens | 10 módulos de vídeo | `route.py`, `validate_graph.py`, `check_sync.py`, `assets/narracao.html` |
 
 Ambas trazem invariantes inegociáveis no topo do `SKILL.md`, fronteira negativa explícita na `description` (evitando disparo indevido em código-fonte, logs ou schemas JSON/SQL) e zero travessões na própria prosa da skill.
@@ -38,18 +38,18 @@ Ambas trazem invariantes inegociáveis no topo do `SKILL.md`, fronteira negativa
 flowchart LR
     U["Pedido do usuário"] --> D{"Descoberta (Level 1)<br/>Fronteiras positivas e negativas"}
     D -->|Código, SQL, logs| X["Não dispara"]
-    D -->|Texto geral| C["super-writing/SKILL.md<br/>~3.839 tokens · 13 módulos"]
+    D -->|Texto geral| C["super-writing/SKILL.md<br/>~4.158 tokens · 14 módulos"]
     D -->|Vídeo, gancho, YouTube| V["super-writing-video/SKILL.md<br/>~1.999 tokens · 10 módulos"]
     C --> RC["route.py / graph.json<br/>Módulos sob demanda"]
     V --> RV["route.py / graph.json<br/>Módulos de vídeo sob demanda"]
-    RC -.-> A["scripts/analyze.py<br/>Métricas + --lint"]
+    RC -.-> A["scripts/analyze.py<br/>Estilometria, --lint, --diff, --against"]
     RV -.-> S["scripts/check_sync.py<br/>Sincronia diretor x narração"]
     RV -.-> T["assets/narracao.html<br/>Teleprompter por blocos"]
 ```
 
-- **Orçamento controlado**: ambos os `SKILL.md` ficam bem abaixo do teto recomendado de `< 5.000` tokens e `< 500` linhas da spec `agentskills.io`, verificado automaticamente por `validate_graph.py`.
+- **Orçamento controlado**: ambos os `SKILL.md` ficam bem abaixo do teto recomendado de `< 5.000` tokens e `< 500` linhas da spec `agentskills.io`, verificado automaticamente por `validate_graph.py` (incluindo detecção de módulos órfãos e condições sem uso).
 - **Fonte única de verdade**: 100% dos links internos entre módulos são registrados no respectivo `graph.json` e validados pelo validador.
-- **Verificação determinística (Level 3)**: sincronia palavra por palavra entre diretor e narração (`check_sync.py`) e alertas objetivos de superfície (`analyze.py --lint`) rodam localmente em Python 3 stdlib sem depender de "olhômetro" do modelo.
+- **Verificação determinística (Level 3)**: preservação factual (`analyze.py --diff`), estilometria local (`mattr_50`, `cv_frases`, `taxa_ancoragem`, `--against`/`--baseline`), lint PT-BR (`analyze.py --lint`) e sincronia palavra por palavra diretor × narração (`check_sync.py`) rodam localmente em Python 3 stdlib sem dependências externas.
 
 ---
 
@@ -75,15 +75,15 @@ Cole o corpo de [`super-writing/SKILL.md`](super-writing/SKILL.md) (e, se trabal
 
 ---
 
-## Mapa dos 23 módulos
+## Mapa dos 24 módulos
 
-### `super-writing/references/` (13 módulos universais)
+### `super-writing/references/` (14 módulos universais)
 
 | Área | Módulos | Quando entram |
 | :--- | :--- | :--- |
-| **Voz, forma e clareza** | [`voice.md`](super-writing/references/voice.md) · [`humanization.md`](super-writing/references/humanization.md) · [`visual.md`](super-writing/references/visual.md) · [`spoken.md`](super-writing/references/spoken.md) | Calibrar por amostra, remover marcas de IA, legibilidade em tela ou escrita falada. |
+| **Voz, forma e clareza** | [`voice.md`](super-writing/references/voice.md) · [`humanization.md`](super-writing/references/humanization.md) · [`visual.md`](super-writing/references/visual.md) · [`spoken.md`](super-writing/references/spoken.md) | Calibrar por amostra/perfil autoral, remover marcas de IA (incluindo PT-BR nativo), legibilidade em tela ou escrita falada. |
 | **Narrativa, atenção e conversão** | [`storytelling.md`](super-writing/references/storytelling.md) · [`psychology.md`](super-writing/references/psychology.md) · [`attention.md`](super-writing/references/attention.md) · [`creativity.md`](super-writing/references/creativity.md) · [`copywriting.md`](super-writing/references/copywriting.md) · [`seo.md`](super-writing/references/seo.md) | Cenas e causalidade, psicologia da atenção, perda no meio, ângulos novos, copy ética e SEO natural. |
-| **Precisão e manutenção** | [`journalism.md`](super-writing/references/journalism.md) · [`argumentation.md`](super-writing/references/argumentation.md) · [`maintenance.md`](super-writing/references/maintenance.md) | Apuração e credibilidade, defesa de argumentos e evolução controlada da skill. |
+| **Precisão, revisão e manutenção** | [`journalism.md`](super-writing/references/journalism.md) · [`argumentation.md`](super-writing/references/argumentation.md) · [`reviewer.md`](super-writing/references/reviewer.md) · [`maintenance.md`](super-writing/references/maintenance.md) | Apuração e credibilidade, defesa de argumentos, revisão editorial independente no Modo Avançado e evolução controlada da skill. |
 
 ### `super-writing-video/references/` (10 módulos de vídeo e áudio)
 
@@ -99,22 +99,26 @@ Cole o corpo de [`super-writing/SKILL.md`](super-writing/SKILL.md) (e, se trabal
 ```bash
 # Resolver rotas em cada skill
 python3 super-writing/scripts/route.py texto_falado --condicao calibrar_com_amostra --compact
+python3 super-writing/scripts/route.py revisao_independente --compact
 python3 super-writing-video/scripts/route.py escrever_roteiro --condicao trabalhar_abertura --condicao entregar_dois_arquivos --compact
 
-# Validar spec Agent Skills, orçamento de tokens, paridade de links, zero travessões e índices
+# Validar spec Agent Skills, orçamento, módulos órfãos, paridade de links, zero travessões e índices
 python3 super-writing/scripts/validate_graph.py
 python3 super-writing-video/scripts/validate_graph.py
 
-# Medir ritmo, duração e lint editorial objetivo (aceita texto, SRT e WebVTT)
+# Estilometria local (MATTR-50, ritmo, ancoragem), lint PT-BR, preservação factual e baseline autoral
 python3 super-writing/scripts/analyze.py texto.md --lint --publicado --json
+python3 super-writing/scripts/analyze.py --diff fonte.txt rascunho.txt --json
+python3 super-writing/scripts/analyze.py --against rascunho.txt amostra1.txt amostra2.txt
 python3 super-writing/scripts/analyze.py legenda.srt --transcricao --json
 
 # Validar sincronia integral bloco a bloco entre arquivo do diretor e arquivo de narração
 python3 super-writing-video/scripts/check_sync.py assunto-diretor.md assunto-narracao.md
 
-# Rodar todas as baterias de testes automatizados (74 testes)
+# Rodar todas as baterias de testes automatizados (85 testes) e listar casos do benchmark científico
 python3 -m unittest discover -s super-writing/tests -p 'test_*.py' -v
 python3 -m unittest discover -s super-writing-video/tests -p 'test_*.py' -v
+python3 super-writing/tests/benchmark.py list
 ```
 
 ### Teleprompter por blocos ([`super-writing-video/assets/narracao.html`](super-writing-video/assets/narracao.html))
@@ -130,12 +134,12 @@ SuperWriting/
 ├── AGENTS.md                        # Aponta agentes para ambas as skills
 ├── README.md                        # Visão geral do projeto
 ├── super-writing/                   # Skill 1: Escrita Universal (Agent Skills)
-│   ├── SKILL.md                     # Núcleo universal (~3.839 tokens)
-│   ├── graph.json                   # Manifesto dos 13 módulos universais
-│   ├── references/                  # 13 módulos sob demanda
-│   ├── scripts/                     # route.py, validate_graph.py, analyze.py (--lint)
-│   ├── tests/                       # Testes unitários, casos.py, CASOS.md e triggers.json
-│   ├── research/SOURCES.md          # Fontes, estudos e limites declarados
+│   ├── SKILL.md                     # Núcleo universal (~4.158 tokens)
+│   ├── graph.json                   # Manifesto dos 14 módulos universais
+│   ├── references/                  # 14 módulos sob demanda (inclui reviewer.md)
+│   ├── scripts/                     # route.py, validate_graph.py, analyze.py
+│   ├── tests/                       # Testes (62), casos.py, triggers.json, benchmark.py
+│   ├── research/SOURCES.md          # Fontes, licenças, estudos e limites declarados
 │   └── CHANGELOG.md                 # Histórico completo de versões
 └── super-writing-video/             # Skill 2: Vídeo, Ganchos, YouTube & Narração
     ├── SKILL.md                     # Núcleo focado em vídeo (~1.999 tokens)
@@ -143,5 +147,5 @@ SuperWriting/
     ├── references/                  # 10 módulos sob demanda
     ├── scripts/                     # route.py, validate_graph.py, check_sync.py
     ├── assets/narracao.html         # Teleprompter por blocos
-    └── tests/                       # Testes de grafo, check_sync e teleprompter
+    └── tests/                       # Testes (23): grafo, check_sync e teleprompter
 ```

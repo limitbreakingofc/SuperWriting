@@ -38,6 +38,9 @@
   "seo": [
    "seo"
   ],
+  "revisao_independente": [
+   "reviewer"
+  ],
   "manutencao": [
    "maintenance"
   ]
@@ -103,6 +106,11 @@
    "finalidade": "busca sem sujeira",
    "quando": "texto precisa ser encontrado"
   },
+  "reviewer": {
+   "caminho": "references/reviewer.md",
+   "finalidade": "revisão editorial independente",
+   "quando": "modo avançado com revisão separada"
+  },
   "maintenance": {
    "caminho": "references/maintenance.md",
    "finalidade": "manutenção da skill",
@@ -142,6 +150,16 @@
    "origem": "creativity",
    "tipo": "ver_tambem",
    "destino": "copywriting"
+  },
+  {
+   "origem": "reviewer",
+   "tipo": "ver_tambem",
+   "destino": "humanization"
+  },
+  {
+   "origem": "reviewer",
+   "tipo": "ver_tambem",
+   "destino": "voice"
   }
  ]
 }

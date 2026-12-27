@@ -81,6 +81,27 @@ def validar(grafo=None):
         if estado.get(no, 0) == 0:
             visita(no, [])
 
+    # Detecção de módulos órfãos (inalcançáveis a partir das entradas via requer/ativa_se)
+    # e condições declaradas sem nenhuma ligação ativa.
+    alcancaveis = set()
+    fila = [m for mods in grafo.get("entradas", {}).values() for m in mods if m in modulos]
+    while fila:
+        atual = fila.pop()
+        if atual in alcancaveis:
+            continue
+        alcancaveis.add(atual)
+        for lig in grafo.get("ligacoes", []):
+            if lig.get("origem") == atual and lig.get("tipo") in ("requer", "ativa_se"):
+                dest = lig.get("destino")
+                if dest in modulos and dest not in alcancaveis:
+                    fila.append(dest)
+    for mid in sorted(set(modulos) - alcancaveis):
+        erros.append(f"módulo órfão (inalcançável por entradas/requer/ativa_se): {mid}")
+
+    condicoes_usadas = {lig["condicao"] for lig in grafo.get("ligacoes", []) if lig.get("condicao")}
+    for cond in sorted(condicoes - condicoes_usadas):
+        erros.append(f"condição declarada sem uso em ligações: {cond}")
+
     # Links locais, ausência de travessões e paridade links <-> graph.json.
     for arquivo in [ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md")):
         texto = arquivo.read_text(encoding="utf-8")

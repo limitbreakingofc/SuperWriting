@@ -3,7 +3,7 @@ name: super-writing-video
 description: "Writes and revises video scripts, spoken hooks, YouTube titles, thumbnails, video and channel descriptions, transcript hook selection, synchronized director/narration script pairs, and block-by-block teleprompter pages. Companion to super-writing. Do not use for source code, emails, technical docs, or general non-video writing."
 metadata:
   author: "Limit Breaking"
-  version: "4.0"
+  version: "4.1"
 ---
 
 # SuperWriting Video
