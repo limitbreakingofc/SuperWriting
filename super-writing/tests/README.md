@@ -10,3 +10,4 @@ Executáveis: `python3 -m unittest discover -s super-writing/tests -p 'test_*.py
 Verificador de caso: `python3 super-writing/tests/casos.py ED-10 saida.txt --detalhe` (forma, fidelidade, decisão final e motivo; sem --detalhe, só a decisão). Aprovação exige forma e fidelidade; pendente não é aprovado.
 Analisador: `python3 super-writing/scripts/analyze.py arquivo.srt --transcricao --json` preserva números falados e frases entre blocos.
 Casos editoriais fixos com ID: tests/CASOS.md.
+Grafo: `python3 scripts/validate_graph.py` e rotas em `tests/test_graph.py`; casos ED-109 a ED-116 registram arquivos obrigatórios, opcionais e dispensáveis por pedido. [auto] é exato, [parcial] confere forma e deixa fidelidade pendente.

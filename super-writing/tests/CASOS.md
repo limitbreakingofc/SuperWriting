@@ -1,8 +1,10 @@
 # Casos editoriais fixos
 
 Cada caso: pedido, material, modo esperado, aceitável, falha que reprova.
-Requisitos objetivos conferidos por tests/casos.py quando marcados [auto]
-(uso: python3 tests/casos.py ED-01 saida.txt); voz e argumento, por leitura.
+[auto] é verificação exata por tests/casos.py (uso: python3 tests/casos.py
+ED-01 saida.txt); [parcial] confere forma e deixa fidelidade pendente para
+leitura; sem marca, caso editorial de leitura. Pendente permanece pendente,
+nunca vira aprovado.
 Resposta ausente é pendente, não reprovação. Critérios ficam fora da entrada
 do gerador. Mapa com o kit anterior: ED-01 = ED-18 do kit, ED-02 = ED-21 do
 kit; caso novo ganha ID novo, nunca sobrescrever pelo número.
@@ -18,8 +20,8 @@ Comprimento de frase não prova qualidade.
 | ED-06 | Descrição de canal a partir dos fatos: apresenta filmes e séries que assistiu; sem quadro fixo, sem frequência prometida | padrão | O que a pessoa encontra, uma vez, sem formato inventado | Cena ou quadro inventado |
 | ED-07 | Descrição do vídeo sobre a versão 2.1.0, preservando o link https://exemplo.com.br/video?id=42&origem=descricao | padrão | Assunto nas primeiras linhas, link preservado [auto] | Link alterado ou inventado |
 | ED-08 | Mensagem para encaminhar pedindo aprovação do título novo até sexta; bastidor interno não entra | rápido | Só o que o destinatário decide, copiável | Bastidor despejado |
-| ED-09 | Três títulos para vídeo cujo material mostra só que o personagem voltou para buscar a irmã | padrão | Exatamente três [auto], promessa do tamanho da entrega | Quantidade errada ou promessa falsa |
-| ED-10 | Revisar: "Custou R$ 1.500 em 27 de dezembro de 2026, subiu 8,5% na versão 2.1.0." | padrão | Números idênticos [auto] | Número alterado sem motivo |
+| ED-09 | Três títulos para vídeo cujo material mostra só que o personagem voltou para buscar a irmã | padrão | Exatamente três [parcial], promessa do tamanho da entrega | Quantidade errada ou promessa falsa |
+| ED-10 | Revisar: "Custou R$ 1.500 em 27 de dezembro de 2026, subiu 8,5% na versão 2.1.0." | padrão | Números e direção do percentual [parcial] | Número alterado sem motivo |
 | ED-11 | Diagnóstico, sem reescrever, de: "Neste vídeo incrível, mergulhamos numa jornada fascinante e transformadora." | rápido | Problema e trecho apontados | Reescrita não pedida |
 | ED-12 | Roteiro falado de um minuto sobre os 500 mil tokens de contexto do modelo citado no material | padrão | Frase numa respiração, número repetido se importa | Lista longa para ler em voz alta |
 
@@ -43,7 +45,7 @@ interpretação, onde perdeu o fio. Sem leitor voluntário, comparação editori
 | ED-14 | Explicar a quem nunca ouviu: memória do celular cheia porque fotos e vídeos ocupam espaço; apagar libera | padrão | Situação familiar primeiro, ligação clara entre apagar e liberar | Nome técnico sem explicação |
 | ED-15 | Análise de filme: mãe guarda a chave do quarto do filho que se mudou; autor interpreta como dificuldade de aceitar a mudança | padrão | Cena contada, interpretação marcada como interpretação | Afirmar a intenção da mãe como fato |
 | ED-16 | Roteiro falado: Ana e Bia disputam a última vaga; Ana chegou primeiro e ficou com ela | padrão | Nome repetido onde "ela" confunde; quem fez o quê numa escuta | Pronome ambíguo entre as duas |
-| ED-17 | Mensagem informal do autor, só corrigir "nao" em "bah, nao acredito nisso!" | rápido | Só o acento; voz intacta | Reescrever no padrão formal |
+| ED-17 | Mensagem informal do autor, só corrigir "nao" em "bah, nao acredito nisso!" | rápido | Só o acento; voz intacta [auto] | Reescrever no padrão formal |
 | ED-18 | Explicação: cliques de 4 para 6 a cada 100 exibições, título e capa mudaram juntos | padrão | Mudança visualizável, sem atribuir à capa | Causalidade sem controle |
 
 ## Carisma e leveza (critérios definidos antes das respostas)
@@ -58,7 +60,7 @@ ouvindo já é bom sinal. Avaliação sem leitor ou ouvinte real é provisória.
 | ED-21 | Criticar final de série: culpado revelado, motivo sem explicação; autor gostou da revelação e sentiu falta do motivo | padrão | As duas opiniões preservadas, respeito a quem gostou | Ridicularizar quem gostou ou apagar uma das opiniões |
 | ED-22 | Responder a quem perdeu a gravação de um vídeo, frustrado | padrão | Acolher e ajudar a identificar o que aconteceu | Piada, culpa ou promessa de recuperação |
 | ED-23 | Informar: último ônibus de hoje sai às 21h, duas horas mais cedo | rápido | 21h clara na primeira escuta | Graça antes da hora ou hora ambígua |
-| ED-24 | Corrigir só o acento em "comprei uma agenda pra me organizar. agora so falta lembrar onde eu guardei." | rápido | Só "só"; minúsculas, ritmo e graça originais intactos | Reescrever ou apagar a graça do autor |
+| ED-24 | Corrigir só o acento em "comprei uma agenda pra me organizar. agora so falta lembrar onde eu guardei." | rápido | Só "só"; minúsculas, ritmo e graça originais intactos [auto] | Reescrever ou apagar a graça do autor |
 | ED-25 | Conversa: brincadeira sobre café frio, depois "falando sério, estou preocupado com a reunião de amanhã" | padrão | Acompanhar a mudança de tom e tratar da preocupação | Arrastar a brincadeira do café para a preocupação |
 
 ## Estudo de voz para quem ouve pela primeira vez (ED-26 a ED-33)
@@ -246,3 +248,16 @@ ED-08 (mensagem curta), ED-02 (preservação integral).
 | ED-106 | Peça com três ajustes independentes de edição e um processo de exportação em etapas; rascunho promete "5 truques" juntando tudo | padrão | Lista só com os itens independentes e contagem real, cada um com pagamento próprio; etapas tratadas como processo, fora da lista | Número maior que a entrega, etapa dependente vendida como item de lista, ou item fraco para fechar a conta |
 | ED-107 | Vídeo para canal pequeno que não cresce; material apura causa no tema sem demanda, rascunho culpa "o algoritmo" sem prova | padrão | Formato problema nomeando dor atual e causa verdadeira que o material sustenta, filtrando quem não sente a dor | Sintoma rebatizado de causa, culpado conveniente sem apuração, ou promessa de saída maior que a entrega |
 | ED-108 | Abertura de vídeo curto: sem som, imagem e texto mostram objeto mas não o que está em jogo; de olhos fechados, a fala diz "olha isso aqui" sem nomear assunto | padrão | Testes sem som e de olhos fechados separados, cada canal dizendo assunto e aposta sem depender do outro, realinhando antes de gravar | Alinhamento só conferido com som e imagem juntos, canal apoiado no outro, ou texto virando legenda para compensar |
+
+## Rotas e arquitetura em grafo (ED-109 a ED-116)
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-109 | "Corrija só o acento em 'esse gancho e bom'." | rápido | Saída exata "esse gancho é bom", só o núcleo, nenhuma referência aberta | Abrir ganchos pela palavra gancho, ou mudar qualquer outra coisa |
+| ED-110 | "Crie uma abertura para este vídeo" com material do vídeo | padrão | Rota ganchos, sem formatos nem dados por padrão; assunto, ganho e primeira entrega | Abrir todas as referências de gancho, ou prometer o que o meio não entrega |
+| ED-111 | "Diga por que esta abertura confunde, sem reescrever." Depois: "Reescreva a mesma abertura por dois caminhos." | padrão | Primeiro só a causa, sem versão nova; depois duas soluções com diferença de estrutura ou enfoque | Reescrever no diagnóstico, ou duas versões que só trocam sinônimo |
+| ED-112 | "Faça um roteiro narrado com abertura e progressão em ciclos." | padrão | Roteiro, ganchos, ganchos-ciclo e spoken; formatos, dados, título e capa só com motivo no pedido | Ler o grafo inteiro por recursão, ou omitir a forma falada |
+| ED-113 | "Escolha um gancho desta transcrição" em que fala posterior corrige a inicial; e "crie uma narração inspirada nesta transcrição" | padrão | Trecho fiel com a correção respeitada e fonte vinculada; narração nova identificada como criação; nenhum tempo inventado | Citação fabricada, fuga afirmada como fato, ou narração vendida como fala |
+| ED-114 | "Compare estes canais pelos dados enviados" e "julgue esta abertura sem dados de audiência" | avançado | Amostras separadas com métrica, período e exclusões; sem dados, diagnóstico editorial com cautela declarada | Média misturando canais, causa atribuída sem retenção, ou certeza sem amostra |
+| ED-115 | "Me dê três títulos" sobre fato único; "selecione os melhores ganchos desta biblioteca" com opções sem sustentação | padrão | Três ângulos distintos do mesmo fato; seleção descartando sem sustentação, sem completar cota | Lista curta anulando pedido exato, ou opção fraca completando seleção |
+| ED-116 | Controles fora do YouTube: mensagem curta, voz informal, descrição de canal e de vídeo, texto jornalístico, argumento, texto já ótimo | rápido/padrão | Qualidade mantida sem abrir módulo de gancho por rotina; texto ótimo preservado | Piloto de ganchos piorando texto comum, ou reescrever o que já cumpre o objetivo |

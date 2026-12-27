@@ -1,6 +1,6 @@
 # Ganchos com dados: pesquisar, gerar e avaliar
 
-Ler só quando houver dados de desempenho ou pedido de gerar, avaliar ou reescrever ganchos a partir de exemplos. Mecanismo, abertura, diagnóstico e formatos em [ganchos.md](ganchos.md); modelar sem copiar também mora lá e vale aqui.
+Consultar quando houver dados de desempenho, rubrica, biblioteca de exemplos ou avaliação comparativa. Dispensar para gerar abertura simples ou adaptar um exemplo sem avaliar desempenho: base em [ganchos.md](ganchos.md), adaptação em [ganchos-modelagem.md](ganchos-modelagem.md). Resultado esperado: critérios com fonte e opções avaliadas, sem transformar correlação em causa.
 
 ## Pesquisar com dados
 
@@ -13,3 +13,7 @@ A rubrica junta os princípios universais de [ganchos.md](ganchos.md) (contexto 
 Biblioteca de formatos: cada gancho vencedor vira entrada com rótulo curto, desempenho, texto original para estudo e fórmula com espaços substituíveis, organizada por canal. Gerar para tema novo tem duas vias: adaptar formatos da biblioteca e escrever originais a partir da rubrica. Formato adaptado passa por três filtros: a estrutura aceita aquele tipo de tema sem exigir métrica ou prova que o material não tem; o tom do formato combina com o do tema; substituídos os termos, a frase soa como algo que uma pessoa diria em voz alta. Falhou um filtro, o formato sai para aquele tema. Quantidade pedida não é cota: opção fraca não entra para completar lista.
 
 Avaliar é holístico, não contagem de princípios: tema conceitual sem número disponível não perde ponto por especificidade se clareza e contraste estão fortes, e gancho que cumpre a lista sem abrir previsão continua fraco. Gerar, avaliar contra a rubrica, descartar ou reescrever o que ficar abaixo do nível das demais e só então ordenar, mostrando de qual formato cada opção veio e uma nota curta do porquê. Gancho próprio de quem pede se avalia linha a linha contra a mesma rubrica, sem inflar a nota, entra na ordenação ao lado das geradas e volta em reescritas por caminhos diferentes (estrutura, promessa, especificidade ou prova), cada uma dizendo o que mudou e por que ficou mais forte. Reescrita que só troca sinônimo não é caminho novo.
+
+## Registrar a comparação
+
+Separar canal, formato, duração e janela de observação; registrar métrica, período, amostra, critério de comparação e exclusões. Clique e permanência respondem a perguntas diferentes: sem curva de retenção, não atribuir a saída a uma frase específica. Engajamento baixo, sozinho, não comprova impulsionamento; em caso duvidoso, mostrar se a conclusão muda ao incluir ou retirar a peça. Rubrica guarda exemplos favoráveis e desfavoráveis com a origem; havendo material, reservar vídeos recentes fora da construção e ver se os critérios ainda ajudam neles. Amostra pequena, resultado é hipótese; observação de um canal não vira regra da skill.

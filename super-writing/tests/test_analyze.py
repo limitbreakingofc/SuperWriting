@@ -144,3 +144,20 @@ class TestPos28Transcricao(unittest.TestCase):
     def test_diversidade_versoes_distintas_e_repetida(self):
         self.assertEqual(self.metricas("Atualize 2.10 ou 21.0.")["diversidade_lexical"], 1.0)
         self.assertEqual(self.metricas("Atualize 2.10 ou 2.10.")["diversidade_lexical"], 0.75)
+
+class TestGuia32Transcricao(unittest.TestCase):
+    def metricas(self, text, *args):
+        return json.loads(run(text, ("--json", *args)).stdout)
+    def test_texto_comum_maiusculas_nao_e_note(self):
+        m = self.metricas("NOTE A DIFERENÇA. ELE VOLTOU.", "--transcricao")
+        self.assertEqual(m["palavras"], 5)
+    def test_vtt_voz_e_bom(self):
+        vtt = ("WEBVTT\n\n00:00:00.000 --> 00:00:02.000\n<v Ana>Quantos foram?</v>\n\n"
+               "00:00:02.000 --> 00:00:03.000\n<v Bia>33</v>\n")
+        self.assertEqual(self.metricas(vtt, "--transcricao")["palavras"], 3)
+        sem = vtt.replace("<v Ana>", "").replace("</v>", "").replace("<v Bia>", "")
+        self.assertEqual(self.metricas("\ufeff" + sem, "--transcricao")["palavras"], 3)
+    def test_note_vtt_verdadeiro_sai(self):
+        vtt = ("WEBVTT\n\nNOTE comentário interno\nnão é fala\n\n"
+               "00:00:00.000 --> 00:00:02.000\nEle voltou.\n")
+        self.assertEqual(self.metricas(vtt, "--transcricao")["palavras"], 2)

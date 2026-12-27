@@ -76,29 +76,35 @@ def limpar_transcricao(texto):
 
     SRT: índice só sai quando introduz linha de tempo; dígitos no corpo
     da legenda são fala ("33" respondido). WebVTT: cabeçalho, blocos
-    NOTE/STYLE/REGION, identificador e tempo saem; a fala fica. Blocos
-    se juntam com espaço, para frase que atravessa legendas contar uma
-    vez. Texto comum preserva números isolados. Na dúvida, mantém.
+    NOTE/STYLE/REGION, identificador, tempo e marcação conhecida
+    (<v Nome>, <b>, <00:00:01.000>) saem; a fala fica. NOTE em texto
+    comum, sem estrutura WebVTT, é fala e conta. BOM inicial sai.
+    Blocos se juntam com espaço, para frase que atravessa legendas
+    contar uma vez. Na dúvida, mantém.
     """
+    texto = texto.lstrip("\ufeff")
+    eh_vtt = texto.lstrip().startswith("WEBVTT")
     blocos = re.split(r"\n\s*\n", texto.strip())
     falas = []
     for bloco in blocos:
         linhas = [l.rstrip() for l in bloco.splitlines() if l.strip()]
         if not linhas:
             continue
-        if linhas[0].startswith("WEBVTT"):
+        if eh_vtt and linhas[0].lstrip("\ufeff").startswith("WEBVTT"):
             linhas = linhas[1:]
             if not linhas:
                 continue
-        if re.match(r"(NOTE|STYLE|REGION)\b", linhas[0]):
+        if eh_vtt and re.match(r"(NOTE|STYLE|REGION)\b", linhas[0]):
             continue
-        # Tempo na 1ª ou 2ª linha: o que vem antes é índice/identificador.
         for i in (0, 1):
             if i < len(linhas) and TEMPO_LEGENDA.fullmatch(linhas[i].strip()):
                 linhas = linhas[i + 1:]
                 break
         linhas = [re.sub(r"^\[\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\]\s*", "", l)
                   for l in linhas]
+        if eh_vtt:
+            linhas = [re.sub(r"</?[a-zA-Z][^>]*>|<\d{1,2}:\d{2}[^>]*>", "", l)
+                      for l in linhas]
         if linhas:
             falas.append(" ".join(l.strip() for l in linhas))
     return " ".join(falas)
@@ -141,7 +147,7 @@ def main():
     ap.add_argument("--wpm-narracao", type=inteiro_positivo, default=150)
     a = ap.parse_args()
     try:
-        texto = (pathlib.Path(a.arquivo).read_text(encoding="utf-8")
+        texto = (pathlib.Path(a.arquivo).read_text(encoding="utf-8-sig")
                  if a.arquivo else sys.stdin.read())
     except UnicodeDecodeError:
         print("erro: arquivo não é UTF-8 válido; nada foi alterado", file=sys.stderr)

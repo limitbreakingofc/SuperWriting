@@ -8,9 +8,16 @@ Skill de escrita universal. Fonte oficial única: `SKILL.md` desta pasta.
   Antigravity): instale a pasta `super-writing/` inteira. Os módulos em
   `references/` e o analisador em `scripts/` só funcionam com a pasta completa.
 - Colar só o corpo do `SKILL.md` em outra ferramenta (GPT personalizado, Gem,
-  instruções de projeto) entrega o núcleo, sem o conteúdo das referências
-  vinculadas nem o script de métricas. É uso válido e mais econômico, com
-  profundidade menor nas áreas dos módulos.
+  instruções de projeto) entrega o núcleo e o índice de rotas, sem o conteúdo
+  das referências vinculadas nem os scripts. É uso válido e mais econômico,
+  com profundidade menor nas áreas dos módulos; correção pontual e texto
+  comum funcionam só com o núcleo.
+- `graph.json` registra entradas, módulos e ligações (requer, ativa_se,
+  ver_tambem, impede, valida) para seleção e validação; o conteúdo editorial
+  fica nos Markdown. Sem Python, o índice gerado no `SKILL.md` decide igual.
+  Com Python: `python3 scripts/route.py escrever_roteiro --condicao narrado
+  --explain` mostra arquivos e motivos; `python3 scripts/validate_graph.py`
+  confere manifesto, links e índice (`--write-index` regenera o índice).
 - `tests/` e `research/` são manutenção e fundamentação; não entram no uso
   diário da skill.
 

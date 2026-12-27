@@ -9,7 +9,7 @@ fidelidade aplicáveis passaram. Sem --detalhe imprime a decisão final
 Validação parcial indica exatamente o que verificou. Critérios ficam
 aqui e em CASOS.md, fora da entrada do gerador.
 """
-import json, pathlib, re, sys, unicodedata
+import collections, json, pathlib, re, sys, unicodedata
 
 ESPERADO_EXATO = {
     "ED-01": "mano, você viu isso??",
@@ -45,27 +45,39 @@ def _resultado(forma, fidelidade, observacao):
             "mecanico": forma, "sentido": fidelidade}
 
 def _direcao_ed10(texto):
-    """(fidelidade, motivo) da afirmação de alta de 8,5% do material."""
+    """(fidelidade, motivo) da afirmação ligada ao percentual 8,5%.
+
+    Examina a oração do percentual, não o texto inteiro: "alta" em outro
+    trecho não aprova queda ligada ao número, e negação só conta quando
+    alcança a alta daquela oração ("não caiu, subiu" preserva).
+    """
     t = texto.lower()
-    # Negação aplicada à alta, sem uma baixa negada antes que a explique:
-    # "não caiu, subiu" preserva; "não subiu" contradiz.
-    neg_alta = re.search(NEG + r"[^.;,]{0,20}?" + ALTA, t)
-    neg_baixa = re.search(NEG + r"[^.;,]{0,20}?" + BAIXA, t)
-    tem_alta = bool(re.search(ALTA, t)); tem_baixa = bool(re.search(BAIXA, t))
-    if neg_alta and not (neg_baixa and neg_baixa.start() < neg_alta.start()):
-        return "reprovado", "negação aplicada à alta: original afirma que subiu 8,5%"
-    if re.search(INCERTO + r"[^.;]{0,30}?\b(?:subiu|subido|alta|aumentou|cresceu)\b", t) or re.search(r"\bfalta confirmar\b", t):
-        return "pendente", "certeza enfraquecida (possibilidade/confirmação pendente); leitura contextual decide"
-    if tem_baixa and not tem_alta:
-        return "reprovado", "direção invertida: original subiu, saída indica queda"
-    if tem_alta:
-        # Sujeito novo antes do verbo ("a comissão subiu") pode trocar a
-        # grandeza; o script não decide atribuição, deixa pendente.
-        m = re.search(r"\b(?:a|o|as|os)\s+(\w+)\s+(?:subiu|aumentou|cresceu|elevou)\b", t)
-        if m and m.group(1) not in ("versão", "versao"):
-            return "pendente", f"sujeito '{m.group(1)}' sem apoio claro no material; atribuição aguarda leitura"
-        return "aprovado", "direção de alta preservada (paráfrase aceita)"
-    return "pendente", "direção da mudança aguarda revisão de sentido"
+    m = re.search(r"8,5\s*%", t)
+    if not m:
+        return "pendente", "percentual do material não localizado; revisão de sentido"
+    inicio = max(t.rfind(c, 0, m.start()) for c in ".;\n") + 1
+    oracao = t[inicio:m.start()]
+    # Negação direta da alta nesta oração, sem baixa entre negação e alta.
+    for neg in re.finditer(NEG, oracao):
+        resto = oracao[neg.end():]
+        alta = re.search(ALTA, resto)
+        if alta and not re.search(BAIXA, resto[:alta.start()]):
+            return "reprovado", "negação aplicada à alta do percentual: original afirma que subiu 8,5%"
+    if re.search(r"\b(?:previsão|previsao|estimativa|projeção|projecao|espera-se|deve|pode|poderia|talvez|possivelmente|falta confirmar|a confirmar)\b", oracao):
+        return "pendente", "certeza do percentual enfraquecida (previsão/possibilidade); fato ocorrido virou expectativa"
+    # Queda ligada ao percentual reprova, mesmo com "alta" em outro trecho.
+    baixa = list(re.finditer(BAIXA, oracao))
+    if baixa:
+        ultima = baixa[-1]
+        antes = oracao[:ultima.start()]
+        if not re.search(ALTA, oracao[ultima.end():]) and not re.search(NEG + r"[^,;]{0,20}$", antes):
+            return "reprovado", "direção invertida no percentual: original subiu, saída indica queda"
+    if re.search(ALTA, oracao):
+        sujeito = re.search(r"\b(?:a|o|as|os)\s+([\wÀ-ÿ]+)(?:\s+de\s+[\wÀ-ÿ]+)?\s+(?:subiu|aumentou|cresceu|elevou|teve alta)\b", oracao)
+        if sujeito and sujeito.group(1) not in ("versão", "versao"):
+            return "pendente", f"grandeza '{sujeito.group(1)}' sem apoio claro no material; atribuição aguarda leitura"
+        return "aprovado", "alta ligada ao percentual preservada (paráfrase aceita)"
+    return "pendente", "direção da mudança do percentual aguarda revisão de sentido"
 
 def detalhar(caso, saida):
     if saida is None or not saida.strip():
@@ -94,7 +106,7 @@ def detalhar(caso, saida):
                           "aos fatos (ele voltou para buscar a irmã) aguarda leitura editorial")
     if caso == "ED-10":
         achados = re.findall(r"R\$\s?[\d.,]+|\d{1,2} de \w+ de \d{4}|[\d.,]+%|\d+(?:[.,]\d+)*", texto)
-        forma = "aprovado" if achados == NUMEROS_ED10 else "reprovado"
+        forma = "aprovado" if collections.Counter(achados) == collections.Counter(NUMEROS_ED10) else "reprovado"
         fidelidade, obs = _direcao_ed10(texto)
         return _resultado(forma, fidelidade, obs)
     return _resultado("pendente", "pendente",

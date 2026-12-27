@@ -4,7 +4,7 @@ Ler só em título, miniatura (texto), descrição, roteiro, Shorts, comentário
 
 Título e miniatura são uma embalagem só: título diz o assunto e a dúvida, miniatura passa o sentimento com poucas palavras legíveis no celular, sem repetir o título. Palavra importante na frente, porque o celular corta. Âncora concreta: obra, personagem, número ou consequência. Promessa do tamanho da entrega.
 
-Roteiro e retenção seguem [roteiro.md](roteiro.md) e [ganchos.md](ganchos.md); aqui fica só o que é da plataforma. Com transcrição, analisar o todo antes de escolher o trecho, preservando o sentido das falas (detalhe no fim deste arquivo).
+Roteiro e retenção seguem [roteiro.md](roteiro.md) e [ganchos.md](ganchos.md); aqui fica só o que é da plataforma. Extrair fala de transcrição segue [gancho-transcricao.md](gancho-transcricao.md).
 
 ## Descrição de vídeo: ordem dos elementos
 
@@ -25,4 +25,4 @@ Não repetir links de redes sociais que já estão no perfil do canal: quem quer
 
 Visual: linha em branco entre blocos; rótulo curto antes de lista ("Capítulos", "Vídeo reagido:"); um link por linha, com rótulo; palavra importante no começo da linha, porque em tela a pessoa varre antes de ler; mesmo esqueleto em todo vídeo, para quem volta saber onde cada coisa mora.
 
-Com transcrição: ler inteira antes de escolher gancho. Identificar promessa de título e miniatura, onde o vídeo a sustenta, conflitos, ressalvas e revelações. Preferir trecho único que já funciona. Montagem só com trechos reais, preservando ordem lógica, quem fala, negações, dúvidas e contexto; nunca fabricar fala nem tempo. Entregar um gancho por padrão; lista de cortes só a pedido, com início, fim e fonte quando houver marcação real, senão o texto exato do trecho. Narração sugerida separada da fala original. Conferir transição gancho-primeira ideia sem repetir a mesma informação. No meio, apontar onde a progressão cai, motivo provável e intervenção concreta. Retenção prevista é hipótese editorial; com dados, relacionar trecho e observação sem atribuir causa a uma mudança só.
+Com transcrição, selecionar fala real segue [gancho-transcricao.md](gancho-transcricao.md), mesmo quando o pedido é só o gancho.

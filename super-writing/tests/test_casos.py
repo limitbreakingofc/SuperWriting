@@ -77,3 +77,16 @@ class TestPos28(unittest.TestCase):
         d = casos.detalhar("ED-09", "Um\nDois\nTrês")
         self.assertEqual(d["decisao"], "pendente")
         self.assertIn("verificado só", d["observacao"])
+
+class TestGuia32ED10(unittest.TestCase):
+    def test_oito_falhas_secao6(self):
+        exemplos = {
+            "Custou R$ 1.500 em 27 de dezembro de 2026, caiu 8,5% na versão 2.1.0 após uma alta anterior.": "reprovado",
+            "Custou R$ 1.500 em 27 de dezembro de 2026, não caiu, mas também não subiu 8,5% na versão 2.1.0.": "reprovado",
+            "Custou R$ 1.500 em 27 de dezembro de 2026. A previsão é de alta de 8,5% na versão 2.1.0.": "pendente",
+            "Custou R$ 1.500 em 27 de dezembro de 2026. A taxa de entrega subiu 8,5% na versão 2.1.0.": "pendente",
+            "Custou R$ 1.500 em 27 de dezembro de 2026. Na versão 2.1.0, subiu 8,5%.": "aprovado",
+        }
+        for texto, esperado in exemplos.items():
+            with self.subTest(texto=texto):
+                self.assertEqual(casos.verificar("ED-10", texto), esperado)

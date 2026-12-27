@@ -1,6 +1,6 @@
 # Texto falado
 
-Ler quando o texto será ouvido: áudio, narração, roteiro, podcast. Montagem do roteiro em [roteiro.md](roteiro.md); gancho visual em [ganchos.md](ganchos.md).
+Ler quando o texto será ouvido: áudio, narração, roteiro, podcast. Montagem do roteiro em [roteiro.md](roteiro.md); gancho visual em [ganchos-formatos.md](ganchos-formatos.md).
 
 - Uma ideia por respiração; frase que não cabe numa respiração, dividir. Frases curtas demais em sequência viram recortes: repor a ligação entre as ideias quando o ouvinte tiver de adivinhar a relação.
 - O ouvido não volta: repetir nome e número que decidem, anunciar a virada só quando ela muda o sentido, nunca ler lista longa. Ligar uma fala à próxima pela ideia, não por bordão; quem ouve uma vez precisa saber quem fez o quê, quando e com qual consequência.
@@ -10,4 +10,4 @@ Ler quando o texto será ouvido: áudio, narração, roteiro, podcast. Montagem 
 - Falar para uma pessoa, em tom de conversa: "você" no singular, frase que caberia dita a alguém na frente, não anúncio para multidão. Conversacional não é gíria acrescentada; a voz de quem fala manda ([voice.md](voice.md)).
 - Teste de escuta: ler em voz alta uma vez, em tom normal; precisa funcionar na primeira audição, inclusive para quem perde uma ironia. Linha que pede piscadela, voz caricata ou pausa para riso, reescrever. Tropeço é reescrita, sempre. Recebeu só texto, não afirmar que ouviu o áudio.
 
-Imagem e ouvido: imagem disponível conta parte da história e a fala aponta o que olhar, dando tempo de ver, sem descrever o que já se vê (gancho visual em [ganchos.md](ganchos.md), quadro ao longo do roteiro em [roteiro.md](roteiro.md)). Só áudio, ou versão acessível a quem não vê a tela: a fala identifica pessoa, gesto e o que mudou, sem depender de "aqui" ou "isso". História atrasa quando a pessoa precisa de resposta para decidir: horário, preço e condição antes da cena, sempre.
+Imagem e ouvido: imagem disponível conta parte da história e a fala aponta o que olhar, dando tempo de ver, sem descrever o que já se vê (gancho visual em [ganchos-formatos.md](ganchos-formatos.md), quadro ao longo do roteiro em [roteiro.md](roteiro.md)). Só áudio, ou versão acessível a quem não vê a tela: a fala identifica pessoa, gesto e o que mudou, sem depender de "aqui" ou "isso". História atrasa quando a pessoa precisa de resposta para decidir: horário, preço e condição antes da cena, sempre.
