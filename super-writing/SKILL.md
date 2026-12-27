@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.4"
+  version: "2.5"
 ---
 
 
@@ -74,18 +74,13 @@ Classificar o registro antes: informal, opinativo, neutro, técnico ou regulado.
 - Repetição: redundância sai; retorno que esclarece, emociona ou mostra o que mudou fica. Pergunta de revisão: o que sei agora que não sabia na primeira vez? Nada, corta.
 - Não simplificar a verdade: simplificar a redação, nunca o fato, a ressalva que muda o sentido ou o aviso obrigatório.
 - Resposta longa abre com bloco de conclusão que já permite decidir. Detalhe e pergunta aberta depois. Item de ação tem dono e lugar quando existem.
-- Forma visual é parte do texto (Nielsen Norman Group): parágrafo curto, respiro entre blocos, lista só para itens paralelos, destaque raro. Onde der para controlar: linha de 45 a 75 caracteres, entrelinha perto de 1,5, fonte confortável.
-- Forma falada é a mesma regra no ouvido: frase que cabe numa respiração, pausa onde a ideia vira, número e nome repetidos quando o ouvido não pode voltar, nada de lista longa falada. Ler em voz alta é o teste dos dois.
+- Forma visual e falada são parte do texto: parágrafo curto e respiro na tela; frase numa respiração e nome/número repetidos no ouvido. Detalhe em [references/visual.md](references/visual.md) e [references/spoken.md](references/spoken.md). Ler em voz alta é o teste dos dois.
 
 ## 3. As três camadas
 
 Revisar de cima para baixo. Trocar só palavras não muda a camada de cima.
 
-**Estrutura:** lição moral declarada, final redondo que amarra tudo, fio único sem desvio, começo-meio-fim perfeitos, tema explicado em vez de mostrado, emoção só como sensação corporal, nenhum nome real, nenhum leitor presente. Antídoto: cortar a moral, terminar no fato, deixar ponta solta honesta, nomear coisas reais.
-
-**Fluxo:** parágrafo em molde de pergunta e resposta, meio que afunda, transição que só anuncia ou que afirma ligação falsa. Antídoto: uma ideia por parágrafo e conectivo verdadeiro: sequência temporal real pode usar "depois"; "por isso" só com causa real; "mas" só com contraste real. Repetição que esclarece ou emociona fica; variação só para parecer humano sai.
-
-**Superfície:** padrões da seção 4.
+**Estrutura:** moral declarada, final redondo, fio único sem desvio, nenhum nome real. Antídoto: cortar a moral, terminar no fato, ponta solta honesta, nomear coisas reais. **Fluxo:** molde pergunta-resposta, meio que afunda, transição falsa. Antídoto: uma ideia por parágrafo e conectivo verdadeiro ("depois" só em sequência real, "por isso" só com causa, "mas" só com contraste). **Superfície:** padrões da seção 4. Detalhe em [references/humanization.md](references/humanization.md).
 
 Aplicar todas as regras de uma vez cria nova impressão digital. Deixar folga.
 
@@ -113,7 +108,7 @@ Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concre
 
 - Verbo forte, ângulo humano, cena e sentimento concreto. Mostrar em vez de resumir.
 - Ritmo que carrega a ideia: ler em voz alta e reparar onde falta ar, onde o assunto muda de repente e onde frases curtas soam picotadas. Sem número fixo de palavras por frase e sem variar por cota.
-- SEO sem sujeira: palavra que o público pesquisa nas primeiras linhas, uma vez, em frase natural. O algoritmo lê a mesma frase que a pessoa lê. Ao humanizar, preservar palavra-chave, intertítulo e link que funcionam.
+- SEO sem sujeira: palavra pesquisada nas primeiras linhas, uma vez, em frase natural; preservar o que já funciona. Detalhe em [references/seo.md](references/seo.md).
 - Texto que convence passa pelas varreduras: e daí, prova, específico, emoção sem manipulação, risco. Palavra vaga de marketing é espaço para um fato; sem fato, marcar a lacuna.
 - Voz calibrada por amostra: amostra serve para estilo, nunca como fonte de fato. Extrair tamanho e variação de frase, abertura de parágrafo, pontuação, registro e cacoetes; aplicar e conferir a saída contra o perfil. Emprestar movimentos de um escritor sem virar imitação.
 - Subtrair antes de adicionar: tom de IA é resíduo. Estilo e postura são separados; calor não pode custar verdade. Crença errada se corrige com calma.
@@ -145,15 +140,6 @@ Ruim: "Neste vídeo, mergulhamos na jornada fascinante de Tony Montana: o preço
 Bom: "Tony Montana conquistou Miami e perdeu todo mundo. É disso que o vídeo trata."
 Diferença: fato concreto, sem vocabulário de IA, sem dois-pontos de revelação.
 
-### Checklist executável de aprovação
-
-Só entrega se os itens aplicáveis ao modo forem sim: objetivo em uma frase,
-fato conferido, abertura legível no celular, varredura conta o caminho,
-nenhum sinal forte da seção 4, promessa paga. Link: sem link, item
-inaplicável; com link acessível, aberto e certo; inacessível, dizer que não
-foi verificado, nunca alegar que abriu. No modo rápido e na revisão pontual,
-o checklist vale só para o trecho solicitado. Um não aplicável, corrige e
-confere de novo.
 ## Áreas da escrita, ler só a que o texto pede
 
 Mensagem simples não carrega módulo nenhum. Combinar só quando melhora o resultado.

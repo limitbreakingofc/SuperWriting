@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5
+- Núcleo enxuto: forma visual/falada, três camadas, SEO e checklist
+  repetiam o que visual.md, spoken.md, humanization.md, seo.md e a
+  seção de conferência já diziam. Fundidos em decisão curta com
+  ponteiro para a referência, sem remover regra nenhuma.
+  Núcleo de 2552 para 2370 palavras; testes 15/15.
+
 ## 2.4
 - Núcleo: ideia abstrata pode abrir se a frase seguinte a torna
   reconhecível; "cada informação uma vez" vira distinção entre
