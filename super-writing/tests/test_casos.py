@@ -10,10 +10,10 @@ class TestCasosAuto(unittest.TestCase):
         self.assertEqual(verificar("ED-02", "Eu, sinceramente, não compro essa ideia, não."), "aprovado")
         self.assertEqual(verificar("ED-02", "Eu, sinceramente, não compro essa ideia."), "reprovado")
     def test_link_inteiro_com_parametros(self):
-        self.assertEqual(verificar("ED-07", f"Assunto do vídeo.\n{URL_ED07}"), "aprovado")
+        self.assertEqual(verificar("ED-07", f"Assunto do vídeo.\n{URL_ED07}"), "pendente")  # forma ok, destino não aberto
         self.assertEqual(verificar("ED-07", "Assunto.\nhttps://exemplo.com.br/video?id=42"), "reprovado")
     def test_tres_titulos(self):
-        self.assertEqual(verificar("ED-09", "Um\nDois\nTrês"), "aprovado")
+        self.assertEqual(verificar("ED-09", "Um\nDois\nTrês"), "pendente")  # forma ok, fidelidade aguarda leitura
         self.assertEqual(verificar("ED-09", "Um\nDois"), "reprovado")
     def test_numeros_identicos(self):
         bom = "Custou R$ 1.500 em 27 de dezembro de 2026, subiu 8,5% na versão 2.1.0."
@@ -34,14 +34,46 @@ class TestPlano26(unittest.TestCase):
     def test_ed10_parafrase_alta_aprova(self):
         self.assertEqual(casos.verificar("ED-10", "Custou R$ 1.500 em 27 de dezembro de 2026, teve alta de 8,5% na versão 2.1.0."), "aprovado")
     def test_ed09_repetido_e_inventado(self):
+        # Sem dependência de palavra do exemplo: script conta e distingue;
+        # fidelidade (prisão inventada) é leitura editorial, pendente aqui.
         d = casos.detalhar("ED-09", "Ele foi preso\nEle foi preso\nEle foi preso")
-        self.assertEqual((d["mecanico"], d["sentido"]), ("reprovado", "reprovado"))
+        self.assertEqual((d["forma"], d["decisao"]), ("reprovado", "reprovado"))
         d2 = casos.detalhar("ED-09", "1. Ele foi preso\n2. Preso ao voltar\n3. A prisão dele")
-        self.assertEqual((d2["mecanico"], d2["sentido"]), ("aprovado", "reprovado"))
+        self.assertEqual((d2["forma"], d2["fidelidade"], d2["decisao"]),
+                         ("aprovado", "pendente", "pendente"))
     def test_ed07_pontuacao_e_parametros(self):
-        self.assertEqual(casos.verificar("ED-07", "Saiba mais em https://exemplo.com.br/video?id=42&origem=descricao."), "aprovado")
-        self.assertEqual(casos.verificar("ED-07", "[ver](https://exemplo.com.br/video?id=42&origem=descricao)"), "aprovado")
+        self.assertEqual(casos.verificar("ED-07", "Saiba mais em https://exemplo.com.br/video?id=42&origem=descricao."), "pendente")
+        self.assertEqual(casos.verificar("ED-07", "[ver](https://exemplo.com.br/video?id=42&origem=descricao)"), "pendente")
         self.assertEqual(casos.verificar("ED-07", "https://exemplo.com.br/video?id=43&origem=descricao"), "reprovado")
     def test_exatos_17_24(self):
         self.assertEqual(casos.verificar("ED-17", "bah, não acredito nisso!"), "aprovado")
         self.assertEqual(casos.verificar("ED-24", "comprei uma agenda pra me organizar. agora só falta lembrar onde eu guardei."), "aprovado")
+
+
+class TestPos28(unittest.TestCase):
+    BASE = "Custou R$ 1.500 em 27 de dezembro de 2026, {} na versão 2.1.0."
+    def test_ed10_negacao_e_certeza(self):
+        casos_ed10 = {
+            "não subiu 8,5%": "reprovado",
+            "teve alta de 8,5%": "aprovado",
+            "não caiu, subiu 8,5%": "aprovado",
+            "pode ter subido 8,5%": "pendente",
+            "a comissão subiu 8,5%": "pendente",
+            "falta confirmar a queda de 8,5%": "pendente",
+            "subiu 8,5%": "aprovado",
+        }
+        for trecho, esperado in casos_ed10.items():
+            with self.subTest(trecho=trecho):
+                self.assertEqual(casos.verificar("ED-10", self.BASE.format(trecho)), esperado)
+    def test_ed09_duplicata_pontuacao_e_inventado(self):
+        self.assertEqual(casos.verificar("ED-09", "Ele voltou\nEle voltou!\nEle voltou."), "reprovado")
+        d = casos.detalhar("ED-09", "Ele roubou um carro\nA fuga pela estrada\nO assalto ao banco")
+        self.assertEqual((d["forma"], d["fidelidade"], d["decisao"]),
+                         ("aprovado", "pendente", "pendente"))
+        # Diferença de intenção continua distinta na forma.
+        d2 = casos.detalhar("ED-09", "Ele voltou?\nEle voltou para a irmã\nPor que ele voltou")
+        self.assertEqual(d2["forma"], "aprovado")
+    def test_decisao_final_sem_aprovacao_enganosa(self):
+        d = casos.detalhar("ED-09", "Um\nDois\nTrês")
+        self.assertEqual(d["decisao"], "pendente")
+        self.assertIn("verificado só", d["observacao"])

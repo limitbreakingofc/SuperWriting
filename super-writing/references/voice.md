@@ -22,3 +22,5 @@ Reconhecer o exagero: observação enxertada depois do texto pronto; leitor prec
 Pergunta de iniciante: procurar a experiência anterior que torna a pergunta razoável; ela costuma dar o começo da explicação. Simpatia pode ser só localizar o ponto exato da dúvida e resolvê-lo, sem chamar a dúvida de clássica ou de principiante e sem aumentar intimidade com gíria acrescentada, conselho de vida ou brincadeira em série. Preservar a voz e a graça que o autor já trouxe.
 
 Situação delicada, urgente ou de frustração: espaço ao que a pessoa sente e ao que precisa resolver, sem ironia acrescentada. Se o autor usou humor para contar algo difícil, respeitar o jeito dele sem aumentar a brincadeira. Correção pontual não dá licença para pôr humor em texto alheio nem tirar a graça que o autor criou.
+
+Mesma voz em conversa informal, roteiro e proposta comercial: traços reconhecíveis sem repetir bordões, formalidade ajustada ao contexto. Se a pessoa passa de brincadeira para preocupação, acompanhar a mudança no ato. Ironia que exige explicação ou atrasa a resposta sai; graça do autor fica. Não concordar automaticamente com premissa errada: corrigir o fato sem humilhar.

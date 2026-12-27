@@ -7,4 +7,6 @@ Casos: mensagem informal; resposta curta; texto técnico; educacional; descriç�
 Critério de aprovação: objetivo em uma frase, fato conferido, abertura legível no celular, promessa paga, nenhum sinal forte, voz preservada. Um não, corrige e confere de novo.
 
 Executáveis: `python3 -m unittest discover -s super-writing/tests -p 'test_*.py' -v`
+Verificador de caso: `python3 super-writing/tests/casos.py ED-10 saida.txt --detalhe` (forma, fidelidade, decisão final e motivo; sem --detalhe, só a decisão). Aprovação exige forma e fidelidade; pendente não é aprovado.
+Analisador: `python3 super-writing/scripts/analyze.py arquivo.srt --transcricao --json` preserva números falados e frases entre blocos.
 Casos editoriais fixos com ID: tests/CASOS.md.

@@ -29,6 +29,9 @@ Ponto percentual não é variação percentual | SKILL.md seção 2 | guia ofici
 
 Hashtag capitalizada palavra a palavra | SKILL.md seção 2 e youtube.md | guia de acessibilidade em rede social | RNIB, publicado em 2020-10-13 e atualizado em 2026-11-13, consultado em 2026-12-27 | Making your social media accessible | charitycomms.org.uk/making-your-social-media-accessible/ | capitalizar a primeira letra de cada palavra faz o leitor de tela ler as palavras da hashtag corretamente e facilita a leitura de todo mundo; hashtag no fim não quebra o fluxo | guia de publicação em rede social; hashtag de uma palavra ou nome próprio já capitalizado não muda | hashtag capitaliza cada palavra e fica na última linha
 
+Hashtags junto ao título | youtube.md | documentação oficial de plataforma | YouTube, consultado em 2026-12-27 | Ajuda do YouTube, hashtags | support.google.com/youtube/answer/6390658?hl=pt-BR | a plataforma pode destacar até três hashtags selecionadas por interesse; ordem de digitação não garante a escolha; acima de sessenta, ignora todas | regra da plataforma, muda sem aviso | padrão de quatro é preferência editorial do canal, não exigência; retifica a afirmação da 2.8 de que as três primeiras aparecem junto ao título
+Descrição de vídeo | youtube.md | documentação oficial de plataforma | YouTube, consultado em 2026-12-27 | Ajuda do YouTube, descrições | support.google.com/youtube/answer/12948449?hl=pt-BR | primeiras linhas descrevem o vídeo; descrição única por vídeo | documentação não sustenta garantia de visualização, alcance ou resposta | ordem dos elementos é preferência editorial testável, sem garantia
+
 Pendente de verificação primária nesta revisão: replicações recentes de
 Zeigarnik e pico/fim. Decisão editorial até lá: usar como hipótese de
 organização, nunca como promessa de memória ou retenção.

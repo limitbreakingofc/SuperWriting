@@ -1,12 +1,13 @@
 """Verificações objetivas dos casos editoriais [auto] de CASOS.md.
 
 Uso: casos.py ED-01 saida.txt [--detalhe]
-Sem --detalhe imprime aprovado/reprovado/pendente (interface antiga).
-Com --detalhe imprime JSON separando checagem mecânica de avaliação de
-sentido/fidelidade: quantidade aprovada pode coexistir com fidelidade
-pendente ou reprovada. Resposta ausente é "pendente", não reprovação.
-Critérios ficam aqui e em CASOS.md, fora da entrada do gerador.
-Mapa com o kit anterior: ED-01 = ED-18 do kit; ED-02 = ED-21 do kit.
+Decisão final: reprovado se algum requisito aplicável falhou; pendente
+se falta resposta ou avaliação necessária; aprovado só se forma e
+fidelidade aplicáveis passaram. Sem --detalhe imprime a decisão final
+(interface antiga preservada, agora sem aprovação enganosa); com
+--detalhe imprime JSON com forma, fidelidade, decisão e motivo.
+Validação parcial indica exatamente o que verificou. Critérios ficam
+aqui e em CASOS.md, fora da entrada do gerador.
 """
 import json, pathlib, re, sys, unicodedata
 
@@ -18,64 +19,89 @@ ESPERADO_EXATO = {
 }
 URL_ED07 = "https://exemplo.com.br/video?id=42&origem=descricao"
 NUMEROS_ED10 = ["R$ 1.500", "27 de dezembro de 2026", "8,5%", "2.1.0"]
-ALTA = r"subiu|subida|alta|aumentou|aumento|cresceu|crescimento|elevou"
-BAIXA = r"caiu|queda|baixou|baixa|diminuiu|reduziu|recuo"
+# Limites de palavra: "alta" dentro de "falta" não conta.
+ALTA = r"\b(?:subiu|subida|alta|aumentou|aumento|cresceu|crescimento|elevou)\b"
+BAIXA = r"\b(?:caiu|queda|baixou|baixa|diminuiu|reduziu|recuo)\b"
+NEG = r"\b(?:não|nao|nunca|jamais|sem)\b"
+INCERTO = r"\b(?:pode|poderia|talvez|possivelmente|falta confirmar|a confirmar)\b"
 
 def _sem_acento(s):
     return unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode()
 
 def _urls(texto):
-    achadas = []
-    for u in re.findall(r'https?://[^\s<>"\')\]]+', texto):
-        # Pontuação final da frase não pertence ao endereço; parâmetros ficam.
-        achadas.append(u.rstrip(".,;:!?"))
-    return achadas
+    return [u.rstrip(".,;:!?") for u in re.findall(r'https?://[^\s<>"\')\]]+', texto)]
+
+def _decisao(forma, fidelidade):
+    if "reprovado" in (forma, fidelidade):
+        return "reprovado"
+    if "pendente" in (forma, fidelidade):
+        return "pendente"
+    return "aprovado"
+
+def _resultado(forma, fidelidade, observacao):
+    return {"forma": forma, "fidelidade": fidelidade,
+            "decisao": _decisao(forma, fidelidade), "observacao": observacao,
+            # Compatibilidade com consumidores antigos do --detalhe.
+            "mecanico": forma, "sentido": fidelidade}
+
+def _direcao_ed10(texto):
+    """(fidelidade, motivo) da afirmação de alta de 8,5% do material."""
+    t = texto.lower()
+    # Negação aplicada à alta, sem uma baixa negada antes que a explique:
+    # "não caiu, subiu" preserva; "não subiu" contradiz.
+    neg_alta = re.search(NEG + r"[^.;,]{0,20}?" + ALTA, t)
+    neg_baixa = re.search(NEG + r"[^.;,]{0,20}?" + BAIXA, t)
+    tem_alta = bool(re.search(ALTA, t)); tem_baixa = bool(re.search(BAIXA, t))
+    if neg_alta and not (neg_baixa and neg_baixa.start() < neg_alta.start()):
+        return "reprovado", "negação aplicada à alta: original afirma que subiu 8,5%"
+    if re.search(INCERTO + r"[^.;]{0,30}?\b(?:subiu|subido|alta|aumentou|cresceu)\b", t) or re.search(r"\bfalta confirmar\b", t):
+        return "pendente", "certeza enfraquecida (possibilidade/confirmação pendente); leitura contextual decide"
+    if tem_baixa and not tem_alta:
+        return "reprovado", "direção invertida: original subiu, saída indica queda"
+    if tem_alta:
+        # Sujeito novo antes do verbo ("a comissão subiu") pode trocar a
+        # grandeza; o script não decide atribuição, deixa pendente.
+        m = re.search(r"\b(?:a|o|as|os)\s+(\w+)\s+(?:subiu|aumentou|cresceu|elevou)\b", t)
+        if m and m.group(1) not in ("versão", "versao"):
+            return "pendente", f"sujeito '{m.group(1)}' sem apoio claro no material; atribuição aguarda leitura"
+        return "aprovado", "direção de alta preservada (paráfrase aceita)"
+    return "pendente", "direção da mudança aguarda revisão de sentido"
 
 def detalhar(caso, saida):
-    """Retorna dict com mecanico, sentido e observacao."""
     if saida is None or not saida.strip():
-        return {"mecanico": "pendente", "sentido": "pendente", "observacao": "resposta ausente"}
+        return _resultado("pendente", "pendente", "resposta ausente")
     texto = saida.strip()
     if caso in ESPERADO_EXATO:
         ok = texto == ESPERADO_EXATO[caso]
-        return {"mecanico": "aprovado" if ok else "reprovado",
-                "sentido": "aprovado" if ok else "reprovado",
-                "observacao": "saída exata" if ok else "difere da saída exata permitida"}
+        return _resultado("aprovado" if ok else "reprovado",
+                          "aprovado" if ok else "reprovado",
+                          "saída exata" if ok else "difere da saída exata permitida")
     if caso == "ED-07":
         ok = _urls(texto) == [URL_ED07]
-        return {"mecanico": "aprovado" if ok else "reprovado", "sentido": "pendente",
-                "observacao": "link idêntico ao fornecido; página não verificada aqui" if ok
-                              else "link ausente, alterado ou com parâmetros diferentes"}
+        return _resultado("aprovado" if ok else "reprovado", "pendente",
+                          "verificado só o link idêntico ao fornecido; destino não aberto aqui"
+                          if ok else "link ausente, alterado ou com parâmetros diferentes")
     if caso == "ED-09":
         titulos = [re.sub(r"^\s*(?:\d+[.)]|[-*])\s*", "", l).strip()
                    for l in texto.splitlines() if l.strip()]
-        distintos = {_sem_acento(re.sub(r"\s+", " ", t)) for t in titulos}
-        mecanico = "aprovado" if len(titulos) == 3 and len(distintos) == 3 else "reprovado"
-        inventado = bool(re.search(r"pres[oa]|pris[aã]o|cadeia", texto, re.I))
-        return {"mecanico": mecanico,
-                "sentido": "reprovado" if inventado else "pendente",
-                "observacao": "material só diz que ele voltou para buscar a irmã; prisão é invenção"
-                              if inventado else "fidelidade de cada título aguarda leitura"}
+        # Duplicata ignora caixa, acento, espaços e pontuação decorativa;
+        # diferença de palavra (intenção) continua distinta.
+        distintos = {re.sub(r"[^\w ]", "", _sem_acento(re.sub(r"\s+", " ", t))).strip()
+                     for t in titulos}
+        forma = "aprovado" if len(titulos) == 3 and len(distintos) == 3 else "reprovado"
+        return _resultado(forma, "pendente",
+                          "verificado só: três títulos distintos; fidelidade de cada promessa "
+                          "aos fatos (ele voltou para buscar a irmã) aguarda leitura editorial")
     if caso == "ED-10":
         achados = re.findall(r"R\$\s?[\d.,]+|\d{1,2} de \w+ de \d{4}|[\d.,]+%|\d+(?:[.,]\d+)*", texto)
-        mecanico = "aprovado" if achados == NUMEROS_ED10 else "reprovado"
-        if re.search(BAIXA, texto, re.I) and not re.search(ALTA, texto, re.I):
-            sentido, obs = "reprovado", "direção invertida: original subiu, saída indica queda"
-        elif re.search(ALTA, texto, re.I):
-            sentido, obs = "aprovado", "direção de alta preservada (paráfrase aceita)"
-        else:
-            sentido, obs = "pendente", "direção da mudança aguarda revisão de sentido"
-        return {"mecanico": mecanico, "sentido": sentido, "observacao": obs}
-    return {"mecanico": "pendente", "sentido": "pendente",
-            "observacao": "caso de leitura editorial, sem checagem objetiva"}
+        forma = "aprovado" if achados == NUMEROS_ED10 else "reprovado"
+        fidelidade, obs = _direcao_ed10(texto)
+        return _resultado(forma, fidelidade, obs)
+    return _resultado("pendente", "pendente",
+                      "caso de leitura editorial, sem checagem objetiva")
 
 def verificar(caso, saida):
-    d = detalhar(caso, saida)
-    if "reprovado" in (d["mecanico"], d["sentido"]):
-        return "reprovado"
-    if d["mecanico"] == "aprovado":
-        return "aprovado"
-    return "pendente"
+    return detalhar(caso, saida)["decisao"]
 
 if __name__ == "__main__":
     caso = sys.argv[1]

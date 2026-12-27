@@ -9,3 +9,5 @@ Headline carrega a maior parte do trabalho (Ogilvy, Caples): detalhe específico
 Prova acima de adjetivo: número, demonstração, depoimento real, garantia com termos reais. Objeção antecipada e respondida com fato. Escrever para uma pessoa; multidão é soma de leitores decidindo sozinhos.
 
 Frameworks (AIDA, PAS, BAB) são ferramenta de raciocínio opcional, nunca molde visível em todo texto. Proibido fabricar prova, depoimento, estatística, escassez, urgência ou autoridade.
+
+Partir do que o público já sabe e da objeção mais importante, com a prova disponível e a ação possível. Oferta sem preço não ganha preço; estatística sem fonte não vira prova; opinião sustentada por cena continua opinião.

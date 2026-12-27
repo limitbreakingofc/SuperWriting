@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.8"
+  version: "2.9"
 ---
 
 
@@ -113,7 +113,7 @@ No modo rápido, conferir o trecho alterado e o sentido. Nos demais, no texto fi
 
 1. Ler em voz alta e varrer só títulos, primeiras frases, links e números. Tropeço ou caminho invisível é defeito.
 2. Verificar se um sinal da seção 4 atrapalha a leitura, muda o sentido ou contraria o pedido. Se a expressão sustenta voz, ritmo ou precisão, preservar. Corrigir o problema identificado e conferir o trecho afetado.
-3. Conferir fato por fato contra a fonte: nome, número, data, link, citação idêntica, promessa sem virar garantia, verbo do tamanho da evidência.
+3. Conferir fato por fato contra a fonte: nome, número, data, link, citação idêntica, promessa sem virar garantia, verbo do tamanho da evidência. Comparar cada afirmação importante com o material: quem fez o quê, sobre qual valor, unidade, período, condição e grau de certeza; negação, pergunta que pressupõe fato e número trocado de dono reprovam.
 4. De cada frase: o que ela faz por quem lê. Sem resposta, corta. Repetição que mostra mudança não é redundância.
 5. Do texto inteiro: a pessoa sabe o que vai encontrar, sente que é para ela, sabe o que fazer depois. Faltando um, reescreve.
 6. Promessa e entrega no mesmo tamanho: o que a primeira linha promete, o resto paga palavra por palavra.

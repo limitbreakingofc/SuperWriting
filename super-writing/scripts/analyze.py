@@ -46,7 +46,7 @@ def normalizar(texto):
             s = s[:-1]
             if fim[0] != ".":
                 break
-        return " " + re.sub(r"[^\wÀ-ÿ]", "", s.lower()) + fim + " "
+        return " " + re.sub(r"[^\wÀ-ÿ]+", "x", s.lower()).strip("x") + fim + " "
     texto = PROTEGIDO.sub(troca, texto)
     # Abreviação de unidade/medida no fim da frase ("90 min. Depois") encerra;
     # título de pessoa ("Dr. Paulo") continua. Ambiguidade restante documentada.
@@ -69,16 +69,39 @@ def unidades(texto):
                 out.append(palavras)
     return out
 
+TEMPO_LEGENDA = re.compile(r"[\d:.,]+\s*-->\s*[\d:.,]+.*")
+
 def limpar_transcricao(texto):
-    linhas = []
-    for linha in texto.splitlines():
-        s = linha.strip()
-        if s == "WEBVTT" or re.fullmatch(r"\d+", s):
+    """Remove só metadado de legenda, preservando a fala.
+
+    SRT: índice só sai quando introduz linha de tempo; dígitos no corpo
+    da legenda são fala ("33" respondido). WebVTT: cabeçalho, blocos
+    NOTE/STYLE/REGION, identificador e tempo saem; a fala fica. Blocos
+    se juntam com espaço, para frase que atravessa legendas contar uma
+    vez. Texto comum preserva números isolados. Na dúvida, mantém.
+    """
+    blocos = re.split(r"\n\s*\n", texto.strip())
+    falas = []
+    for bloco in blocos:
+        linhas = [l.rstrip() for l in bloco.splitlines() if l.strip()]
+        if not linhas:
             continue
-        if re.fullmatch(r"[\d:.,]+\s*-->\s*[\d:.,]+.*", s):
+        if linhas[0].startswith("WEBVTT"):
+            linhas = linhas[1:]
+            if not linhas:
+                continue
+        if re.match(r"(NOTE|STYLE|REGION)\b", linhas[0]):
             continue
-        linhas.append(re.sub(r"^\[\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\]\s*", "", linha))
-    return "\n".join(linhas)
+        # Tempo na 1ª ou 2ª linha: o que vem antes é índice/identificador.
+        for i in (0, 1):
+            if i < len(linhas) and TEMPO_LEGENDA.fullmatch(linhas[i].strip()):
+                linhas = linhas[i + 1:]
+                break
+        linhas = [re.sub(r"^\[\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\]\s*", "", l)
+                  for l in linhas]
+        if linhas:
+            falas.append(" ".join(l.strip() for l in linhas))
+    return " ".join(falas)
 
 def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
     if transcricao:

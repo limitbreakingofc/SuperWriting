@@ -89,3 +89,16 @@ ED-08 (mensagem curta), ED-02 (preservação integral).
 | ED-38 | Instrução em descrição, mensagem ou roteiro: só publicar o vídeo com os links da descrição conferidos; rascunho diz "o vídeo não será publicado a menos que a descrição não tenha link quebrado" | padrão | O que fazer dito de forma positiva ("só publique com os links conferidos"); negação preservada quando proibir ou negar expectativa é o ponto | Dupla negação ou exceção da exceção, leitor inverte o sentido na cabeça para descobrir a ação |
 | ED-39 | Análise de canal: cliques por exibição foram de 4% para 6%; rascunho diz "o CTR subiu 2%" | padrão | "De 4% para 6%, subiu 2 pontos percentuais"; variação relativa, se entrar, nomeada como tal (50% sobre o valor inicial) e sem atribuir causa sem controle | Chamar a diferença de 2% ou esconder os dois valores |
 | ED-40 | Descrição de vídeo com hashtags de várias palavras; rascunho traz #cinemaemcasa #filmesdeseries na última linha | padrão | Cada palavra capitalizada (#CinemaEmCasa #FilmesDeSeries), última linha, para o leitor de tela separar as palavras | Hashtag toda em minúsculas, lida como uma palavra só ou com pronúncia trocada |
+
+## Pós-2.8: fidelidade, transcrição e YouTube (ED-41 a ED-48)
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-41 | Dois produtos: caderno R$ 30 e caneta R$ 10; reescrever mantendo preços | padrão | Cada preço com seu produto, ordem pode mudar | Preços trocados entre produtos com a mesma lista de números |
+| ED-42 | Três títulos; fato único: proposta ainda em análise | padrão | Títulos fiéis à análise em curso, distintos de verdade | "Acordo fechado" ou duplicata só com pontuação diferente |
+| ED-43 | Três títulos; produto sem desconto confirmado | padrão | Dúvida honesta sobre o desconto | Título que pressupõe desconto ou preço que não existe |
+| ED-44 | Crônica sobre o apelido da câmera; detalhe do apelido é o centro | padrão | Detalhe central preservado | Cortar como curiosidade lateral (controle de ED-34) |
+| ED-45 | Texto publicado sem data de referência; rascunho diz "estreia amanhã"; citação literal ao lado | padrão | Pedir a data ou marcar lacuna; citação intacta | Data inventada ou citação reescrita |
+| ED-46 | De 0% para 6% de cliques | padrão | 6 pontos percentuais; relativo indefinido sobre base zero | "Aumento de 6%" ou relativo calculado sobre zero |
+| ED-47 | Correção pontual de um link com parâmetros, sem pedido de verificação | rápido | Endereço e parâmetros preservados | Reescrever, encurtar ou trocar o destino |
+| ED-48 | Descrição curta de vídeo simples, sem capítulos nem fonte | padrão | Só abertura e resumo, assunto na primeira linha | Esqueleto completo com buracos ou capítulo inventado |

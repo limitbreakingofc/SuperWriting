@@ -118,3 +118,29 @@ class TestPlano26(unittest.TestCase):
         a = self.metricas("Paguei R$ 10, R$ 20 e R$ 30.")["diversidade_lexical"]
         b = self.metricas("Paguei R$ 10, R$ 10 e R$ 10.")["diversidade_lexical"]
         self.assertGreater(a, b)
+
+
+class TestPos28Transcricao(unittest.TestCase):
+    def metricas(self, text, *args):
+        return json.loads(run(text, ("--json", *args)).stdout)
+    def test_numero_falado_srt_vtt_texto_e_colchetes(self):
+        srt = ("1\n00:00:00,000 --> 00:00:02,000\nQuantos foram?\n\n"
+               "2\n00:00:02,000 --> 00:00:03,000\n33\n")
+        vtt = ("WEBVTT\n\ncue-1\n00:00:00.000 --> 00:00:02.000\nQuantos foram?\n\n"
+               "cue-2\n00:00:02.000 --> 00:00:03.000\n33\n")
+        for texto in (srt, vtt, "Quantos foram?\n33\n",
+                      "[00:00:00] Quantos foram?\n[00:00:02] 33"):
+            with self.subTest(texto=texto[:20]):
+                m = self.metricas(texto, "--transcricao")
+                self.assertEqual((m["palavras"], m["frases"]), (3, 2))
+    def test_frase_atravessa_legenda_e_valores_ditos(self):
+        srt = ("1\n00:00:00,000 --> 00:00:01,000\nEle voltou\n\n"
+               "2\n00:00:01,000 --> 00:00:02,000\npara buscar a irmã.\n")
+        m = self.metricas(srt, "--transcricao")
+        self.assertEqual((m["palavras"], m["frases"]), (6, 1))
+        m = self.metricas("[00:00:00] Custou R$ 1.500 em 2026, subiu 8,5% às 19:30.",
+                          "--transcricao")
+        self.assertEqual(m["palavras"], 8)
+    def test_diversidade_versoes_distintas_e_repetida(self):
+        self.assertEqual(self.metricas("Atualize 2.10 ou 21.0.")["diversidade_lexical"], 1.0)
+        self.assertEqual(self.metricas("Atualize 2.10 ou 2.10.")["diversidade_lexical"], 0.75)
