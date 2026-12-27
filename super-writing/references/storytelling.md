@@ -9,3 +9,5 @@ Abrir no meio de cena concreta, contexto só o que a cena pede. Curiosidade é p
 Subtexto, ironia dramática e reviravolta só quando preparados antes e coerentes depois. Mostrar em vez de explicar quando a cena carrega; explicar direto quando história só atrasa. Nem todo conteúdo pede arco clássico.
 
 Cérebro de quem ouve alinha com o de quem conta quando a narrativa é coerente (Hasson). Coerência é mecanismo, não enfeite. Terminar no fato ou na imagem, não na moral.
+
+Decisão por cena: o que a personagem quer, o que impede, qual escolha muda a situação, qual a consequência. Cortar contexto que a cena já mostra. Cronologia insuficiente: "ele saiu, depois voltou" não prende sem o porquê da volta. Explicação direta vence quando o leitor precisa decidir rápido e história só atrasa. Tensão exige resposta sustentada pelo material; dúvida inventada reprova.
