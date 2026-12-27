@@ -2,9 +2,11 @@
 
 Ler quando o texto prende numa sequência: roteiro, narrativa, caso, gancho.
 
-História é pessoa querendo algo e encontrando resistência. Sem desejo ou sem obstáculo, é informação fantasiada. Causalidade acima de cronologia: cada cena muda a aposta da seguinte.
+História pode nascer de desejo e resistência, e também de uma mudança de percepção: alguém passa a ver a mesma coisa de outro jeito. Crônica e cena de observação não precisam de antagonista nem conflito acrescentado para prender. Causalidade acima de cronologia quando há aposta; quando o ponto é perceber, a ordem mostra o antes e o depois do olhar.
 
-Abrir no meio de cena concreta, contexto só o que a cena pede. Curiosidade é peça específica faltando (Loewenstein): mostrar a lacuna, segurar exatamente ela, entregar logo. Fechar uma pergunta abrindo a próxima, pagando tudo no mesmo texto.
+Abrir no meio de cena concreta, contexto só o que a cena pede. Orientar quem fez o quê, onde e em que ordem; a curiosidade fica para a consequência ou o motivo, nunca para o assunto básico. Revelar um fato interessante sem entregar a consequência é abertura válida; abertura vaga que esconde sujeito, lugar e ação reprova. Curiosidade é peça específica faltando (Loewenstein): mostrar a lacuna, segurar exatamente ela, entregar logo. Fechar uma pergunta abrindo a próxima, pagando tudo no mesmo texto.
+
+Pedido manda no fechamento: análise diz o que a cena sugere e em que gesto a leitura se apoia, interpretação marcada; só a cena, sem explicar o que já se vê. A mesma ação repetida em dois momentos pode ser o ponto da história: na segunda vez o sentido muda, e cortar a volta apaga a mudança.
 
 Subtexto, ironia dramática e reviravolta só quando preparados antes e coerentes depois. Mostrar em vez de explicar quando a cena carrega; explicar direto quando história só atrasa. Nem todo conteúdo pede arco clássico.
 

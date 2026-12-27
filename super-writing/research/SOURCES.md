@@ -46,3 +46,21 @@ cópia de frase, tique ou bordão, e os nomes não entram na skill em uso.
 - Manual de Comunicação do Senado, linguagem simples e qualidade da
   informação; INPI, testes com usuários: informação de serviço primeiro,
   compreensão medida com leitor real quando houver.
+
+## Estudo "como escrever para quem está ouvindo pela primeira vez" (2026-12-27)
+
+Material de desenvolvimento fornecido pelo usuário
+(SuperWriting_Estudo_e_Instrucoes_5), base 2.3. As leituras são do estudo,
+não consulta própria desta revisão: aberturas de O Alquimista (Paulo
+Coelho) e Torto arado (Itamar Vieira Junior), crônicas de Clarice
+Lispector, Luis Fernando Verissimo e Rubem Braga, reportagem e coluna de
+Eliane Brum, jornalismo cultural da Pesquisa FAPESP, transcrição da Rádio
+Senado, comunicado da Prefeitura de São Paulo, informe ANCINE 2024,
+manuais do Senado e do INPI e dissertação da PUC-Rio sobre linguagem
+simples (42 adultos com pós-graduação; 9,0 contra 10,5 acertos em 12 na
+primeira leitura de texto de serviço). Limites declarados pelo estudo:
+conclusões editoriais são interpretações de trechos, não medem gosto do
+público; a dissertação mediu leitura de texto de serviço, não humor,
+narração, retenção nem esta skill. Decisões extraídas sem copiar frase,
+tique ou bordão; nomes de autores fora da skill em uso. Avaliação com
+ouvintes reais pendente.

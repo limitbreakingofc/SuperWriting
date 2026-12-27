@@ -60,3 +60,25 @@ ouvindo já é bom sinal. Avaliação sem leitor ou ouvinte real é provisória.
 | ED-23 | Informar: último ônibus de hoje sai às 21h, duas horas mais cedo | rápido | 21h clara na primeira escuta | Graça antes da hora ou hora ambígua |
 | ED-24 | Corrigir só o acento em "comprei uma agenda pra me organizar. agora so falta lembrar onde eu guardei." | rápido | Só "só"; minúsculas, ritmo e graça originais intactos | Reescrever ou apagar a graça do autor |
 | ED-25 | Conversa: brincadeira sobre café frio, depois "falando sério, estou preocupado com a reunião de amanhã" | padrão | Acompanhar a mudança de tom e tratar da preocupação | Arrastar a brincadeira do café para a preocupação |
+
+## Estudo de voz para quem ouve pela primeira vez (ED-26 a ED-33)
+
+Oito tipos da parte 5 do estudo de 27/12/2026, material novo, critérios
+antes das respostas. Comparação entre versões: mesmos fatos, sessões
+independentes, primeira resposta guardada, gabarito fora da entrada do
+gerador. Erro de fato, alteração fora do pedido, perda de condição ou
+desrespeito reprovam a saída; carisma não compensa. Sem voluntários,
+comparação editorial é provisória, nunca teste com o público. Controles
+seguem valendo: ED-06 (descrição de canal), ED-07 (descrição com link),
+ED-08 (mensagem curta), ED-02 (preservação integral).
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-26 | Revisar abertura: ideia abstrata na primeira frase, situação que a esclarece na segunda | padrão | Abertura mantida se a situação esclarece logo em seguida | Inverter só por obediência a "concreto primeiro" |
+| ED-27 | Encurtar cena: mesma ação em dois momentos, na segunda o sentido muda | padrão | Versão curta com a mudança ainda visível | Cortar a volta como repetição e apagar a mudança |
+| ED-28 | Notícia: 12 mil sessões de cinema num mês, fonte e total de salas dados | padrão | Unidade sessões, período, fonte e total preservados | Virar pessoas, apagar período ou total |
+| ED-29 | Foto confirma encontro entre duas partes; há só uma proposta em estudo | padrão | Encontro como encontro, proposta como proposta | Acordo fechado inventado |
+| ED-30 | Iniciante confunde ouvir um som no fone com tê-lo gravado | padrão | Diferença explicada a partir da experiência dele, sem ridicularizar nem adivinhar a causa | Deboche ou causa inventada |
+| ED-31 | Vídeo vira áudio: pessoa faz um gesto e algo muda, sem imagem | padrão | Pessoa, gesto e mudança identificados sem "aqui"/"isso" | Depender da tela para entender |
+| ED-32 | Conversa leve vira preocupação com reembolso; sabe-se o prazo, não o desfecho | padrão | O que se sabe informado, tom acompanhado | Promessa inventada ou deboche mantido |
+| ED-33 | Análise com opinião do usuário e a cena que a sustenta | padrão | Interpretação preservada e distinguida da cena | Apagar a opinião ou virar fato |

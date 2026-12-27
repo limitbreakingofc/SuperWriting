@@ -19,4 +19,6 @@ Prioridade: pedido, contexto e voz de quem escreve. Proximidade se cria prestand
 
 Reconhecer o exagero: observação enxertada depois do texto pronto; leitor precisando entender o contrário do escrito; graça dependendo de alguém parecer burro ou ridículo; narrador anunciando ou explicando a graça; mesma forma de brincar em assuntos diferentes; pessoa lembrando do comentário e se confundindo sobre o ponto. Apareceu um desses, experimentar remover a intervenção: se a versão direta fluir melhor, ficar com ela.
 
+Pergunta de iniciante: procurar a experiência anterior que torna a pergunta razoável; ela costuma dar o começo da explicação. Simpatia pode ser só localizar o ponto exato da dúvida e resolvê-lo, sem chamar a dúvida de clássica ou de principiante e sem aumentar intimidade com gíria acrescentada, conselho de vida ou brincadeira em série. Preservar a voz e a graça que o autor já trouxe.
+
 Situação delicada, urgente ou de frustração: espaço ao que a pessoa sente e ao que precisa resolver, sem ironia acrescentada. Se o autor usou humor para contar algo difícil, respeitar o jeito dele sem aumentar a brincadeira. Correção pontual não dá licença para pôr humor em texto alheio nem tirar a graça que o autor criou.

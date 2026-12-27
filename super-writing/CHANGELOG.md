@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.4
+- Núcleo: ideia abstrata pode abrir se a frase seguinte a torna
+  reconhecível; "cada informação uma vez" vira distinção entre
+  redundância e retorno que esclarece, emociona ou mostra mudança;
+  indício de texto artificial só sai se prejudicar o trecho.
+- storytelling: história também nasce de mudança de percepção, sem
+  antagonista obrigatório; orientar quem fez o quê, curiosidade na
+  consequência ou no motivo; análise declara a leitura e o gesto que a
+  sustenta, cena sozinha não se explica.
+- voice: experiência anterior que torna razoável a pergunta do iniciante.
+- spoken: imagem disponível conta parte da história; áudio sozinho
+  identifica pessoa, gesto e mudança; frase curta demais em sequência
+  pede a ligação de volta.
+- journalism: simplificar preserva unidade, período, fonte e total;
+  consequência humaniza só se apurada; fato, hipótese, opinião e desejo
+  separados pelo verbo.
+- Casos ED-26 a ED-33 em tests/CASOS.md; fontes e limites do estudo em
+  research/SOURCES.md. Comparação editorial provisória, sem ouvintes
+  reais.
+
 ## 2.3
 - Voz padrão ganha simpatia e ponderação: leveza do detalhe observado, da
   comparação familiar ou da descoberta; humor sutil do próprio assunto,

@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.3"
+  version: "2.4"
 ---
 
 
@@ -37,7 +37,7 @@ Diagnóstico pedido é só diagnóstico, sem reescrever. Texto que já atinge o 
 2. **Fatos**: listar o confirmado. Fora da lista não entra.
 3. **Promessa**: o que a primeira linha promete, em uma frase falada, começando onde ele está: quem não conhece, pelo problema ou pela cena; quem já conhece, pela prova ou pela condição.
 4. **Esqueleto**: abertura, prova no meio, fechamento limpo.
-5. **Rascunho**: concreto antes de abstrato, uma ideia por frase quando pesa.
+5. **Rascunho**: situação que o leitor reconhece sustenta a ideia, uma ideia por frase quando pesa.
 6. **Atenção**: a menor intervenção adequada da seção 5, inclusive nenhuma. Conversa comum não recebe gancho imposto.
 7. **Corte**: varrer sinais da seção 4, cortar palavra que não trabalha.
 8. **Conferência**: checklist da seção 7, fato por fato, link por link, leitura no celular.
@@ -69,9 +69,9 @@ Classificar o registro antes: informal, opinativo, neutro, técnico ou regulado.
 - Palavra curta e comum quando resolve. Termo técnico preciso fica e é explicado. Um termo por ideia, sempre o mesmo.
 - Cortar palavra que não trabalha. Verbo no lugar de substantivo abstrato. Sujeito e verbo perto, no começo. Ordem direta, voz ativa; passiva só onde ela cabe de verdade.
 - Uma ideia por frase quando o assunto pesa. Frase que exige reler está errada.
-- Concreto antes de abstrato: nome, número, lugar, cena. Número que a pessoa vai usar vai em algarismo.
+- Concreto sustenta o abstrato: nome, número, lugar, cena. Ideia abstrata pode abrir se a frase seguinte a torna reconhecível numa situação; o que reprova é deixar o leitor esperando a explicação. Número que a pessoa vai usar vai em algarismo.
 - Âncora conhecida para conceito novo. Conclusão primeiro, explicação depois, quando o leitor só quer entender.
-- Cada informação uma vez.
+- Repetição: redundância sai; retorno que esclarece, emociona ou mostra o que mudou fica. Pergunta de revisão: o que sei agora que não sabia na primeira vez? Nada, corta.
 - Não simplificar a verdade: simplificar a redação, nunca o fato, a ressalva que muda o sentido ou o aviso obrigatório.
 - Resposta longa abre com bloco de conclusão que já permite decidir. Detalhe e pergunta aberta depois. Item de ação tem dono e lugar quando existem.
 - Forma visual é parte do texto (Nielsen Norman Group): parágrafo curto, respiro entre blocos, lista só para itens paralelos, destaque raro. Onde der para controlar: linha de 45 a 75 caracteres, entrelinha perto de 1,5, fonte confortável.
@@ -99,7 +99,7 @@ Linguagem: vocabulário de IA em português (além disso em excesso, crucial, fu
 
 Forma: travessão em excesso, dois-pontos antes de revelação, lista de negações, lista perfeita demais com itens no mesmo ritmo, frase arrastando orações com vírgula, pergunta que o texto responde em seguida, fragmento dramático em sequência, negrito mecânico, lista com cabeçalho em negrito em tudo, emoji decorativo, aspas curvas em texto para copiar, artefato de chatbot, bajulação, ressalva de conhecimento sem necessidade, resto de copiar e colar.
 
-Fragmento e lista de três só quando reais e a serviço da ideia; sem cota de formato. Sinais medidos para conferir no conjunto: vocabulário de IA denso, frases do mesmo tamanho, vocabulário pequeno repetido, mesmas sequências de palavras voltando, previsibilidade sem variação.
+Fragmento e lista de três só quando reais e a serviço da ideia; sem cota de formato. Indício de texto artificial só merece corte se prejudicar aquele trecho; sinal isolado que carrega sentido ou voz fica. Sinais medidos para conferir no conjunto: vocabulário de IA denso, frases do mesmo tamanho, vocabulário pequeno repetido, mesmas sequências de palavras voltando, previsibilidade sem variação.
 
 Sinais de gente, para não mexer: detalhe específico difícil de fabricar, sentimento misturado, tensão sem resolver, gíria de época, escolha em primeira pessoa defensável, humor, incerteza, aparte, autocorreção. Em chat e desabafo, preservar minúscula, abreviação e fragmento. Advérbio vazio sai; advérbio com voz fica.
 
@@ -125,7 +125,7 @@ No modo rápido, conferir o trecho alterado e o sentido. Nos demais, no texto fi
 1. Ler em voz alta e varrer só títulos, primeiras frases, links e números. Tropeço ou caminho invisível é defeito.
 2. Varrer os sinais da seção 4 um por um. Achou, corrige e varre de novo.
 3. Conferir fato por fato contra a fonte: nome, número, data, link, citação idêntica, promessa sem virar garantia, verbo do tamanho da evidência.
-4. De cada frase: o que ela faz por quem lê. Sem resposta, corta.
+4. De cada frase: o que ela faz por quem lê. Sem resposta, corta. Repetição que mostra mudança não é redundância.
 5. Do texto inteiro: a pessoa sabe o que vai encontrar, sente que é para ela, sabe o que fazer depois. Faltando um, reescreve.
 6. Promessa e entrega no mesmo tamanho: o que a primeira linha promete, o resto paga palavra por palavra.
 7. Autoavaliação em texto importante: diretividade, ritmo, confiança no leitor, autenticidade, precisão. Dimensão fraca pede revisão. Nota é interna.
@@ -136,7 +136,7 @@ Regra quebrada é entrega errada, mesmo que o texto pareça bom. Corrigir primei
 ## 8. Arquitetura da skill
 
 - **Regra dura**: fato sem invenção, promessa igual entrega, conferência antes de entregar, link conferido abrindo quando acessível; inacessível é declarado, não alegado.
-- **Preferência do usuário**: simplicidade de alto nível, direto, sem dois-pontos de revelação, sem formato inventado, cada informação uma vez.
+- **Preferência do usuário**: simplicidade de alto nível, direto, sem dois-pontos de revelação, sem formato inventado, sem redundância.
 - **Consulta**: seções 2 a 6, abertas quando o formato pede detalhe.
 
 ### Exemplos pareados
