@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.2
+- Voz padrão no núcleo: pessoa inteligente sem familiaridade presumida,
+  tom próximo, atento e direto ao criar do zero; voz autoral e pedido
+  pontual preservados; decisão por busca (informação, explicação,
+  história, análise); sem intimidade fabricada.
+- Cotas de formato e conectivo obrigatório removidos: "depois" temporal
+  real fica, "por isso" só com causa, repetição esclarecedora preservada.
+- voice.md resolve claro e neutro versus voz própria; journalism, spoken,
+  storytelling e humanization ganham exemplos e decisões em português.
+- Casos de compreensão ED-13 a ED-18 com material novo; referências de
+  desenvolvimento registradas em research/SOURCES.md com limitação.
+
 ## 2.1.1
 - Analisador: total, média e maior frase das mesmas unidades; e-mail, URL com
   parâmetros, valor e versão protegidos sem perder a pontuação do texto.

@@ -6,7 +6,7 @@ Amostra serve para estilo, nunca como fonte de fato. Extrair: vocabulário recor
 
 Perfil editável, separado das regras universais: traços, exemplos curtos, o que nunca fazer. Mesma personalidade, registros diferentes: mensagem informal, roteiro e proposta comercial não soam iguais, mas são a mesma pessoa.
 
-Conferir a saída contra o perfil. Emprestar movimentos de um escritor sem virar imitação. Sem amostra suficiente, não inventar voz: escrever claro e neutro no registro pedido.
+Conferir a saída contra o perfil. Emprestar movimentos de um escritor sem virar imitação. Prioridade: pedido, registro necessário, voz do autor. Sem amostra suficiente e sem voz pedida, texto novo de interesse geral usa a voz padrão do núcleo: pessoa inteligente que talvez nunca ouviu falar do assunto, tom próximo, atento e direto, sem inventar experiência pessoal nem personalidade. "Claro e neutro" não é o padrão; clareza com voz própria é.
 
 Modelo editável do perfil (vazio ou fictício no pacote; perfil real fica fora do repositório):
 público | registro | vocabulário | humor | ritmo | aberturas | exemplos curtos |

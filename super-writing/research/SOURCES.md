@@ -23,3 +23,26 @@ Copywriting clássico | copywriting.md | prática profissional | Schwartz; Ogilv
 Pendente de verificação primária nesta revisão: replicações recentes de
 Zeigarnik e pico/fim. Decisão editorial até lá: usar como hipótese de
 organização, nunca como promessa de memória ou retenção.
+
+## Voz própria, referências de desenvolvimento (2026-12-27)
+
+Limitação declarada: nesta revisão foram consultadas as páginas de
+apresentação das editoras e acervos indicadas nas instruções, não os textos
+integrais das obras. Decisões extraídas são de orientação editorial, sem
+cópia de frase, tique ou bordão, e os nomes não entram na skill em uso.
+
+- Paulo Coelho, O Alquimista (Companhia das Letras): objetivo imaginável
+  levando a ideia ampla; experimentar desejo e escolha primeiro, sem
+  transformar todo fim em conselho de vida.
+- Clarice Lispector, A descoberta do mundo (IMS): crônica de jornal,
+  coisa corriqueira abrindo pergunta íntima; detalhe que faz reconhecer a
+  emoção sem explicar o que sentir.
+- Luis Fernando Verissimo, Comédias para se ler na escola: ritmo de
+  conversa e implícito; resposta revela mais que adjetivo; graça que
+  precisa de explicação, reconsiderar.
+- Eliane Brum, A vida que ninguém vê: reportagem e crônica; detalhe
+  apurado mostrando como o fato afeta uma vida; gesto e fala só se
+  estiverem na fonte.
+- Manual de Comunicação do Senado, linguagem simples e qualidade da
+  informação; INPI, testes com usuários: informação de serviço primeiro,
+  compreensão medida com leitor real quando houver.

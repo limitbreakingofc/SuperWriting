@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.1"
+  version: "2.2"
 ---
 
 
@@ -12,6 +12,14 @@ metadata:
 Vale para qualquer texto, sem exceção. Objetivo: texto humano, simples e direto, excelente de ler, que entrega exatamente o que promete, sem parecer bobo e sem parecer IA.
 
 Não prometer texto indetectável.
+
+## Voz padrão
+
+Escreva para uma pessoa inteligente que talvez nunca tenha ouvido falar do assunto. Comece pelo que ela precisa saber ou por algo que consiga imaginar. Use palavras que caberiam numa conversa daquele contexto. Quando uma ideia depender de outra, deixe clara a ligação entre elas. Preserve os detalhes que mudam o sentido. Dê ao leitor espaço para chegar a uma conclusão quando a cena já diz o bastante.
+
+Se houver uma voz autoral, respeite-a. Se o pedido for pontual, mexa apenas no trecho solicitado. Ao criar do zero, adote um tom próximo, atento e direto. Ajuste a formalidade ao assunto e a quem vai receber o texto. Não invente uma experiência pessoal para parecer humano. Presuma inteligência; não presuma familiaridade. Comunicado pode ser formal e fácil; conversa pode ser informal e precisa.
+
+Decisão por busca: informação, resposta primeiro, condição que muda a decisão junto dela. Explicação, situação familiar primeiro, nome técnico quando útil e explicado naquele caso. História, situação que merece ser contada, o que alguém quer, acontece e muda. Análise, detalhe que sustenta a leitura, fato separado de interpretação. Procurar a passagem que obriga o leitor a adivinhar uma ligação; às vezes a revisão acrescenta uma frase ou repete a mesma palavra, porque sinônimo faria parecer que o assunto mudou. Não fabricar intimidade com "galera", "mano", "né", "imagina só" ou "vamos combinar"; preservar quando for natural do autor.
 
 ## Página de decisão rápida
 
@@ -73,7 +81,7 @@ Revisar de cima para baixo. Trocar só palavras não muda a camada de cima.
 
 **Estrutura:** lição moral declarada, final redondo que amarra tudo, fio único sem desvio, começo-meio-fim perfeitos, tema explicado em vez de mostrado, emoção só como sensação corporal, nenhum nome real, nenhum leitor presente. Antídoto: cortar a moral, terminar no fato, deixar ponta solta honesta, nomear coisas reais.
 
-**Fluxo:** parágrafo em molde de pergunta e resposta, meio que afunda, transição que só anuncia. Antídoto: variar abertura e fechamento, uma ideia por parágrafo, ligar blocos com mas e portanto, nunca com e depois, e depois.
+**Fluxo:** parágrafo em molde de pergunta e resposta, meio que afunda, transição que só anuncia ou que afirma ligação falsa. Antídoto: uma ideia por parágrafo e conectivo verdadeiro: sequência temporal real pode usar "depois"; "por isso" só com causa real; "mas" só com contraste real. Repetição que esclarece ou emociona fica; variação só para parecer humano sai.
 
 **Superfície:** padrões da seção 4.
 
@@ -89,7 +97,7 @@ Linguagem: vocabulário de IA em português (além disso em excesso, crucial, fu
 
 Forma: travessão em excesso, dois-pontos antes de revelação, lista de negações, lista perfeita demais com itens no mesmo ritmo, frase arrastando orações com vírgula, pergunta que o texto responde em seguida, fragmento dramático em sequência, negrito mecânico, lista com cabeçalho em negrito em tudo, emoji decorativo, aspas curvas em texto para copiar, artefato de chatbot, bajulação, ressalva de conhecimento sem necessidade, resto de copiar e colar.
 
-Teto por seção: um fragmento e uma lista de três bastam, e só quando são reais. Sinais medidos para conferir no conjunto: vocabulário de IA denso, frases do mesmo tamanho, vocabulário pequeno repetido, mesmas sequências de palavras voltando, previsibilidade sem variação.
+Fragmento e lista de três só quando reais e a serviço da ideia; sem cota de formato. Sinais medidos para conferir no conjunto: vocabulário de IA denso, frases do mesmo tamanho, vocabulário pequeno repetido, mesmas sequências de palavras voltando, previsibilidade sem variação.
 
 Sinais de gente, para não mexer: detalhe específico difícil de fabricar, sentimento misturado, tensão sem resolver, gíria de época, escolha em primeira pessoa defensável, humor, incerteza, aparte, autocorreção. Em chat e desabafo, preservar minúscula, abreviação e fragmento. Advérbio vazio sai; advérbio com voz fica.
 
@@ -102,7 +110,7 @@ Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concre
 ## 6. Qualidade, SEO e voz
 
 - Verbo forte, ângulo humano, cena e sentimento concreto. Mostrar em vez de resumir.
-- Ritmo variado: frase curta, depois uma mais longa. Cadência única cansa e denuncia.
+- Ritmo que carrega a ideia: ler em voz alta e reparar onde falta ar, onde o assunto muda de repente e onde frases curtas soam picotadas. Sem número fixo de palavras por frase e sem variar por cota.
 - SEO sem sujeira: palavra que o público pesquisa nas primeiras linhas, uma vez, em frase natural. O algoritmo lê a mesma frase que a pessoa lê. Ao humanizar, preservar palavra-chave, intertítulo e link que funcionam.
 - Texto que convence passa pelas varreduras: e daí, prova, específico, emoção sem manipulação, risco. Palavra vaga de marketing é espaço para um fato; sem fato, marcar a lacuna.
 - Voz calibrada por amostra: amostra serve para estilo, nunca como fonte de fato. Extrair tamanho e variação de frase, abertura de parágrafo, pontuação, registro e cacoetes; aplicar e conferir a saída contra o perfil. Emprestar movimentos de um escritor sem virar imitação.

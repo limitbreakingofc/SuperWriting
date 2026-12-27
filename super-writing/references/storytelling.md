@@ -11,3 +11,5 @@ Subtexto, ironia dramática e reviravolta só quando preparados antes e coerente
 Cérebro de quem ouve alinha com o de quem conta quando a narrativa é coerente (Hasson). Coerência é mecanismo, não enfeite. Terminar no fato ou na imagem, não na moral.
 
 Decisão por cena: o que a personagem quer, o que impede, qual escolha muda a situação, qual a consequência. Cortar contexto que a cena já mostra. Cronologia insuficiente: "ele saiu, depois voltou" não prende sem o porquê da volta. Explicação direta vence quando o leitor precisa decidir rápido e história só atrasa. Tensão exige resposta sustentada pelo material; dúvida inventada reprova.
+
+Cena sustenta reflexão quando o detalhe carrega o sentido: mostrar a ligação, o gesto ou a escolha e deixar o leitor concluir, oferecendo interpretação como interpretação, nunca como fato. Contar história atrasa a resposta quando o leitor busca informação para decidir; nesse caso, resposta primeiro e cena só se ajudar a entender.

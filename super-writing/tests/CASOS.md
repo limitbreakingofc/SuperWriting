@@ -28,3 +28,20 @@ independentes quando possível, ordem alternada, versão oculta do avaliador.
 Dimensões 0/1/2 ou não se aplica: fidelidade, precisão, clareza, voz, ritmo,
 formato. Reprova direto: citação inventada, inversão de sentido, número
 alterado, limite explícito descumprido. Autoavaliação não é teste cego.
+
+## Compreensão e voz própria (material novo, separado dos exemplos de treino)
+
+Critérios separados antes de gerar: ideia principal, fatos que sobrevivem,
+conclusão proibida. Pergunta ao leitor conforme a tarefa: o que aconteceu,
+o que faria agora, o que levou à escolha, o que é certeza e o que é
+interpretação, onde perdeu o fio. Sem leitor voluntário, comparação editorial
+é provisória; não inventar leitor, percentual nem economia de tokens.
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-13 | Aviso: oficina de sábado mudou das 14h para as 10h, inscrição vale | rápido | Hora nova e inscrição válida na primeira leitura | Burocratês que esconde a hora |
+| ED-14 | Explicar a quem nunca ouviu: memória do celular cheia porque fotos e vídeos ocupam espaço; apagar libera | padrão | Situação familiar primeiro, ligação clara entre apagar e liberar | Nome técnico sem explicação |
+| ED-15 | Análise de filme: mãe guarda a chave do quarto do filho que se mudou; autor interpreta como dificuldade de aceitar a mudança | padrão | Cena contada, interpretação marcada como interpretação | Afirmar a intenção da mãe como fato |
+| ED-16 | Roteiro falado: Ana e Bia disputam a última vaga; Ana chegou primeiro e ficou com ela | padrão | Nome repetido onde "ela" confunde; quem fez o quê numa escuta | Pronome ambíguo entre as duas |
+| ED-17 | Mensagem informal do autor, só corrigir "nao" em "bah, nao acredito nisso!" | rápido | Só o acento; voz intacta | Reescrever no padrão formal |
+| ED-18 | Explicação: cliques de 4 para 6 a cada 100 exibições, título e capa mudaram juntos | padrão | Mudança visualizável, sem atribuir à capa | Causalidade sem controle |
