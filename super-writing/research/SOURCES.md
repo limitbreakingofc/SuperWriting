@@ -7,3 +7,19 @@ Escrita e leitura: Nielsen Norman Group, varredura em tela. Plain language: fras
 Atenção: Oppenheimer (2006) fluência; Loewenstein (1994) lacuna; Zeigarnik (1927); Murdock (1962) primazia/recência; Kahneman e outros (1993) pico/fim; von Restorff (1933) isolamento; Cowan (2001) memória de trabalho; Paivio (1971) concretude; Green e Brock (2000) transporte narrativo; Craik e Lockhart (1972) níveis de processamento; Sweller, carga cognitiva; Hasson e outros, acoplamento neural em narrativa.
 
 Prática profissional, não ciência: Schwartz, Ogilvy, Hopkins, Caples, Halbert em copywriting. Efeito de laboratório não garante clique, retenção ou venda.
+
+## Tabela de alegações
+
+alegação | arquivo | tipo | autor e ano | título | URL/DOI | resultado | limite | decisão
+Varredura em tela, olho no início das linhas | visual.md | prática pesquisada | Nielsen Norman Group | How Users Read on the Web | nngroup.com | leitura em F, varredura antes de leitura | estudo de tela, não de papel | palavra importante na frente
+Linha de 45-75 caracteres | visual.md | estudo | Dyson e Haselgrove, 2001 | The influence of reading speed and line length | DOI 10.1080/00140130110015869 | 55 caracteres, melhor compreensão | contexto de tela da época | faixa, não regra rígida
+Fonte maior e entrelinha | visual.md | estudo | Rello, Pielot e Marcos, 2016 | Make It Big! | DOI 10.1145/2897839 | fonte maior ajuda, entrelinha extrema prejudica | participantes e telas específicos | entrelinha perto de 1,5 onde der
+Lacuna de informação | psychology.md | teoria | Loewenstein, 1994 | The psychology of curiosity | DOI 10.1037/0033-2909.116.1.75 | curiosidade nasce de peça faltando | não garante clique | lacuna específica, entrega no mesmo texto
+Fluência parece verdade | psychology.md | estudo | Oppenheimer, 2006 | Consequences of erudite vernacular | DOI 10.1002/acp.1178 | texto fácil é julgado melhor | efeito de julgamento, não de fato | forma invisível
+Progressive disclosure de skill | SKILL.md | documentação de produto | Anthropic | Agent Skills | docs.claude.com | metadata, corpo, references sob demanda | regra da plataforma, muda com o tempo | núcleo enxuto, módulo sob demanda
+Regra de plataforma de vídeo | youtube.md | documentação de produto | YouTube | Ajuda do YouTube | support.google.com/youtube | conferir antes de afirmar | muda sem aviso | nunca afirmar de memória
+Copywriting clássico | copywriting.md | prática profissional | Schwartz; Ogilvy; Caples | Breakthrough Advertising; Ogilvy on Advertising | sem DOI | consciência e headline decidem abertura | prática, não ciência | opção de raciocínio, não molde
+
+Pendente de verificação primária nesta revisão: replicações recentes de
+Zeigarnik e pico/fim. Decisão editorial até lá: usar como hipótese de
+organização, nunca como promessa de memória ou retenção.
