@@ -1,11 +1,7 @@
 # Atenção e retenção
 
-Ler ao diagnosticar onde um texto ou roteiro perde o leitor.
+Ler ao diagnosticar onde um texto ou roteiro perde o leitor. Mecanismo e conserto por degrau em [ganchos.md](ganchos.md); efeito psicológico por problema em [psychology.md](psychology.md).
 
-Risco de perda: introdução demorada, redundância, trecho previsível, excesso de contexto antes do ponto, promessa sem entrega, curiosidade artificial, encerramento prolongado, quebra de coerência.
+Risco de perda: introdução demorada, redundância, trecho previsível, excesso de contexto antes do ponto, promessa sem entrega, curiosidade artificial, encerramento prolongado, quebra de coerência. Recuperar com nova pergunta concreta, consequência, cena, número que muda a aposta ou corte do que já foi dito; alternar intensidade, pico constante vira ruído.
 
-Diagnóstico é estimativa editorial até haver dado real de retenção, clique ou conversão. Apontar trecho, motivo e conserto específico. Não atribuir causalidade a métrica sem teste.
-
-Recuperar atenção: nova pergunta concreta, consequência, cena, número que muda a aposta, corte do que já foi dito. Alternar intensidade; pico constante vira ruído.
-
-Decisão: trecho que perde, motivo provável, intervenção concreta, como verificar. Sem dado de audiência, rotular hipótese. Técnica atrapalha quando vira pico constante ou curiosidade sem entrega. Verificar comparando o trecho alterado com o comportamento observado, sem prometer resultado.
+Diagnóstico é estimativa editorial até haver dado real de retenção, clique ou conversão: apontar trecho, motivo provável, intervenção concreta e como verificar, sem atribuir causalidade a métrica sem teste e sem prometer resultado. Sem dado de audiência, rotular hipótese.

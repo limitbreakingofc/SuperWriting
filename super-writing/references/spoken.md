@@ -1,15 +1,12 @@
-# Spoken text
+# Texto falado
 
-Use when the text will be heard: voice note, narration, video script, podcast.
+Ler quando o texto será ouvido: áudio, narração, roteiro, podcast. Montagem do roteiro em [roteiro.md](roteiro.md); gancho visual em [ganchos.md](ganchos.md).
 
-- One idea per breath. If the sentence cannot be said in one breath, split it.
-- The ear cannot go back. Repeat the name and the number when they matter, signpost turns out loud, and never read a long list.
-- Pause where the idea turns. Silence is punctuation the listener can feel.
-- Rhythm follows the idea, not a fixed alternation of short and long sentences.
-- Listening test: read aloud once, in a normal tone. It must work on first hearing, including for whoever misses an irony. If a line needs a wink, a caricature voice or a pause for laughter, rewrite it. Stumble means rewrite, every time.
+- Uma ideia por respiração; frase que não cabe numa respiração, dividir. Frases curtas demais em sequência viram recortes: repor a ligação entre as ideias quando o ouvinte tiver de adivinhar a relação.
+- O ouvido não volta: repetir nome e número que decidem, anunciar a virada só quando ela muda o sentido, nunca ler lista longa. Ligar uma fala à próxima pela ideia, não por bordão; quem ouve uma vez precisa saber quem fez o quê, quando e com qual consequência.
+- Pausa onde a ideia vira: silêncio é pontuação que o ouvinte sente. Adaptar respiração, pausa e cadência de quem fala; testar nomes e números no ouvido.
+- Ritmo segue a ideia, sem alternância fixa nem cota. Teste visual da margem direita do roteiro: frases todas do mesmo comprimento, margem reta, soam monótonas; variar onde a ideia pede, frase longa que constrói e curta que aterrissa.
+- Falar para uma pessoa, em tom de conversa: "você" no singular, frase que caberia dita a alguém na frente, não anúncio para multidão. Conversacional não é gíria acrescentada; a voz de quem fala manda ([voice.md](voice.md)).
+- Teste de escuta: ler em voz alta uma vez, em tom normal; precisa funcionar na primeira audição, inclusive para quem perde uma ironia. Linha que pede piscadela, voz caricata ou pausa para riso, reescrever. Tropeço é reescrita, sempre. Recebeu só texto, não afirmar que ouviu o áudio.
 
-Adaptar a respiração, pausa e cadência de quem fala. Testar nomes e números no ouvido. Conferir lendo em voz alta quando possível. Recebeu só texto, não afirmar que ouviu o áudio.
-
-Imagem e ouvido: se a imagem estiver mesmo disponível e o formato permitir, deixar que ela conte parte da história, com a fala apontando o que olhar e dando tempo de ver. Se o conteúdo virar só áudio, ou for versão acessível a quem não vê a tela, a fala identifica a pessoa, o gesto e o que mudou, sem depender de "aqui" ou "isso". Frases curtas demais em sequência viram recortes: repor a ligação entre as ideias quando o ouvinte tiver de adivinhar a relação.
-
-Ligar uma fala à próxima pela ideia, não por bordão: repetir o nome quando duas pessoas podem ser "ele" ou "ela", repetir o número que decide, e anunciar a virada só quando ela muda o sentido. Quem ouve uma vez precisa saber quem fez o quê, quando e com qual consequência. História atrasa quando a pessoa precisa de uma resposta para decidir: horário, preço e condição vêm antes da cena, sempre.
+Imagem e ouvido: se a imagem estiver mesmo disponível e o formato permitir, ela conta parte da história e a fala aponta o que olhar, dando tempo de ver. Se virar só áudio, ou versão acessível a quem não vê a tela, a fala identifica pessoa, gesto e o que mudou, sem depender de "aqui" ou "isso". História atrasa quando a pessoa precisa de resposta para decidir: horário, preço e condição antes da cena, sempre.

@@ -4,9 +4,7 @@ Ler só em título, miniatura (texto), descrição, roteiro, Shorts, comentário
 
 Título e miniatura são uma embalagem só: título diz o assunto e a dúvida, miniatura passa o sentimento com poucas palavras legíveis no celular, sem repetir o título. Palavra importante na frente, porque o celular corta. Âncora concreta: obra, personagem, número ou consequência. Promessa do tamanho da entrega.
 
-Gancho abre pagando a promessa do clique: conflito, cena específica, pergunta relevante ou consequência, fiel ao conteúdo real. Com transcrição, analisar o todo antes de escolher o trecho; preservar o sentido das falas.
-
-Retenção ao longo do roteiro, não só nos primeiros segundos: progressão, nova pergunta, recompensa entregue.
+Roteiro e retenção seguem [roteiro.md](roteiro.md) e [ganchos.md](ganchos.md); aqui fica só o que é da plataforma. Com transcrição, analisar o todo antes de escolher o trecho, preservando o sentido das falas (detalhe no fim deste arquivo).
 
 ## Descrição de vídeo: ordem dos elementos
 
