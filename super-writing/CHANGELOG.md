@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.7.1
+
+Auditoria de qualidade de saída (comparação regra a regra v3.6 → v3.7 + cobertura dos 126 casos de `CASOS.md` + 14 testes cegos em sessões limpas):
+
+- **Remoção de priming de IA na própria skill**: eliminados todos os 86 travessões (`—`) introduzidos na 3.7 (`86 → 0`, protegido por teste automático em `test_graph.py`) e reduzidas as listas com cabeçalho em negrito mecânico de `211 → 11` no núcleo e nas referências.
+- **Restauração de travas de fidelidade e revisão**: recuperados no `SKILL.md` os bloqueios explícitos contra *pergunta que pressupõe fato* (`ED-43`), *número trocado de dono* (`ED-41`), *quem fez o quê / sobre qual valor*, *recomeçar a varredura* após falha de topo, *sem formato inventado* (`ED-06`), *sinalizar fatos sem verificação*, *do problema e da solução* e combinações frequentes; restauradas travas específicas em `copywriting.md`, `roteiro.md`, `youtube.md`, `ganchos.md`, `ganchos-ciclo.md`, `ganchos-diagnostico.md`, `ganchos-formatos.md`, `ganchos-dados.md`, `voice.md`, `storytelling.md`, `argumentation.md`, `creativity.md`, `spoken.md`, `narracao.md`, `visual.md` e `maintenance.md`.
+- **Fechamento de brechas estruturais e de roteamento**:
+  - Restaurada a condição `adaptar_exemplo` apontando `ganchos → ganchos-formatos` (`ED-91`) sem recriar arquivo redundante; adicionadas `cta_abertura_animado` (`roteiro → youtube`, `ED-123`) e `tema_saturado` (`roteiro → creativity`, `ED-58`/`ED-73`) em `graph.json`.
+  - Cobertas no núcleo e nos módulos: base zero em porcentagens (`ED-46`), correlação ≠ causa no núcleo (`ED-04`/`ED-18`), desempate entre perguntar e marcar lacuna (`ED-03`/`ED-45`), separação de bloco `Observações:` fora do texto copiável (`ED-07`/`ED-49`), empatia/mudança de tom no núcleo (`ED-19`/`ED-22`/`ED-25`/`ED-30`/`ED-32`), variação de ângulo em quantidade exata (`ED-09`), especificação de persistência/recuperação/validação em `narracao.md` (`ED-125`), seção de descrição de canal em `youtube.md` e moldes modernos de IA em PT-BR/EN em `humanization.md`.
+- **Validação prática**: 14 testes cegos em sessões limpas (`ED-01`, `ED-02`, `ED-03`, `ED-04`/`ED-46`, `ED-07`, `ED-09`, `ED-10`, `ED-11`, `ED-22`/`ED-25`, `ED-49`, `ED-113`/`ED-05`, e-mail do zero, gancho curto e roteiro em dois arquivos `ED-117`) aprovados sem alucinações nem clichês de IA, com `casos.py` verde nos casos `[auto]`/`[parcial]` e sincronia integral (51/51 palavras idênticas) no par diretor/narração. Bateria automatizada `58/58` verde e grafo válido.
+
 ## 3.7
 
 Revisão completa de arquitetura, qualidade de escrita, remoção de peso morto e apresentação do repositório:

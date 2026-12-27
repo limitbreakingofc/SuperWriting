@@ -83,3 +83,14 @@ class TestRelatorio35Rota(unittest.TestCase):
         self.assertNotIn("requer: [references/ganchos.md](references/ganchos.md) (via ganchos-dados)", idx)
         linha_dados = [l for l in idx.splitlines() if l.startswith("- `avaliar_dados`:")][0]
         self.assertNotIn("se usar_rubrica:", linha_dados)
+    def test_rotas_371(self):
+        r1 = route.resolver(self.grafo, ["criar_abertura"], ["adaptar_exemplo"])
+        self.assertEqual(r1["modulos"], ["ganchos", "ganchos-formatos"])
+        r2 = route.resolver(self.grafo, ["escrever_roteiro"], ["cta_abertura_animado"])
+        self.assertEqual(r2["modulos"], ["roteiro", "youtube"])
+        r3 = route.resolver(self.grafo, ["escrever_roteiro"], ["tema_saturado"])
+        self.assertEqual(r3["modulos"], ["roteiro", "creativity"])
+    def test_sem_travessao_na_skill(self):
+        arquivos = [ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md"))
+        for arq in arquivos:
+            self.assertNotIn("—", arq.read_text(encoding="utf-8"), arq.name)

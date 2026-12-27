@@ -183,6 +183,8 @@
   "entregar_titulo_ou_capa",
   "calibrar_com_amostra",
   "comparar_formatos",
+  "adaptar_exemplo",
+  "cta_abertura_animado",
   "usar_rubrica",
   "somente_diagnostico",
   "tema_saturado",
@@ -243,6 +245,18 @@
    "condicao": "entregar_titulo_ou_capa"
   },
   {
+   "origem": "roteiro",
+   "tipo": "ativa_se",
+   "destino": "youtube",
+   "condicao": "cta_abertura_animado"
+  },
+  {
+   "origem": "roteiro",
+   "tipo": "ativa_se",
+   "destino": "creativity",
+   "condicao": "tema_saturado"
+  },
+  {
    "origem": "spoken",
    "tipo": "ativa_se",
    "destino": "voice",
@@ -253,6 +267,12 @@
    "tipo": "ativa_se",
    "destino": "ganchos-formatos",
    "condicao": "comparar_formatos"
+  },
+  {
+   "origem": "ganchos",
+   "tipo": "ativa_se",
+   "destino": "ganchos-formatos",
+   "condicao": "adaptar_exemplo"
   },
   {
    "origem": "ganchos",

@@ -5,7 +5,7 @@
 **Skill modular de escrita humana para agentes de IA.**  
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-3.7-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-3.7.1-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Módulos](https://img.shields.io/badge/módulos-22%20sob%20demanda-1f2937?style=flat-square)](super-writing/graph.json)
 [![Python](https://img.shields.io/badge/scripts-Python%203%20(stdlib)-3776ab?style=flat-square)](super-writing/scripts/)

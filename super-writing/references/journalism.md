@@ -4,20 +4,20 @@ Consultar quando o texto precisa informar com credibilidade: notícia, reportage
 
 ## Estrutura e apuração
 
-- **Lide primeiro**: quem, o quê, onde, quando e por que importa logo nas primeiras linhas. Quem para cedo ainda sai informado.
-- **Pirâmide invertida**: fato mais importante no topo, detalhes em seguida e contexto no fim. Nunca esconda a notícia para criar suspense que o leitor não pediu.
-- **Atribuição clara**: diga quem afirmou, onde foi medido e quando. Certeza sem fonte é opinião vestindo uniforme.
-- **Verbos que separam**: distinga fato, interpretação, hipótese, opinião e desejo pelo verbo (*é*, *sugere*, *argumenta*). Proposta em estudo não é acordo, encontro não é decisão e desejo declarado não é previsão.
-- **Escrita limpa sob pressão**: substantivos concretos, verbos fortes e frases curtas. Cite pessoas para preservar a voz; parafraseie para transmitir informação.
-- **Conferência rigorosa**: confira nomes, números, datas e links contra a fonte antes de publicar. Um único fato errado custa mais confiança do que dez bons parágrafos constroem.
+- Lide primeiro: quem, o quê, onde, quando e por que importa logo nas primeiras linhas. Quem para cedo ainda sai informado.
+- Pirâmide invertida: fato mais importante no topo, detalhes em seguida e contexto no fim. Nunca esconda a notícia para criar suspense que o leitor não pediu.
+- Atribuição clara: diga quem afirmou, onde foi medido e quando. Certeza sem fonte é opinião vestindo uniforme.
+- Verbos que separam: distinga fato, interpretação, hipótese, opinião e desejo pelo verbo (*é*, *sugere*, *argumenta*). Proposta em estudo não é acordo, encontro não é decisão e desejo declarado não é previsão.
+- Escrita limpa sob pressão: substantivos concretos, verbos fortes e frases curtas. Cite pessoas para preservar a voz; parafraseie para transmitir informação.
+- Conferência rigorosa: confira nomes, números, datas e links contra a fonte antes de publicar. Um único fato errado custa mais confiança do que dez bons parágrafos constroem.
 
 ## Números e humanização responsável
 
-Ao simplificar um número, preserve quem informou, o período, a unidade medida (sessões não são pessoas; moradores não são frequentadores) e o total de referência quando mudar a leitura. Sinalize aproximações e mantenha o valor exato quando o pedido exigir.
+Ao simplificar um número, preserve quem informou, o período, a unidade medida (sessões não são pessoas; moradores não são frequentadores) e o total de referência quando necessário. Sinalize aproximações e mantenha o valor exato quando o pedido exigir.
 
 Humanizar notícia significa mostrar consequências apuradas na rotina real de alguém, nunca inventar detalhe para dar vida ao texto. Sem apuração extra, a versão responsável termina no fato confirmado. Onde alguém mora não revela, sozinho, aonde costuma ir.
 
 ## Exemplos
 
-- **Informação principal primeiro**: *"A sessão de sexta vai começar às 19h, uma hora mais cedo. Se você já comprou o ingresso, pode usar o mesmo."*
-- **Fato, prova e incerteza separados**: *"A taxa passou de 4% para 6%"* é fato; *"a capa causou a melhora"* exige prova; *"ainda não dá para saber quanto veio da capa, porque o título mudou junto"* declara a incerteza sem enfraquecer o fato.
+- Informação principal primeiro: "A sessão de sexta vai começar às 19h, uma hora mais cedo. Se você já comprou o ingresso, pode usar o mesmo."
+- Fato, prova e incerteza separados: "A taxa passou de 4% para 6%" é fato; "a capa causou a melhora" exige prova; "ainda não dá para saber quanto veio da capa, porque o título mudou junto" declara a incerteza sem enfraquecer o fato.

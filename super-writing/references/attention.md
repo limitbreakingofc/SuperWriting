@@ -10,4 +10,4 @@ Para recuperar o ritmo, introduza uma nova pergunta concreta, uma consequência,
 
 ## Diagnóstico honesto
 
-Sem dado real de retenção, clique ou conversão, o diagnóstico é uma **estimativa editorial** e deve ser rotulado como hipótese. Aponte o trecho, o motivo provável, a intervenção concreta e como verificar o efeito, sem atribuir causalidade a uma métrica sem teste nem prometer resultado.
+Sem dado real de retenção, clique ou conversão, o diagnóstico é uma estimativa editorial e deve ser rotulado como hipótese. Aponte o trecho, o motivo provável, a intervenção concreta e como verificar o efeito, sem atribuir causalidade a uma métrica sem teste nem prometer resultado.
