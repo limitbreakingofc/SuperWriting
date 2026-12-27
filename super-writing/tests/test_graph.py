@@ -78,3 +78,8 @@ class TestRelatorio35Rota(unittest.TestCase):
         self.assertIn("bloqueio: fabricar_fala", idx)
         self.assertIn("verificação: conferir_origem", idx)
         self.assertIn("bloqueio se somente_diagnostico: reescrever", idx)
+    def test_indice_sem_volta_redundante(self):
+        idx = route.indice_texto(self.grafo)
+        self.assertNotIn("requer: [references/ganchos.md](references/ganchos.md) (via ganchos-dados)", idx)
+        linha_dados = [l for l in idx.splitlines() if l.startswith("- `avaliar_dados`:")][0]
+        self.assertNotIn("se usar_rubrica:", linha_dados)

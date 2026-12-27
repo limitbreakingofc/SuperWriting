@@ -1,13 +1,27 @@
-# Criatividade
+# Criatividade e ângulo
 
-Ler quando o pedido exige ângulo novo ou escolher a ideia de uma peça.
+Consultar quando o pedido exigir um ângulo novo, escolher a ideia de uma peça ou sair de um tema saturado. Dispensar em texto de serviço direto ou correção pontual.
 
-Gerar internamente abordagens diferentes: inversão de premissa, perspectiva, analogia, contradição real, consequência esquecida, detalhe negligenciado, combinação, decisão destacada. Comparar por fidelidade, especificidade, interesse e público; entregar a melhor, salvo pedido de opções. Originalidade não autoriza inventar fato, formato ou citação. Subtexto tem espaço; conflito fabricado e moral automática, não.
+## Gerar ângulos sem inventar fatos
 
-Escolher ideia de peça que disputa atenção: ideia incomum, ou ideia comum com lente incomum, o recorte, a pergunta ou a experiência específica que só este texto traz sobre tema conhecido, nomeável numa frase e sustentada pelo material; sem lente, repete o que já existe com palavras trocadas, e lente inventada sem material também reprova. Audiência endereçável ampla o bastante para a peça ser encontrada por quem ainda não conhece o autor, sem apagar o recorte que a torna dele. Validação prévia por outlier ajuda a escolher: tema ou formato que já rendeu muito acima da média em canal comparável sinaliza demanda existente, não garante repetir o resultado; copiar o outlier sem lente própria nem material novo é repetir o que já existe. Num conjunto de peças, estratégia mista: alternar alcance (entrada ampla, descoberta) e profundidade (confiança, retorno), em vez de exigir que toda peça faça os dois ao mesmo tempo. Recortar o material já escolhido para a peça mora em [roteiro.md](roteiro.md).
+Teste internamente caminhos distintos antes de escolher: inversão de premissa, mudança de perspectiva, analogia familiar, contradição real, consequência esquecida, detalhe negligenciado, combinação inesperada ou decisão destacada.
 
-Ideia que se espalha é atômica: quem viu reconta o núcleo numa frase, sem precisar do texto inteiro. Teste explicar duas vezes antes de fechar o ângulo: como contaria a um colega, numa frase; e com uma metáfora simples que carregue o mecanismo, não só enfeite. Se nenhuma das duas sai, a ideia ainda está difusa: recortar até o núcleo recontável, sem achatar nuance que muda o sentido nem prometer compartilhamento. Quando esse núcleo vai voltar ao longo da peça ou precisa ser lembrado e recontado, dar-lhe um nome curto e concreto depois de mostrá-lo funcionando: o rótulo vira alça para a ideia, não substitui a explicação. Nomear só o conceito central; nome em cada etapa vira jargão decorativo e disputa memória com o ponto. Nome inventado não cria mecanismo nem prova ([copywriting.md](copywriting.md)).
+Compare as opções por fidelidade, especificidade, interesse e público — e entregue a melhor (só entregue lista de opções se pedido). Originalidade nunca autoriza inventar fato, formato ou citação. Subtexto cabe; conflito fabricado e moral automática, não.
 
-Simplificar pelo efeito visualizável: mostrar primeiro o que muda de forma observável (na tela, no objeto, na rotina de quem usa) e só depois o mecanismo, na medida de acreditar e repetir; definição abstrata abrindo o assunto cobra esforço antes de dar motivo. Efeito exagerado ou inventado para simplificar reprova como fato inventado. Onde o quadro entra no roteiro mora em [roteiro.md](roteiro.md).
+## Fórmula da ideia e lente
 
-Leveza também nasce da descoberta: resultado inesperado dentro da própria explicação, com a conta ou o mecanismo visível para conferir. Comparação familiar só quando torna a ideia mais fácil de enxergar. Sem descoberta real no material, não fabricar graça por cima; isto não é gerador de piadas.
+Para temas que disputam atenção, busque uma **ideia incomum** ou uma **ideia comum com lente incomum** — o recorte, a pergunta ou a experiência específica que só este texto traz, nomeável em uma frase e sustentada pelo material. Sem lente própria, o texto apenas repete o que já existe com palavras trocadas; lente inventada sem material também reprova.
+
+- **Alcance com identidade**: procure audiência endereçável ampla o bastante para atrair quem ainda não conhece o autor, sem diluir o recorte próprio.
+- **Validação por *outlier***: tema ou formato que rendeu bem acima da média em canal comparável sinaliza demanda, mas não garante resultado igual. Copiar sem lente própria nem material novo é repetição.
+- **Estratégia mista**: num conjunto de peças, alterne alcance (descoberta) e profundidade (confiança), sem cobrar que toda peça faça os dois ao mesmo tempo. Recortar o material já escolhido mora em [roteiro.md](roteiro.md).
+
+## Ideia atômica e efeito visualizável
+
+- **Recontável em uma frase**: se quem viu não consegue recontar o núcleo em uma frase, a ideia ainda está difusa. Faça dois testes antes de fechar: *como contaria a um colega em uma frase?* e *qual metáfora simples carrega o mecanismo (não só enfeita)?* Recorte até o núcleo aparecer, sem achatar nuances que mudam o sentido.
+- **Nomear só o conceito central**: se o núcleo voltar ao longo da peça, dê a ele um nome curto e concreto **depois** de mostrá-lo funcionando. O rótulo ajuda a lembrar, mas não substitui a explicação. Nomear cada etapa cria jargão decorativo — e nome inventado não cria prova nem mecanismo ([copywriting.md](copywriting.md)).
+- **Efeito observável antes do mecanismo**: mostre primeiro o que muda na tela, no objeto ou na rotina de quem usa; só depois explique o mecanismo na medida necessária. Abrir com definição abstrata cobra esforço antes de dar motivo. Nunca exagere nem invente efeito para simplificar. Onde o quadro visual entra no roteiro mora em [roteiro.md](roteiro.md).
+
+## Leveza pela descoberta
+
+Leveza também nasce de um resultado inesperado dentro da própria explicação, com a conta ou o mecanismo visíveis para conferir. Use comparação familiar só quando torna a ideia mais fácil de enxergar. Sem descoberta real no material, não fabrique graça por cima — isto não é gerador de piadas.

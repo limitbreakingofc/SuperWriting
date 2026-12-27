@@ -1,15 +1,28 @@
 # Storytelling
 
-Ler quando o texto prende numa sequência: narrativa, caso, cena. Montagem em [roteiro.md](roteiro.md); mecanismo do gancho em [ganchos.md](ganchos.md); ângulo para tema saturado em [creativity.md](creativity.md).
+Consultar quando o texto prende por uma sequência de eventos: narrativa, caso real ou cena. Dispensar quando o leitor precisa decidir rápido e uma história só atrasaria a resposta. Montagem de vídeo fica em [roteiro.md](roteiro.md); mecanismo do gancho em [ganchos.md](ganchos.md); ângulo para tema saturado em [creativity.md](creativity.md).
 
-História nasce de desejo e resistência ou de mudança de percepção: alguém passa a ver a mesma coisa de outro jeito. Contraste legível ajuda a torcer: alguém cujo desejo se entende cedo, com traço reconhecível em que quem assiste se vê ou reconhece quem conhece, sem intimidade fabricada; e resistência nomeável do outro lado, que não precisa ser pessoa: sistema, prática, hábito, regra ou escassez, nomeados pelo efeito concreto que causam. Não inventar vilão nem demonizar pessoa ou grupo além do que o material sustenta. Crônica e cena de observação não precisam de antagonista nem conflito acrescentado; sem resistência real, não forçar contraste. Nem todo conteúdo pede arco clássico, e explicação direta vence quando o leitor precisa decidir rápido e a história só atrasa.
+## Motor da história
 
-Abrir no meio de cena concreta, contexto só o que a cena pede, orientando quem fez o quê, onde e em que ordem: a curiosidade fica para consequência ou motivo, nunca para o assunto básico. Abertura vaga que esconde sujeito, lugar e ação reprova. Subtexto, ironia dramática e reviravolta só preparados antes e coerentes depois. Mostrar quando a cena carrega; explicar direto quando a história atrasa. Terminar no fato ou na imagem, não na moral.
+Uma história nasce de **desejo com resistência** ou de **mudança de percepção** (alguém passa a ver a mesma coisa de outro jeito).
 
-Progressão é dança entre contexto e conflito: contexto situa (quem, onde, o que vale), conflito move (o que impede, o que muda). Contexto longo sem conflito entedia; conflito sem contexto confunde. Causalidade acima de cronologia quando há aposta; quando o ponto é perceber, a ordem mostra o antes e o depois do olhar. Teste entre batidas: ligar uma à próxima com "mas" (complicação) ou "portanto" (consequência); se só cabe "e então", é cronologia, não história: cortar, fundir ou achar a consequência que falta. Crônica de percepção e explicação direta não são forçadas nesse teste.
+- **Contraste legível**: apresente cedo alguém cujo desejo se entende, com um traço reconhecível — sem fabricar intimidade. Do outro lado, nomeie a resistência pelo efeito concreto que ela causa. A resistência não precisa ser uma pessoa: pode ser um sistema, prática, hábito, regra ou escassez.
+- **Sem vilão inventado**: não demonize pessoas ou grupos além do que o material sustenta. Crônica e cena de observação não precisam de antagonista nem conflito artificial; se não há resistência real, não force contraste.
 
-Decisão por cena: o que a personagem quer, o que impede, qual escolha muda a situação, qual a consequência. Cortar contexto que a cena já mostra. Tensão exige resposta sustentada pelo material; dúvida inventada reprova. A mesma ação repetida em dois momentos pode ser o ponto: na segunda vez o sentido muda, e cortar a volta apaga a mudança.
+## Abertura, progressão e cena
 
-Pedido manda no fechamento: análise diz o que a cena sugere e em que gesto a leitura se apoia, interpretação marcada, nunca como fato; só a cena, sem explicar o que já se vê. Gesto concreto dispensa comentário: casal discutindo num restaurante, câmera longe, o garçom se aproxima com a sobremesa, olha para os dois e volta devagar para a cozinha. "Até o garçom percebeu!" repete o que a cena já disse.
+- **Comece dentro da cena**: abra num momento concreto, trazendo só o contexto que a cena exige e deixando claro quem fez o quê, onde e em que ordem. A curiosidade fica no motivo ou na consequência — abertura vaga que esconde sujeito, lugar e ação reprova.
+- **Dança entre contexto e conflito**: contexto situa (quem, onde, o que vale) e conflito move (o que impede, o que muda). Contexto longo sem conflito entedia; conflito sem contexto confunde.
+- **Teste "mas / portanto"**: quando há aposta, prefira causalidade à cronologia. Entre batidas, verifique se uma liga à próxima por *"mas"* (complicação) ou *"portanto"* (consequência). Se só couber *"e então"*, é lista cronológica — corte, funda ou ache a consequência que falta. Não force esse teste em crônicas de percepção ou textos diretos.
+- **Decisão por cena**: pergunte o que a personagem quer, o que impede, qual escolha muda a situação e qual a consequência. Corte contexto que a cena já mostra. Dúvida inventada sem resposta no material reprova.
+- **Retorno que mostra mudança**: repetir a mesma ação em dois momentos pode ser o coração da história — se na segunda vez o sentido mudou, cortar a volta apaga a transformação.
 
-Coerência é mecanismo, não enfeite: cérebro de quem ouve alinha com o de quem conta quando a narrativa é coerente (Hasson).
+## Fechamento e coerência
+
+Subtexto, ironia dramática e reviravolta precisam ser preparados antes e fazer sentido depois. Termine no fato ou na imagem, nunca numa moral declarada.
+
+O pedido define o grau de explicação:
+- Em **análise**, diga o que a cena sugere e em qual gesto concreto a leitura se apoia, marcando a interpretação como interpretação.
+- Em **cena pura**, deixe o gesto falar sozinho: *um casal discute no restaurante, câmera longe; o garçom se aproxima com a sobremesa, olha para os dois e volta devagar para a cozinha.* Escrever *"Até o garçom percebeu!"* estraga o que a imagem já disse.
+
+Coerência não é enfeite: é o que mantém o cérebro de quem ouve alinhado com quem conta (Hasson).

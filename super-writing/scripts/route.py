@@ -82,23 +82,45 @@ def indice_texto(grafo):
         extras = []
         # Fecho transitivo: ligação de módulo alcançado (ex.: spoken -> voice)
         # aparece na entrada, marcada com a origem, para a rota manual não omitir.
+        # Evita repetir destino já obrigatório na entrada ou já alcançado como obrigatório.
+        obrigatorios = set(mods)
+        fila_req = list(mods)
+        while fila_req:
+            atual = fila_req.pop(0)
+            for lig in grafo["ligacoes"]:
+                if lig["origem"] == atual and lig["tipo"] == "requer":
+                    if lig["destino"] not in obrigatorios:
+                        obrigatorios.add(lig["destino"])
+                        fila_req.append(lig["destino"])
         alcancaveis, fila = list(mods), list(mods)
+        ancestrais = {m: {m} for m in mods}
         while fila:
             atual = fila.pop(0)
             for lig in grafo["ligacoes"]:
                 if lig["origem"] != atual:
                     continue
                 if lig["tipo"] in ("requer", "ativa_se"):
-                    destino = grafo["modulos"][lig["destino"]]["caminho"]
+                    dest_id = lig["destino"]
+                    # Se o destino já é obrigatório na entrada ou já foi aberto no
+                    # caminho até aqui (volta em ciclo condicional), não repetir.
+                    if dest_id in obrigatorios and (
+                        atual not in mods or lig["tipo"] == "ativa_se"
+                    ):
+                        continue
+                    if dest_id in ancestrais.get(atual, set()):
+                        continue
+                    destino = grafo["modulos"][dest_id]["caminho"]
                     rotulo = "requer" if lig["tipo"] == "requer" else f"se {lig['condicao']}"
                     via = "" if atual in mods else f" (via {atual})"
                     item = f"{rotulo}: [{destino}]({destino}){via}"
-                    if lig["destino"] in mods and lig["tipo"] == "requer":
+                    if dest_id in mods and lig["tipo"] == "requer":
                         pass  # já é obrigatório da entrada
                     elif item not in extras:
                         extras.append(item)
-                    if lig["destino"] not in alcancaveis:
-                        alcancaveis.append(lig["destino"]); fila.append(lig["destino"])
+                    if dest_id not in alcancaveis:
+                        alcancaveis.append(dest_id)
+                        ancestrais[dest_id] = ancestrais[atual] | {dest_id}
+                        fila.append(dest_id)
                 elif lig["tipo"] in ("impede", "valida"):
                     rotulo = "bloqueio" if lig["tipo"] == "impede" else "verificação"
                     cond = f" se {lig['condicao']}" if lig.get("condicao") else ""

@@ -1,13 +1,25 @@
 # Texto falado
 
-Ler quando o texto será ouvido: áudio, narração, roteiro, podcast. Montagem do roteiro e entrega em arquivo de narração separado do arquivo do diretor em [roteiro.md](roteiro.md); página de leitura de quem narra em tela, por blocos, em [narracao.md](narracao.md); gancho visual em [ganchos-formatos.md](ganchos-formatos.md).
+Consultar quando o texto será ouvido: áudio, narração, roteiro ou podcast. Dispensar em texto feito só para leitura silenciosa em tela.
 
-- Uma ideia por respiração; frase que não cabe numa respiração, dividir. Frases curtas demais em sequência viram recortes: repor a ligação entre as ideias quando o ouvinte tiver de adivinhar a relação.
-- O ouvido não volta: repetir nome e número que decidem, anunciar a virada só quando ela muda o sentido, nunca ler lista longa. Ligar uma fala à próxima pela ideia, não por bordão; quem ouve uma vez precisa saber quem fez o quê, quando e com qual consequência.
-- Pausa onde a ideia vira: silêncio é pontuação que o ouvinte sente. Adaptar respiração, pausa e cadência de quem fala; testar nomes e números no ouvido.
-- Ritmo segue a ideia, sem alternância fixa nem cota. Teste visual da margem direita do roteiro: frases todas do mesmo comprimento, margem reta, soam monótonas; variar onde a ideia pede, frase longa que constrói e curta que aterrissa.
-- Afirmar no tamanho da evidência: fato sustentado pelo material sai como afirmação, sem "acho que", "talvez" ou "meio que" só por hábito de fala, porque hesitação repetida faz o ouvinte duvidar do que já está provado. Incerteza real continua dita, com o que falta saber; confiança de entrega não transforma hipótese, opinião ou promessa em fato.
-- Falar para uma pessoa, em tom de conversa: "você" no singular, frase que caberia dita a alguém na frente, não anúncio para multidão. Conversacional não é gíria acrescentada; a voz de quem fala manda ([voice.md](voice.md)).
-- Teste de escuta: ler em voz alta uma vez, em tom normal; precisa funcionar na primeira audição, inclusive para quem perde uma ironia. Linha que pede piscadela, voz caricata ou pausa para riso, reescrever. Tropeço é reescrita, sempre. Recebeu só texto, não afirmar que ouviu o áudio.
+Módulos relacionados:
+- Montagem de roteiro e entrega em dois arquivos: [roteiro.md](roteiro.md)
+- Página de leitura por blocos em tela: [narracao.md](narracao.md)
+- Gancho visual: [ganchos-formatos.md](ganchos-formatos.md)
+- Calibração por amostra: [voice.md](voice.md)
 
-Imagem e ouvido: imagem disponível conta parte da história e a fala aponta o que olhar, dando tempo de ver, sem descrever o que já se vê (gancho visual em [ganchos-formatos.md](ganchos-formatos.md), quadro ao longo do roteiro em [roteiro.md](roteiro.md)). Só áudio, ou versão acessível a quem não vê a tela: a fala identifica pessoa, gesto e o que mudou, sem depender de "aqui" ou "isso". História atrasa quando a pessoa precisa de resposta para decidir: horário, preço e condição antes da cena, sempre.
+## Princípios de escrita para o ouvido
+
+- **Uma ideia por respiração**: se a frase não cabe em um fôlego, divida. Se frases curtas demais em sequência virarem recortes soltos, devolva a ligação entre as ideias para o ouvinte não precisar adivinhar a relação.
+- **O ouvido não volta**: repita o nome e o número que decidem o sentido, anuncie a virada só quando ela mudar o rumo e nunca leia lista longa em voz alta. Ligue uma fala à próxima pela ideia, não por bordão. Quem ouve uma única vez precisa saber quem fez o quê, quando e com qual consequência.
+- **Pausa como pontuação**: silêncio marca onde a ideia vira. Adapte respiração, pausa e cadência a quem fala e teste nomes e números em voz alta.
+- **Ritmo vivo, sem cota**: o comprimento das frases segue a ideia. Olhe a margem direita do roteiro — se todas as frases terminam na mesma altura, o texto soará monótono. Alterne frases que constroem com frases curtas que aterrissam, sem fórmula fixa.
+- **Firmeza do tamanho da evidência**: diga fatos sustentados como afirmação, sem "acho que", "talvez" ou "meio que" por mero hábito de fala — hesitação repetida faz o ouvinte duvidar do que está provado. Preserve incertezas reais dizendo exatamente o que falta saber; confiança na entrega não transforma hipótese ou opinião em fato.
+- **Fale para uma pessoa**: use "você" no singular e escreva como quem conversa com alguém à frente, não como anúncio para multidão. Tom de conversa não é gíria enxertada; a voz do autor manda ([voice.md](voice.md)).
+- **Teste de escuta**: leia em voz alta uma vez, em tom normal. Precisa funcionar na primeira audição, inclusive para quem não captar ironia. Frase que depende de piscadela, voz caricata ou pausa para riso volta para a escrita. Tropeçou ao ler, reescreva. Se recebeu só texto, nunca afirme que ouviu o áudio.
+
+## Imagem e áudio
+
+Quando há imagem disponível, ela conta parte da história e a fala aponta onde olhar, dando tempo de ver sem narrar o óbvio (gancho visual em [ganchos-formatos.md](ganchos-formatos.md); quadros ao longo do vídeo em [roteiro.md](roteiro.md)).
+
+Quando houver **só áudio** (ou versão acessível para quem não vê a tela), a fala precisa identificar pessoa, gesto e mudança sem depender de "aqui" ou "isso". Em avisos práticos, dê horário, preço e condição antes de qualquer história.

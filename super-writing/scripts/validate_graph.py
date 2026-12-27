@@ -77,6 +77,10 @@ def validar(grafo=None):
         erros.append("SKILL.md sem bloco de rotas gerado")
     elif m.group(0) != route.indice_texto(grafo):
         erros.append("índice de rotas desatualizado; rode validate_graph.py --write-index")
+    # Seções numeradas de nível 2 no SKILL.md precisam ser contínuas (1, 2, 3...).
+    secoes = [int(n) for n in re.findall(r"^## (\d+)\.", skill, re.M)]
+    if secoes and secoes != list(range(1, len(secoes) + 1)):
+        erros.append(f"SKILL.md com numeração de seções quebrada: {secoes}")
     return erros
 
 def escrever_indice():

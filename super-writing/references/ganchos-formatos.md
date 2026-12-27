@@ -1,21 +1,49 @@
-# Ganchos: formatos
+# Ganchos: formatos e modelagem
 
-Consultar quando o tema ou o pedido justificam comparar abordagens de abertura. Dispensar quando uma abertura direta resolve ou o material sustenta um formato só. Resultado esperado: formato escolhido pelo visual-chave e pelo contraste que o material paga.
+Consultar quando o tema ou o pedido justificam comparar abordagens de abertura ou adaptar a estrutura de um exemplo. Dispensar quando uma abertura direta resolve ou o material sustenta um único formato. Resultado esperado: formato escolhido pelo visual-chave e pelo contraste que o material realmente paga, sem forçar arquétipo nem copiar frases.
 
-## Formatos da abertura
+## Formatos diretos
 
-- **Indicativo:** diz de saída assunto e para quem é, filtrando quem fica; útil quando o público certo vale mais que o clique de qualquer um. Indicar não é resumir: assunto nomeado, desfecho aberto.
-- **Visual:** a primeira imagem ou cena mostra conflito, resultado ou objeto fora do lugar antes de a fala explicar; quem assiste sem som entende que há algo em jogo, e a fala nomeia o que a imagem abriu sem descrever o que já se vê ([spoken.md](spoken.md)). Padrão visual próprio ajuda a reconhecer a peça de relance, mas copiado por todo mundo satura e vira ruído: reconhecimento vem de elemento ligado ao assunto e à voz; saturado, trocar a forma mantendo a promessa reconhecível. Quadro visual ao longo dos blocos e marcações de edição moram em [roteiro.md](roteiro.md).
+- **Indicativo**: diz de saída o assunto e para quem é, filtrando o público certo. Indicar não é resumir: nomeie o assunto e deixe o desfecho aberto.
+- **Visual**: a primeira imagem mostra conflito, resultado ou objeto fora do lugar antes da explicação. Quem assiste sem som entende o que está em jogo, e a fala nomeia o que a imagem abriu sem descrever o óbvio ([spoken.md](spoken.md)). Assinatura visual própria ajuda a reconhecer o canal, mas copiada por todo mundo satura; quando saturar, troque a forma mantendo a promessa reconhecível. Quadros visuais ao longo do vídeo moram em [roteiro.md](roteiro.md).
 
-Arquétipos, opcionais: enquadramentos recorrentes da abertura inteira, não frases para copiar nem lista para cumprir; peça direta ou indicativa sem arquétipo é resultado válido. A mesma ideia costuma caber em mais de um, e enquadrar em dois ou três antes de fechar mostra qual contraste o material realmente abre. Escolhe-se pelo visual-chave disponível já na abertura e pelo contraste que o formato permite sustentar sem forçar o material; arquétipo que exige visual, prova ou revelação que a peça não tem sai, mesmo vencedor em outro canal ou na moda no nicho.
+## Arquétipos opcionais
 
-- **Vidente:** mudança ou estado futuro contrastado com o presente. Previsão marcada como leitura, com a base que a sustenta; data, certeza ou consequência sem material reprovam.
-- **Experimentador:** teste real em curso ou feito, critério visível, desfecho aberto ou mostrado. Teste não feito, duração inventada ou resultado encenado reprovam; sem teste, o formato não existe.
-- **Professor:** entendimento ou habilidade que aquele público quer dominar, nomeando o erro ou conceito que vai ficar claro. Só ensina o que o material sustenta.
-- **Mágico:** visual incomum, objeto fora do lugar ou transformação mostrada antes de explicada, combinável com outro arquétipo (vidente com a cena do futuro, experimentador com o objeto do teste). O visual precisa ser o da peça e pagar a curiosidade que abre; truque decorativo é ruído.
-- **Investigador:** pergunta, bastidor ou segredo que a peça de fato apura e revela, com pista ou fonte. Segredo sem revelação paga, ocultação inventada ou conspiração sem material reprovam.
-- **Contrário:** posição contra o conselho ou a crença dominante daquele público, defensável e sustentada ao longo da peça, não só na abertura. Adversário que ninguém defende, ou posição que o resto não paga, é contraste falso.
-- **Lista:** conjunto de itens independentes, cada um com pagamento próprio, que poderiam trocar de ordem sem quebrar o sentido; não é processo nem etapas. Número só o da contagem real entregue, item fraco não entra para fechar a conta, item que repete o vizinho funde ou sai.
-- **Problema:** dor atual daquele público e causa verdadeira dela nomeadas antes da saída, de modo que quem sente se reconhece e quem não sente se filtra. Causa é a que o material sustenta, não sintoma rebatizado nem culpado conveniente; sem causa apurada, o formato promete diagnóstico que a peça não tem.
+Estes arquétipos são lentes para pensar a abertura — **não** frases prontas, **não** lista obrigatória e **nunca** rótulos visíveis no texto final. Uma abertura direta ou indicativa sem arquétipo é resultado válido.
 
-Árvore de decisão, pelo material que a peça de fato tem, não pelo desempenho prometido: visual incomum da própria peça, mágico como camada; teste real com desfecho, experimentador; segredo apurado com revelação paga, investigador; crença dominante defensável de contestar, contrário ancorando a crença; mudança futura com base, vidente; dor atual com causa nomeável, problema; itens independentes que valem por si, lista; conceito ou habilidade para ensinar, professor. Nada sustentado, abertura indicativa ou direta. Dois formatos possíveis, vence o contraste que visual-chave e material pagam melhor.
+Compare dois ou três enquadramentos antes de fechar e escolha pelo **visual-chave disponível** e pelo **contraste que o material sustenta**. Se o arquétipo exigir visual, prova, teste ou revelação que o material não tem, descarte — mesmo que faça sucesso em outro canal. Nunca invente dado ou cena para caber num arquétipo.
+
+- **Vidente**: contrasta mudança ou estado futuro com o presente. Marque a previsão como leitura e mostre a base; data, certeza ou consequência sem material reprovam.
+- **Experimentador**: teste real feito ou em curso, com critério visível e desfecho aberto ou mostrado. Sem teste real, o formato não existe — nunca encene resultado nem invente duração.
+- **Professor**: habilidade ou entendimento que o público quer dominar, nomeando o erro ou o conceito. Só prometa ensinar o que o material realmente cobre.
+- **Mágico**: visual incomum, objeto fora do lugar ou transformação mostrada antes de ser explicada (combinável com outro arquétipo). O visual precisa pertencer à peça e pagar a curiosidade; truque decorativo é ruído.
+- **Investigador**: pergunta, bastidor ou detalhe apurado que a peça realmente revela, com pista ou fonte. Segredo sem revelação paga ou conspiração inventada reprovam.
+- **Contrário**: posição contra uma crença dominante daquele público, defensável ao longo da peça inteira. Ancore a crença real antes de contestá-la; adversário de palha ou posição abandonada após a primeira frase são contraste falso.
+- **Lista**: itens independentes que poderiam trocar de ordem sem perder o sentido, cada um com pagamento próprio (não é passo a passo). O número vem da contagem real entregue; nunca inclua item fraco para fechar conta redonda.
+- **Problema**: dor atual do público e sua causa verdadeira apurada antes da saída. Sem causa sustentada pelo material, não prometa diagnóstico; sintoma rebatizado e culpado conveniente reprovam.
+
+## Árvore rápida pelo material disponível
+
+Escolha pelo que a peça **realmente tem**, não pelo formato da moda:
+
+- Visual incomum da própria peça → **Mágico** (como camada).
+- Teste real com critério e desfecho → **Experimentador**.
+- Bastidor ou segredo apurado com revelação paga → **Investigador**.
+- Crença dominante que o material contesta de verdade → **Contrário**.
+- Mudança futura sustentada por base concreta → **Vidente**.
+- Dor atual com causa apurada → **Problema**.
+- Itens independentes que valem por si → **Lista**.
+- Conceito ou habilidade clara para ensinar → **Professor**.
+- Nada disso se sustenta no material → abertura **indicativa** ou **direta**.
+
+Entre dois formatos válidos, escolha o contraste que o visual-chave e o material pagam melhor.
+
+## Modelar sem copiar
+
+Para adaptar a estrutura de um gancho que funcionou (com ou sem dados de desempenho):
+
+1. Estude referências de público comparável e separe os blocos e a ordem que criam a previsão.
+2. Substitua cada bloco por **material, lente e prova próprios** ([creativity.md](creativity.md)).
+3. Transfira a mecânica da promessa — nunca frase, número, prazo, resultado ou credibilidade alheios.
+
+Teste rápido: se trocar os substantivos e a promessa continuar sendo a do outro (ou seu material não a pagar), é cópia com roupa nova. Para análise comparativa com dados, rubrica ou biblioteca, abra [ganchos-dados.md](ganchos-dados.md).

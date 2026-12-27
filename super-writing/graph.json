@@ -81,13 +81,8 @@
   },
   "ganchos-formatos": {
    "caminho": "references/ganchos-formatos.md",
-   "finalidade": "comparar arquétipos de abertura",
-   "quando": "comparar abordagens"
-  },
-  "ganchos-modelagem": {
-   "caminho": "references/ganchos-modelagem.md",
-   "finalidade": "adaptar estrutura de exemplo",
-   "quando": "adaptar exemplo a outro assunto"
+   "finalidade": "comparar arquétipos e modelar estrutura sem copiar",
+   "quando": "comparar abordagens ou adaptar estrutura de exemplo"
   },
   "ganchos-dados": {
    "caminho": "references/ganchos-dados.md",
@@ -188,7 +183,6 @@
   "entregar_titulo_ou_capa",
   "calibrar_com_amostra",
   "comparar_formatos",
-  "adaptar_exemplo",
   "usar_rubrica",
   "somente_diagnostico",
   "tema_saturado",
@@ -259,12 +253,6 @@
    "tipo": "ativa_se",
    "destino": "ganchos-formatos",
    "condicao": "comparar_formatos"
-  },
-  {
-   "origem": "ganchos",
-   "tipo": "ativa_se",
-   "destino": "ganchos-modelagem",
-   "condicao": "adaptar_exemplo"
   },
   {
    "origem": "ganchos",

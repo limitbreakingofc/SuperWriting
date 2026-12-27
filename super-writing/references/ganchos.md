@@ -1,21 +1,36 @@
 # Ganchos
 
-Ler quando a abertura ou um trecho precisa fazer continuar: vídeo, roteiro, narrativa, publicação que disputa atenção. Conversa comum e informação para decidir não recebem gancho imposto; resposta primeiro. Progressão em vários trechos: [ganchos-ciclo.md](ganchos-ciclo.md). Abertura enviada para julgar: [ganchos-diagnostico.md](ganchos-diagnostico.md). Comparar abordagens: [ganchos-formatos.md](ganchos-formatos.md). Adaptar exemplo: [ganchos-modelagem.md](ganchos-modelagem.md). Dados de desempenho, rubrica ou biblioteca: [ganchos-dados.md](ganchos-dados.md). Montagem em [roteiro.md](roteiro.md).
+Consultar quando a abertura precisa fazer o leitor ou espectador ficar: vídeo, roteiro, narrativa ou publicação que disputa atenção. Dispensar em conversa comum, recado ou informação de serviço — nesses casos, dê a resposta primeiro.
 
-O que prende é uma previsão aberta: informação suficiente para imaginar um desfecho e vontade de conferir se acertou. Prática editorial de retenção, não garantia: dopamina não é botão, nenhum ciclo obriga clique ou permanência (limites em [psychology.md](psychology.md)).
+Módulos complementares (abrir só quando necessário):
+- Progressão em vários blocos: [ganchos-ciclo.md](ganchos-ciclo.md)
+- Julgar ou consertar abertura pronta: [ganchos-diagnostico.md](ganchos-diagnostico.md)
+- Comparar arquétipos ou modelar exemplo: [ganchos-formatos.md](ganchos-formatos.md)
+- Pesquisa com dados, rubrica ou biblioteca: [ganchos-dados.md](ganchos-dados.md)
+- Selecionar fala real de transcrição: [gancho-transcricao.md](gancho-transcricao.md)
+- Montagem completa de roteiro: [roteiro.md](roteiro.md)
 
-## Abertura: decidir ficar
+## Princípio central
 
-Quem parou decide em seguida se fica, com duas respostas: do que isto trata e o que ganho ficando. Assunto sem ganho é curiosidade sem dono; ganho sem assunto é promessa vaga. Tema claro e curiosidade direcionada ao mesmo tempo: o desconhecido é desfecho, motivo ou mecanismo, não o assunto.
+O que prende é uma **previsão aberta**: informação concreta o suficiente para quem lê imaginar um desfecho e querer conferir se acertou. É prática editorial de retenção, não garantia — dopamina não é botão e nenhuma fórmula obriga clique ou permanência ([psychology.md](psychology.md)).
 
-Pilha da abertura, ordem de empilhar a informação: primeiro o que está em jogo e por que importa; depois quem e como (pessoa e mecanismo ou caminho); quando e onde por último, só se mudarem a aposta. Abrir por data, lugar ou bastidor cronológico atrasa o motivo de ficar; exceção quando o quando ou o onde são a própria aposta ou o fato da notícia.
+Quem parou decide ficar com duas respostas rápidas: **do que isto trata** e **o que eu ganho ficando**. Assunto sem ganho vira curiosidade sem dono; ganho sem assunto vira promessa vaga. Deixe o tema claro e direcione a curiosidade ao desfecho, ao motivo ou ao mecanismo — nunca esconda o assunto básico.
 
-Construção em três movimentos, quando a abertura disputa atenção: contexto que faz o público certo se reconhecer (desejo ou dor que ele já sente, nas palavras dele, antes do mecanismo ou do nome técnico); frase curta de interrupção, contraste que quebra o rumo esperado; reversão contrária à expectativa dentro do mesmo tema, abrindo a pergunta que o resto paga. Reversão que troca de assunto é isca: quem ficou pelo contexto recebe a peça daquele contexto. Contexto que já traz a aposta dispensa interrupção encenada. Quando quem assiste precisa se ver na aposta, porque erro, escolha ou resultado são dele, sujeito em segunda pessoa, sem presumir fato sobre ele ([psychology.md](psychology.md)); história de personagem e notícia mantêm o sujeito real.
+## Como montar a abertura
 
-Contraste declarado diz os dois polos quando a base não é conhecida daquele público; implícito diz um polo e deixa a expectativa compartilhada fornecer o outro. Quando a reversão depende de o público reconhecer a própria crença, ancorar primeiro essa crença atual nas palavras dele e só então mostrar a realidade oposta, completando a oscilação de um polo ao outro; polo novo solto pode soar afirmação solta, e crença que aquele público não tem não se inventa para derrubar.
+- **Pilha de prioridade**: abra pelo que está em jogo e por que importa. Só depois traga quem e como. Quando e onde ficam por último, a menos que sejam a própria aposta ou o fato da notícia. Começar por data, lugar ou bastidor cronológico atrasa o motivo de ficar.
+- **Três movimentos (opcional, nunca molde fixo)**:
+  1. **Contexto**: situe o desejo ou a dor que o público já sente, nas palavras dele, antes de citar mecanismo ou nome técnico.
+  2. **Interrupção**: contraste curto que quebra o rumo esperado (dispense se o próprio contexto já trouxer a aposta — interrupção encenada soa genérica).
+  3. **Reversão**: mostre a virada dentro do mesmo tema, abrindo a pergunta que o resto da peça paga. Reversão que troca de assunto é isca enganosa.
+- **Evite o clichê de fórmula**: não transforme esses movimentos num bordão repetido (*"Você acha que X. Mas na verdade Y."*). Se o molde fica visível, a abertura perde força e ganha cara de IA.
+- **Segunda pessoa na medida**: use "você" quando erro, escolha ou resultado pertencerem a quem assiste, sem presumir fatos sobre a vida dela ([psychology.md](psychology.md)). Em história de personagem ou notícia, mantenha o sujeito real.
+- **Contraste declarado ou implícito**: declare os dois polos quando o público não conhecer a base; use contraste implícito só quando a expectativa compartilhada fornecer o outro polo. Se a reversão depender de quebrar uma crença, ancore primeiro a crença atual nas palavras daquele público — nunca invente uma crença só para derrubá-la.
+- **Primeira dose de valor cedo**: entregue um fato, imagem ou insight que já vale sozinho dentro da própria abertura, sem adiantar a resposta maior nem resumir a peça. Abertura que só promete o que virá cobra espera sem pagar nada.
+- **Ritmo falado**: frases curtas em *staccato* funcionam só quando cada frase traz informação nova. Fragmento dramático vazio é vício de forma; se o ouvinte precisar adivinhar a ligação entre ideias, recoloque o elo ([spoken.md](spoken.md)).
 
-Comprimir o tempo até o valor: a primeira dose cai dentro do próprio gancho, fato, imagem ou insight que já serve sozinho, e a promessa do resto nasce dele; abertura que só anuncia o que virá cobra espera sem pagar nada. Dose é a menor entrega real que prova que ficar vale, sem adiantar a resposta maior nem resumir a peça. Em fala, frases curtas em staccato podem marcar os três movimentos, cada uma com informação nova; fragmento dramático sem informação é sinal de forma, e ligação que o ouvinte adivinharia volta ([spoken.md](spoken.md)).
+## Contraste
 
-Ruim: "Você não vai acreditar no que o Tony Montana fez quando voltou para casa."
-Bom: "Tony sumiu por cinco anos. Voltou à casa da mãe com dinheiro e joias, achando que isso comprava o perdão dela. Não comprou."
-Diferença: o segundo dá quem, aposta e consequência, e a pessoa já prevê uma recepção antes da última frase.
+- **Ruim**: *"Você não vai acreditar no que aconteceu quando testamos o novo recurso de backup."*
+- **Bom**: *"O backup automático estava ligado há seis meses. Quando o disco queimou, a pasta de projetos voltou vazia — por causa de uma caixa desmarcada por padrão."*
+- **Por quê**: dá assunto, aposta e consequência concreta. Quem lê já formula uma previsão antes do final da frase.

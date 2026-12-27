@@ -1,11 +1,11 @@
-# Visual form
+# Forma visual
 
-For text read on a screen.
+Consultar quando o texto será lido em tela e precisa ser escaneável. Dispensar em áudio puro ou correção pontual de uma frase.
 
-- Scan before reading (Nielsen Norman Group): headings, line starts, links and numbers carry the path.
-- Short paragraphs with air between blocks. A wall of text hides its own point.
-- Line length around 45 to 75 characters where layout is controllable; line height near 1.5; comfortable font size.
-- Lists only for parallel items. Emphasis rare, or it stops meaning anything.
-- Phone: promise visible without scrolling, or rewrite the opening.
-- Instructions name the item or destination; color, shape, position or "here" alone identifies nothing. Beside the name, such a cue can help (WCAG 1.3.3).
-- Narrator reading page, one breath block at a time fitting the whole screen: [narracao.md](narracao.md).
+- **Varredura antes da leitura** (Nielsen Norman Group): títulos, começos de linha, links e números contam o caminho antes de a pessoa decidir ler cada parágrafo.
+- **Parágrafos curtos com respiro**: deixe espaço entre blocos. Parede de texto esconde o próprio ponto.
+- **Medida e conforto** (quando o layout é controlável): linhas entre 45 e 75 caracteres, entrelinha perto de 1,5 e fonte confortável.
+- **Listas e destaque com critério**: use lista só para itens paralelos. Destaque em negrito precisa ser raro — se tudo grita, nada chama atenção.
+- **Celular primeiro**: a promessa precisa aparecer sem rolar a tela. Se ficou escondida, reescreva a abertura.
+- **Instruções acessíveis** (WCAG 1.3.3): nomeie o item ou o destino. Cor, forma, posição ou "aqui" sozinhos não identificam nada; ao lado do nome, ajudam como pista extra.
+- **Página de narração em tela**: quando o texto for lido em voz alta por blocos sem rolagem, siga [narracao.md](narracao.md).

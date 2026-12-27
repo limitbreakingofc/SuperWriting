@@ -1,40 +1,43 @@
 # Página do narrador
 
-Ler ao entregar roteiro para alguém narrar em tela, montar teleprompter ou página de leitura por blocos. A montagem do roteiro e a entrega em dois arquivos moram em [roteiro.md](roteiro.md); a forma falada, em [spoken.md](spoken.md); a leitura em tela comum, em [visual.md](visual.md). Aqui fica só a ferramenta de leitura de quem narra. Modelo pronto para adaptar: [../assets/narracao.html](../assets/narracao.html).
+Consultar ao entregar roteiro para narração em tela, montar teleprompter ou página de leitura por blocos. Dispensar em roteiro só em texto ou leitura silenciosa comum.
+
+Módulos relacionados: montagem e entrega em dois arquivos em [roteiro.md](roteiro.md), forma falada em [spoken.md](spoken.md) e leitura comum em tela em [visual.md](visual.md). Modelo pronto para adaptar: [../assets/narracao.html](../assets/narracao.html).
 
 ## A página é ferramenta, não documento
 
-Quem narra precisa de três coisas em um relance: onde está, o que fala agora e o que vem depois. A unidade da tela é o bloco de respiração, duas ou três linhas curtas que cabem numa ideia e num fôlego. Um bloco por vez na tela de leitura; o resto do roteiro não disputa atenção com a fala atual.
+Quem narra precisa enxergar três coisas num relance: **onde está**, **o que fala agora** e **o que vem depois**. A unidade da tela é o bloco de respiração — duas ou três linhas curtas que cabem numa ideia e num fôlego. Mostre um bloco por vez para que o resto do roteiro não dispute atenção com a fala atual.
 
-**O bloco inteiro cabe na tela, sem rolagem.** Vale no celular primeiro, onde a tela é menor: se parte do bloco fica escondida embaixo, o narrador pode esquecer de ler e a narração sai cortada. A página diminui a letra automaticamente até o bloco inteiro aparecer; bloco que mesmo assim fica longo demais volta para a escrita ou se divide em dois, com aviso na tela de edição. Formatação não salva bloco grande demais para a tela e para o fôlego.
+**O bloco inteiro precisa caber na tela, sem rolagem.** Pense no celular primeiro: se parte do bloco fica escondida embaixo, quem narra pode pular linhas e a gravação sai cortada. A página reduz o tamanho da letra automaticamente até caber tudo; se mesmo assim o bloco ficar grande demais, ele volta para a escrita ou se divide em dois com aviso na edição.
 
-## Ler, editar e configurar separados
+## Três telas separadas
 
-Três telas, sem misturar:
+Nunca misture leitura, edição e configuração na mesma vista:
 
-- **Ler**: só o bloco, barra fina de progresso e um botão discreto para sair da leitura. Nada de configuração, lista de botões ou menu aberto atrapalhando quem fala. Botões de voltar e próximo na tela só se a pessoa pedir; o padrão é escondido.
-- **Editar**: cada bloco editável, palavra por palavra, com criar, duplicar, excluir, reordenar e ler a partir de qualquer bloco. Mudou, salva e já aparece na leitura. Bloco longo para a tela do celular ganha aviso e opção de dividir.
-- **Configurar**: atalhos, velocidade, pausa, tamanho da letra, tema e aparelho. Configuração se faz antes de gravar, nunca no meio da cena.
+- **Ler**: exibe apenas o bloco atual, barra fina de progresso e um botão discreto para sair da leitura. Botões de voltar e próximo ficam escondidos por padrão (só aparecem se a pessoa ativar).
+- **Editar**: permite editar cada bloco palavra por palavra, criar, duplicar, dividir, excluir, reordenar e começar a ler a partir de qualquer bloco. As mudanças salvam na hora e atualizam a leitura. Blocos longos demais para celular exibem aviso e botão de dividir.
+- **Configurar**: agrupa atalhos, velocidade, pausa, tamanho da letra, tema e modo de aparelho. Configura-se antes de gravar, nunca no meio da cena.
 
-Âncora de cena e número do bloco entram discretos, fora da fala, para o narrador se localizar e retomar depois de uma interrupção. Marcação de leitura mínima e sempre igual, como no arquivo de narração: respiro, [pausa] rara, ênfase só na virada, pronúncia só onde tropeça. Cor e contraste significam função, não enfeite: o que não se lê se distingue do que se lê sem precisar de legenda.
+Âncora de cena e número do bloco entram discretos, fora da fala, para facilitar retomadas após interrupções. Mantenha marcação mínima e constante (respiro, `[pausa]` rara, **negrito** só na virada, `[pronúncia: ...]` só onde tropeça). Cor e contraste indicam função — o que não se lê se distingue visualmente do que se lê sem precisar de legenda.
 
-## Quem troca o bloco
+## Troca de blocos e atalhos
 
-Padrão: **a pessoa, no botão**, quando termina de falar. A respiração manda, não o relógio; timer puro faz o narrador correr atrás do texto. Duas opções fora do padrão: **híbrido**, o tempo estimado sinaliza que o bloco está pronto e a pessoa troca; **automático**, troca pelo tempo, calculado pelas palavras do bloco em palavras por minuto ajustável, com pausa entre blocos, útil para ensaio de ritmo.
+O padrão é **avanço manual no botão**, no ritmo da respiração de quem fala (timer puro faz o narrador correr atrás do texto). Duas opções complementares:
 
-Troca por toque nas laterais da tela no celular, deslize, teclado, clicker, pedal ou botão de Stream Deck. Atalhos configuráveis na própria página: a pessoa clica em definir e aperta a tecla que o botão vai enviar. No OpenDeck, o botão do deck envia essa mesma tecla, por exemplo PageDown para próximo, PageUp para voltar e espaço para pausar; não precisa de plugin próprio para começar. Tecla enviada vai para a janela em foco, então a página de leitura fica em tela cheia ou numa segunda tela, com teste da última tecla recebida na configuração para conferir o mapa antes de gravar. Plugin próprio falando direto com a página só compensa se o foco da janela virar problema no uso real.
+- **Híbrido**: o tempo estimado sinaliza visualmente quando o bloco está pronto, mas a pessoa continua no controle da troca.
+- **Automático**: avança pelo tempo calculado a partir das palavras por minuto ajustáveis mais a pausa entre blocos — útil para ensaiar ritmo.
 
-## Celular e PC se comportam diferente
+Suporte a toque nas laterais da tela, deslize no celular, teclado, *clicker*, pedal ou botão de Stream Deck / OpenDeck. Os atalhos são configuráveis na própria página: clique em *Definir* e aperte a tecla desejada. No OpenDeck, configure o botão para enviar a mesma tecla (ex.: `PageDown` para próximo, `PageUp` para voltar, `Space` para pausar), sem precisar de plugin dedicado para começar. Como teclas vão para a janela em foco, use tela cheia ou segunda tela e confira o indicador de última tecla recebida antes de gravar.
 
-A página detecta o aparelho e se adapta sozinha, com opção de forçar o modo na configuração:
+## Adaptação entre celular e PC
 
-- **Celular**: navegação e controles na zona do polegar, campos e botões maiores para toque, bloco inteiro na tela sem rolagem, voltar e próximo por toque nas laterais ou deslize. Editar e configurar também funcionam no celular.
-- **PC**: leitura mais ampla, edição em duas colunas, atalhos de teclado e OpenDeck em destaque na configuração, tela cheia para gravar.
+A página detecta o aparelho automaticamente e permite forçar o modo na configuração:
 
-## Sincronia com o diretor
+- **Celular**: navegação e controles na zona do polegar, campos maiores para toque, bloco inteiro sem rolagem e troca por toque nas laterais ou deslize. Edição e configuração funcionam completas no celular.
+- **PC**: leitura ampla, edição em duas colunas, atalhos de teclado e OpenDeck em destaque e opção de tela cheia.
 
-A página do narrador é a forma de leitura do arquivo de narração, não uma terceira versão do roteiro. O diretor continua sendo a fonte única ([roteiro.md](roteiro.md)): bloco, cena e fala idênticos nos dois. Palavra mudada na edição da página volta ao diretor e a versão do par sobe junta; página editada circulando sem o diretor atualizado é par divergindo com outro nome. Exportar e importar o roteiro em arquivo serve para levar os blocos entre aparelhos sem redigitar.
+## Sincronia com o diretor e teste real
 
-## Teste com o narrador
+A página do narrador é a interface de leitura do arquivo de narração, não uma terceira versão do roteiro. O arquivo do diretor continua sendo a fonte única ([roteiro.md](roteiro.md)): cena, bloco e fala precisam bater integralmente. Toda edição de fala feita na página volta ao diretor e a versão do par sobe junta. Use exportar/importar JSON para levar blocos entre aparelhos sem redigitar.
 
-Antes de fechar o formato, quem narra lê uma cena fria, no aparelho e na distância reais de gravação. Tropeço vira dado: bloco longo, quebra errada, letra pequena, botão longe do dedo. Ajusta-se ao narrador e registra-se a preferência para os próximos roteiros. O critério não é a página parecer bonita parada; é terminar a cena sem procurar linha, sem voltar atrás e sem soar como quem está lendo.
+Antes de fechar o formato, faça quem narra ler uma cena fria no aparelho e na distância reais de gravação. Cada tropeço vira dado prático (bloco longo, quebra errada, fonte pequena ou botão fora de alcance). O critério de sucesso não é a página parecer bonita parada — é terminar a cena sem procurar linha, sem voltar atrás e sem soar como alguém lendo.

@@ -1,7 +1,8 @@
 # SEO sem sujeira
 
-Ler em texto público buscável.
+Consultar em texto público que precisa ser encontrado por busca. Dispensar em mensagem privada, chat ou documento interno.
 
-Palavra que o público pesquisa nas primeiras linhas, uma vez, em frase natural. O algoritmo lê a mesma frase que a pessoa lê. Título descritivo com palavra importante na frente. Preservar palavra-chave, intertítulo e link que funcionam ao humanizar. Repetição para algoritmo desgasta leitura e não classifica melhor.
-
-Intenção de busca, linguagem natural e legibilidade são coisas diferentes: termo pesquisado entra uma vez em frase que pessoa diria, sem repetir mecanicamente. Sem documentação oficial atual, não afirmar como o algoritmo classifica. Exemplo: "mod manager no Linux" na abertura e depois só "o gerenciador".
+- **Naturalidade primeiro**: coloque o termo que o público pesquisa nas primeiras linhas, uma vez, numa frase que uma pessoa diria. O algoritmo lê a mesma frase que o leitor.
+- **Título e estrutura**: use título descritivo com a palavra importante na frente. Ao humanizar um texto que já existe, preserve palavras-chave, intertítulos e links que funcionam.
+- **Sem repetição mecânica**: intenção de busca, linguagem natural e legibilidade são coisas distintas. Repetir termo para algoritmo cansa quem lê e não garante posição melhor. Exemplo: use *"mod manager no Linux"* na abertura e depois apenas *"o gerenciador"*.
+- **Sem achismo de algoritmo**: não afirme como o algoritmo classifica sem consultar documentação oficial atual.

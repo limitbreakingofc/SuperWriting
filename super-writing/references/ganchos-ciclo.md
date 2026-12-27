@@ -1,14 +1,22 @@
 # Ganchos: ciclo por trecho
 
-Consultar quando há vários blocos disputando atenção e cada trecho precisa renovar o motivo de continuar. Dispensar quando é abertura única ou texto curto sem progressão. Resultado esperado: cada trecho paga a pergunta aberta e abre a próxima a partir da consequência.
+Consultar quando vários blocos disputam atenção e cada trecho precisa renovar o motivo de continuar. Dispensar em abertura única ou texto curto sem progressão. Resultado esperado: cada trecho paga a pergunta aberta e abre a próxima a partir da consequência.
 
-## O ciclo, repetido por trecho
+## Os quatro passos de cada bloco
 
-1. **Aposta.** Quem está em jogo, o que pode ganhar ou perder, consequência clara de cada lado; sem consequência, perigo é só adjetivo. Prazo e urgência só se reais. Em análise, a aposta é a leitura em disputa e o que muda se ela estiver errada, sem inventar perigo.
-2. **Pergunta grande e concreta.** Dúvida central com informação bastante para formular uma previsão ("acho que vai acontecer isto"), explícita ou implícita na cena. Quem não consegue dizer o que espera recebeu gancho vago: "Você não vai acreditar no que aconteceu" não nomeia assunto nem dá material para prever.
-3. **Reviravolta e pagamento.** Contraste lógico que quebra a previsão natural, sustentado por fatos já apresentados: quebra a previsão, em retrospecto faz sentido. Surpresa aleatória ou fato escondido sem pista é trapaça. A pergunta aberta é paga no mesmo texto; resposta apenas correta quita a dívida, melhor ou diferente do previsto, ainda lógica, faz a espera valer. Pagamento abaixo da previsão ensina a não esperar da próxima vez.
-4. **Rehook.** No instante em que a reviravolta aterrissa, antes de concluir, abrir a próxima aposta ou pergunta, nascida da consequência dela. Fechar tudo e só depois reabrir cria o ponto de saída. Rehook não é reter a resposta prometida: a anterior foi paga, a nova nasce dela. Nas transições, dúvida ou objeção previsível pelo material pode ser dita em voz alta antes da resposta; só pensamento plausível daquele público naquele ponto, sem objeção fraca inventada, presumir fato sobre quem ouve ou repetir a fórmula a cada bloco. Objeção que decide compra continua em [copywriting.md](copywriting.md).
+1. **Aposta**: deixe claro quem está em jogo, o que pode ganhar ou perder e qual a consequência real de cada lado. Sem consequência, perigo é só adjetivo. Prazo e urgência só entram se existirem no material. Em análise, a aposta é a leitura em disputa e o que muda se ela estiver errada — sem inventar perigo.
+2. **Pergunta concreta**: abra uma dúvida central (explícita ou implícita na cena) com informação bastante para o público formular uma previsão (*"acho que vai acontecer isto"*). Sem base para prever, o gancho é vago (*"Você não vai acreditar no que aconteceu"* não nomeia assunto nem cria expectativa).
+3. **Reviravolta e pagamento**: traga um contraste lógico que quebra a previsão natural, sustentado por fatos já apresentados — surpreende na hora e faz sentido em retrospecto. Fato escondido sem pista é trapaça. Pague a pergunta no mesmo texto: resposta correta quita a dívida; resposta melhor ou diferente do previsto, mas lógica, faz a espera valer. Pagamento abaixo do prometido ensina o público a não esperar da próxima vez.
+4. **Rehook**: no instante em que a reviravolta aterrissa — antes de encerrar o assunto — abra a próxima aposta ou pergunta nascida da consequência dela. Fechar tudo para só depois reabrir cria um ponto de saída. Rehook não é esconder a resposta prometida: a pergunta anterior foi paga, e a nova nasce do resultado.
 
-Cada repetição muda a aposta em escala, consequência ou percepção; ciclo igual ao anterior vira trecho previsível ([attention.md](attention.md)). Antecipação pede clareza: informação aos poucos só sustenta a espera se cada parte for entendida na hora. Confusão sobre o básico é custo, não suspense; a dúvida legítima é sobre consequência e desfecho.
+## Transições e ritmo entre ciclos
 
-Participação sem isca vazia: posição defensável, sustentada pelo material e formulada para quem discorda responder com a própria experiência ou escolha, sem afirmação falsa, polêmica fabricada ou ofensa a grupo; pergunta genuína, sem resposta escondida só para forçar reação. Referência que aquele público reconhece de imediato ancora a ideia nova e dá ponto comum para reagir; desconhecida ou só enfeite, sai. Pergunta de comentários na descrição segue [youtube.md](youtube.md); aqui é a posição dentro da peça.
+- **Mude a aposta a cada ciclo**: altere escala, consequência ou percepção. Ciclo igual ao anterior fica previsível ([attention.md](attention.md)).
+- **Clareza antes de suspense**: dosar informação só funciona se cada peça for entendida na hora. Confusão sobre o básico gera abandono; a dúvida legítima fica no desfecho e na consequência.
+- **Objeção na voz do público**: nas transições, você pode verbalizar uma dúvida plausível que o material responde logo em seguida. Só use dúvidas reais daquele público — não invente objeção fraca, não presuma fatos sobre quem ouve e não repita esse truque em todo bloco. Objeção de compra fica em [copywriting.md](copywriting.md).
+
+## Participação sem isca vazia
+
+Convide a reagir com uma posição defensável, sustentada pelo material, que permita a quem discorda responder com a própria experiência — nunca com afirmação falsa, polêmica fabricada ou ofensa. Faça perguntas genuínas, sem esconder resposta só para forçar comentário.
+
+Referências que aquele público reconhece de imediato ancoram ideias novas e criam ponto comum; se for desconhecida ou puro enfeite, corte. Pergunta de comentários na descrição segue [youtube.md](youtube.md).

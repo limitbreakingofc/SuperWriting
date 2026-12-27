@@ -1,19 +1,43 @@
 # Ganchos com dados: pesquisar, gerar e avaliar
 
-Consultar quando houver dados de desempenho, rubrica, biblioteca de exemplos ou avaliação comparativa. Dispensar para gerar abertura simples ou adaptar um exemplo sem avaliar desempenho: base em [ganchos.md](ganchos.md), adaptação em [ganchos-modelagem.md](ganchos-modelagem.md). Resultado esperado: critérios com fonte e opções avaliadas, sem transformar correlação em causa.
+Consultar quando houver dados de desempenho, rubrica, biblioteca de exemplos ou avaliação comparativa. Dispensar para abertura simples ou adaptação sem dados: use [ganchos.md](ganchos.md) e [ganchos-formatos.md](ganchos-formatos.md). Resultado esperado: critérios com fonte declarada e opções avaliadas sem transformar correlação em causa.
 
-## Pesquisar com dados
+## 1. Pesquisar sem distorcer os dados
 
-Com dados de desempenho, a pesquisa vem antes da opinião, e cada canal se analisa separado: misturar canais de público e estilo diferentes achata o sinal numa média que não descreve ninguém. Dentro de um canal e período comparável, ordenar as peças pela métrica que importa naquele formato e procurar o ponto de corte natural, o vão onde vencedores se separam dos demais; sem vão visível, a mediana do próprio canal serve de base, e o corte se declara para poder ser ajustado. Antes de comparar, filtrar o que infla sem ensinar gancho: publi e impulsionamento (divulgação, trecho de patrocinador ou engajamento desproporcionalmente baixo para o alcance) e peça pessoal ou fora do tema, que performa pela relação com a pessoa. Excluído se lista com o motivo, e sinal de impulsionamento é indício, não prova: limiar fixo de engajamento não atravessa plataforma nem nicho sem declarar a base. Correlação não é causa: tema, miniatura, momento e tamanho do canal também movem o número, e amostra pequena sustenta hipótese, não lei.
+- **Um canal por vez**: analise cada canal separadamente. Misturar públicos e estilos achata o sinal numa média que não descreve ninguém.
+- **Corte transparente**: dentro de um canal e período comparável, ordene pela métrica relevante e procure o vão natural entre vencedores e demais. Sem vão visível, use a mediana do canal e declare o corte para poder ajustá-lo.
+- **Filtros explícitos**: remova o que infla o número sem ensinar estrutura de gancho — publi/impulsionamento (anúncio, patrocinador ou engajamento desproporcionalmente baixo para o alcance) e peças pessoais fora do tema. Liste cada item excluído com o motivo. Engajamento baixo é indício, não prova; limiar fixo não atravessa plataformas sem declarar a base. Em caso duvidoso, mostre se a conclusão muda incluindo ou retirando a peça.
+- **Correlação não é causa**: tema, miniatura, momento e tamanho do canal também movem a métrica. Sem curva de retenção, nunca atribua saída a uma frase específica. Amostra pequena sustenta hipótese, não lei.
 
-Extrair o gancho onde ele de fato termina, na virada de fazer ficar para entregar, sem contagem fixa de frases. Comparar vencedores e perdedores no mínimo em psicologia acionada (contraste, credibilidade, urgência, identificação), palavras e enquadramento que voltam nos vencedores (número, nome, resultado específico, prazo real) e estrutura gramatical (declaração ou pergunta, uma frase ou várias, onde a informação decisiva cai, voz ativa ou passiva), mais o que o material mostrar em ritmo, comprimento, especificidade e prova. Padrão em dois ou mais canais é candidato a princípio do nicho; divergência entre canais também é achado, porque mostra qual estilo combina com quem escreve.
+## 2. Extrair e comparar padrões
 
-A rubrica junta os princípios universais de [ganchos.md](ganchos.md) (contexto rápido, clareza, contraste, especificidade real, dose de valor no gancho, credibilidade como bônus) com princípios personalizados da comparação. Personalizado só entra com fonte: canal de origem, exemplos de vencedor e perdedor, período e tamanho da amostra. Princípio sem exemplo é opinião disfarçada; sobreposto a outro, funde. Rubrica de um canal não vira regra universal, e o resultado se guarda como dado daquele projeto, com data e filtros usados, não como verdade da escrita.
+Recorte cada gancho no ponto real em que ele deixa de convencer a ficar e começa a entregar — sem contagem fixa de frases. Compare vencedores e perdedores em pelo menos três eixos:
 
-Biblioteca de formatos: cada gancho vencedor vira entrada com rótulo curto, desempenho, texto original para estudo e fórmula com espaços substituíveis, organizada por canal. Gerar para tema novo tem duas vias: adaptar formatos da biblioteca e escrever originais a partir da rubrica. Formato adaptado passa por três filtros: a estrutura aceita aquele tipo de tema sem exigir métrica ou prova que o material não tem; o tom do formato combina com o do tema; substituídos os termos, a frase soa como algo que uma pessoa diria em voz alta. Falhou um filtro, o formato sai para aquele tema. Quantidade pedida não é cota: opção fraca não entra para completar lista.
+- **Psicologia acionada**: contraste, credibilidade, urgência real, identificação.
+- **Palavras e enquadramento**: número, nome, resultado específico, prazo real.
+- **Estrutura gramatical**: declaração ou pergunta, extensão, onde a informação decisiva cai, voz ativa ou passiva — além de ritmo e prova.
 
-Avaliar é holístico, não contagem de princípios: tema conceitual sem número disponível não perde ponto por especificidade se clareza e contraste estão fortes, e gancho que cumpre a lista sem abrir previsão continua fraco. Gerar, avaliar contra a rubrica, descartar ou reescrever o que ficar abaixo do nível das demais e só então ordenar, mostrando de qual formato cada opção veio e uma nota curta do porquê. Gancho próprio de quem pede se avalia linha a linha contra a mesma rubrica, sem inflar a nota, entra na ordenação ao lado das geradas e volta em reescritas por caminhos diferentes (estrutura, promessa, especificidade ou prova), cada uma dizendo o que mudou e por que ficou mais forte. Reescrita que só troca sinônimo não é caminho novo.
+Um padrão presente em dois ou mais canais é candidato a princípio do nicho. Divergência entre canais também importa, pois mostra qual estilo combina com quem escreve.
 
-## Registrar a comparação
+## 3. Montar a rubrica e a biblioteca
 
-Separar canal, formato, duração e janela de observação; registrar métrica, período, amostra, critério de comparação e exclusões. Clique e permanência respondem a perguntas diferentes: sem curva de retenção, não atribuir a saída a uma frase específica. Engajamento baixo, sozinho, não comprova impulsionamento; em caso duvidoso, mostrar se a conclusão muda ao incluir ou retirar a peça. Rubrica guarda exemplos favoráveis e desfavoráveis com a origem; havendo material, reservar vídeos recentes fora da construção e ver se os critérios ainda ajudam neles. Amostra pequena, resultado é hipótese; observação de um canal não vira regra da skill.
+- **Rubrica**: combine os princípios universais de [ganchos.md](ganchos.md) (contexto rápido, clareza, contraste, especificidade real, primeira dose de valor e credibilidade como bônus) com critérios personalizados da análise. Critério personalizado só entra com fonte: canal, exemplos de vencedor e perdedor, período e amostra. Sem exemplo, é opinião disfarçada; se sobrepor a outro, funda. Guarde como dado do projeto (com data e filtros), nunca como regra universal. Havendo material, reserve vídeos recentes fora da amostra para validar se os critérios continuam úteis.
+- **Biblioteca por canal**: registre cada vencedor com rótulo curto, desempenho, texto original para estudo e estrutura com espaços substituíveis.
+
+## 4. Gerar e avaliar opções
+
+Gere opções por duas vias: adaptando estruturas da biblioteca e criando originais pela rubrica. Todo formato adaptado passa por três filtros:
+
+1. A estrutura aceita esse tema sem exigir número ou prova que o material não tem.
+2. O tom do formato combina com o tom do tema.
+3. Depois de trocar os termos, a frase soa como algo que uma pessoa diria em voz alta.
+
+Se falhar um filtro, descarte o formato para aquele tema. **Quantidade pedida não é cota**: opção fraca não entra para completar lista.
+
+Avalie de forma **holística**, não contando critérios marcados. Um tema conceitual sem número disponível não perde ponto por especificidade se clareza e contraste estiverem fortes; já um gancho que cumpre toda a lista sem abrir previsão continua fraco.
+
+Descarte ou reescreva opções abaixo do nível e ordene as aprovadas indicando a origem e um motivo curto. Se o usuário enviou um gancho próprio, avalie linha a linha pela mesma rubrica — sem inflar nota —, coloque-o na ordenação ao lado das novas opções e ofereça reescritas por caminhos realmente diferentes (estrutura, promessa, especificidade ou prova), explicando o que mudou. Trocar sinônimo não é caminho novo.
+
+## 5. Registro mínimo da comparação
+
+Registre sempre: canal, formato, duração, janela de observação, métrica, período, tamanho da amostra, critério de corte e exclusões. Observação de um canal não vira regra da skill.

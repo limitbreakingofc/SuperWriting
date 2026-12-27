@@ -1,7 +1,13 @@
 # Atenção e retenção
 
-Ler ao diagnosticar onde um texto ou roteiro perde o leitor. Causa e conserto da abertura e diagnóstico entre peças em [ganchos-diagnostico.md](ganchos-diagnostico.md); efeito psicológico por problema em [psychology.md](psychology.md).
+Consultar ao diagnosticar onde um texto ou roteiro perde o leitor no meio. Dispensar para criar abertura do zero ou em ajuste pontual. Causa e conserto da abertura e diagnóstico entre peças ficam em [ganchos-diagnostico.md](ganchos-diagnostico.md); efeitos psicológicos por problema, em [psychology.md](psychology.md).
 
-Risco de perda no meio: redundância, trecho previsível, excesso de contexto antes do ponto, promessa sem entrega, curiosidade artificial, encerramento prolongado, quebra de coerência. Recuperar com nova pergunta concreta, consequência, cena, número que muda a aposta ou corte do que já foi dito; alternar intensidade, pico constante vira ruído.
+## Riscos de queda no meio
 
-Diagnóstico é estimativa editorial até haver dado real de retenção, clique ou conversão: apontar trecho, motivo provável, intervenção concreta e como verificar, sem atribuir causalidade a métrica sem teste e sem prometer resultado. Sem dado de audiência, rotular hipótese.
+O leitor costuma sair diante de redundância, trecho previsível, excesso de contexto antes do ponto, promessa sem entrega, curiosidade artificial, encerramento prolongado ou quebra de coerência.
+
+Para recuperar o ritmo, introduza uma nova pergunta concreta, uma consequência, uma cena, um número que mude a aposta ou corte o que já foi dito. Alterne a intensidade: pico constante vira ruído.
+
+## Diagnóstico honesto
+
+Sem dado real de retenção, clique ou conversão, o diagnóstico é uma **estimativa editorial** e deve ser rotulado como hipótese. Aponte o trecho, o motivo provável, a intervenção concreta e como verificar o efeito, sem atribuir causalidade a uma métrica sem teste nem prometer resultado.

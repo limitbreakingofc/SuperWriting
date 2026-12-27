@@ -1,23 +1,34 @@
 # Copywriting e persuasão ética
 
-Ler quando o texto deve fazer agir: clicar, comprar, assinar, responder. Retenção sem ação segue [ganchos.md](ganchos.md); história como sequência, [storytelling.md](storytelling.md).
+Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Retenção sem ação segue [ganchos.md](ganchos.md); narrativa como sequência, [storytelling.md](storytelling.md).
 
-Desejo já existe; copy canaliza, não cria do nada (Schwartz). Nomear o desejo nas palavras de quem lê, para uma pessoa: multidão é soma de leitores decidindo sozinhos. Consciência decide a abertura: quem não conhece o problema entra pela cena ou pela dor; quem conhece, pelo mecanismo; quem conhece a oferta, por prova e condição. Sofisticação de mercado decide a promessa: afirmação direta, mecanismo, identificação, nessa ordem conforme o público já ouviu de tudo.
+## Fundamentos
 
-Headline carrega a maior parte do trabalho (Ogilvy, Caples): detalhe específico que dá para ouvir vence afirmação vaga. Uma ideia, uma ação. Cada parágrafo aumenta desejo, remove dúvida ou prova afirmação; o resto é enfeite, cortar. Frameworks (AIDA, PAS, BAB) são ferramenta de raciocínio opcional, nunca molde visível em todo texto.
+- **Canalize desejo real** (Schwartz): copy não inventa desejo do nada; nomeia o que o leitor já quer, nas palavras dele, falando com uma pessoa de cada vez.
+- **Nível de consciência define a abertura**: quem não conhece o problema entra pela cena ou pela dor; quem conhece o problema entra pelo mecanismo; quem já conhece a oferta entra por prova e condição.
+- **Sofisticação de mercado define a promessa**: comece pela afirmação direta, avance para o mecanismo ou para a identificação conforme o público já ouviu promessas parecidas.
+- **Headline carrega o peso** (Ogilvy, Caples): um detalhe específico que dá para ouvir e imaginar vence qualquer adjetivo vago. Uma ideia central, uma ação.
+- **Cada parágrafo trabalha**: ou aumenta desejo, ou remove dúvida, ou prova afirmação. O resto é enfeite e sai.
+- **Frameworks são invisíveis**: AIDA, PAS e BAB servem para pensar a estrutura, nunca como molde visível que deixa o texto com cara de propaganda genérica.
 
-Prova acima de adjetivo, casada com o risco percebido: clientes parecidos com quem lê respondem "funciona para alguém como eu?", histórico verificável responde "já fez isso?", demonstração ou amostra real responde "sabe fazer na minha frente?". Prova forte de um tipo não cobre a ausência do tipo que a objeção pede. Objeção mais importante antecipada e respondida com fato, garantia só com termos reais. Proibido fabricar prova, depoimento, estatística, escassez, urgência ou autoridade; oferta sem preço não ganha preço, estatística sem fonte não vira prova, opinião sustentada por cena continua opinião.
+## Prova honesta e risco percebido
+
+Prova sempre vence adjetivo — e precisa responder ao risco que trava a decisão:
+
+- *"Funciona para alguém como eu?"* → clientes ou casos parecidos com quem lê.
+- *"Você já fez isso?"* → histórico verificável.
+- *"Sabe fazer na minha frente?"* → demonstração ou amostra real.
+
+Prova forte de um tipo não cobre a ausência do tipo que a objeção pede. Antecipe a objeção principal e responda com fato; garantia só com termos reais.
+
+**Anti-alucinação**: nunca fabrique prova, depoimento, estatística, preço, escassez, urgência ou autoridade. Se o material não trouxer dado, preço ou prova, marque a lacuna em vez de preencher com exemplo genérico. Estatística sem fonte não é prova, e opinião sustentada por cena continua opinião.
 
 ## Storytelling para conversão
 
-Só quando a história deve levar à ação; sequência nenhuma garante venda.
+Use só quando a história precisa levar à ação; nenhuma sequência garante venda.
 
-**Avatar.** Dor concreta de uma pessoa específica, nas palavras e no nível dela, prova daquela situação e, cedo, para quem não é ou quando não serve: quem não se reconhece sai sem custo. Sem material sobre dor, nível ou exclusão, marcar a lacuna; persona genérica não preenche.
-
-**Do amplo ao específico.** Conteúdo que ensina para converter desce, quando o formato comporta: contexto, o que está em jogo, estratégia, táticas, exemplos, princípio que fica. Tática antes de contexto é receita solta; princípio antes de exemplo é slogan. Texto curto usa só os níveis que a decisão pede.
-
-**Duplo aha.** Dois insights novos para aquele avatar, utilizáveis sem comprar, antes da chamada para ação. Insight muda como ele vê o problema ou o próximo passo; teaser e fato conhecido com nome novo não contam. Só um insight real, entregar um.
-
-**Transformação A para B**, framework opcional: dor em cena, com a emoção; por que o método tradicional falhou, sem culpar quem tentou; mecanismo nomeado só se real e distinto, explicado na linguagem do avatar; resultados reais com contexto e limites; ação proporcional ao provado. A e B comparáveis, mesma situação e mesma medida quando houver número; caso não vira promessa.
-
-**Duplo zoom out** ao aprender de peça alheia: primeiro o que ela faz (abertura, ordem, prova, chamada); depois por que funciona para aquele avatar, consciência e mercado, e quando deixaria de funcionar. Transferir o princípio, nunca frase, promessa ou número; afirmação alheia só entra verificada na fonte.
+- **Avatar e exclusão**: nomeie a dor concreta de uma pessoa específica, nas palavras dela, e diga cedo para quem a oferta **não** serve. Quem não se reconhece sai sem custo. Sem dados de dor ou exclusão, marque a lacuna — nunca invente persona genérica.
+- **Do amplo ao específico**: quando o formato comporta ensino antes da oferta, desça em ordem: contexto → o que está em jogo → estratégia → táticas → exemplos → princípio que fica. Tática sem contexto é receita solta; princípio antes de exemplo é slogan. Em texto curto, use só os níveis necessários.
+- **Duplo aha**: entregue até dois insights realmente novos e utilizáveis sem precisar comprar antes da chamada para ação. *Teaser* e fato óbvio rebatizado não contam. Se o material só sustentar um insight real, entregue um — nunca fabrique o segundo.
+- **Transformação A → B (opcional)**: dor em cena → por que o método comum falhou (sem culpar quem tentou) → mecanismo real explicado na linguagem do público → resultados reais com contexto e limites → ação proporcional ao provado. A e B devem usar a mesma base de comparação; um caso real nunca vira garantia.
+- **Duplo zoom out (estudar referências sem copiar)**: analise primeiro *o que* uma peça alheia faz (abertura, ordem, prova, chamada) e depois *por que* funciona para aquele público e quando falharia. Transfira apenas o princípio — nunca frases, promessas ou números alheios.

@@ -1,15 +1,27 @@
 # Humanização
 
-Ler quando o texto soa artificial ou ao revisar voz.
+Consultar quando o texto soar artificial, genérico ou ao revisar a voz. Dispensar em texto humano que já funciona ou em correção pontual.
 
-Sinais em camadas. Estrutura: moral declarada, final redondo, fio único sem desvio, emoção só corporal. Fluxo: molde pergunta-resposta, meio que afunda, transição que só anuncia. Superfície: vocabulário de IA, regra de três forçada, contraste falso, travessão e dois-pontos de revelação em excesso, lista perfeita demais, bajulação, concordância automática.
+## Três camadas de revisão
 
-Antídoto não é sinônimo nem erro plantado. Voltar aos fatos, nomear coisas reais, deixar ponta solta honesta, variar abertura e fechamento, terminar no fato.
+- **Estrutura**: moral declarada no fim, fechamento redondo demais, fio único sem desvio natural e emoção descrita só por reação corporal.
+- **Fluxo**: molde pergunta-resposta encenado, meio que afunda sem avançar e transição que só anuncia o parágrafo seguinte.
+- **Superfície**: vocabulário típico de IA, regra de três forçada, contraste falso, excesso de travessão ou dois-pontos de revelação, lista simétrica demais, bajulação e concordância automática.
 
-Preservar: detalhe específico, sentimento misturado, gíria, humor, incerteza, aparte, autocorreção, regionalismo, ritmo individual. Falso positivo que achata a voz é pior que sinal sobrevivendo. Na dúvida, deixar. Aplicar todas as regras de uma vez cria nova impressão digital; deixar folga.
+## Antídotos e limites
 
-Detector de IA não é métrica. Métrica é leitor entender, sentir que é para ele e saber o que fazer depois.
+O antídoto não é trocar por sinônimo nem plantar erro de propósito. Volte aos fatos, nomeie coisas reais, aceite pontas soltas honestas, varie aberturas e fechamentos e termine no fato.
 
-Palavra artificial costuma esconder informação faltando: antes de trocar o vocábulo, procurar o fato, o nome, o número ou a ligação que o texto não diz. Texto só com palavras simples pode continuar vazio. Preservar repetições que esclarecem ou emocionam; sinônimo elegante que muda o assunto é defeito, não humanização.
+Palavra artificial costuma esconder informação faltando. Antes de trocar o vocábulo, procure o fato, o nome, o número ou a ligação que o texto omitiu — texto só com palavras simples pode continuar vazio. Preserve repetições que esclarecem ou emocionam; sinônimo elegante que muda o assunto é defeito.
 
-Listas de conferência, para varrer o conjunto e não caçar sinal isolado. Conteúdo: importância inflada, notabilidade forçada, gerúndio decorativo, linguagem promocional, atribuição vaga, seção de desafios e futuro promissor, frase de efeito encenada, preparação encenada antes do ponto, reexplicar o que o leitor já sabe, falar do documento em vez do assunto, abertura com no cenário atual, conclusão que anuncia o óbvio, lavagem de citação, desfile de estatística, precisão falsa de método. Linguagem: vocabulário de IA em português (além disso em excesso, crucial, fundamental, mergulhar em, vale ressaltar, alavancar, potencializar, ecossistema, jornada, robusto, abrangente, fomentar), fugir do é e do tem, contraste falso sem adversário real, regra de três forçada, variação elegante, intervalo falso, hifenização por decalque do inglês, enchimento, hedge excessivo sem evidência. Forma: travessão em excesso, dois-pontos antes de revelação, lista de negações, lista perfeita demais, frase arrastando orações com vírgula, pergunta que o texto responde em seguida, fragmento dramático em sequência, negrito mecânico, lista com cabeçalho em negrito em tudo, emoji decorativo, aspas curvas em texto para copiar, artefato de chatbot, bajulação, ressalva de conhecimento sem necessidade, resto de copiar e colar.
+**Preserve sinais humanos**: detalhe específico, sentimento misturado, gíria, humor, incerteza, aparte, autocorreção, regionalismo e ritmo individual. Falso positivo que achata a voz é pior do que sinal sobrevivendo — na dúvida, deixe. Aplicar todas as regras de uma vez cria uma nova impressão digital; deixe folga.
+
+Detector de IA não é métrica. A métrica real é o leitor entender, sentir que o texto é para ele e saber o que fazer depois.
+
+## Listas de conferência
+
+Use para avaliar o **conjunto repetido**, nunca para caçar um sinal isolado:
+
+- **Conteúdo**: importância inflada, notabilidade forçada, gerúndio decorativo, tom promocional, atribuição vaga, seção de "desafios e futuro promissor", frase de efeito encenada, preparação teatral antes do ponto, reexplicar o que o leitor já sabe, falar do documento em vez do assunto, abertura com "no cenário atual", conclusão anunciando o óbvio, lavagem de citação, desfile de estatística e falsa precisão de método.
+- **Linguagem**: vocabulário de IA em português (*além disso* em excesso, *crucial*, *fundamental*, *mergulhar em*, *vale ressaltar*, *alavancar*, *potencializar*, *ecossistema*, *jornada*, *robusto*, *abrangente*, *fomentar*), fugir dos verbos *é* e *tem*, contraste falso sem adversário real, regra de três forçada, variação elegante, intervalo falso, hifenização por decalque do inglês, enchimento e *hedge* excessivo sem evidência.
+- **Forma**: travessão em excesso, dois-pontos antes de revelação, lista de negações, lista perfeita demais, frase arrastando orações com vírgula, pergunta respondida logo em seguida, fragmentos dramáticos em sequência, negrito mecânico, lista com cabeçalho em negrito em tudo, emoji decorativo, aspas curvas em texto copiável, artefato de chatbot, bajulação, ressalva de conhecimento desnecessária e resto de copiar e colar.
