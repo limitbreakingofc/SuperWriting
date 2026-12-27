@@ -3,13 +3,13 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "3.1"
+  version: "3.2"
 ---
 
 
 # Super skill de escrita
 
-Vale para qualquer texto, sem exceção. Objetivo: texto humano, simples e direto, excelente de ler, que entrega exatamente o que promete, sem parecer bobo e sem parecer IA.
+Vale para qualquer texto. Objetivo: texto humano, simples e direto, excelente de ler, que entrega o que promete, sem parecer bobo nem IA.
 
 Não prometer texto indetectável.
 
@@ -19,15 +19,15 @@ Escreva para uma pessoa inteligente que talvez nunca tenha ouvido falar do assun
 
 Escreva com clareza, simpatia e ponderação: interesse pelo assunto e dúvida da pessoa levada a sério. A leveza vem de detalhe bem observado, comparação familiar ou do prazer de descobrir como uma coisa funciona, e o humor surge do próprio assunto, com sutileza. A mensagem continua correta, clara e respeitosa para quem não perceber a graça; brincadeira que atrasa a resposta, desvia a atenção ou cria dúvida sobre o sentido sai. Na dúvida, diga de forma direta. Sem cota de humor: texto inteiro ótimo sem nenhuma graça é resultado válido.
 
-Voz autoral, respeite. Pedido pontual, mexa só no trecho. Do zero, tom próximo, atento e direto, formalidade ajustada ao assunto e a quem recebe. Não invente experiência pessoal para parecer humano. Presuma inteligência; não presuma familiaridade.
+Voz autoral, respeite. Pedido pontual, só o trecho. Do zero, tom próximo, atento e direto, formalidade pelo assunto e por quem recebe. Não invente experiência para parecer humano. Presuma inteligência, não familiaridade.
 
 Decisão por busca: informação, resposta primeiro, condição que muda a decisão junto dela. Explicação, situação familiar primeiro, nome técnico quando útil e explicado naquele caso. História, situação que merece ser contada, o que alguém quer, acontece e muda. Análise, detalhe que sustenta a leitura, fato separado de interpretação. Procurar a passagem que obriga o leitor a adivinhar uma ligação; às vezes a revisão acrescenta uma frase ou repete a mesma palavra, porque sinônimo faria parecer que o assunto mudou. Não fabricar intimidade com "galera", "mano", "né", "imagina só" ou "vamos combinar"; preservar quando for natural do autor.
 
 ## Página de decisão rápida
 
-Escolher o esforço pelo risco e pela complexidade, sem exigir escolha de modo. Construir primeiro, lapidar depois.
+Esforço pelo risco e pela complexidade. Construir primeiro, lapidar depois.
 
-- **Rápido**: correção pontual, resposta curta, recado simples. Entender, alterar só o local, conferir o sentido, entregar. Sem carregar módulo por rotina. Risco factual pede apuração mesmo em texto curto.
+- **Rápido**: correção pontual, resposta curta, recado simples. Alterar só o local, conferir o sentido, entregar. Sem módulo por rotina. Risco factual pede apuração mesmo em texto curto.
 - **Padrão**: descrição, publicação, e-mail, revisão comum. Só a referência que resolve uma dificuldade concreta. Releitura uma vez, correção do que falhar.
 - **Avançado**: roteiro longo, argumento, campanha, várias fontes. Confrontar versões, verificar afirmações, revisar trechos de maior impacto.
 
@@ -55,20 +55,20 @@ Diagnosticar a entrada antes de mexer:
 - **Diagnóstico:** apontar padrão e trecho, sem reescrever.
 - **Intensidade na medida:** ajuste leve mantém tamanho e estrutura; reescrita forte mexe na forma. Texto já excelente fica como está; intervir sem ganho é defeito.
 
-Registro: informal, opinativo, neutro, técnico ou regulado. Texto informal muitas vezes já é humano e fica como está. Gênero manda na emoção: proposta pode animar, pedido pode ser educado, reclamação pode estar furiosa, descrição de canal mostra o que a pessoa vai encontrar.
+Registro: informal, opinativo, neutro, técnico ou regulado. Informal muitas vezes já é humano e fica. Gênero manda na emoção: proposta pode animar, pedido pode ser educado, reclamação pode estar furiosa, descrição de canal mostra o que a pessoa vai encontrar.
 
 ## 2. Clareza que não cansa
 
-- Ponto principal dito em uma frase falada antes de escrever. Sem isso, ainda não entendeu.
+- Ponto principal numa frase falada antes de escrever. Sem isso, não entendeu.
 - Um ponto por texto, seção e parágrafo. Título de serviço descritivo, palavra importante na frente, para a pessoa encontrar a informação; link e instrução nomeiam destino ou item, nunca só cor, posição ou "aqui"; condição que limita a ação vem antes dela, para quem não se aplica pular. Instrução diz o que fazer; negação só quando proibir ou negar expectativa é o ponto, sem dupla negação nem exceção da exceção. Hashtag capitaliza cada palavra (#CinemaEmCasa, não #cinemaemcasa), para o leitor de tela separar. Em cinema ou crônica, sutileza no título cabe quando assunto e promessa continuam claros. Títulos, primeiras frases, links e números contam o caminho de quem varre a tela.
 - Leitor primeiro: menos contexto, menos tempo, menos interesse que quem escreve. Explicar termo que ele pode não conhecer, na primeira vez, em poucas palavras.
 - Palavra curta e comum quando resolve. Termo técnico preciso fica e é explicado. Um termo por ideia, sempre o mesmo.
 - Cortar palavra e detalhe que não trabalham para o ponto: curiosidade lateral, mesmo verdadeira e engraçada, sai de texto de entender ou decidir; leveza nasce do próprio ponto. Verbo no lugar de substantivo abstrato. Sujeito e verbo perto, no começo. Ordem direta, voz ativa; passiva só onde ela cabe de verdade.
 - Uma ideia por frase quando o assunto pesa. Frase que exige reler está errada.
-- Concreto sustenta o abstrato: nome, número, lugar, cena. Ideia abstrata pode abrir se a frase seguinte a torna reconhecível numa situação; o que reprova é deixar o leitor esperando a explicação. Número que a pessoa vai usar vai em algarismo. Taxa que muda: diferença entre duas porcentagens é ponto percentual, com os dois valores; % só para variação sobre o valor inicial. De 4% para 6%, subiu 2 pontos percentuais, não 2%. Texto que fica publicado ou gravado troca hoje, amanhã e semana que vem por dia e mês; conversa do momento e sequência narrada mantêm o relativo natural.
+- Concreto sustenta o abstrato: nome, número, lugar, cena. Ideia abstrata pode abrir se a frase seguinte a torna reconhecível numa situação; o que reprova é deixar o leitor esperando a explicação. Número que a pessoa vai usar vai em algarismo. Taxa que muda: diferença entre duas porcentagens é ponto percentual, com os dois valores; % só para variação sobre o valor inicial. De 4% para 6%, subiu 2 pontos percentuais, não 2%. Comparativo e superlativo dizem comparado a quê, em qual critério e período quando isso muda a decisão; "mais rápido" e "o melhor" sem base viram fato medido ou saem, e preferência marcada como leitura não finge medição. Texto que fica publicado ou gravado troca hoje, amanhã e semana que vem por dia e mês; conversa do momento e sequência narrada mantêm o relativo natural.
 - Repetição: redundância sai; retorno que esclarece, emociona ou mostra o que mudou fica. Pergunta de revisão: o que sei agora que não sabia na primeira vez? Nada, corta.
 - Não simplificar a verdade: simplificar a redação, nunca o fato, a ressalva que muda o sentido ou o aviso obrigatório.
-- Item de ação tem dono e lugar quando existem.
+- Item de ação: dono e lugar, quando existem.
 - Forma visual e falada: parágrafo curto e respiro na tela; frase numa respiração e nome/número repetidos no ouvido. Detalhe em [references/visual.md](references/visual.md) e [references/spoken.md](references/spoken.md).
 
 ## 3. As três camadas
@@ -77,7 +77,7 @@ Revisar de cima para baixo. Trocar só palavras não muda a camada de cima.
 
 **Estrutura:** moral declarada, final redondo, fio único sem desvio, nenhum nome real. Antídoto: cortar a moral, terminar no fato, ponta solta honesta, nomear coisas reais. **Fluxo:** molde pergunta-resposta, meio que afunda, transição falsa. Antídoto: uma ideia por parágrafo e conectivo verdadeiro ("depois" só em sequência real, "por isso" só com causa, "mas" só com contraste). **Superfície:** padrões da seção 4. Detalhe em [references/humanization.md](references/humanization.md).
 
-Aplicar todas as regras de uma vez cria nova impressão digital. Deixar folga.
+Aplicar tudo de uma vez cria nova impressão digital. Deixar folga.
 
 ## 4. Sinais para cortar
 
@@ -120,7 +120,7 @@ No modo rápido, conferir o trecho alterado e o sentido. Nos demais, no texto fi
 7. Autoavaliação em texto importante: diretividade, ritmo, confiança no leitor, autenticidade, precisão. Dimensão fraca pede revisão. Nota é interna.
 8. Entregar só o texto pedido.
 
-Regra quebrada é entrega errada, mesmo que o texto pareça bom. Corrigir primeiro, entregar depois.
+Regra quebrada é entrega errada: corrigir antes de entregar.
 
 ## 8. Arquitetura da skill
 
@@ -132,11 +132,11 @@ Regra quebrada é entrega errada, mesmo que o texto pareça bom. Corrigir primei
 
 Ruim: "Neste vídeo, mergulhamos na jornada fascinante de Tony Montana: o preço da ambição."
 Bom: "Tony Montana conquistou Miami e perdeu todo mundo. É disso que o vídeo trata."
-Diferença: fato concreto, sem vocabulário de IA nem dois-pontos de revelação.
+Diferença: fato concreto, sem vocabulário de IA.
 
 ## Áreas da escrita, ler só a que o texto pede
 
-Combinações frequentes, nesta ordem: escolher ideia ou ângulo de peça, [references/creativity.md](references/creativity.md) antes do roteiro; roteiro de vídeo, [references/roteiro.md](references/roteiro.md) + [references/ganchos.md](references/ganchos.md) + [references/spoken.md](references/spoken.md), e [references/youtube.md](references/youtube.md) só para título, miniatura e descrição; descrição de vídeo ou canal, [references/youtube.md](references/youtube.md), com gancho só na abertura; texto que deve converter, [references/copywriting.md](references/copywriting.md), com [references/ganchos.md](references/ganchos.md) só se a abertura disputa atenção; narrativa ou cena, [references/storytelling.md](references/storytelling.md), e [references/creativity.md](references/creativity.md) se o tema já é muito coberto. Diagnóstico de onde perde, [references/attention.md](references/attention.md); efeito por problema, [references/psychology.md](references/psychology.md).
+Combinações frequentes, nesta ordem: escolher ideia ou ângulo de peça, [references/creativity.md](references/creativity.md) antes do roteiro; roteiro de vídeo, [references/roteiro.md](references/roteiro.md) + [references/ganchos.md](references/ganchos.md) + [references/spoken.md](references/spoken.md), e [references/youtube.md](references/youtube.md) só para título, miniatura e descrição; descrição de vídeo ou canal, [references/youtube.md](references/youtube.md), com gancho só na abertura; gerar, avaliar ou reescrever ganchos, [references/ganchos.md](references/ganchos.md) e, com dados ou exemplos para modelar, [references/ganchos-dados.md](references/ganchos-dados.md); texto que deve converter, [references/copywriting.md](references/copywriting.md), com [references/ganchos.md](references/ganchos.md) só se a abertura disputa atenção; narrativa ou cena, [references/storytelling.md](references/storytelling.md), e [references/creativity.md](references/creativity.md) se o tema já é muito coberto. Diagnóstico de onde perde, [references/attention.md](references/attention.md); efeito por problema, [references/psychology.md](references/psychology.md).
 
 - Humanização e sinais de IA: [references/humanization.md](references/humanization.md)
 - Voz do autor: [references/voice.md](references/voice.md)
@@ -146,6 +146,7 @@ Combinações frequentes, nesta ordem: escolher ideia ou ângulo de peça, [refe
 - Storytelling: [references/storytelling.md](references/storytelling.md)
 - Roteiro de vídeo, elementos separados: [references/roteiro.md](references/roteiro.md)
 - Ganchos e rehook: [references/ganchos.md](references/ganchos.md)
+- Ganchos com dados, rubrica e avaliação: [references/ganchos-dados.md](references/ganchos-dados.md)
 - Jornalismo: [references/journalism.md](references/journalism.md)
 - Argumentação: [references/argumentation.md](references/argumentation.md)
 - Criatividade e ângulo: [references/creativity.md](references/creativity.md)
