@@ -6,7 +6,7 @@ Skill de escrita universal. Fonte oficial única: `SKILL.md` desta pasta.
 
 - Plataformas que leem o formato Agent Skills (Claude, Codex, Gemini CLI,
   Antigravity): instale a pasta `super-writing/` inteira. Os módulos em
-  `references/` e o analisador em `scripts/` só funcionam com a pasta completa.
+  `references/`, a página do narrador em `assets/narracao.html` e o analisador em `scripts/` só funcionam com a pasta completa.
 - Colar só o corpo do `SKILL.md` em outra ferramenta (GPT personalizado, Gem,
   instruções de projeto) entrega o núcleo e o índice de rotas, sem o conteúdo
   das referências vinculadas nem os scripts. É uso válido e mais econômico,
@@ -18,6 +18,10 @@ Skill de escrita universal. Fonte oficial única: `SKILL.md` desta pasta.
   Com Python: `python3 scripts/route.py escrever_roteiro --condicao narrado
   --explain` mostra arquivos e motivos; `python3 scripts/validate_graph.py`
   confere manifesto, links e índice (`--write-index` regenera o índice).
+- Roteiro para narrar em tela: `references/narracao.md` desenha a página de
+  leitura por blocos e `assets/narracao.html` é o modelo pronto, um bloco
+  inteiro por vez sem rolagem, edição e configuração separadas da leitura,
+  atalhos configuráveis para teclado, clicker, pedal e OpenDeck.
 - `tests/` e `research/` são manutenção e fundamentação; não entram no uso
   diário da skill.
 

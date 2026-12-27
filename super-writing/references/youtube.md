@@ -6,6 +6,16 @@ Título e miniatura são uma embalagem só: título diz o assunto e a dúvida, m
 
 Roteiro e retenção seguem [roteiro.md](roteiro.md) e [ganchos.md](ganchos.md); aqui fica só o que é da plataforma. Extrair fala de transcrição segue [gancho-transcricao.md](gancho-transcricao.md).
 
+## CTA de abertura com animação fixa
+
+Só quando o canal usa animação fixa de like, inscrição e sininho, ou o pedido pede esse CTA. Não é regra para todo vídeo: sem animação, pedido falado segue o momento em que o vídeo já entregou algo, não a abertura por rotina.
+
+Com animação, o bloco vem logo depois do gancho, em três movimentos: ponte curta ligada ao assunto daquele vídeo, as três ações faladas em sequência natural na ordem da animação, like, inscreva-se, ative o sininho, sem trocar a ordem nem intercalar outro pedido, e retorno imediato ao assunto, reabrindo a promessa do gancho, como bora pro vídeo ou bora reagir a esse trailer. Cada ação numa linha própria no arquivo de narração, com o ponto da animação marcado no arquivo do diretor ([roteiro.md](roteiro.md)). Alvo de cinco a sete segundos para o bloco inteiro, com micro-pausa entre as ações para a animação acompanhar, sem acelerar até virar lista decorada nem arrastar até matar o gancho.
+
+Fixa é a ordem, não a frase. Ponte, jeito de pedir e retorno mudam a cada vídeo, nascidos da última frase do gancho e na voz de quem apresenta; mesma ponte copiada em todo vídeo vira vinheta decorada e soa artificial, e gíria forçada para parecer natural reprova igual. Ponte que caberia em outro vídeo sem trocar uma palavra volta para a escrita. Teste antes de entregar: ler o bloco em voz alta colado no gancho; se a voz muda de pessoa quando o CTA começa, reescrever.
+
+Proteção de retenção: CTA depois do gancho pede antes de entregar o vídeo inteiro, então o gancho já precisa ter dado uma primeira recompensa ou aberto pergunta forte. Bloco curto, sem segundo pedido e sem repetir igual no meio. Se o gráfico de retenção mostrar queda nesse ponto em vídeos reais, encurtar a ponte, mover o CTA para depois da primeira entrega ou tirar o bloco.
+
 ## Descrição de vídeo: ordem dos elementos
 
 O que aparece antes do "Mostrar mais" decide se a pessoa fica; o resto serve a quem já ficou. A ordem é padrão para os itens aplicáveis: descrição curta pode ter só abertura e resumo, e elemento que não existe sai sem deixar buraco. Primeira linha identifica o assunto e o que o espectador vai descobrir.
