@@ -1,6 +1,6 @@
 # Texto falado
 
-Ler quando o texto será ouvido: áudio, narração, roteiro, podcast. Montagem do roteiro em [roteiro.md](roteiro.md); gancho visual em [ganchos-formatos.md](ganchos-formatos.md).
+Ler quando o texto será ouvido: áudio, narração, roteiro, podcast. Montagem do roteiro e entrega em arquivo de narração separado do arquivo do diretor em [roteiro.md](roteiro.md); gancho visual em [ganchos-formatos.md](ganchos-formatos.md).
 
 - Uma ideia por respiração; frase que não cabe numa respiração, dividir. Frases curtas demais em sequência viram recortes: repor a ligação entre as ideias quando o ouvinte tiver de adivinhar a relação.
 - O ouvido não volta: repetir nome e número que decidem, anunciar a virada só quando ela muda o sentido, nunca ler lista longa. Ligar uma fala à próxima pela ideia, não por bordão; quem ouve uma vez precisa saber quem fez o quê, quando e com qual consequência.

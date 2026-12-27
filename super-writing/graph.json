@@ -46,7 +46,7 @@
     "humanization": {"caminho": "references/humanization.md", "finalidade": "sinais de IA e camadas", "quando": "texto genérico ou artificial"},
     "maintenance": {"caminho": "references/maintenance.md", "finalidade": "manutenção da skill", "quando": "revisar a própria skill"}
   },
-  "condicoes": ["trabalhar_abertura", "progressao_em_ciclos", "narrado", "entregar_titulo_ou_capa", "calibrar_com_amostra", "comparar_formatos", "adaptar_exemplo", "usar_rubrica", "somente_diagnostico", "tema_saturado", "abertura_disputa_atencao"],
+  "condicoes": ["trabalhar_abertura", "progressao_em_ciclos", "narrado", "entregar_dois_arquivos", "entregar_titulo_ou_capa", "calibrar_com_amostra", "comparar_formatos", "adaptar_exemplo", "usar_rubrica", "somente_diagnostico", "tema_saturado", "abertura_disputa_atencao"],
   "acoes": ["fabricar_fala", "reescrever"],
   "verificacoes": ["conferir_origem"],
   "ligacoes": [
@@ -56,6 +56,7 @@
     {"origem": "roteiro", "tipo": "ativa_se", "destino": "ganchos", "condicao": "trabalhar_abertura"},
     {"origem": "roteiro", "tipo": "ativa_se", "destino": "ganchos-ciclo", "condicao": "progressao_em_ciclos"},
     {"origem": "roteiro", "tipo": "ativa_se", "destino": "spoken", "condicao": "narrado"},
+    {"origem": "roteiro", "tipo": "ativa_se", "destino": "spoken", "condicao": "entregar_dois_arquivos"},
     {"origem": "roteiro", "tipo": "ativa_se", "destino": "youtube", "condicao": "entregar_titulo_ou_capa"},
     {"origem": "spoken", "tipo": "ativa_se", "destino": "voice", "condicao": "calibrar_com_amostra"},
     {"origem": "ganchos", "tipo": "ativa_se", "destino": "ganchos-formatos", "condicao": "comparar_formatos"},

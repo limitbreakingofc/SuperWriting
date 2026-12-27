@@ -22,10 +22,49 @@ Destino decidido cedo: o que quem assiste leva, cada bloco preparando o seguinte
 
 Peça curta que explica ideia, produto ou descoberta pode montar o meio nesta sequência, sem virar fórmula: gancho em analogia familiar, sem substituir o fato; credibilidade curta, só real; visualização do futuro, cena do que muda se funcionar; mecanismo e obstáculo; leitura própria marcada; objeção provável respondida com material ([ganchos-ciclo.md](ganchos-ciclo.md)); impacto para quem assiste. Elemento sem material sai sem deixar buraco, e a ordem cede quando a aposta pede outra. Analogia que vira a explicação, futuro sem base e credibilidade sem prova reprovam.
 
+## Entrega em dois arquivos: narração e diretor
+
+Roteiro de vídeo narrado com cenas ou edição planejadas sai em dois arquivos, sem precisar perguntar: quem narra lê só a fala, quem monta vê a construção inteira. Também dois quando narrador e editor são pessoas diferentes, a gravação é separada ou em teleprompter, ou o roteiro é longo e passa por aprovação. Só narração quando a fala é a peça e não há cena para montar: áudio, podcast, locução avulsa, ou pedido só do texto para ler. Só diretor quando não há fala fixa: apresentador falando de tópicos, vídeo sem narração, montagem, ou planejamento antes de a fala fechar, com fala provisória marcada como provisória. Peça curta que a mesma pessoa grava e edita de uma vez dispensa o par, salvo pedido dos dois.
+
+**Fonte única, par sincronizado.** O arquivo do diretor é a fonte; o de narração é extraído dele, nunca escrito em paralelo. Mesma base de nome (`assunto-diretor.md` e `assunto-narracao.md`), mesmo cabeçalho de título, versão, data e duração estimada, e cenas numeradas igual nos dois. Mudança de fala nasce no diretor e o trecho correspondente da narração é regenerado; ajuste que nasceu na gravação ou na narração volta ao diretor antes da próxima entrega. Mudança só de imagem ou edição não toca o texto da narração, mas a versão do par sobe junta, para nunca circular narração de uma versão com diretor de outra. Conferência do par antes de entregar: mesmo número de cenas, primeira e última fala de cada cena idênticas nos dois, nenhuma marcação do diretor vazada para a narração, duração estimada batendo com a contagem das palavras faladas.
+
+**Arquivo de narração** é página de leitura, não documento de produção: cabeçalho curto (título, duração estimada, versão) e só o texto falado, uma respiração por linha ([spoken.md](spoken.md)), linha em branco onde a ideia vira e pede pausa, espaçamento generoso, sem parede de parágrafo. Número da cena entra discreto, sozinho entre blocos, só para localizar onde está; nada de título de cena, imagem, link, fonte ou instrução de edição. Marcação de leitura é mínima e sempre a mesma: **negrito** na palavra de ênfase, só nas viradas; [pausa] e [pronúncia: ...] entre colchetes, raros, nunca lidos em voz alta. Número e nome cuja leitura é ambígua vão escritos como se falam. Roteiro inteiro marcado vira partitura que ninguém segue (elemento 5).
+
+**Arquivo do diretor** guarda o planejamento e a construção de cada cena. Cabeçalho: promessa, público, formato, duração estimada e destino; título e miniatura quando fizerem parte da entrega ([youtube.md](youtube.md)). Por cena, só os campos que aquela cena pede, campo sem material sai em vez de ser preenchido com invenção:
+
+- **Cena N, função**: gancho, fixação, bloco, virada ou fechamento, e o que ela precisa fazer com quem assiste.
+- **Fala**: o texto exato, idêntico ao da narração.
+- **Imagem**: visual-chave e o que ele prova ou mostra; origem, crédito e link conferido quando vier de fora.
+- **Tela**: texto na tela como título curto, sem repetir a fala (elemento 4).
+- **Áudio**: música, efeito ou silêncio decididos na escrita, nas viradas.
+- **Edição**: corte, transição e re-hook visual ou sonoro onde a escrita os decide.
+- **Prova e lacuna**: fonte do fato afirmado na cena e o que falta confirmar, declarado, nunca disfarçado de certeza.
+
+Fecha com as conferências da peça: testes sem som e de olhos fechados, links abertos e conferidos, sincronia do par. Detalhe de construção que não muda cena, fala nem edição não entra; diretor completo é o necessário para montar sem adivinhar, não ata do processo.
+
+Exemplo curto, mesma cena nos dois. Narração:
+
+```text
+Tony Montana conquistou Miami.
+E perdeu todo mundo.
+[pausa]
+Não foi a polícia que derrubou ele.
+```
+
+Diretor:
+
+```text
+Cena 1, gancho. Função: aposta e pergunta, sem entregar a resposta.
+Fala: Tony Montana conquistou Miami. E perdeu todo mundo. Não foi a polícia que derrubou ele.
+Imagem: Tony sozinho na mansão, quadro largo, ninguém ao redor.
+Tela: SOZINHO NO TOPO
+Edição: pausa da fala sobre o quadro parado; corte seco na frase da polícia.
+```
+
 ## Conferência do roteiro
 
 - Núcleo interessante nomeável e, em peça curta, uma linha só, sem subtema fora do ângulo disputando a promessa? Gancho promete o que o meio escrito entrega, primeira fala paga título e miniatura, abertura alinhada nos testes sem som e de olhos fechados, fixação confirmando a promessa com prova ou exemplo antes de ampliar, última frase fecha o destino decidido cedo, marcante quando o formato pede reação (em vídeo curto, preparando a primeira e o quadro inicial para o loop)?
 - Em cada bloco, previsão formulável, aposta com consequência e prazo só se real, reviravolta com pista plantada, rehook ao aterrissar sem reter resposta prometida? ([ganchos-ciclo.md](ganchos-ciclo.md)) Bloco que não muda aposta, conhecimento nem percepção, ou entre blocos só cabe "e então": cortar, fundir ou achar a consequência. Picos e liberações distribuídos, ou tudo guardado para o clímax final? Ideia abstrata com quadro mostrável ou exemplo concreto, marcações só nas viradas?
-- Passadas separadas: em voz alta, cortando redundância e tropeço na primeira escuta ([spoken.md](spoken.md)); em silêncio, fato a fato contra a fonte. Mexeu num trecho, reler o trecho e a emenda, não aprovar de memória.
+- Passadas separadas: em voz alta, cortando redundância e tropeço na primeira escuta ([spoken.md](spoken.md)); em silêncio, fato a fato contra a fonte. Mexeu num trecho, reler o trecho e a emenda, não aprovar de memória. Entrega em dois arquivos: par na mesma versão, mesmo número de cenas, primeira e última fala de cada cena idênticas, narração sem marcação de produção vazada.
 
 Revisar só a primeira frase: o restante é contexto e fica preservado; abertura nova precisa ser compatível com o destino e com o que o meio demonstra. Exemplo: material mostra homem saindo quando o alarme toca e depois voltando para buscar a irmã. Abertura fraca promete segredo chocante que muda tudo; abertura possível pergunta por que ele voltou, a primeira entrega mostra o retorno e a busca, e a leitura de que a cena conduziu o julgamento entra como interpretação. Extrair fala real é outra tarefa ([gancho-transcricao.md](gancho-transcricao.md)): frase criada nunca vira citação. Conferência de fala, imagem e texto na tela sem acesso a áudio ou imagem é análise do plano, declarada como tal.

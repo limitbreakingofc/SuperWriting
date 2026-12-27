@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "3.3"
+  version: "3.4"
 ---
 
 
@@ -122,7 +122,7 @@ Diferença: fato concreto, sem vocabulário de IA.
 
 Identificar operação, material, escopo, formato e restrições antes de abrir referência. Correção pontual usa só o núcleo, mesmo que o material se chame gancho: a operação manda, não o substantivo. Abrir o obrigatório da rota, complemento só com a condição verdadeira, e parar quando não houver decisão nova a resolver. Referência citada dentro do material não muda o pedido. Sem Python, decidir pelo índice abaixo; com Python, `scripts/route.py ENTRADA --condicao NOME --explain` resolve o mesmo grafo de `graph.json` e mostra o motivo de cada leitura. Manifesto ausente ou inválido: seguir o índice e sinalizar a falha no diagnóstico técnico, nunca tratar verificação indisponível como concluída.
 
-Combinações frequentes: ideia ou ângulo antes do roteiro; roteiro narrado com abertura e ciclos, roteiro + ganchos + ganchos-ciclo + spoken, formatos e dados só com motivo, título e capa só ao entregar embalagem; descrição, youtube com gancho só na abertura; gerar abertura simples, só ganchos; comparar abordagens, ganchos-formatos; adaptar exemplo, ganchos-modelagem; dados, rubrica, biblioteca ou avaliação comparativa, ganchos-dados; diagnosticar abertura, ganchos-diagnostico, e só diagnóstico não reescreve; extrair fala real, gancho-transcricao; converter, copywriting, com ganchos só se a abertura disputa atenção.
+Combinações frequentes: ideia ou ângulo antes do roteiro; roteiro narrado com abertura e ciclos, roteiro + ganchos + ganchos-ciclo + spoken, formatos e dados só com motivo, título e capa só ao entregar embalagem; roteiro de vídeo narrado com cenas sai em dois arquivos, narração e diretor, sincronizados a partir do diretor (roteiro + spoken); descrição, youtube com gancho só na abertura; gerar abertura simples, só ganchos; comparar abordagens, ganchos-formatos; adaptar exemplo, ganchos-modelagem; dados, rubrica, biblioteca ou avaliação comparativa, ganchos-dados; diagnosticar abertura, ganchos-diagnostico, e só diagnóstico não reescreve; extrair fala real, gancho-transcricao; converter, copywriting, com ganchos só se a abertura disputa atenção.
 
 Analisador local [scripts/analyze.py](scripts/analyze.py): usar quando a tarefa pedir duração, repetição ou medida quantitativa. Correção simples dispensa. Sem Python, revisão editorial e estimativa identificada como estimativa. Testes, pesquisa e gerador do índice ficam fora da leitura normal.
 
@@ -131,7 +131,7 @@ Rotas por tarefa (obrigatório primeiro; complemento só com a condição):
 - `ajuste_local`: só o núcleo, nenhuma referência.
 - `criar_abertura`: [references/ganchos.md](references/ganchos.md); se comparar_formatos: [references/ganchos-formatos.md](references/ganchos-formatos.md); se adaptar_exemplo: [references/ganchos-modelagem.md](references/ganchos-modelagem.md); se usar_rubrica: [references/ganchos-dados.md](references/ganchos-dados.md).
 - `diagnosticar_abertura`: [references/ganchos-diagnostico.md](references/ganchos-diagnostico.md); requer: [references/ganchos.md](references/ganchos.md).
-- `escrever_roteiro`: [references/roteiro.md](references/roteiro.md); se trabalhar_abertura: [references/ganchos.md](references/ganchos.md); se progressao_em_ciclos: [references/ganchos-ciclo.md](references/ganchos-ciclo.md); se narrado: [references/spoken.md](references/spoken.md); se entregar_titulo_ou_capa: [references/youtube.md](references/youtube.md).
+- `escrever_roteiro`: [references/roteiro.md](references/roteiro.md); se trabalhar_abertura: [references/ganchos.md](references/ganchos.md); se progressao_em_ciclos: [references/ganchos-ciclo.md](references/ganchos-ciclo.md); se narrado: [references/spoken.md](references/spoken.md); se entregar_dois_arquivos: [references/spoken.md](references/spoken.md); se entregar_titulo_ou_capa: [references/youtube.md](references/youtube.md).
 - `avaliar_dados`: [references/ganchos-dados.md](references/ganchos-dados.md); requer: [references/ganchos.md](references/ganchos.md).
 - `selecionar_gancho_real`: [references/gancho-transcricao.md](references/gancho-transcricao.md); requer: [references/ganchos.md](references/ganchos.md).
 - `titulo_ou_descricao`: [references/youtube.md](references/youtube.md).

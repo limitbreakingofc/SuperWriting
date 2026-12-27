@@ -19,6 +19,10 @@ class TestGrafo(unittest.TestCase):
         r = route.resolver(self.grafo, ["escrever_roteiro"],
                            ["trabalhar_abertura", "progressao_em_ciclos", "narrado"])
         self.assertEqual(r["modulos"], ["roteiro", "ganchos", "ganchos-ciclo", "spoken"])
+    def test_roteiro_dois_arquivos_carrega_spoken(self):
+        r = route.resolver(self.grafo, ["escrever_roteiro"],
+                           ["entregar_dois_arquivos"])
+        self.assertEqual(r["modulos"], ["roteiro", "spoken"])
     def test_diagnostico_bloqueia_reescrita_e_requer_base(self):
         r = route.resolver(self.grafo, ["diagnosticar_abertura"], ["somente_diagnostico"])
         self.assertEqual(r["modulos"], ["ganchos-diagnostico", "ganchos"])
