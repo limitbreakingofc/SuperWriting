@@ -7,3 +7,8 @@ Amostra serve para estilo, nunca como fonte de fato. Extrair: vocabulário recor
 Perfil editável, separado das regras universais: traços, exemplos curtos, o que nunca fazer. Mesma personalidade, registros diferentes: mensagem informal, roteiro e proposta comercial não soam iguais, mas são a mesma pessoa.
 
 Conferir a saída contra o perfil. Emprestar movimentos de um escritor sem virar imitação. Sem amostra suficiente, não inventar voz: escrever claro e neutro no registro pedido.
+
+Modelo editável do perfil (vazio ou fictício no pacote; perfil real fica fora do repositório):
+público | registro | vocabulário | humor | ritmo | aberturas | exemplos curtos |
+preferências confirmadas | traços incertos | escolhas a evitar.
+Extrair padrão de amostras autorizadas separando variação de contexto do que se repete; cacoete isolado não vira obrigação. Amostra informa estilo, fato vem do material atual. Sem amostra suficiente, preservar a voz recebida ou usar o registro pedido, sem inventar personalidade. Perfil persistente só com autorização, indicando onde ler, alterar e desativar. Testar a mesma voz em recado, descrição e proposta: registro varia, informação da amostra não migra para o assunto novo.
