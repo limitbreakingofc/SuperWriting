@@ -1,8 +1,12 @@
 # Changelog
 
+## 2.8
+
+Padrão de hashtags no módulo de YouTube: quatro no total, três do vídeo classificando o assunto (obra, personagem ou tema como a pessoa procura, sem termo genérico que enterra canal pequeno) e a última a do canal, agrupando os vídeos do canal; hashtag só entra conferida abrindo a página dela, trocando se não existe, está poluída ou não tem a ver com o vídeo; acima de sessenta o YouTube ignora todas e as três primeiras são as que podem aparecer junto ao título. Todo link da descrição, qualquer um, inclusive o que a pessoa enviou, só entra depois de abrir e confirmar que funciona e que o destino é o certo; destino indisponível pede procurar o certo, abrir o candidato e só então usar, ou entregar sem o link dizendo que não conferiu. Link e instrução nomeiam destino ou item; cor, posição e "aqui" sozinhos não identificam nada (WCAG 1.3.3, ED-35). Texto que fica publicado ou gravado troca hoje/amanhã/semana que vem por dia e mês; conversa do momento e sequência narrada mantêm o relativo (Manual de Redação UFCSPA, ED-36). Testes 23/23. Condição que limita a ação vem antes dela, para quem não se aplica pular o passo (guia de estilo do Google, ED-37). Instrução diz o que fazer; negação só quando proibir ou negar expectativa é o ponto, sem dupla negação nem exceção da exceção (Digital.gov e Albu e outros, 2021, ED-38). Diferença entre duas porcentagens é ponto percentual, com os dois valores; % só para variação sobre o valor inicial (ONS, ED-39). Hashtag capitaliza cada palavra, para o leitor de tela separar (RNIB, ED-40).
+
 ## 2.7
 
-Padrão universal de descrição de vídeo no módulo de YouTube: ordem dos dez elementos com o porquê de cada posição, organização visual da leitura e regra de não repetir na descrição as redes sociais que já estão no perfil do canal. Curiosidade lateral sai de texto de entender ou decidir (detalhe sedutor, ED-34), com a leveza nascendo do próprio ponto; em crônica ou história, detalhe que é o ponto fica. Testes 23/23.
+Padrão universal de descrição de vídeo no módulo de YouTube: ordem dos dez elementos com o porquê de cada posição, organização visual da leitura e regra de não repetir na descrição as redes sociais que já estão no perfil do canal. Curiosidade lateral sai de texto de entender ou decidir (detalhe sedutor, ED-34), com a leveza nascendo do próprio ponto; em crônica ou história, detalhe que é o ponto fica.
 
 ## 2.6
 

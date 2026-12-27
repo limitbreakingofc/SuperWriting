@@ -1,9 +1,10 @@
 # Visual form
 
-Use when the text will be read on a screen.
+For text read on a screen.
 
-- People scan before they read; the eye lands on line starts and headings (Nielsen Norman Group). Important word first, descriptive heading, one idea per block.
+- Scan before reading (Nielsen Norman Group): headings, line starts, links and numbers carry the path.
 - Short paragraphs with air between blocks. A wall of text hides its own point.
 - Line length around 45 to 75 characters where layout is controllable; line height near 1.5; comfortable font size.
 - Lists only for parallel items. Emphasis rare, or it stops meaning anything.
-- On a phone, the promise must appear without scrolling. If it does not, rewrite the opening.
+- Phone: promise visible without scrolling, or rewrite the opening.
+- Instructions name the item or destination; color, shape, position or "here" alone identifies nothing. Beside the name, such a cue can help (WCAG 1.3.3).

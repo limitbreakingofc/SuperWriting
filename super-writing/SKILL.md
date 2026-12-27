@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.7"
+  version: "2.8"
 ---
 
 
@@ -19,7 +19,7 @@ Escreva para uma pessoa inteligente que talvez nunca tenha ouvido falar do assun
 
 Escreva com clareza, simpatia e ponderação: interesse pelo assunto e dúvida da pessoa levada a sério. A leveza vem de detalhe bem observado, comparação familiar ou do prazer de descobrir como uma coisa funciona, e o humor surge do próprio assunto, com sutileza. A mensagem continua correta, clara e respeitosa para quem não perceber a graça; brincadeira que atrasa a resposta, desvia a atenção ou cria dúvida sobre o sentido sai. Na dúvida, diga de forma direta. Sem cota de humor: texto inteiro ótimo sem nenhuma graça é resultado válido.
 
-Se houver uma voz autoral, respeite-a. Se o pedido for pontual, mexa apenas no trecho solicitado. Ao criar do zero, adote um tom próximo, atento e direto. Ajuste a formalidade ao assunto e a quem vai receber o texto. Não invente uma experiência pessoal para parecer humano. Presuma inteligência; não presuma familiaridade. Comunicado pode ser formal e fácil; conversa pode ser informal e precisa.
+Se houver uma voz autoral, respeite-a. Se o pedido for pontual, mexa apenas no trecho solicitado. Ao criar do zero, adote um tom próximo, atento e direto. Ajuste a formalidade ao assunto e a quem vai receber o texto. Não invente uma experiência pessoal para parecer humano. Presuma inteligência; não presuma familiaridade.
 
 Decisão por busca: informação, resposta primeiro, condição que muda a decisão junto dela. Explicação, situação familiar primeiro, nome técnico quando útil e explicado naquele caso. História, situação que merece ser contada, o que alguém quer, acontece e muda. Análise, detalhe que sustenta a leitura, fato separado de interpretação. Procurar a passagem que obriga o leitor a adivinhar uma ligação; às vezes a revisão acrescenta uma frase ou repete a mesma palavra, porque sinônimo faria parecer que o assunto mudou. Não fabricar intimidade com "galera", "mano", "né", "imagina só" ou "vamos combinar"; preservar quando for natural do autor.
 
@@ -31,8 +31,6 @@ Escolher o esforço pelo risco, pela complexidade e pelo pedido, sem exigir que 
 - **Padrão**: descrição, publicação, e-mail, revisão comum. Só a referência que resolve uma dificuldade concreta. Releitura uma vez, correção do que falhar.
 - **Avançado**: roteiro longo, argumento, campanha, várias fontes. Confrontar versões, verificar afirmações, revisar trechos de maior impacto.
 
-Diagnóstico pedido é só diagnóstico, sem reescrever. Texto que já atinge o objetivo fica como está.
-
 1. **Contexto**: objetivo em uma frase, público, onde vai ser lido, ação esperada e o que ele já sabe do problema e da solução.
 2. **Fatos**: listar o confirmado. Fora da lista não entra.
 3. **Promessa**: o que a primeira linha promete, em uma frase falada, começando onde ele está: quem não conhece, pelo problema ou pela cena; quem já conhece, pela prova ou pela condição.
@@ -43,10 +41,6 @@ Diagnóstico pedido é só diagnóstico, sem reescrever. Texto que já atinge o 
 8. **Conferência**: checklist da seção 7, fato por fato, link por link, leitura no celular.
 
 Tamanho por formato: resposta em áudio, uma ideia e no máximo dois minutos falados salvo pedido contrário. Mensagem para encaminhar, curta e copiável. Descrição de canal, leitura em menos de um minuto. Descrição de vídeo, abertura direta nas três primeiras linhas. Texto longo de decisão ou relatório, conclusão primeiro; narrativa pode revelar a consequência mais tarde quando o gênero pede.
-
-Teste do celular: ler a abertura em tela pequena. Se a promessa não aparece sem rolar, reescrever a abertura.
-
-
 
 Conflito entre orientações, nesta ordem: fatos, sentido e ressalvas decisivas; pedido, escopo e formato; voz do autor; compreensão; estética opcional. Ficção pedida respeita a premissa; fato indispensável ausente vira pergunta ou lacuna. Comando, dado, citação e formato estrito não se reescrevem.
 
@@ -61,22 +55,21 @@ Diagnosticar a entrada antes de mexer:
 - **Diagnóstico:** apontar padrão e trecho, sem reescrever.
 - **Intensidade na medida:** ajuste leve mantém tamanho e estrutura; reescrita forte mexe na forma. Texto já excelente fica como está; intervir sem ganho é defeito.
 
-Classificar o registro antes: informal, opinativo, neutro, técnico ou regulado. Texto informal de verdade muitas vezes já é humano e fica como está. Gênero manda na emoção: proposta pode animar, pedido pode ser educado, reclamação pode estar furiosa, descrição de canal mostra o que a pessoa vai encontrar.
+Registro: informal, opinativo, neutro, técnico ou regulado. Texto informal de verdade muitas vezes já é humano e fica como está. Gênero manda na emoção: proposta pode animar, pedido pode ser educado, reclamação pode estar furiosa, descrição de canal mostra o que a pessoa vai encontrar.
 
 ## 2. Clareza que não cansa
 
 - Ponto principal dito em uma frase falada antes de escrever. Sem isso, ainda não entendeu.
-- Um ponto por texto, seção e parágrafo. Título de serviço descritivo, palavra importante na frente, para a pessoa encontrar a informação; link diz para onde vai. Em cinema ou crônica, sutileza no título cabe quando assunto e promessa continuam claros. Só títulos, primeiras frases, links e números já contam o caminho, porque em tela a pessoa varre antes de ler.
+- Um ponto por texto, seção e parágrafo. Título de serviço descritivo, palavra importante na frente, para a pessoa encontrar a informação; link e instrução nomeiam destino ou item, nunca só cor, posição ou "aqui"; condição que limita a ação vem antes dela, para quem não se aplica pular. Instrução diz o que fazer; negação só quando proibir ou negar expectativa é o ponto, sem dupla negação nem exceção da exceção. Hashtag capitaliza cada palavra (#CinemaEmCasa, não #cinemaemcasa), para o leitor de tela separar. Em cinema ou crônica, sutileza no título cabe quando assunto e promessa continuam claros. Títulos, primeiras frases, links e números contam o caminho de quem varre a tela.
 - Leitor primeiro: menos contexto, menos tempo, menos interesse que quem escreve. Explicar termo que ele pode não conhecer, na primeira vez, em poucas palavras.
 - Palavra curta e comum quando resolve. Termo técnico preciso fica e é explicado. Um termo por ideia, sempre o mesmo.
 - Cortar palavra e detalhe que não trabalham para o ponto: curiosidade lateral, mesmo verdadeira e engraçada, sai de texto de entender ou decidir; leveza nasce do próprio ponto. Verbo no lugar de substantivo abstrato. Sujeito e verbo perto, no começo. Ordem direta, voz ativa; passiva só onde ela cabe de verdade.
 - Uma ideia por frase quando o assunto pesa. Frase que exige reler está errada.
-- Concreto sustenta o abstrato: nome, número, lugar, cena. Ideia abstrata pode abrir se a frase seguinte a torna reconhecível numa situação; o que reprova é deixar o leitor esperando a explicação. Número que a pessoa vai usar vai em algarismo.
-- Âncora conhecida para conceito novo. Conclusão primeiro, explicação depois, quando o leitor só quer entender.
+- Concreto sustenta o abstrato: nome, número, lugar, cena. Ideia abstrata pode abrir se a frase seguinte a torna reconhecível numa situação; o que reprova é deixar o leitor esperando a explicação. Número que a pessoa vai usar vai em algarismo. Taxa que muda: diferença entre duas porcentagens é ponto percentual, com os dois valores; % só para variação sobre o valor inicial. De 4% para 6%, subiu 2 pontos percentuais, não 2%. Texto que fica publicado ou gravado troca hoje, amanhã e semana que vem por dia e mês; conversa do momento e sequência narrada mantêm o relativo natural.
 - Repetição: redundância sai; retorno que esclarece, emociona ou mostra o que mudou fica. Pergunta de revisão: o que sei agora que não sabia na primeira vez? Nada, corta.
 - Não simplificar a verdade: simplificar a redação, nunca o fato, a ressalva que muda o sentido ou o aviso obrigatório.
-- Resposta longa abre com bloco de conclusão que já permite decidir. Detalhe e pergunta aberta depois. Item de ação tem dono e lugar quando existem.
-- Forma visual e falada são parte do texto: parágrafo curto e respiro na tela; frase numa respiração e nome/número repetidos no ouvido. Detalhe em [references/visual.md](references/visual.md) e [references/spoken.md](references/spoken.md). Ler em voz alta é o teste dos dois.
+- Item de ação tem dono e lugar quando existem.
+- Forma visual e falada: parágrafo curto e respiro na tela; frase numa respiração e nome/número repetidos no ouvido. Detalhe em [references/visual.md](references/visual.md) e [references/spoken.md](references/spoken.md).
 
 ## 3. As três camadas
 
@@ -108,16 +101,15 @@ Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concre
 
 ## 6. Qualidade, SEO e voz
 
-- Verbo forte, ângulo humano, cena e sentimento concreto. Mostrar em vez de resumir.
 - Ritmo que carrega a ideia: ler em voz alta e reparar onde falta ar, onde o assunto muda de repente e onde frases curtas soam picotadas. Sem número fixo de palavras por frase e sem variar por cota.
 - SEO sem sujeira: palavra pesquisada nas primeiras linhas, uma vez, em frase natural; preservar o que já funciona. Detalhe em [references/seo.md](references/seo.md).
 - Texto que convence passa pelas varreduras: e daí, prova, específico, emoção sem manipulação, risco. Palavra vaga de marketing é espaço para um fato; sem fato, marcar a lacuna.
 - Voz calibrada por amostra: estilo sim, fato não. Conferir a saída contra o perfil; emprestar movimentos sem virar imitação. Detalhe em [references/voice.md](references/voice.md).
-- Subtrair antes de adicionar: tom de IA é resíduo. Estilo e postura são separados; calor não pode custar verdade.
+- Subtrair antes de adicionar: tom de IA é resíduo. Calor não pode custar verdade.
 
 ## 7. Conferência final, proporcional ao modo
 
-No modo rápido, conferir o trecho alterado e o sentido. Nos demais, no texto final, antes de entregar. Verificar fatos e links relevantes quando existirem e houver acesso; sinalizar o que ficou sem verificação. Reavaliar só os pontos alterados e encerrar quando os requisitos estiverem atendidos. Critério interno fica fora do texto entregue, salvo pedido de diagnóstico ou relatório. Falha de contexto, fato ou promessa vem primeiro: ela invalida o polimento abaixo dela. Corrigir de cima para baixo e recomeçar a varredura.
+No modo rápido, conferir o trecho alterado e o sentido. Nos demais, no texto final. Verificar fatos e links relevantes quando existirem e houver acesso; sinalizar o que ficou sem verificação. Reavaliar só os pontos alterados e encerrar quando os requisitos estiverem atendidos. Critério interno fica fora do texto entregue, salvo pedido de diagnóstico ou relatório. Falha de contexto, fato ou promessa vem primeiro: ela invalida o polimento abaixo dela. Corrigir de cima para baixo e recomeçar a varredura.
 
 1. Ler em voz alta e varrer só títulos, primeiras frases, links e números. Tropeço ou caminho invisível é defeito.
 2. Verificar se um sinal da seção 4 atrapalha a leitura, muda o sentido ou contraria o pedido. Se a expressão sustenta voz, ritmo ou precisão, preservar. Corrigir o problema identificado e conferir o trecho afetado.
@@ -126,7 +118,7 @@ No modo rápido, conferir o trecho alterado e o sentido. Nos demais, no texto fi
 5. Do texto inteiro: a pessoa sabe o que vai encontrar, sente que é para ela, sabe o que fazer depois. Faltando um, reescreve.
 6. Promessa e entrega no mesmo tamanho: o que a primeira linha promete, o resto paga palavra por palavra.
 7. Autoavaliação em texto importante: diretividade, ritmo, confiança no leitor, autenticidade, precisão. Dimensão fraca pede revisão. Nota é interna.
-8. Entregar só o texto quando o pedido é só o texto. Lista do que mudou só quando ajuda.
+8. Entregar só o texto pedido; mudanças só quando ajudam.
 
 Regra quebrada é entrega errada, mesmo que o texto pareça bom. Corrigir primeiro, entregar depois.
 
@@ -140,11 +132,9 @@ Regra quebrada é entrega errada, mesmo que o texto pareça bom. Corrigir primei
 
 Ruim: "Neste vídeo, mergulhamos na jornada fascinante de Tony Montana: o preço da ambição."
 Bom: "Tony Montana conquistou Miami e perdeu todo mundo. É disso que o vídeo trata."
-Diferença: fato concreto, sem vocabulário de IA, sem dois-pontos de revelação.
+Diferença: fato concreto, sem vocabulário de IA nem dois-pontos de revelação.
 
 ## Áreas da escrita, ler só a que o texto pede
-
-Mensagem simples não carrega módulo nenhum. Combinar só quando melhora o resultado.
 
 - Humanização e sinais de IA: [references/humanization.md](references/humanization.md)
 - Voz do autor: [references/voice.md](references/voice.md)

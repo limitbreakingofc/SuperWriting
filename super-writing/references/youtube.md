@@ -16,12 +16,12 @@ O que aparece antes do "Mostrar mais" decide se a pessoa fica; o resto serve a q
 2. **Resumo curto**: o que o vídeo cobre, na ordem em que cobre. Termo que o público buscaria entra em frase natural, sem lista de palavras-chave.
 3. **Pergunta para comentários**, se houver: colada no resumo, onde o olho passa; depois dos capítulos ninguém responde. Uma só, sobre o assunto.
 4. **Aviso de spoiler**, quando houver: curto, antes dos capítulos, porque título de capítulo também entrega. Dá escolha a quem não viu, sem revelar nada.
-5. **Link da fonte ou vídeo reagido**, com rótulo: antes dos capítulos, porque lista longa enterra o link; crédito não é rodapé. Link só entra conferido abrindo.
+5. **Link da fonte ou vídeo reagido**, com rótulo: antes dos capítulos, porque lista longa enterra o link; crédito não é rodapé. Todo link da descrição, qualquer um, só entra depois de abrir e confirmar que funciona e que o destino é o certo (título e canal, quando for vídeo); link copiado de descrição antiga, de memória ou de busca sem abrir não entra, inclusive link que a pessoa enviou. Se o destino estiver indisponível, procurar o certo pelo título e canal, abrir o candidato e só então usar; não achando, entregar sem o link e dizer que não conferiu. Conferir todos antes de entregar a descrição pronta.
 6. **Capítulos**: navegação de quem já decidiu assistir e sumário visível do que o vídeo cobre. Título curto, palavra reconhecível primeiro.
 7. **Vídeo relacionado ou playlist**: "continue assistindo" para quem terminou; só o que continua aquele assunto.
 8. **Contato comercial**, uma linha: quem escreve para parceria procura no rodapé.
 9. **Créditos**: junto ao rodapé, salvo a fonte do vídeo, que é o item 5.
-10. **Hashtags**, última linha: classificam sem quebrar a leitura; no meio do texto parecem spam.
+10. **Hashtags**, última linha, cada palavra capitalizada; no meio do texto parecem spam. Padrão: quatro no total, três do vídeo e a última a do canal, que agrupa os vídeos do canal na página da hashtag. As três do vídeo classificam o assunto para o algoritmo e para quem busca pela hashtag: obra, personagem ou tema nomeados como a pessoa procura, sem termo genérico que enterra canal pequeno em página gigante e poluída. Hashtag só entra conferida abrindo a página dela: se a página não existe, está poluída ou não tem a ver com o vídeo, trocar. Acima de sessenta hashtags o YouTube ignora todas; as três primeiras são as que podem aparecer junto ao título.
 
 Não repetir links de redes sociais que já estão no perfil do canal: quem quer seguir clica no nome do canal, e linha repetida empurra para baixo o que é daquele vídeo. Link de rede só entra se fizer parte daquele vídeo, como a live onde o assunto continua.
 
