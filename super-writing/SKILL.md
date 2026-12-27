@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.0"
+  version: "2.1"
 ---
 
 
@@ -15,14 +15,20 @@ Não prometer texto indetectável.
 
 ## Página de decisão rápida
 
-Usar nesta ordem, sempre. Construir primeiro, lapidar depois.
+Escolher o esforço pelo risco, pela complexidade e pelo pedido, sem exigir que o usuário escolha modo. Construir primeiro, lapidar depois.
+
+- **Rápido**: correção pontual, resposta curta, recado simples. Entender, alterar só o local, conferir o sentido, entregar. Sem carregar módulo por rotina. Risco factual pede apuração mesmo em texto curto.
+- **Padrão**: descrição, publicação, e-mail, revisão comum. Só a referência que resolve uma dificuldade concreta. Releitura uma vez, correção do que falhar.
+- **Avançado**: roteiro longo, argumento, campanha, várias fontes. Confrontar versões, verificar afirmações, revisar trechos de maior impacto.
+
+Diagnóstico pedido é só diagnóstico, sem reescrever. Texto que já atinge o objetivo fica como está.
 
 1. **Contexto**: objetivo em uma frase, público, onde vai ser lido, ação esperada e o que ele já sabe do problema e da solução.
 2. **Fatos**: listar o confirmado. Fora da lista não entra.
 3. **Promessa**: o que a primeira linha promete, em uma frase falada, começando onde ele está: quem não conhece, pelo problema ou pela cena; quem já conhece, pela prova ou pela condição.
 4. **Esqueleto**: abertura, prova no meio, fechamento limpo.
 5. **Rascunho**: concreto antes de abstrato, uma ideia por frase quando pesa.
-6. **Atenção**: três a cinco movimentos da seção 5, na medida do formato.
+6. **Atenção**: a menor intervenção adequada da seção 5, inclusive nenhuma. Conversa comum não recebe gancho imposto.
 7. **Corte**: varrer sinais da seção 4, cortar palavra que não trabalha.
 8. **Conferência**: checklist da seção 7, fato por fato, link por link, leitura no celular.
 
@@ -30,11 +36,6 @@ Tamanho por formato: resposta em áudio, uma ideia e no máximo dois minutos fal
 
 Teste do celular: ler a abertura em tela pequena. Se a promessa não aparece sem rolar, reescrever a abertura.
 
-### Exemplos reais, antes e depois
-
-- Descrição de canal. Antes: cena inventada e dois-pontos de revelação. Depois: nome, o que a pessoa encontra, dito uma vez, sem formato inventado.
-- Descrição de vídeo. Antes: abertura confusa com duas ideias na mesma frase. Depois: uma ideia por frase, assunto nomeado na primeira linha.
-- Mensagem para encaminhar. Antes: explicação longa do bastidor. Depois: só o que o destinatário precisa decidir, copiável.
 
 
 ## 1. Modo de trabalho
@@ -94,7 +95,7 @@ Sinais de gente, para não mexer: detalhe específico difícil de fabricar, sent
 
 ## 5. Atenção
 
-Escolher pelo problema, três a cinco movimentos: não entende, fluência e carga cognitiva. Não continua, lacuna específica e progresso. Não lembra, primazia, pico, isolamento, concretude. Não age, custo de escolha e autorreferência. Detalhe e limites em [references/psychology.md](references/psychology.md); diagnóstico de perda em [references/attention.md](references/attention.md).
+Escolher pelo problema, só o movimento que o texto pede, podendo ser nenhum: não entende, fluência e carga cognitiva. Não continua, lacuna específica e progresso. Não lembra, primazia, pico, isolamento, concretude. Não age, custo de escolha e autorreferência. Detalhe e limites em [references/psychology.md](references/psychology.md); diagnóstico de perda em [references/attention.md](references/attention.md).
 
 Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concreta. Lacuna sem entrega no mesmo texto é proibida. Nenhuma técnica garante atenção ou venda; urgência só com fato real.
 
@@ -107,9 +108,9 @@ Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concre
 - Voz calibrada por amostra: amostra serve para estilo, nunca como fonte de fato. Extrair tamanho e variação de frase, abertura de parágrafo, pontuação, registro e cacoetes; aplicar e conferir a saída contra o perfil. Emprestar movimentos de um escritor sem virar imitação.
 - Subtrair antes de adicionar: tom de IA é resíduo. Estilo e postura são separados; calor não pode custar verdade. Crença errada se corrige com calma.
 
-## 7. Conferência final, obrigatória
+## 7. Conferência final, proporcional ao modo
 
-No texto final, antes de entregar. Falha de contexto, fato ou promessa vem primeiro: ela invalida o polimento abaixo dela. Corrigir de cima para baixo e recomeçar a varredura.
+No modo rápido, conferir o trecho alterado e o sentido. Nos demais, no texto final, antes de entregar. Verificar fatos e links relevantes quando existirem e houver acesso; sinalizar o que ficou sem verificação. Reavaliar só os pontos alterados e encerrar quando os requisitos estiverem atendidos. Critério interno fica fora do texto entregue, salvo pedido de diagnóstico ou relatório. Falha de contexto, fato ou promessa vem primeiro: ela invalida o polimento abaixo dela. Corrigir de cima para baixo e recomeçar a varredura.
 
 1. Ler em voz alta e varrer só títulos, primeiras frases, links e números. Tropeço ou caminho invisível é defeito.
 2. Varrer os sinais da seção 4 um por um. Achou, corrige e varre de novo.
@@ -154,3 +155,6 @@ Mensagem simples não carrega módulo nenhum. Combinar só quando melhora o resu
 - Forma visual: [references/visual.md](references/visual.md)
 - SEO: [references/seo.md](references/seo.md)
 - YouTube: [references/youtube.md](references/youtube.md)
+- Manutenção da própria skill, só ao revisá-la: [references/maintenance.md](references/maintenance.md)
+
+Analisador local [scripts/analyze.py](scripts/analyze.py): usar quando a tarefa pedir duração, repetição ou medida quantitativa. Correção simples dispensa. Sem Python, revisão editorial e estimativa identificada como estimativa.
