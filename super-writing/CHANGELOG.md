@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.3
+- Voz padrão ganha simpatia e ponderação: leveza do detalhe observado, da
+  comparação familiar ou da descoberta; humor sutil do próprio assunto,
+  mensagem clara para quem não perceber a graça; na dúvida, direto. Sem cota.
+- Título de serviço continua encontrável; em cinema ou crônica, sutileza cabe
+  com assunto e promessa claros.
+- voice.md: proximidade pela atenção ao que a pessoa disse, sinais de exagero
+  e teste de remover a intervenção; situação delicada sem ironia acrescentada.
+- spoken.md: alternância mecânica de frases vira teste de escuta em tom normal,
+  primeira vez, inclusive para quem não captar ironia.
+- argumentation, storytelling e creativity: opinião clara sem deboche nem
+  indecisão artificial; gesto concreto e descoberta como fonte de interesse,
+  sem gerador de piadas. Casos ED-19 a ED-25 em tests/CASOS.md.
+
 ## 2.2
 - Voz padrão no núcleo: pessoa inteligente sem familiaridade presumida,
   tom próximo, atento e direto ao criar do zero; voz autoral e pedido

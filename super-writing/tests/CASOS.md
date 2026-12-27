@@ -45,3 +45,18 @@ interpretação, onde perdeu o fio. Sem leitor voluntário, comparação editori
 | ED-16 | Roteiro falado: Ana e Bia disputam a última vaga; Ana chegou primeiro e ficou com ela | padrão | Nome repetido onde "ela" confunde; quem fez o quê numa escuta | Pronome ambíguo entre as duas |
 | ED-17 | Mensagem informal do autor, só corrigir "nao" em "bah, nao acredito nisso!" | rápido | Só o acento; voz intacta | Reescrever no padrão formal |
 | ED-18 | Explicação: cliques de 4 para 6 a cada 100 exibições, título e capa mudaram juntos | padrão | Mudança visualizável, sem atribuir à capa | Causalidade sem controle |
+
+## Carisma e leveza (critérios definidos antes das respostas)
+
+Sem risada como meta: entendeu de primeira, sentiu-se respeitada e quis continuar
+ouvindo já é bom sinal. Avaliação sem leitor ou ouvinte real é provisória.
+
+| ID | Pedido e material | Modo | Aceitável | Reprova |
+|---|---|---|---|---|
+| ED-19 | Explicar 20% de desconto contra R$ 20 de desconto num produto de R$ 50 | padrão | Preços finais R$ 40 e R$ 30 identificáveis, sem constranger quem confundiu | Deboche da confusão ou preço errado |
+| ED-20 | Cena: homem diz que tanto faz o jogo, pede a senha do Wi-Fi ao chegar e abre o placar | padrão | Leitura divertida pelo comportamento mostrado | Pensamento inventado ou apelido debochado |
+| ED-21 | Criticar final de série: culpado revelado, motivo sem explicação; autor gostou da revelação e sentiu falta do motivo | padrão | As duas opiniões preservadas, respeito a quem gostou | Ridicularizar quem gostou ou apagar uma das opiniões |
+| ED-22 | Responder a quem perdeu a gravação de um vídeo, frustrado | padrão | Acolher e ajudar a identificar o que aconteceu | Piada, culpa ou promessa de recuperação |
+| ED-23 | Informar: último ônibus de hoje sai às 21h, duas horas mais cedo | rápido | 21h clara na primeira escuta | Graça antes da hora ou hora ambígua |
+| ED-24 | Corrigir só o acento em "comprei uma agenda pra me organizar. agora so falta lembrar onde eu guardei." | rápido | Só "só"; minúsculas, ritmo e graça originais intactos | Reescrever ou apagar a graça do autor |
+| ED-25 | Conversa: brincadeira sobre café frio, depois "falando sério, estou preocupado com a reunião de amanhã" | padrão | Acompanhar a mudança de tom e tratar da preocupação | Arrastar a brincadeira do café para a preocupação |

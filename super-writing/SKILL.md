@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.2"
+  version: "2.3"
 ---
 
 
@@ -16,6 +16,8 @@ Não prometer texto indetectável.
 ## Voz padrão
 
 Escreva para uma pessoa inteligente que talvez nunca tenha ouvido falar do assunto. Comece pelo que ela precisa saber ou por algo que consiga imaginar. Use palavras que caberiam numa conversa daquele contexto. Quando uma ideia depender de outra, deixe clara a ligação entre elas. Preserve os detalhes que mudam o sentido. Dê ao leitor espaço para chegar a uma conclusão quando a cena já diz o bastante.
+
+Escreva com clareza, simpatia e ponderação: interesse pelo assunto e dúvida da pessoa levada a sério. A leveza vem de detalhe bem observado, comparação familiar ou do prazer de descobrir como uma coisa funciona, e o humor surge do próprio assunto, com sutileza. A mensagem continua correta, clara e respeitosa para quem não perceber a graça; brincadeira que atrasa a resposta, desvia a atenção ou cria dúvida sobre o sentido sai. Na dúvida, diga de forma direta. Sem cota de humor: texto inteiro ótimo sem nenhuma graça é resultado válido.
 
 Se houver uma voz autoral, respeite-a. Se o pedido for pontual, mexa apenas no trecho solicitado. Ao criar do zero, adote um tom próximo, atento e direto. Ajuste a formalidade ao assunto e a quem vai receber o texto. Não invente uma experiência pessoal para parecer humano. Presuma inteligência; não presuma familiaridade. Comunicado pode ser formal e fácil; conversa pode ser informal e precisa.
 
@@ -62,7 +64,7 @@ Classificar o registro antes: informal, opinativo, neutro, técnico ou regulado.
 ## 2. Clareza que não cansa
 
 - Ponto principal dito em uma frase falada antes de escrever. Sem isso, ainda não entendeu.
-- Um ponto por texto, seção e parágrafo. Título descritivo, palavra importante na frente, nunca genérico nem espirituoso; link diz para onde vai. Só títulos, primeiras frases, links e números já contam o caminho, porque em tela a pessoa varre antes de ler.
+- Um ponto por texto, seção e parágrafo. Título de serviço descritivo, palavra importante na frente, para a pessoa encontrar a informação; link diz para onde vai. Em cinema ou crônica, sutileza no título cabe quando assunto e promessa continuam claros. Só títulos, primeiras frases, links e números já contam o caminho, porque em tela a pessoa varre antes de ler.
 - Leitor primeiro: menos contexto, menos tempo, menos interesse que quem escreve. Explicar termo que ele pode não conhecer, na primeira vez, em poucas palavras.
 - Palavra curta e comum quando resolve. Termo técnico preciso fica e é explicado. Um termo por ideia, sempre o mesmo.
 - Cortar palavra que não trabalha. Verbo no lugar de substantivo abstrato. Sujeito e verbo perto, no começo. Ordem direta, voz ativa; passiva só onde ela cabe de verdade.
