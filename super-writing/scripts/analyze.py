@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Métricas editoriais locais. Auxilia o julgamento, não substitui.
 
-Uso: analyze.py [arquivo] [--json] [--wpm-leitura N] [--wpm-narracao N]
+Uso: analyze.py [arquivo] [--json] [--transcricao] [--wpm-leitura N] [--wpm-narracao N]
 Sem arquivo, lê da entrada padrão. Processamento local; nada é salvo.
 Velocidades são inteiros positivos (palavras por minuto); durações em
 minutos com duas casas (150 palavras a 200 ppm = 0,75).
@@ -12,8 +12,11 @@ Composto com hífen, valor (R$ 1.500), número com ponto/vírgula, versão
 deles não encerra frase, a final que pertence ao texto encerra.
 Título ou linha sem pontuação final, separado por linha em branco,
 conta como uma unidade de leitura. Média = total / frases, uma casa.
-Limite conhecido: abreviação no fim da frase seguida de maiúscula pode
-ser lida como continuação (ex.: "...falou com o Dr. Ele saiu.").
+--transcricao ignora só metadados reconhecidos ([00:00:03], blocos SRT e
+WebVTT) no cálculo da fala; horários ditos ("às 19:30") contam. Diversidade
+lexical preserva a identidade de cada valor/URL/e-mail protegido.
+Limite conhecido: abreviação de pessoa no fim da frase seguida de maiúscula
+pode ser lida como continuação (ex.: "...falou com o Dr. Ele saiu.").
 Estimativas de tempo ignoram pausas, atuação e edição.
 """
 import argparse, collections, json, pathlib, re, sys
@@ -25,6 +28,7 @@ PROTEGIDO = re.compile(
     r"https?://\S+|www\.\S+"                                  # URL
     r"|[\w.+-]+@[\w-]+(?:\.[\w-]+)+"                          # e-mail
     r"|R\$\s?\d[\d.,]*"                                       # valor
+    r"|\d{1,2}:\d{2}(?::\d{2})?"  # horário dito
     r"|\d+(?:[.,]\d+)+"                                       # número/versão
     r"|(?:[A-Za-zÀ-ÿ]\.){2,}")                               # sigla E.U.A.
 PALAVRA = re.compile(r"[\wÀ-ÿ]+(?:[-'][[\wÀ-ÿ]+)*".replace("[[", "["))
@@ -36,17 +40,23 @@ def normalizar(texto):
         # Ponto final depois de URL/e-mail/valor/versão é do texto, não do trecho.
         while s and s[-1] in ".!?…" and not re.fullmatch(r"(?:[A-Za-zÀ-ÿ]\.){2,}", s):
             # mas "2.1.0." -> sobra "2.1.0"; "filme." -> sobra a URL sem ponto
-            if s[-1] == "." and re.search(r"\d\.\d$", s[:-1]):
-                break
+            if s[-1] == "." and re.fullmatch(r"\d+(?:[.,]\d+)+\.", s):
+                pass  # versão/valor com ponto final: ponto é do texto
             fim = s[-1] + fim
             s = s[:-1]
             if fim[0] != ".":
                 break
-        return " x" + fim + " "
+        return " " + re.sub(r"[^\wÀ-ÿ]", "", s.lower()) + fim + " "
     texto = PROTEGIDO.sub(troca, texto)
+    # Abreviação de unidade/medida no fim da frase ("90 min. Depois") encerra;
+    # título de pessoa ("Dr. Paulo") continua. Ambiguidade restante documentada.
+    FIM_OK = {"min", "etc", "aprox", "máx", "max", "pág", "pag", "vol", "cap", "fig", "obs"}
     def abrev(m):
-        return m.group(1) if m.group(1).lower() in ABREV else m.group(0)
-    return re.sub(r"\b([\wÀ-ÿ]+)\.", abrev, texto)
+        palavra, seguinte = m.group(1), m.group(2) or ""
+        if palavra.lower() in FIM_OK and seguinte.strip()[:1].isupper():
+            return palavra + "."
+        return palavra if palavra.lower() in ABREV else m.group(0)
+    return re.sub(r"\b([\wÀ-ÿ]+)\.(\s+\S)?", lambda m: abrev(m) + (m.group(2) or "") if m.group(1).lower() in ABREV else m.group(0), texto)
 
 def unidades(texto):
     """Frases e títulos sem ponto, por bloco separado por linha em branco."""
@@ -59,7 +69,20 @@ def unidades(texto):
                 out.append(palavras)
     return out
 
-def analisar(texto, wpm_leitura=200, wpm_narracao=150):
+def limpar_transcricao(texto):
+    linhas = []
+    for linha in texto.splitlines():
+        s = linha.strip()
+        if s == "WEBVTT" or re.fullmatch(r"\d+", s):
+            continue
+        if re.fullmatch(r"[\d:.,]+\s*-->\s*[\d:.,]+.*", s):
+            continue
+        linhas.append(re.sub(r"^\[\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\]\s*", "", linha))
+    return "\n".join(linhas)
+
+def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
+    if transcricao:
+        texto = limpar_transcricao(texto)
     if wpm_leitura <= 0 or wpm_narracao <= 0:
         raise ValueError("velocidade deve ser inteiro positivo")
     sents = unidades(texto)
@@ -90,6 +113,7 @@ def main():
     ap = argparse.ArgumentParser(description="Métricas editoriais locais.")
     ap.add_argument("arquivo", nargs="?")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--transcricao", action="store_true", help="ignora marcações de tempo SRT/WebVTT/[00:00:03]")
     ap.add_argument("--wpm-leitura", type=inteiro_positivo, default=200)
     ap.add_argument("--wpm-narracao", type=inteiro_positivo, default=150)
     a = ap.parse_args()
@@ -102,7 +126,7 @@ def main():
     except OSError as e:
         print(f"erro: não consegui ler a entrada ({e.strerror or e})", file=sys.stderr)
         return 1
-    m = analisar(texto, a.wpm_leitura, a.wpm_narracao)
+    m = analisar(texto, a.wpm_leitura, a.wpm_narracao, a.transcricao)
     if a.json:
         print(json.dumps(m, ensure_ascii=False))
     else:

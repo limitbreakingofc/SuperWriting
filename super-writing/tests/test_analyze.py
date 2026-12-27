@@ -101,3 +101,20 @@ class TestCoerenciaEInterface(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertNotIn("Traceback", r.stderr)
         self.assertEqual(pathlib.Path(nome).read_bytes(), b"\xff\xfe")
+
+class TestPlano26(unittest.TestCase):
+    def metricas(self, text, *args):
+        return json.loads(run(text, ("--json", *args)).stdout)
+    def test_transcricao_ignora_marcacoes(self):
+        com = "[00:00:00] Ele voltou para buscar a irmã.\n[00:00:03] O trem já tinha partido naquela manhã.\n[00:00:06] Os dois decidiram ir de ônibus.\n[00:00:09] Passava das dez quando chegaram em casa.\n[00:00:12] O cachorro latiu e acordou todo mundo."
+        m = self.metricas(com, "--transcricao")
+        self.assertEqual((m["palavras"], m["frases"], m["narracao_min"]), (33, 5, 0.22))
+        self.assertEqual(self.metricas("A sessão começa às 19:30.")["palavras"], 5)
+    def test_url_versao_e_abreviacao_fim(self):
+        self.assertEqual(frases("Assista em https://exemplo.com/v2.0. Depois me conte."), 2)
+        self.assertEqual(frases("A sessão dura 90 min. Depois tem debate."), 2)
+        self.assertEqual(frases("O Dr. Paulo chegou."), 1)
+    def test_diversidade_preserva_identidade(self):
+        a = self.metricas("Paguei R$ 10, R$ 20 e R$ 30.")["diversidade_lexical"]
+        b = self.metricas("Paguei R$ 10, R$ 10 e R$ 10.")["diversidade_lexical"]
+        self.assertGreater(a, b)

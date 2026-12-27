@@ -13,3 +13,6 @@ Skill de escrita universal. Fonte oficial única: `SKILL.md` desta pasta.
   profundidade menor nas áreas dos módulos.
 - `tests/` e `research/` são manutenção e fundamentação; não entram no uso
   diário da skill.
+
+
+Testes: `python3 -m unittest discover -s tests -p 'test_*.py'` a partir da pasta da skill. Analisador de transcrição: `python3 scripts/analyze.py arquivo.txt --transcricao --json` ignora marcações de tempo; sem Python, a revisão editorial segue pelo núcleo e referências.

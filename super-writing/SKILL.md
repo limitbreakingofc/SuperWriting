@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.5"
+  version: "2.6"
 ---
 
 
@@ -42,11 +42,13 @@ Diagnóstico pedido é só diagnóstico, sem reescrever. Texto que já atinge o 
 7. **Corte**: varrer sinais da seção 4, cortar palavra que não trabalha.
 8. **Conferência**: checklist da seção 7, fato por fato, link por link, leitura no celular.
 
-Tamanho por formato: resposta em áudio, uma ideia e no máximo dois minutos falados salvo pedido contrário. Mensagem para encaminhar, curta e copiável. Descrição de canal, leitura em menos de um minuto. Descrição de vídeo, abertura direta nas três primeiras linhas. Texto longo, conclusão primeiro.
+Tamanho por formato: resposta em áudio, uma ideia e no máximo dois minutos falados salvo pedido contrário. Mensagem para encaminhar, curta e copiável. Descrição de canal, leitura em menos de um minuto. Descrição de vídeo, abertura direta nas três primeiras linhas. Texto longo de decisão ou relatório, conclusão primeiro; narrativa pode revelar a consequência mais tarde quando o gênero pede.
 
 Teste do celular: ler a abertura em tela pequena. Se a promessa não aparece sem rolar, reescrever a abertura.
 
 
+
+Conflito entre orientações, nesta ordem: fatos, sentido e ressalvas decisivas; pedido, escopo e formato; voz do autor; compreensão; estética opcional. Ficção pedida respeita a premissa; fato indispensável ausente vira pergunta ou lacuna. Comando, dado, citação e formato estrito não se reescrevem.
 
 ## 1. Modo de trabalho
 
@@ -118,7 +120,7 @@ Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concre
 No modo rápido, conferir o trecho alterado e o sentido. Nos demais, no texto final, antes de entregar. Verificar fatos e links relevantes quando existirem e houver acesso; sinalizar o que ficou sem verificação. Reavaliar só os pontos alterados e encerrar quando os requisitos estiverem atendidos. Critério interno fica fora do texto entregue, salvo pedido de diagnóstico ou relatório. Falha de contexto, fato ou promessa vem primeiro: ela invalida o polimento abaixo dela. Corrigir de cima para baixo e recomeçar a varredura.
 
 1. Ler em voz alta e varrer só títulos, primeiras frases, links e números. Tropeço ou caminho invisível é defeito.
-2. Varrer os sinais da seção 4 um por um. Achou, corrige e varre de novo.
+2. Verificar se um sinal da seção 4 atrapalha a leitura, muda o sentido ou contraria o pedido. Se a expressão sustenta voz, ritmo ou precisão, preservar. Corrigir o problema identificado e conferir o trecho afetado.
 3. Conferir fato por fato contra a fonte: nome, número, data, link, citação idêntica, promessa sem virar garantia, verbo do tamanho da evidência.
 4. De cada frase: o que ela faz por quem lê. Sem resposta, corta. Repetição que mostra mudança não é redundância.
 5. Do texto inteiro: a pessoa sabe o que vai encontrar, sente que é para ela, sabe o que fazer depois. Faltando um, reescreve.

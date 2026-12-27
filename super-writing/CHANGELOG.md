@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6
+
+Plano de melhorias sobre a 2.4, preservando o enxugamento da 2.5: verificador separa checagem mecânica de sentido/fidelidade (ED-07, ED-09, ED-10, exatos ED-17/ED-24); analisador ganha --transcricao, corrige URL com versão e abreviação de fim de frase e preserva identidade na diversidade lexical; núcleo ganha ordem de prioridade em conflito e conclusão primeiro só onde o gênero pede. Reverter: restaurar a cópia da 2.5.
+
+
 ## 2.5
 - Núcleo enxuto: forma visual/falada, três camadas, SEO e checklist
   repetiam o que visual.md, spoken.md, humanization.md, seo.md e a
