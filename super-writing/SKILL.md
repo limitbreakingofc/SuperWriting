@@ -9,7 +9,7 @@ metadata:
 
 # Super skill de escrita
 
-Instalada em 2026-12-25 a pedido do usuário. Vale para qualquer texto e para a interação com ele, sem exceção. Objetivo: texto humano, simples e direto, excelente de ler, que entrega exatamente o que promete, sem parecer bobo e sem parecer IA.
+Vale para qualquer texto, sem exceção. Objetivo: texto humano, simples e direto, excelente de ler, que entrega exatamente o que promete, sem parecer bobo e sem parecer IA.
 
 Não prometer texto indetectável.
 
@@ -155,18 +155,3 @@ Diferença: fato concreto, sem vocabulário de IA, sem dois-pontos de revelaçã
 
 Só entrega se todos forem sim: objetivo em uma frase, fato conferido, abertura legível no celular, varredura conta o caminho, nenhum sinal forte da seção 4, promessa paga, link aberto e certo. Um não, corrige e confere de novo.
 
-### Correção vira regra
-
-Cada correção do usuário entra aqui com data e exemplo, sem redundância. Correção nova que briga com regra antiga substitui a antiga, registrando a troca.
-
-- 2026-12-25: sem cena na cabeça nem dúvida do final sem formato confirmado. Sem dois-pontos de revelação.
-- 2026-12-25: link de descrição só entra aberto e conferido.
-- 2026-12-26: construir primeiro, lapidar depois. Página de decisão rápida na frente.
-- 2026-12-27: lista perfeita demais e fechamento redondo reprovam. Quebrar a simetria com fato real e terminar no fato, sem amarrar tudo.
-
-### Teste e aprimoramento contínuo, regra do usuário em 2026-12-27
-
-- Regra nova só com falha observada: correção do usuário ou texto de prova reprovado, anotada pela primeira falha e classificada em contexto, fato, promessa, forma ou sinal. Fonte sem falha correspondente fica registrada e espera; não vira regra.
-- Cada revisão busca fonte nova de alto valor, rodando o tipo entre documentação oficial, engenheiro que constrói, estudo e repositório com prova, e deixa a skill igual ou menor, aposentando ou fundindo regra antiga.
-- Antes de valer, três textos de prova, descrição de canal, descrição de vídeo e mensagem para encaminhar, iguais ou melhores no checklist que a versão anterior. Piorou, reverte.
-- Texto de referência manda no fato. Sem referência, lacuna vira pergunta, nunca invenção.
