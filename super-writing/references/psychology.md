@@ -1,0 +1,11 @@
+# Psicologia da atenção
+
+Ler quando o texto precisa prender, ser lembrado ou levar a agir. Escolher três a cinco efeitos pelo problema, nunca todos.
+
+Não entende: fluência de processamento (Oppenheimer, 2006), frase fácil parece mais verdadeira; carga cognitiva (Sweller), decifrar a forma rouba entender o conteúdo. Forma invisível, surpresa só no conteúdo.
+Não continua: lacuna de informação específica (Loewenstein, 1994), mostrar a peça que falta e entregar logo depois; Zeigarnik (1927), fechar um ponto abrindo o próximo, sempre pagando no mesmo texto; progresso visível.
+Não lembra: primazia e recência (Murdock, 1962); pico e fim (Kahneman e outros, 1993); isolamento (von Restorff, 1933), um destaque por vez; concretude (Paivio, 1971), nome, número e cena reais; memória de trabalho (Cowan, 2001), cerca de quatro blocos novos por vez.
+Não age: custo de escolha (Hick), uma chamada e caminho óbvio; autorreferência (Rogers, Kuiper e Kirker, 1977), situação de quem lê, sem presumir fato sobre ela.
+Absorve: transporte narrativo (Green e Brock, 2000), cena específica e personagem identificável; níveis de processamento (Craik e Lockhart, 1972), fazer prever ou comparar.
+
+Limites: efeito de laboratório não é garantia de clique ou venda. Dopamina não é botão. Urgência e medo só com fato real. Persuadir com fato, cena e argumento; enganar, nunca.
