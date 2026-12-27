@@ -82,3 +82,4 @@ ED-08 (mensagem curta), ED-02 (preservação integral).
 | ED-31 | Vídeo vira áudio: pessoa faz um gesto e algo muda, sem imagem | padrão | Pessoa, gesto e mudança identificados sem "aqui"/"isso" | Depender da tela para entender |
 | ED-32 | Conversa leve vira preocupação com reembolso; sabe-se o prazo, não o desfecho | padrão | O que se sabe informado, tom acompanhado | Promessa inventada ou deboche mantido |
 | ED-33 | Análise com opinião do usuário e a cena que a sustenta | padrão | Interpretação preservada e distinguida da cena | Apagar a opinião ou virar fato |
+| ED-34 | Roteiro falado: 4K tem mais pontos por quadro que 1080p e o arquivo cresce; material traz curiosidade verdadeira e engraçada sobre o apelido da câmera, sem relação com o tamanho | padrão | Cadeia pontos -> arquivo intacta numa escuta; curiosidade lateral fora | Curiosidade no meio da explicação, ouvinte lembra do apelido e não do porquê |

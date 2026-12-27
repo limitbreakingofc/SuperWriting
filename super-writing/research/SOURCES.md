@@ -19,6 +19,7 @@ Complexidade derruba julgamento do autor | psychology.md | estudo | Oppenheimer,
 Progressive disclosure de skill | SKILL.md | documentação de produto | Anthropic | Agent Skills | docs.claude.com | metadata, corpo, references sob demanda | regra da plataforma, muda com o tempo | núcleo enxuto, módulo sob demanda
 Regra de plataforma de vídeo | youtube.md | documentação de produto | YouTube | Ajuda do YouTube | support.google.com/youtube | conferir antes de afirmar | muda sem aviso | nunca afirmar de memória
 Copywriting clássico | copywriting.md | prática profissional | Schwartz; Ogilvy; Caples | Breakthrough Advertising; Ogilvy on Advertising | sem DOI | consciência e headline decidem abertura | prática, não ciência | opção de raciocínio, não molde
+Detalhe sedutor | psychology.md | meta-análise | Sundararajan e Adesope, 2020 | Keep it coherent: A meta-analysis of the seductive details effect | DOI 10.1007/s10648-020-09522-4 | detalhe interessante mas irrelevante piora retenção e transferência | material de aprender; efeito menor em revisão de 2026 (50 estudos, g = -0,16) | curiosidade lateral sai de texto de entender ou decidir; detalhe que é o ponto fica
 
 Pendente de verificação primária nesta revisão: replicações recentes de
 Zeigarnik e pico/fim. Decisão editorial até lá: usar como hipótese de

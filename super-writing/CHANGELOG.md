@@ -1,8 +1,12 @@
 # Changelog
 
+## 2.7
+
+Padrão universal de descrição de vídeo no módulo de YouTube: ordem dos dez elementos com o porquê de cada posição, organização visual da leitura e regra de não repetir na descrição as redes sociais que já estão no perfil do canal. Curiosidade lateral sai de texto de entender ou decidir (detalhe sedutor, ED-34), com a leveza nascendo do próprio ponto; em crônica ou história, detalhe que é o ponto fica. Testes 23/23.
+
 ## 2.6
 
-Plano de melhorias sobre a 2.4, preservando o enxugamento da 2.5: verificador separa checagem mecânica de sentido/fidelidade (ED-07, ED-09, ED-10, exatos ED-17/ED-24); analisador ganha --transcricao, corrige URL com versão e abreviação de fim de frase e preserva identidade na diversidade lexical; núcleo ganha ordem de prioridade em conflito e conclusão primeiro só onde o gênero pede. Reverter: restaurar a cópia da 2.5.
+Plano de melhorias sobre a 2.4, preservando o enxugamento da 2.5: verificador separa checagem mecânica de sentido/fidelidade (ED-07, ED-09, ED-10, exatos ED-17/ED-24); analisador ganha --transcricao, corrige URL com versão e abreviação de fim de frase e preserva identidade na diversidade lexical; núcleo ganha ordem de prioridade em conflito e conclusão primeiro só onde o gênero pede. Calibração de voz fundida em ponteiro para voice.md. Reverter: restaurar a cópia da 2.5.
 
 
 ## 2.5

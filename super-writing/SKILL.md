@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes and revises human, clear, natural text in any format: chat replies, spoken scripts, video and channel descriptions, messages, copy, documents. Use when writing, rewriting, humanizing or reviewing any text. Context and goal before technique, facts without invention, attention psychology applied with precision, visual and spoken form, mandatory check before delivering."
 metadata:
   author: "Limit Breaking"
-  version: "2.6"
+  version: "2.7"
 ---
 
 
@@ -69,7 +69,7 @@ Classificar o registro antes: informal, opinativo, neutro, técnico ou regulado.
 - Um ponto por texto, seção e parágrafo. Título de serviço descritivo, palavra importante na frente, para a pessoa encontrar a informação; link diz para onde vai. Em cinema ou crônica, sutileza no título cabe quando assunto e promessa continuam claros. Só títulos, primeiras frases, links e números já contam o caminho, porque em tela a pessoa varre antes de ler.
 - Leitor primeiro: menos contexto, menos tempo, menos interesse que quem escreve. Explicar termo que ele pode não conhecer, na primeira vez, em poucas palavras.
 - Palavra curta e comum quando resolve. Termo técnico preciso fica e é explicado. Um termo por ideia, sempre o mesmo.
-- Cortar palavra que não trabalha. Verbo no lugar de substantivo abstrato. Sujeito e verbo perto, no começo. Ordem direta, voz ativa; passiva só onde ela cabe de verdade.
+- Cortar palavra e detalhe que não trabalham para o ponto: curiosidade lateral, mesmo verdadeira e engraçada, sai de texto de entender ou decidir; leveza nasce do próprio ponto. Verbo no lugar de substantivo abstrato. Sujeito e verbo perto, no começo. Ordem direta, voz ativa; passiva só onde ela cabe de verdade.
 - Uma ideia por frase quando o assunto pesa. Frase que exige reler está errada.
 - Concreto sustenta o abstrato: nome, número, lugar, cena. Ideia abstrata pode abrir se a frase seguinte a torna reconhecível numa situação; o que reprova é deixar o leitor esperando a explicação. Número que a pessoa vai usar vai em algarismo.
 - Âncora conhecida para conceito novo. Conclusão primeiro, explicação depois, quando o leitor só quer entender.
@@ -112,8 +112,8 @@ Sequência que prende: reconhecimento, tensão ou desejo, lacuna, entrega concre
 - Ritmo que carrega a ideia: ler em voz alta e reparar onde falta ar, onde o assunto muda de repente e onde frases curtas soam picotadas. Sem número fixo de palavras por frase e sem variar por cota.
 - SEO sem sujeira: palavra pesquisada nas primeiras linhas, uma vez, em frase natural; preservar o que já funciona. Detalhe em [references/seo.md](references/seo.md).
 - Texto que convence passa pelas varreduras: e daí, prova, específico, emoção sem manipulação, risco. Palavra vaga de marketing é espaço para um fato; sem fato, marcar a lacuna.
-- Voz calibrada por amostra: amostra serve para estilo, nunca como fonte de fato. Extrair tamanho e variação de frase, abertura de parágrafo, pontuação, registro e cacoetes; aplicar e conferir a saída contra o perfil. Emprestar movimentos de um escritor sem virar imitação.
-- Subtrair antes de adicionar: tom de IA é resíduo. Estilo e postura são separados; calor não pode custar verdade. Crença errada se corrige com calma.
+- Voz calibrada por amostra: estilo sim, fato não. Conferir a saída contra o perfil; emprestar movimentos sem virar imitação. Detalhe em [references/voice.md](references/voice.md).
+- Subtrair antes de adicionar: tom de IA é resíduo. Estilo e postura são separados; calor não pode custar verdade.
 
 ## 7. Conferência final, proporcional ao modo
 
