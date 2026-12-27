@@ -1,10 +1,11 @@
-# Copywriting
+# Copywriting e persuasão ética
 
-Use when the text must make someone act: click, buy, subscribe, reply.
+Ler quando o texto deve fazer agir: clicar, comprar, assinar, responder.
 
-- Desire already exists. Copy channels it, never creates it from nothing (Schwartz). Name the desire the reader already feels, in the reader's words.
-- Awareness decides the opening. Reader who does not know the problem enters by the scene or the pain. Reader who knows the problem enters by the mechanism. Reader who knows the offer enters by proof and terms.
-- Headline carries most of the work (Ogilvy, Caples). Specific detail beats claim: a number, a name, a scene the reader can hear.
-- One idea, one action. Every paragraph either raises desire, removes a doubt, or proves a claim. Anything else is decoration, cut it.
-- Proof over adjectives. Testimonial, number, demonstration, guarantee with real terms. Vague marketing word is a hole where a fact belongs.
-- Write to one person. The crowd is made of single readers, each deciding alone.
+Desejo já existe; copy canaliza, não cria do nada (Schwartz). Nomear o desejo nas palavras de quem lê. Consciência decide a abertura: quem não conhece o problema entra pela cena ou pela dor; quem conhece, pelo mecanismo; quem conhece a oferta, por prova e condição. Sofisticação de mercado decide a promessa: afirmação direta, mecanismo, identificação, nessa ordem conforme o público já ouviu de tudo.
+
+Headline carrega a maior parte do trabalho (Ogilvy, Caples): detalhe específico que dá para ouvir vence afirmação vaga. Uma ideia, uma ação. Cada parágrafo aumenta desejo, remove dúvida ou prova afirmação; o resto é enfeite, cortar.
+
+Prova acima de adjetivo: número, demonstração, depoimento real, garantia com termos reais. Objeção antecipada e respondida com fato. Escrever para uma pessoa; multidão é soma de leitores decidindo sozinhos.
+
+Frameworks (AIDA, PAS, BAB) são ferramenta de raciocínio opcional, nunca molde visível em todo texto. Proibido fabricar prova, depoimento, estatística, escassez, urgência ou autoridade.
