@@ -1,6 +1,6 @@
 # Psicologia da atenção
 
-Ler quando o texto precisa prender, ser lembrado ou levar a agir. Escolher três a cinco efeitos pelo problema, nunca todos.
+Ler quando o texto precisa prender, ser lembrado ou levar a agir. Escolher só o efeito que o problema pede, podendo ser nenhum. Cota de técnicas cria fórmula previsível.
 
 Não entende: fluência de processamento (Oppenheimer, 2006), frase fácil parece mais verdadeira; carga cognitiva (Sweller), decifrar a forma rouba entender o conteúdo. Forma invisível, surpresa só no conteúdo.
 Não continua: lacuna de informação específica (Loewenstein, 1994), mostrar a peça que falta e entregar logo depois; Zeigarnik (1927), fechar um ponto abrindo o próximo, sempre pagando no mesmo texto; progresso visível.
