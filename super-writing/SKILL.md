@@ -154,4 +154,10 @@ Diferença: fato concreto, sem vocabulário de IA, sem dois-pontos de revelaçã
 ### Checklist executável de aprovação
 
 Só entrega se todos forem sim: objetivo em uma frase, fato conferido, abertura legível no celular, varredura conta o caminho, nenhum sinal forte da seção 4, promessa paga, link aberto e certo. Um não, corrige e confere de novo.
+## Áreas da escrita, ler só a que o texto pede
 
+- Copywriting, texto que faz agir: [references/copywriting.md](references/copywriting.md)
+- Jornalismo, texto que informa com credibilidade: [references/journalism.md](references/journalism.md)
+- Storytelling, texto que prende numa sequência: [references/storytelling.md](references/storytelling.md)
+- Texto falado, roteiro e narração: [references/spoken.md](references/spoken.md)
+- Forma visual, leitura em tela: [references/visual.md](references/visual.md)
