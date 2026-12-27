@@ -61,3 +61,43 @@ class TestFrases(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestCoerenciaEInterface(unittest.TestCase):
+    def metricas(self, texto, args=("--json",)):
+        r = run(texto, args=args); self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+    def test_media_e_maior_das_mesmas_unidades(self):
+        casos = {
+            "O Dr. Paulo investiu R$ 1.500. O filme ficou pronto ontem.": (10, 2, 5.0, 5),
+            "Acesse https://exemplo.com.br/filme.": (2, 1, 2.0, 2),
+            "O vídeo custou R$ 1.500.": (4, 1, 4.0, 4),
+            "Veja a versão 2.1.0. É nova.": (6, 2, 3.0, 4),
+            "Fale com ana.silva@exemplo.com.br hoje. Ela responde.": (6, 2, 3.0, 4),
+            "Acesse https://exemplo.com.br/v?t=2.5&x=1 para ver. Volte aqui!": (6, 2, 3.0, 4),
+            "Título sem ponto\n\nPrimeira frase. Segunda frase.": (7, 3, 2.3, 3),
+        }
+        for texto, (pal, fra, media, maior) in casos.items():
+            with self.subTest(texto=texto):
+                d = self.metricas(texto)
+                self.assertEqual((d["palavras"], d["frases"],
+                                  d["media_palavras_frase"], d["frase_mais_longa"]),
+                                 (pal, fra, media, maior))
+                self.assertEqual(d["media_palavras_frase"], round(pal / fra, 1))
+                self.assertLessEqual(d["frase_mais_longa"], d["palavras"])
+    def test_velocidade_valida_e_invalida(self):
+        d = self.metricas(" ".join(["palavra"] * 150) + ".",
+                          args=("--json", "--wpm-leitura", "200"))
+        self.assertEqual(d["leitura_min"], 0.75)  # precisão preservada
+        for opcao, valor in [("--wpm-leitura", "0"), ("--wpm-narracao", "0"),
+                             ("--wpm-narracao", "-15"), ("--wpm-leitura", "abc")]:
+            with self.subTest(opcao=opcao, valor=valor):
+                r = run("uma palavra", args=(opcao, valor))
+                self.assertNotEqual(r.returncode, 0)
+                self.assertNotIn("Traceback", r.stderr)
+    def test_utf8_invalido_sem_traceback_e_arquivo_intacto(self):
+        with tempfile.NamedTemporaryFile("wb", suffix=".txt", delete=False) as f:
+            f.write(b"\xff\xfe"); nome = f.name
+        r = run(args=(nome,))
+        self.assertNotEqual(r.returncode, 0)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertEqual(pathlib.Path(nome).read_bytes(), b"\xff\xfe")

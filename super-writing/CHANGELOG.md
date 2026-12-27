@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.1
+- Analisador: total, média e maior frase das mesmas unidades; e-mail, URL com
+  parâmetros, valor e versão protegidos sem perder a pontuação do texto.
+  Título sem ponto separado por linha em branco conta como unidade de leitura.
+- Interface: velocidade zero/negativa rejeitada sem traceback; UTF-8 inválido
+  com erro limpo e arquivo intacto; durações seguem com duas casas.
+- Casos [auto] viraram verificação executável (tests/casos.py), com materiais
+  concretos em CASOS.md e mapa de numeração do kit anterior.
+- Fontes: DOI de Dyson e Haselgrove e de Rello corrigidos; Oppenheimer
+  restrito ao julgamento do autor. Checklist proporcional ao modo, link
+  inaplicável/inacessível explicitado. README de instalação na pasta.
+
 ## 2.1
 - Modos rápido, padrão e avançado pelo risco e pela complexidade (ED-01, ED-02, ED-11).
 - Cota de três a cinco técnicas de atenção removida do núcleo e de psychology.md: menor intervenção adequada, inclusive nenhuma.

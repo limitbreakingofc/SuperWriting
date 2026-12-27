@@ -125,7 +125,7 @@ Regra quebrada é entrega errada, mesmo que o texto pareça bom. Corrigir primei
 
 ## 8. Arquitetura da skill
 
-- **Regra dura**: fato sem invenção, promessa igual entrega, conferência antes de entregar, link conferido abrindo.
+- **Regra dura**: fato sem invenção, promessa igual entrega, conferência antes de entregar, link conferido abrindo quando acessível; inacessível é declarado, não alegado.
 - **Preferência do usuário**: simplicidade de alto nível, direto, sem dois-pontos de revelação, sem formato inventado, cada informação uma vez.
 - **Consulta**: seções 2 a 6, abertas quando o formato pede detalhe.
 
@@ -137,7 +137,13 @@ Diferença: fato concreto, sem vocabulário de IA, sem dois-pontos de revelaçã
 
 ### Checklist executável de aprovação
 
-Só entrega se todos forem sim: objetivo em uma frase, fato conferido, abertura legível no celular, varredura conta o caminho, nenhum sinal forte da seção 4, promessa paga, link aberto e certo. Um não, corrige e confere de novo.
+Só entrega se os itens aplicáveis ao modo forem sim: objetivo em uma frase,
+fato conferido, abertura legível no celular, varredura conta o caminho,
+nenhum sinal forte da seção 4, promessa paga. Link: sem link, item
+inaplicável; com link acessível, aberto e certo; inacessível, dizer que não
+foi verificado, nunca alegar que abriu. No modo rápido e na revisão pontual,
+o checklist vale só para o trecho solicitado. Um não aplicável, corrige e
+confere de novo.
 ## Áreas da escrita, ler só a que o texto pede
 
 Mensagem simples não carrega módulo nenhum. Combinar só quando melhora o resultado.
