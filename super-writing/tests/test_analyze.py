@@ -174,3 +174,35 @@ class TestRelatorio35Transcricao(unittest.TestCase):
     def test_kind_falado_e_numero_preservados(self):
         m = analyze.analisar("WEBVTT\n\n00:00.000 --> 00:01.000\nKind: 33", transcricao=True)
         self.assertEqual(m["palavras"], 2)
+
+class TestLint40(unittest.TestCase):
+    def test_lint_detecta_sinais_objetivos(self):
+        texto = (
+            "Claro! Aqui está o resumo — com travessão — demais.\n"
+            "No cenário atual, mergulhamos numa jornada fascinante.\n"
+            "Não é sobre velocidade, é sobre clareza.\n"
+            "De 4% para 6%, subiu 2%.\n"
+            "O evento acontece amanhã. #cinemaemcasa"
+        )
+        r = run(texto, args=("--json", "--lint", "--publicado"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        regras = {a["regra"] for a in json.loads(r.stdout)["lint"]}
+        self.assertTrue({
+            "travessao_em_excesso",
+            "vocabulario_ia_em_conjunto",
+            "contraste_falso",
+            "artefato_chatbot",
+            "hashtag_sem_capitalizacao",
+            "ponto_percentual",
+            "data_relativa_publicada",
+        }.issubset(regras), regras)
+
+    def test_lint_texto_limpo_sem_falso_positivo(self):
+        texto = (
+            "A oficina de sábado mudou das 14h para as 10h. "
+            "Se você já se inscreveu, a inscrição continua valendo. "
+            "De 4% para 6%, subiu 2 pontos percentuais. #CinemaEmCasa"
+        )
+        r = run(texto, args=("--json", "--lint", "--publicado"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout)["lint"], [])

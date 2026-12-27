@@ -2,38 +2,32 @@
  "versao": 1,
  "entradas": {
   "ajuste_local": [],
-  "criar_abertura": [
-   "ganchos"
+  "calibrar_voz": [
+   "voice"
   ],
-  "diagnosticar_abertura": [
-   "ganchos-diagnostico"
+  "humanizar": [
+   "humanization"
   ],
-  "escrever_roteiro": [
-   "roteiro"
+  "forma_visual": [
+   "visual"
   ],
-  "avaliar_dados": [
-   "ganchos-dados"
-  ],
-  "selecionar_gancho_real": [
-   "gancho-transcricao"
-  ],
-  "titulo_ou_descricao": [
-   "youtube"
-  ],
-  "queda_de_ritmo": [
-   "attention"
+  "texto_falado": [
+   "spoken"
   ],
   "cena_ou_narrativa": [
    "storytelling"
-  ],
-  "calibrar_voz": [
-   "voice"
   ],
   "converter": [
    "copywriting"
   ],
   "escolher_ideia": [
    "creativity"
+  ],
+  "efeito_psicologico": [
+   "psychology"
+  ],
+  "queda_de_ritmo": [
+   "attention"
   ],
   "jornalismo": [
    "journalism"
@@ -44,100 +38,55 @@
   "seo": [
    "seo"
   ],
-  "forma_visual": [
-   "visual"
-  ],
-  "humanizar": [
-   "humanization"
-  ],
-  "texto_falado": [
-   "spoken"
-  ],
-  "efeito_psicologico": [
-   "psychology"
-  ],
   "manutencao": [
    "maintenance"
-  ],
-  "pagina_narrador": [
-   "narracao"
   ]
  },
  "modulos": {
-  "ganchos": {
-   "caminho": "references/ganchos.md",
-   "finalidade": "abertura que decide ficar",
-   "quando": "criar abertura que disputa atenção"
+  "voice": {
+   "caminho": "references/voice.md",
+   "finalidade": "voz do autor por amostra",
+   "quando": "calibrar com amostra"
   },
-  "ganchos-ciclo": {
-   "caminho": "references/ganchos-ciclo.md",
-   "finalidade": "progressão e rehook por trecho",
-   "quando": "vários blocos disputam atenção"
+  "humanization": {
+   "caminho": "references/humanization.md",
+   "finalidade": "sinais de IA e camadas",
+   "quando": "texto genérico ou artificial"
   },
-  "ganchos-diagnostico": {
-   "caminho": "references/ganchos-diagnostico.md",
-   "finalidade": "localizar a falha da abertura",
-   "quando": "julgar ou consertar abertura enviada"
-  },
-  "ganchos-formatos": {
-   "caminho": "references/ganchos-formatos.md",
-   "finalidade": "comparar arquétipos e modelar estrutura sem copiar",
-   "quando": "comparar abordagens ou adaptar estrutura de exemplo"
-  },
-  "ganchos-dados": {
-   "caminho": "references/ganchos-dados.md",
-   "finalidade": "desempenho, rubrica e biblioteca",
-   "quando": "dados, rubrica ou avaliação comparativa"
-  },
-  "gancho-transcricao": {
-   "caminho": "references/gancho-transcricao.md",
-   "finalidade": "seleção fiel de fala real",
-   "quando": "extrair trecho de transcrição"
-  },
-  "roteiro": {
-   "caminho": "references/roteiro.md",
-   "finalidade": "montagem de roteiro",
-   "quando": "roteiro de vídeo ou áudio"
+  "visual": {
+   "caminho": "references/visual.md",
+   "finalidade": "forma visual e legibilidade",
+   "quando": "leitura em tela pesa"
   },
   "spoken": {
    "caminho": "references/spoken.md",
    "finalidade": "forma falada",
    "quando": "texto será ouvido"
   },
-  "voice": {
-   "caminho": "references/voice.md",
-   "finalidade": "voz do autor por amostra",
-   "quando": "calibrar com amostra"
-  },
-  "youtube": {
-   "caminho": "references/youtube.md",
-   "finalidade": "plataforma YouTube",
-   "quando": "título, miniatura ou descrição"
-  },
-  "attention": {
-   "caminho": "references/attention.md",
-   "finalidade": "diagnóstico de perda",
-   "quando": "texto perde no meio"
-  },
-  "psychology": {
-   "caminho": "references/psychology.md",
-   "finalidade": "efeito por problema",
-   "quando": "escolher mecanismo de atenção"
+  "storytelling": {
+   "caminho": "references/storytelling.md",
+   "finalidade": "sequência e cena",
+   "quando": "narrativa ou caso"
   },
   "copywriting": {
    "caminho": "references/copywriting.md",
    "finalidade": "fazer agir",
    "quando": "texto deve converter"
   },
-  "storytelling": {
-   "caminho": "references/storytelling.md",
-   "finalidade": "sequência e cena",
-   "quando": "narrativa ou caso"
-  },
   "creativity": {
    "caminho": "references/creativity.md",
    "finalidade": "ideia e ângulo",
    "quando": "tema saturado ou escolher ideia"
+  },
+  "psychology": {
+   "caminho": "references/psychology.md",
+   "finalidade": "efeito por problema",
+   "quando": "escolher mecanismo de atenção"
+  },
+  "attention": {
+   "caminho": "references/attention.md",
+   "finalidade": "diagnóstico de perda",
+   "quando": "texto perde no meio"
   },
   "journalism": {
    "caminho": "references/journalism.md",
@@ -154,131 +103,24 @@
    "finalidade": "busca sem sujeira",
    "quando": "texto precisa ser encontrado"
   },
-  "visual": {
-   "caminho": "references/visual.md",
-   "finalidade": "forma visual e legibilidade",
-   "quando": "leitura em tela pesa"
-  },
-  "humanization": {
-   "caminho": "references/humanization.md",
-   "finalidade": "sinais de IA e camadas",
-   "quando": "texto genérico ou artificial"
-  },
   "maintenance": {
    "caminho": "references/maintenance.md",
    "finalidade": "manutenção da skill",
    "quando": "revisar a própria skill"
-  },
-  "narracao": {
-   "caminho": "references/narracao.md",
-   "finalidade": "página de leitura de quem narra",
-   "quando": "narrar em tela por blocos"
   }
  },
  "condicoes": [
-  "trabalhar_abertura",
-  "progressao_em_ciclos",
-  "narrado",
-  "entregar_dois_arquivos",
-  "entregar_titulo_ou_capa",
   "calibrar_com_amostra",
-  "comparar_formatos",
-  "adaptar_exemplo",
-  "cta_abertura_animado",
-  "usar_rubrica",
-  "somente_diagnostico",
-  "tema_saturado",
-  "abertura_disputa_atencao",
-  "entregar_pagina_narrador"
+  "tema_saturado"
  ],
- "acoes": [
-  "fabricar_fala",
-  "reescrever"
- ],
- "verificacoes": [
-  "conferir_origem"
- ],
+ "acoes": [],
+ "verificacoes": [],
  "ligacoes": [
-  {
-   "origem": "ganchos-diagnostico",
-   "tipo": "requer",
-   "destino": "ganchos"
-  },
-  {
-   "origem": "ganchos-dados",
-   "tipo": "requer",
-   "destino": "ganchos"
-  },
-  {
-   "origem": "gancho-transcricao",
-   "tipo": "requer",
-   "destino": "ganchos"
-  },
-  {
-   "origem": "roteiro",
-   "tipo": "ativa_se",
-   "destino": "ganchos",
-   "condicao": "trabalhar_abertura"
-  },
-  {
-   "origem": "roteiro",
-   "tipo": "ativa_se",
-   "destino": "ganchos-ciclo",
-   "condicao": "progressao_em_ciclos"
-  },
-  {
-   "origem": "roteiro",
-   "tipo": "ativa_se",
-   "destino": "spoken",
-   "condicao": "narrado"
-  },
-  {
-   "origem": "roteiro",
-   "tipo": "ativa_se",
-   "destino": "spoken",
-   "condicao": "entregar_dois_arquivos"
-  },
-  {
-   "origem": "roteiro",
-   "tipo": "ativa_se",
-   "destino": "youtube",
-   "condicao": "entregar_titulo_ou_capa"
-  },
-  {
-   "origem": "roteiro",
-   "tipo": "ativa_se",
-   "destino": "youtube",
-   "condicao": "cta_abertura_animado"
-  },
-  {
-   "origem": "roteiro",
-   "tipo": "ativa_se",
-   "destino": "creativity",
-   "condicao": "tema_saturado"
-  },
   {
    "origem": "spoken",
    "tipo": "ativa_se",
    "destino": "voice",
    "condicao": "calibrar_com_amostra"
-  },
-  {
-   "origem": "ganchos",
-   "tipo": "ativa_se",
-   "destino": "ganchos-formatos",
-   "condicao": "comparar_formatos"
-  },
-  {
-   "origem": "ganchos",
-   "tipo": "ativa_se",
-   "destino": "ganchos-formatos",
-   "condicao": "adaptar_exemplo"
-  },
-  {
-   "origem": "ganchos",
-   "tipo": "ativa_se",
-   "destino": "ganchos-dados",
-   "condicao": "usar_rubrica"
   },
   {
    "origem": "storytelling",
@@ -287,47 +129,19 @@
    "condicao": "tema_saturado"
   },
   {
+   "origem": "attention",
+   "tipo": "ver_tambem",
+   "destino": "psychology"
+  },
+  {
    "origem": "copywriting",
-   "tipo": "ativa_se",
-   "destino": "ganchos",
-   "condicao": "abertura_disputa_atencao"
-  },
-  {
-   "origem": "ganchos-ciclo",
    "tipo": "ver_tambem",
-   "destino": "roteiro"
+   "destino": "storytelling"
   },
   {
-   "origem": "ganchos",
+   "origem": "creativity",
    "tipo": "ver_tambem",
-   "destino": "ganchos-ciclo"
-  },
-  {
-   "origem": "gancho-transcricao",
-   "tipo": "impede",
-   "destino": "fabricar_fala"
-  },
-  {
-   "origem": "gancho-transcricao",
-   "tipo": "valida",
-   "destino": "conferir_origem"
-  },
-  {
-   "origem": "ganchos-diagnostico",
-   "tipo": "impede",
-   "destino": "reescrever",
-   "condicao": "somente_diagnostico"
-  },
-  {
-   "origem": "roteiro",
-   "tipo": "ativa_se",
-   "destino": "narracao",
-   "condicao": "entregar_pagina_narrador"
-  },
-  {
-   "origem": "narracao",
-   "tipo": "ver_tambem",
-   "destino": "spoken"
+   "destino": "copywriting"
   }
  ]
 }

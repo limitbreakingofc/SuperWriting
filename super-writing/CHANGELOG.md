@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.0
+
+Reestruturação arquitetural completa no padrão Agent Skills / SkillsBench 2026 (Níveis 1 + 2 + 3):
+
+- **Separação em duas skills complementares e autocontidas**:
+  - `super-writing/`: skill universal leve (`SKILL.md` com 119 linhas e ~3.839 tokens estimados, queda de 35% frente aos ~5.912 da 3.7.1; 13 módulos universais de voz, clareza, humanização, copy, storytelling, criatividade, psicologia, atenção, jornalismo, argumentação, SEO, forma visual e texto falado).
+  - `super-writing-video/`: skill especializada em vídeo e áudio (`SKILL.md` com 70 linhas e ~1.999 tokens estimados; 10 módulos de ganchos, roteiro, entrega em par sincronizado, YouTube, transcrição e página do narrador + `assets/narracao.html`).
+  - `roteiro.md` dividido em `roteiro.md` (estrutura) e `roteiro-entrega.md` (protocolo de par sincronizado sob `entregar_dois_arquivos`, ativando `verificação: conferir_sincronia`).
+- **Primazia, descoberta e fonte única de verdade**:
+  - Invariantes inegociáveis movidas para o topo absoluto de ambos os `SKILL.md` (efeito de primazia); `description` de ambas ganhou fronteira negativa explícita (`Do not use for...`).
+  - Índice gerado por `scripts/route.py` passou a usar expansão fatorada por módulo compartilhado e agrupamento de condições, eliminando repetições no `SKILL.md`.
+  - 100% dos links cruzados entre módulos registrados em cada `graph.json`; `scripts/validate_graph.py` passou a validar automaticamente spec Agent Skills (`name`, `description` ≤ 1.024 chars), teto de 500 linhas e 5.000 tokens estimados, numeração sequencial, zero travessões (`—`) e paridade total entre links Markdown e `graph.json`.
+- **Verificação determinística (Level 3 executável) e evals de ativação**:
+  - Novo `super-writing-video/scripts/check_sync.py`: validação determinística bloco a bloco de sincronia entre diretor e narração (`ED-119`, `ED-124`), detectando troca de negação/número no meio de cena, cenas divergentes e vazamento de marcação de produção ou URL na narração.
+  - Novo modo `--lint` (com `--publicado`) em `super-writing/scripts/analyze.py`: alertas objetivos de superfície para excesso de travessões, vocabulário de IA repetido (PT-BR/EN), molde de contraste falso, artefatos de chatbot, hashtags sem capitalização, pontos percentuais e datas relativas.
+  - Novo conjunto de avaliação de disparo em `super-writing/tests/triggers.json` (22 casos cobrindo `super-writing`, `super-writing-video`, `both` e `none`) validado em `tests/test_triggers.py`.
+- **Verificação**: `74/74` testes automatizados passando (`51` em `super-writing/tests` + `23` em `super-writing-video/tests`), ambos os `validate_graph.py` verdes e zero links locais quebrados no repositório.
+
 ## 3.7.1
 
 Auditoria de qualidade de saída (comparação regra a regra v3.6 → v3.7 + cobertura dos 126 casos de `CASOS.md` + 14 testes cegos em sessões limpas):

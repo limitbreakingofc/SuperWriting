@@ -8,4 +8,4 @@ Consultar quando o texto será lido em tela e precisa ser escaneável. Dispensar
 - Listas e destaque com critério: use lista só para itens paralelos. Qualquer destaque (negrito, itálico, caixa alta) precisa ser raro, ou deixa de significar alguma coisa.
 - Celular primeiro: a promessa precisa aparecer sem rolar a tela; se ficou escondida, reescreva a abertura.
 - Instruções acessíveis (WCAG 1.3.3): nomeie o item ou o destino. Cor, forma, posição ou "aqui" sozinhos não identificam nada; ao lado do nome, ajudam como pista extra.
-- Página de narração em tela: quando o texto for lido em voz alta por blocos sem rolagem, siga [narracao.md](narracao.md).
+- Página de narração em tela: quando o texto for lido em voz alta por blocos sem rolagem, siga `narracao` (`super-writing-video`).

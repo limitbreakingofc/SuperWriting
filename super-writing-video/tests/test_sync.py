@@ -1,0 +1,85 @@
+import json, pathlib, subprocess, sys, tempfile, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "check_sync.py"
+sys.path.insert(0, str(ROOT / "scripts"))
+import check_sync
+
+DIRETOR_OK = """# Backup automático | v1.0 | 2026-12-27
+
+**Cena 1, gancho.** Função: abrir aposta.
+- **Fala:** O backup automático estava ligado há seis meses. Quando o HD queimou, a pasta voltou vazia.
+- **Imagem:** pasta Projetos vazia.
+- **Tela:** 6 MESES. 0 ARQUIVOS.
+
+**Cena 2, virada.** Função: revelar a causa.
+- **Fala:** Ele não estava desligado. Só salvava Documentos por padrão.
+- **Imagem:** configurações com Documentos marcado.
+"""
+
+NARRACAO_OK = """Backup automático | v1.0 | ~12s
+
+Cena 1
+O backup automático estava ligado há seis meses.
+Quando o HD queimou, a pasta voltou **vazia**.
+[pausa]
+
+Cena 2
+Ele não estava desligado.
+[pronúncia: do-cu-men-tos]
+Só salvava **Documentos** por padrão.
+"""
+
+class TestCheckSync(unittest.TestCase):
+    def test_sincronia_valida_ignora_marcacoes_autorizadas(self):
+        res = check_sync.comparar(DIRETOR_OK, NARRACAO_OK)
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["cenas"], 2)
+        self.assertEqual(res["palavras_faladas"], 25)
+        self.assertGreater(res["duracao_estimada_seg"], 0)
+
+    def test_mudanca_so_de_imagem_passa(self):
+        dir_mod = DIRETOR_OK.replace("pasta Projetos vazia.", "quadro aberto da mesa vazia.")
+        self.assertTrue(check_sync.comparar(dir_mod, NARRACAO_OK)["ok"])
+
+    def test_ed124_negacao_trocada_no_meio_reprova(self):
+        nar_err = NARRACAO_OK.replace("Ele não estava desligado.", "Ele estava desligado.")
+        res = check_sync.comparar(DIRETOR_OK, nar_err)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["erros"][0]["tipo"], "fala_divergente")
+        self.assertEqual(res["erros"][0]["cena"], 2)
+
+    def test_numero_trocado_reprova(self):
+        nar_err = NARRACAO_OK.replace("seis meses", "sete meses")
+        res = check_sync.comparar(DIRETOR_OK, nar_err)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["erros"][0]["cena"], 1)
+
+    def test_vazamento_producao_e_url_na_narracao_reprovam(self):
+        nar_vaz = NARRACAO_OK + "\nImagem: corte seco\nhttps://exemplo.com/fonte\n"
+        res = check_sync.comparar(DIRETOR_OK, nar_vaz)
+        self.assertFalse(res["ok"])
+        tipos = [e["tipo"] for e in res["erros"]]
+        self.assertIn("vazamento_producao", tipos)
+        self.assertEqual(tipos.count("vazamento_producao"), 2)
+
+    def test_cenas_divergentes_reprova(self):
+        nar_sem_c2 = NARRACAO_OK.split("Cena 2")[0]
+        res = check_sync.comparar(DIRETOR_OK, nar_sem_c2)
+        self.assertFalse(res["ok"])
+        self.assertTrue(any(e["tipo"] == "cenas_divergentes" for e in res["erros"]))
+
+    def test_cli_json_e_erro_limpo(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as fd, \
+             tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as fn:
+            fd.write(DIRETOR_OK); p_dir = fd.name
+            fn.write(NARRACAO_OK); p_nar = fn.name
+        r = subprocess.run([sys.executable, str(SCRIPT), p_dir, p_nar, "--json"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(json.loads(r.stdout)["ok"])
+        r2 = subprocess.run([sys.executable, str(SCRIPT), "/nao/existe.md", p_nar], capture_output=True, text=True)
+        self.assertNotEqual(r2.returncode, 0)
+        self.assertNotIn("Traceback", r2.stderr)
+
+if __name__ == "__main__":
+    unittest.main()

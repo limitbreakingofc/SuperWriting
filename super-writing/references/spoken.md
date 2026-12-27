@@ -3,9 +3,10 @@
 Consultar quando o texto será ouvido: áudio, narração, roteiro ou podcast. Dispensar em texto feito só para leitura silenciosa em tela.
 
 Módulos relacionados:
-- Montagem de roteiro e entrega em dois arquivos: [roteiro.md](roteiro.md)
-- Página de leitura por blocos em tela: [narracao.md](narracao.md)
-- Gancho visual: [ganchos-formatos.md](ganchos-formatos.md)
+- Montagem de roteiro: `roteiro` (`super-writing-video`)
+- Entrega em dois arquivos (diretor e narração): `roteiro-entrega` (`super-writing-video`)
+- Página de leitura por blocos em tela: `narracao` (`super-writing-video`)
+- Gancho visual: `ganchos-formatos` (`super-writing-video`)
 - Calibração por amostra: [voice.md](voice.md)
 
 ## Princípios de escrita para o ouvido
@@ -20,6 +21,6 @@ Módulos relacionados:
 
 ## Imagem e áudio
 
-Quando há imagem disponível, ela conta parte da história e a fala aponta onde olhar, dando tempo de ver sem descrever o que já se vê (gancho visual em [ganchos-formatos.md](ganchos-formatos.md); quadros ao longo do vídeo em [roteiro.md](roteiro.md)).
+Quando há imagem disponível, ela conta parte da história e a fala aponta onde olhar, dando tempo de ver sem descrever o que já se vê (gancho visual em `ganchos-formatos` (`super-writing-video`); quadros ao longo do vídeo em `roteiro` (`super-writing-video`)).
 
 Quando houver só áudio (ou versão acessível para quem não vê a tela), a fala precisa identificar pessoa, gesto e o que mudou sem depender de "aqui" ou "isso". História atrasa quando a pessoa precisa de resposta para decidir: horário, preço e condição antes da cena, sempre.

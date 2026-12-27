@@ -11,9 +11,9 @@ Consultar quando vários blocos disputam atenção e cada trecho precisa renovar
 
 ## Transições e ritmo entre ciclos
 
-- Mude a aposta a cada ciclo, alterando escala, consequência ou percepção. Ciclo igual ao anterior fica previsível ([attention.md](attention.md)).
+- Mude a aposta a cada ciclo, alterando escala, consequência ou percepção. Ciclo igual ao anterior fica previsível (`attention` (`super-writing`)).
 - Clareza antes de suspense: dosar informação só funciona se cada parte for entendida na hora. Confusão sobre o básico é custo, não suspense; a dúvida legítima fica no desfecho e na consequência.
-- Objeção na voz do público: nas transições, você pode dizer em voz alta uma dúvida plausível que o material responde logo em seguida. Só use dúvidas reais daquele público naquele ponto, sem inventar objeção fraca, presumir fatos sobre quem ouve ou repetir a fórmula a cada bloco. Objeção que decide compra fica em [copywriting.md](copywriting.md).
+- Objeção na voz do público: nas transições, você pode dizer em voz alta uma dúvida plausível que o material responde logo em seguida. Só use dúvidas reais daquele público naquele ponto, sem inventar objeção fraca, presumir fatos sobre quem ouve ou repetir a fórmula a cada bloco. Objeção que decide compra fica em `copywriting` (`super-writing`).
 
 ## Participação sem isca vazia
 

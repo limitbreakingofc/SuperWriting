@@ -2,21 +2,26 @@
 
 # SuperWriting
 
-**Skill modular de escrita humana para agentes de IA.**  
+**Suíte modular de escrita humana para agentes de IA em duas skills complementares.**  
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-3.7.1-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.0-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
-[![Módulos](https://img.shields.io/badge/módulos-22%20sob%20demanda-1f2937?style=flat-square)](super-writing/graph.json)
+[![Skills](https://img.shields.io/badge/skills-2%20pacotes%20(23%20módulos)-1f2937?style=flat-square)](super-writing/graph.json)
 [![Python](https://img.shields.io/badge/scripts-Python%203%20(stdlib)-3776ab?style=flat-square)](super-writing/scripts/)
 
 </div>
 
 ---
 
-A **SuperWriting** ensina agentes de IA a escrever e revisar qualquer formato — de recados curtos a roteiros narrados, descrições de vídeo, copy e textos jornalísticos — com clareza, fatos confirmados, voz preservada e conferência antes de entregar.
+A **SuperWriting 4.0** segue o padrão aberto **Agent Skills** (*progressive disclosure* + separação de domínios inspirada no *SkillsBench 2026*), dividida em **duas skills complementares e 100% autocontidas**:
 
-Ela foi desenhada contra dois vícios comuns de modelos de linguagem: **texto genérico com cara de IA** (adjetivos inflados, moldes repetidos e fórmulas visíveis) e **alucinação para preencher lacunas** (inventar dados, provas, links ou prazos quando o material não traz).
+| Skill | Foco | Núcleo (`SKILL.md`) | Módulos | Scripts e Assets |
+| :--- | :--- | :--- | :--- | :--- |
+| **[`super-writing`](super-writing/SKILL.md)** | Escrita universal: mensagens, e-mails, copy ética, jornalismo, storytelling, argumentação, SEO, voz e humanização. | 119 linhas · ~3.839 tokens | 13 módulos universais | `route.py`, `validate_graph.py`, `analyze.py` (`--transcricao`, `--lint`) |
+| **[`super-writing-video`](super-writing-video/SKILL.md)** | Produção de vídeo e áudio: roteiros, ganchos de retenção, YouTube, transcrições, par diretor/narração e teleprompter. | 70 linhas · ~1.999 tokens | 10 módulos de vídeo | `route.py`, `validate_graph.py`, `check_sync.py`, `assets/narracao.html` |
+
+Ambas trazem invariantes inegociáveis no topo do `SKILL.md`, fronteira negativa explícita na `description` (evitando disparo indevido em código-fonte, logs ou schemas JSON/SQL) e zero travessões na própria prosa da skill.
 
 > **Na prática — antes e depois**
 >
@@ -27,24 +32,24 @@ Ela foi desenhada contra dois vícios comuns de modelos de linguagem: **texto ge
 
 ---
 
-## Como a arquitetura funciona
-
-Em vez de despejar milhares de palavras de instrução em toda conversa, a skill usa **carregamento progressivo** (*progressive disclosure*) guiado por um grafo declarativo ([`graph.json`](super-writing/graph.json)):
+## Arquitetura em duas skills e grafo validado
 
 ```mermaid
 flowchart LR
-    P["Pedido do usuário"] --> N["SKILL.md<br/>Núcleo universal (modos, voz, clareza, revisão)"]
-    N -->|Ajuste pontual| E["Entrega direta<br/>(zero módulos extras)"]
-    N -->|Tarefa específica| R["graph.json / route.py<br/>Roteamento por operação e condições"]
-    R --> M["references/*.md<br/>Apenas os módulos necessários"]
-    M --> F["Conferência final<br/>Fatos, promessa, voz e escuta"]
-    F -.->|Quando precisa medir| A["scripts/analyze.py<br/>Métricas e transcrições"]
-    F -.->|Roteiro para ler em tela| T["assets/narracao.html<br/>Teleprompter por blocos"]
+    U["Pedido do usuário"] --> D{"Descoberta (Level 1)<br/>Fronteiras positivas e negativas"}
+    D -->|Código, SQL, logs| X["Não dispara"]
+    D -->|Texto geral| C["super-writing/SKILL.md<br/>~3.839 tokens · 13 módulos"]
+    D -->|Vídeo, gancho, YouTube| V["super-writing-video/SKILL.md<br/>~1.999 tokens · 10 módulos"]
+    C --> RC["route.py / graph.json<br/>Módulos sob demanda"]
+    V --> RV["route.py / graph.json<br/>Módulos de vídeo sob demanda"]
+    RC -.-> A["scripts/analyze.py<br/>Métricas + --lint"]
+    RV -.-> S["scripts/check_sync.py<br/>Sincronia diretor x narração"]
+    RV -.-> T["assets/narracao.html<br/>Teleprompter por blocos"]
 ```
 
-- **A operação manda, não a palavra solta**: pedir *"corrija só o acento deste gancho"* usa apenas o núcleo, sem carregar módulos de gancho.
-- **Três modos proporcionais ao risco**: *Rápido* (ajuste local), *Padrão* (texto comum com referência sob demanda) e *Avançado* (roteiros longos, campanhas e múltiplas fontes).
-- **Sem dependência obrigatória de Python**: `scripts/route.py` resolve o grafo em linha de comando, e `scripts/validate_graph.py` mantém um índice equivalente sincronizado dentro do próprio `SKILL.md` para qualquer plataforma.
+- **Orçamento controlado**: ambos os `SKILL.md` ficam bem abaixo do teto recomendado de `< 5.000` tokens e `< 500` linhas da spec `agentskills.io`, verificado automaticamente por `validate_graph.py`.
+- **Fonte única de verdade**: 100% dos links internos entre módulos são registrados no respectivo `graph.json` e validados pelo validador.
+- **Verificação determinística (Level 3)**: sincronia palavra por palavra entre diretor e narração (`check_sync.py`) e alertas objetivos de superfície (`analyze.py --lint`) rodam localmente em Python 3 stdlib sem depender de "olhômetro" do modelo.
 
 ---
 
@@ -52,73 +57,69 @@ flowchart LR
 
 ### Claude Code, Codex, Gemini CLI e Antigravity (Agent Skills)
 
-Copie a pasta `super-writing/` inteira para o diretório de skills da sua ferramenta:
+Instale apenas `super-writing/` para escrita geral, ou as **duas pastas** para incluir vídeo, YouTube e teleprompter:
 
 ```bash
 # Instalação global (exemplo Claude Code)
 cp -r super-writing ~/.claude/skills/super-writing
+cp -r super-writing-video ~/.claude/skills/super-writing-video
 
 # Ou no projeto atual
 cp -r super-writing .agents/skills/super-writing
+cp -r super-writing-video .agents/skills/super-writing-video
 ```
 
-> Manter a pasta inteira preserva os 22 módulos em `references/`, os scripts locais em `scripts/` e a página do narrador em `assets/narracao.html`.
+### ChatGPT (GPT personalizado / Projeto) e Gemini (Gem)
 
-### ChatGPT (GPT personalizado ou instruções de projeto)
-
-Cole o corpo de [`super-writing/SKILL.md`](super-writing/SKILL.md) (sem o cabeçalho YAML entre `---`) no campo de instruções. Você recebe o núcleo completo e o mapa de decisões; para tarefas avançadas, anexe os arquivos relevantes de `references/` como arquivos de conhecimento.
-
-### Gemini (Gem)
-
-Crie um Gem, cole o corpo de [`super-writing/SKILL.md`](super-writing/SKILL.md) nas instruções e, se quiser profundidade nos módulos especializados, envie os arquivos desejados de `references/` na base de conhecimento.
-
-### Qualquer outra IA
-
-Cole [`super-writing/SKILL.md`](super-writing/SKILL.md) no início da conversa e peça para seguir a skill em todos os textos da sessão.
+Cole o corpo de [`super-writing/SKILL.md`](super-writing/SKILL.md) (e, se trabalhar com vídeo, também [`super-writing-video/SKILL.md`](super-writing-video/SKILL.md)) sem o cabeçalho YAML entre `---`. Para profundidade extra, anexe os arquivos desejados de `references/` na base de conhecimento.
 
 ---
 
-## Mapa dos módulos (`super-writing/references/`)
+## Mapa dos 23 módulos
 
-A skill conta com **22 módulos especializados**, abertos apenas quando a tarefa exige:
+### `super-writing/references/` (13 módulos universais)
 
 | Área | Módulos | Quando entram |
 | :--- | :--- | :--- |
-| **Voz, forma e clareza** | [`voice.md`](super-writing/references/voice.md) · [`humanization.md`](super-writing/references/humanization.md) · [`visual.md`](super-writing/references/visual.md) · [`spoken.md`](super-writing/references/spoken.md) | Calibrar por amostra, remover marcas de IA, ajustar leitura em tela ou escrita falada. |
-| **Roteiro e narração** | [`roteiro.md`](super-writing/references/roteiro.md) · [`narracao.md`](super-writing/references/narracao.md) · [`storytelling.md`](super-writing/references/storytelling.md) | Montar roteiro, gerar par sincronizado (diretor + narração), página de teleprompter ou narrativa. |
-| **Ganchos e retenção** | [`ganchos.md`](super-writing/references/ganchos.md) · [`ganchos-ciclo.md`](super-writing/references/ganchos-ciclo.md) · [`ganchos-diagnostico.md`](super-writing/references/ganchos-diagnostico.md) · [`ganchos-formatos.md`](super-writing/references/ganchos-formatos.md) · [`ganchos-dados.md`](super-writing/references/ganchos-dados.md) · [`gancho-transcricao.md`](super-writing/references/gancho-transcricao.md) | Criar aberturas, sustentar ciclos, diagnosticar falhas, comparar arquétipos/modelar sem copiar, analisar dados ou extrair falas reais de transcrições. |
-| **Atenção, busca e conversão** | [`psychology.md`](super-writing/references/psychology.md) · [`attention.md`](super-writing/references/attention.md) · [`creativity.md`](super-writing/references/creativity.md) · [`copywriting.md`](super-writing/references/copywriting.md) · [`youtube.md`](super-writing/references/youtube.md) · [`seo.md`](super-writing/references/seo.md) | Escolher mecanismo de atenção, diagnosticar queda no meio, definir lente criativa, escrever copy ética, embalagem de YouTube ou SEO natural. |
-| **Precisão e evolução** | [`journalism.md`](super-writing/references/journalism.md) · [`argumentation.md`](super-writing/references/argumentation.md) · [`maintenance.md`](super-writing/references/maintenance.md) | Apuração e texto informativo confiável, defesa de argumentos e manutenção controlada da própria skill. |
+| **Voz, forma e clareza** | [`voice.md`](super-writing/references/voice.md) · [`humanization.md`](super-writing/references/humanization.md) · [`visual.md`](super-writing/references/visual.md) · [`spoken.md`](super-writing/references/spoken.md) | Calibrar por amostra, remover marcas de IA, legibilidade em tela ou escrita falada. |
+| **Narrativa, atenção e conversão** | [`storytelling.md`](super-writing/references/storytelling.md) · [`psychology.md`](super-writing/references/psychology.md) · [`attention.md`](super-writing/references/attention.md) · [`creativity.md`](super-writing/references/creativity.md) · [`copywriting.md`](super-writing/references/copywriting.md) · [`seo.md`](super-writing/references/seo.md) | Cenas e causalidade, psicologia da atenção, perda no meio, ângulos novos, copy ética e SEO natural. |
+| **Precisão e manutenção** | [`journalism.md`](super-writing/references/journalism.md) · [`argumentation.md`](super-writing/references/argumentation.md) · [`maintenance.md`](super-writing/references/maintenance.md) | Apuração e credibilidade, defesa de argumentos e evolução controlada da skill. |
+
+### `super-writing-video/references/` (10 módulos de vídeo e áudio)
+
+| Área | Módulos | Quando entram |
+| :--- | :--- | :--- |
+| **Ganchos e retenção** | [`ganchos.md`](super-writing-video/references/ganchos.md) · [`ganchos-ciclo.md`](super-writing-video/references/ganchos-ciclo.md) · [`ganchos-diagnostico.md`](super-writing-video/references/ganchos-diagnostico.md) · [`ganchos-formatos.md`](super-writing-video/references/ganchos-formatos.md) · [`ganchos-dados.md`](super-writing-video/references/ganchos-dados.md) · [`gancho-transcricao.md`](super-writing-video/references/gancho-transcricao.md) | Aberturas, ciclos com *rehook*, diagnóstico sem reescrita, arquétipos/modelagem sem copiar, análise com dados e seleção fiel de falas em transcrições. |
+| **Roteiro, YouTube e narração** | [`roteiro.md`](super-writing-video/references/roteiro.md) · [`roteiro-entrega.md`](super-writing-video/references/roteiro-entrega.md) · [`youtube.md`](super-writing-video/references/youtube.md) · [`narracao.md`](super-writing-video/references/narracao.md) | Estrutura de roteiro, par sincronizado diretor/narração, embalagem de YouTube + CTA animado e página do narrador. |
 
 ---
 
-## Ferramentas incluídas
-
-Todos os scripts usam apenas a biblioteca padrão do **Python 3** (sem dependências externas):
+## Ferramentas locais (Python 3 stdlib, zero dependências)
 
 ```bash
-# 1. Resolver quais módulos carregar para uma tarefa (saída compacta ou detalhada)
-python3 super-writing/scripts/route.py escrever_roteiro --condicao narrado --condicao trabalhar_abertura --compact
-python3 super-writing/scripts/route.py selecionar_gancho_real --explain
+# Resolver rotas em cada skill
+python3 super-writing/scripts/route.py texto_falado --condicao calibrar_com_amostra --compact
+python3 super-writing-video/scripts/route.py escrever_roteiro --condicao trabalhar_abertura --condicao entregar_dois_arquivos --compact
 
-# 2. Validar integridade do grafo, links internos, numeração do núcleo e índice sincronizado
+# Validar spec Agent Skills, orçamento de tokens, paridade de links, zero travessões e índices
 python3 super-writing/scripts/validate_graph.py
+python3 super-writing-video/scripts/validate_graph.py
 
-# 3. Medir ritmo, duração de leitura/narração e repetições (aceita texto, SRT e WebVTT)
-python3 super-writing/scripts/analyze.py roteiro.txt --json
+# Medir ritmo, duração e lint editorial objetivo (aceita texto, SRT e WebVTT)
+python3 super-writing/scripts/analyze.py texto.md --lint --publicado --json
 python3 super-writing/scripts/analyze.py legenda.srt --transcricao --json
 
-# 4. Rodar a bateria automatizada de testes
+# Validar sincronia integral bloco a bloco entre arquivo do diretor e arquivo de narração
+python3 super-writing-video/scripts/check_sync.py assunto-diretor.md assunto-narracao.md
+
+# Rodar todas as baterias de testes automatizados (74 testes)
 python3 -m unittest discover -s super-writing/tests -p 'test_*.py' -v
+python3 -m unittest discover -s super-writing-video/tests -p 'test_*.py' -v
 ```
 
-### Teleprompter por blocos ([`assets/narracao.html`](super-writing/assets/narracao.html))
+### Teleprompter por blocos ([`super-writing-video/assets/narracao.html`](super-writing-video/assets/narracao.html))
 
-Página HTML autossuficiente (abre direto no navegador, sem servidor) para gravar roteiros sem rolagem:
-- Mostra **um bloco de respiração por vez**, ajustando a fonte automaticamente para caber inteiro na tela do celular ou PC.
-- Separa **Ler**, **Editar** e **Configurar** em três vistas limpas.
-- Suporta avanço manual, híbrido ou automático, toque nas laterais, deslize, teclado, *clicker*, pedal e **Stream Deck / OpenDeck** via atalhos configuráveis.
-- Isola preferências e rascunhos por projeto e revisão no `localStorage`, com validação completa antes de importar JSON.
+Página HTML autossuficiente (abre direto no navegador, sem servidor) para gravar roteiros sem rolagem: um bloco de respiração por vez ajustando a fonte automaticamente no celular ou PC, telas separadas de leitura/edição/configuração, atalhos configuráveis para teclado, *clicker*, pedal e OpenDeck, e persistência isolada por projeto e revisão.
 
 ---
 
@@ -126,26 +127,21 @@ Página HTML autossuficiente (abre direto no navegador, sem servidor) para grava
 
 ```text
 SuperWriting/
-├── AGENTS.md                   # Regra local apontando para a skill
-├── README.md                   # Visão geral do projeto
-└── super-writing/              # Pasta instalável (Agent Skills)
-    ├── SKILL.md                # Núcleo universal (seções 1–7 + índice sincronizado)
-    ├── graph.json              # Manifesto de entradas, módulos, condições e travas
-    ├── README.md               # Guia técnico do pacote
-    ├── CHANGELOG.md            # Histórico completo de versões
-    ├── references/             # 22 módulos sob demanda
-    ├── scripts/                # route.py, validate_graph.py e analyze.py
-    ├── assets/                 # narracao.html (teleprompter por blocos)
-    ├── tests/                  # Testes automatizados + 126 casos editoriais (CASOS.md)
-    └── research/               # Fontes, estudos e limites declarados (SOURCES.md)
+├── AGENTS.md                        # Aponta agentes para ambas as skills
+├── README.md                        # Visão geral do projeto
+├── super-writing/                   # Skill 1: Escrita Universal (Agent Skills)
+│   ├── SKILL.md                     # Núcleo universal (~3.839 tokens)
+│   ├── graph.json                   # Manifesto dos 13 módulos universais
+│   ├── references/                  # 13 módulos sob demanda
+│   ├── scripts/                     # route.py, validate_graph.py, analyze.py (--lint)
+│   ├── tests/                       # Testes unitários, casos.py, CASOS.md e triggers.json
+│   ├── research/SOURCES.md          # Fontes, estudos e limites declarados
+│   └── CHANGELOG.md                 # Histórico completo de versões
+└── super-writing-video/             # Skill 2: Vídeo, Ganchos, YouTube & Narração
+    ├── SKILL.md                     # Núcleo focado em vídeo (~1.999 tokens)
+    ├── graph.json                   # Manifesto dos 10 módulos de vídeo
+    ├── references/                  # 10 módulos sob demanda
+    ├── scripts/                     # route.py, validate_graph.py, check_sync.py
+    ├── assets/narracao.html         # Teleprompter por blocos
+    └── tests/                       # Testes de grafo, check_sync e teleprompter
 ```
-
----
-
-## Documentação complementar
-
-- [Núcleo da skill (`super-writing/SKILL.md`)](super-writing/SKILL.md)
-- [Guia técnico do pacote (`super-writing/README.md`)](super-writing/README.md)
-- [Histórico de versões (`super-writing/CHANGELOG.md`)](super-writing/CHANGELOG.md)
-- [Fontes e limites das referências (`super-writing/research/SOURCES.md`)](super-writing/research/SOURCES.md)
-- [Protocolo e casos de regressão (`super-writing/tests/README.md`)](super-writing/tests/README.md)

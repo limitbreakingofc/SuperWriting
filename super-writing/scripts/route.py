@@ -53,7 +53,7 @@ def resolver(grafo, entradas, condicoes=()):
             elif tipo == "valida":
                 if destino not in verificacoes:
                     verificacoes.append(destino)
-            # ver_tambem é navegação, nunca leitura automática.
+            # ver_tambem é navegação informativa, nunca leitura automática.
     excluidos = {m: "sem condição ativa nem dependência obrigatória"
                  for m in grafo["modulos"] if m not in motivos}
     return {"entradas": list(entradas), "condicoes": sorted(condicoes),
@@ -69,65 +69,88 @@ def compacto(resultado):
     linhas.append("verificações: " + (", ".join(resultado["verificacoes"]) or "nenhuma"))
     return "\n".join(linhas)
 
+def _regras_modulo(grafo, mid, excluir_destinos=()):
+    """Formata ligações diretas (requer, ativa_se agrupadas, impede, valida) de um módulo."""
+    extras = []
+    conds_por_dest = {}
+    ordem_dest = []
+    for lig in grafo.get("ligacoes", []):
+        if lig["origem"] != mid:
+            continue
+        tipo, dest = lig["tipo"], lig["destino"]
+        if tipo == "requer":
+            if dest in excluir_destinos:
+                continue
+            caminho = grafo["modulos"][dest]["caminho"]
+            item = f"requer [{caminho}]({caminho})"
+            if item not in extras:
+                extras.append(item)
+        elif tipo == "ativa_se":
+            if dest in excluir_destinos:
+                continue
+            if dest not in conds_por_dest:
+                conds_por_dest[dest] = []
+                ordem_dest.append(dest)
+            if lig["condicao"] not in conds_por_dest[dest]:
+                conds_por_dest[dest].append(lig["condicao"])
+        elif tipo == "impede":
+            cond = f" se {lig['condicao']}" if lig.get("condicao") else ""
+            item = f"bloqueio{cond}: {dest}"
+            if item not in extras:
+                extras.append(item)
+        elif tipo == "valida":
+            item = f"verificação: {dest}"
+            if item not in extras:
+                extras.append(item)
+    for dest in ordem_dest:
+        caminho = grafo["modulos"][dest]["caminho"]
+        cond_txt = " ou ".join(conds_por_dest[dest])
+        extras.append(f"se {cond_txt}: [{caminho}]({caminho})")
+    return extras
+
 def indice_texto(grafo):
-    """Índice curto de rotas para o SKILL.md, gerado do manifesto."""
-    linhas = ["<!-- rotas:inicio (gerado de graph.json; não editar à mão) -->",
-              "Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições a cada módulo aberto, sem repetir; bloqueio e verificação de módulo aberto valem):"]
+    """Índice fatorado e compacto de rotas para o SKILL.md, gerado do manifesto.
+
+    Cada entrada lista seus módulos diretos, dependências e regras; módulos que
+    também expandem ao serem abertos por outra rota aparecem uma única vez em
+    'Expansões ao abrir módulo', evitando repetir as mesmas cláusulas em várias
+    entradas sem perder o fecho transitivo.
+    """
+    linhas = [
+        "<!-- rotas:inicio (gerado de graph.json; não editar à mão) -->",
+        "Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições pelas expansões ao abrir cada módulo, sem repetir; bloqueio e verificação de módulo aberto valem):",
+    ]
+    destinos_indiretos = set()
+    for lig in grafo.get("ligacoes", []):
+        if lig["tipo"] in ("requer", "ativa_se"):
+            destinos_indiretos.add(lig["destino"])
+
     for entrada, mods in grafo["entradas"].items():
         if not mods:
             linhas.append(f"- `{entrada}`: só o núcleo, nenhuma referência.")
             continue
-        links = " + ".join(f"[{grafo['modulos'][m]['caminho']}]"
-                            f"({grafo['modulos'][m]['caminho']})" for m in mods)
+        links = " + ".join(
+            f"[{grafo['modulos'][m]['caminho']}]({grafo['modulos'][m]['caminho']})"
+            for m in mods
+        )
         extras = []
-        # Fecho transitivo: ligação de módulo alcançado (ex.: spoken -> voice)
-        # aparece na entrada, marcada com a origem, para a rota manual não omitir.
-        # Evita repetir destino já obrigatório na entrada ou já alcançado como obrigatório.
-        obrigatorios = set(mods)
-        fila_req = list(mods)
-        while fila_req:
-            atual = fila_req.pop(0)
-            for lig in grafo["ligacoes"]:
-                if lig["origem"] == atual and lig["tipo"] == "requer":
-                    if lig["destino"] not in obrigatorios:
-                        obrigatorios.add(lig["destino"])
-                        fila_req.append(lig["destino"])
-        alcancaveis, fila = list(mods), list(mods)
-        ancestrais = {m: {m} for m in mods}
-        while fila:
-            atual = fila.pop(0)
-            for lig in grafo["ligacoes"]:
-                if lig["origem"] != atual:
-                    continue
-                if lig["tipo"] in ("requer", "ativa_se"):
-                    dest_id = lig["destino"]
-                    # Se o destino já é obrigatório na entrada ou já foi aberto no
-                    # caminho até aqui (volta em ciclo condicional), não repetir.
-                    if dest_id in obrigatorios and (
-                        atual not in mods or lig["tipo"] == "ativa_se"
-                    ):
-                        continue
-                    if dest_id in ancestrais.get(atual, set()):
-                        continue
-                    destino = grafo["modulos"][dest_id]["caminho"]
-                    rotulo = "requer" if lig["tipo"] == "requer" else f"se {lig['condicao']}"
-                    via = "" if atual in mods else f" (via {atual})"
-                    item = f"{rotulo}: [{destino}]({destino}){via}"
-                    if dest_id in mods and lig["tipo"] == "requer":
-                        pass  # já é obrigatório da entrada
-                    elif item not in extras:
-                        extras.append(item)
-                    if dest_id not in alcancaveis:
-                        alcancaveis.append(dest_id)
-                        ancestrais[dest_id] = ancestrais[atual] | {dest_id}
-                        fila.append(dest_id)
-                elif lig["tipo"] in ("impede", "valida"):
-                    rotulo = "bloqueio" if lig["tipo"] == "impede" else "verificação"
-                    cond = f" se {lig['condicao']}" if lig.get("condicao") else ""
-                    item = f"{rotulo}{cond}: {lig['destino']}"
-                    if item not in extras:
-                        extras.append(item)
+        for m in mods:
+            for item in _regras_modulo(grafo, m, excluir_destinos=set(mods)):
+                if item not in extras:
+                    extras.append(item)
         linhas.append(f"- `{entrada}`: {links}" + ("; " + "; ".join(extras) if extras else "") + ".")
+
+    expansoes = []
+    for mid in grafo["modulos"]:
+        if mid not in destinos_indiretos:
+            continue
+        regras = _regras_modulo(grafo, mid)
+        if regras:
+            expansoes.append(f"- ao abrir `{mid}`: " + "; ".join(regras) + ".")
+    if expansoes:
+        linhas.append("Expansões ao abrir módulo (reaplicar condições sem repetir):")
+        linhas.extend(expansoes)
+
     linhas.append("<!-- rotas:fim -->")
     return "\n".join(linhas)
 

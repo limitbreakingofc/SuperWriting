@@ -1,6 +1,6 @@
 # Copywriting e persuasão ética
 
-Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Retenção sem ação segue [ganchos.md](ganchos.md); narrativa como sequência, [storytelling.md](storytelling.md).
+Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Retenção sem ação segue `ganchos` (`super-writing-video`); narrativa como sequência, [storytelling.md](storytelling.md).
 
 ## Fundamentos
 

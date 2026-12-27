@@ -136,6 +136,71 @@ def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
         "repetidas": [w for w, c in contagem.most_common(10) if c > 2],
     }
 
+VOCAB_IA = re.compile(
+    r"\b(?:mergulhamos|mergulhar\s+em|jornada\s+(?:fascinante|transformadora)|"
+    r"vale\s+ressaltar|alavancar|potencializar|ecossistema|robusto|abrangente|"
+    r"fomentar|no\s+cenário\s+atual|em\s+um\s+mundo\s+onde|a\s+verdade\s+é\s+que|"
+    r"delve|tapestry|leverage)\b",
+    re.I,
+)
+CONTRASTE_FALSO = re.compile(
+    r"\b(?:não\s+é\s+sobre\s+[^.,;\n]+,\s*é\s+sobre|mais\s+do\s+que\s+[^.,;\n]+,\s*é|"
+    r"not\s+just\s+[^.,;\n]+,\s*(?:it's|but))\b",
+    re.I,
+)
+ARTEFATO_CHATBOT = re.compile(
+    r"(?:^\s*claro!\s*aqui\s+está|\bespero\s+que\s+este\s+e-?mail\s+o\s+encontre\s+bem\b|"
+    r"\bcomo\s+uma?\s+(?:ia|inteligência\s+artificial|modelo\s+de\s+linguagem)\b)",
+    re.I | re.M,
+)
+DATA_RELATIVA = re.compile(
+    r"\b(?:hoje|ontem|amanhã|semana\s+que\s+vem|mês\s+que\s+vem)\b",
+    re.I,
+)
+TAXA_SUSPEITA = re.compile(
+    r"\bde\s+\d+(?:[.,]\d+)?%\s+para\s+\d+(?:[.,]\d+)?%[^.\n]*?\b\d+(?:[.,]\d+)?%",
+    re.I,
+)
+
+def lint_texto(texto, publicado=False):
+    """Alertas objetivos de superfície. Auxilia a revisão, não substitui julgamento."""
+    alertas = []
+    travessoes = texto.count("—")
+    if travessoes >= 2:
+        alertas.append({"regra": "travessao_em_excesso", "ocorrencias": travessoes,
+                        "sugestao": "reduzir travessões; usar ponto, vírgula ou parênteses"})
+    vocab = sorted({m.group(0).lower() for m in VOCAB_IA.finditer(texto)})
+    if len(vocab) >= 2:
+        alertas.append({"regra": "vocabulario_ia_em_conjunto", "itens": vocab,
+                        "sugestao": "substituir vocabulário genérico por fatos e verbos concretos"})
+    contrastes = [m.group(0) for m in CONTRASTE_FALSO.finditer(texto)]
+    if contrastes:
+        alertas.append({"regra": "contraste_falso", "trechos": contrastes,
+                        "sugestao": "dizer o ponto direto sem molde 'não é sobre X, é sobre Y'"})
+    chat = [m.group(0).strip() for m in ARTEFATO_CHATBOT.finditer(texto)]
+    if chat:
+        alertas.append({"regra": "artefato_chatbot", "trechos": chat,
+                        "sugestao": "remover preâmbulo ou fórmula pronta de assistente"})
+    hashtags = re.findall(r"#[A-Za-zÀ-ÿ0-9_]+", texto)
+    if len(hashtags) > 60:
+        alertas.append({"regra": "excesso_hashtags", "ocorrencias": len(hashtags),
+                        "sugestao": "acima de 60 hashtags o YouTube ignora todas"})
+    tags_minusculas = [h for h in hashtags if len(h) >= 12 and h[1:] == h[1:].lower() and h[1:].isalpha()]
+    if tags_minusculas:
+        alertas.append({"regra": "hashtag_sem_capitalizacao", "itens": tags_minusculas,
+                        "sugestao": "capitalizar cada palavra da hashtag (#CinemaEmCasa)"})
+    for m in TAXA_SUSPEITA.finditer(texto):
+        trecho = m.group(0)
+        if "ponto" not in trecho.lower():
+            alertas.append({"regra": "ponto_percentual", "trecho": trecho,
+                            "sugestao": "conferir se a diferença entre duas taxas deveria estar em pontos percentuais"})
+    if publicado:
+        relativas = sorted({m.group(0).lower() for m in DATA_RELATIVA.finditer(texto)})
+        if relativas:
+            alertas.append({"regra": "data_relativa_publicada", "itens": relativas,
+                            "sugestao": "trocar referência relativa por dia e mês em texto publicado/gravado"})
+    return alertas
+
 def inteiro_positivo(valor):
     try:
         n = int(valor)
@@ -150,6 +215,8 @@ def main():
     ap.add_argument("arquivo", nargs="?")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--transcricao", action="store_true", help="ignora marcações de tempo SRT/WebVTT/[00:00:03]")
+    ap.add_argument("--lint", action="store_true", help="inclui alertas objetivos de superfície editorial")
+    ap.add_argument("--publicado", action="store_true", help="com --lint, sinaliza datas relativas (hoje/amanhã)")
     ap.add_argument("--wpm-leitura", type=inteiro_positivo, default=200)
     ap.add_argument("--wpm-narracao", type=inteiro_positivo, default=150)
     a = ap.parse_args()
@@ -163,6 +230,9 @@ def main():
         print(f"erro: não consegui ler a entrada ({e.strerror or e})", file=sys.stderr)
         return 1
     m = analisar(texto, a.wpm_leitura, a.wpm_narracao, a.transcricao)
+    if a.lint:
+        base_lint = limpar_transcricao(texto) if a.transcricao else texto
+        m["lint"] = lint_texto(base_lint, publicado=a.publicado)
     if a.json:
         print(json.dumps(m, ensure_ascii=False))
     else:
@@ -170,6 +240,13 @@ def main():
               f"media_palavras_frase={m['media_palavras_frase']} frase_mais_longa={m['frase_mais_longa']}")
         print(f"diversidade_lexical={m['diversidade_lexical']} leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
         print("repetidas:", ", ".join(m["repetidas"]) or "nenhuma")
+        if a.lint:
+            if m["lint"]:
+                print("lint:")
+                for item in m["lint"]:
+                    print(" -", json.dumps(item, ensure_ascii=False))
+            else:
+                print("lint: nenhum alerta")
     return 0
 
 if __name__ == "__main__":

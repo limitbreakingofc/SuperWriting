@@ -1,6 +1,6 @@
 # Atenção e retenção
 
-Consultar ao diagnosticar onde um texto ou roteiro perde o leitor no meio. Dispensar para criar abertura do zero ou em ajuste pontual. Causa e conserto da abertura e diagnóstico entre peças ficam em [ganchos-diagnostico.md](ganchos-diagnostico.md); efeitos psicológicos por problema, em [psychology.md](psychology.md).
+Consultar ao diagnosticar onde um texto ou roteiro perde o leitor no meio. Dispensar para criar abertura do zero ou em ajuste pontual. Causa e conserto da abertura e diagnóstico entre peças ficam em `ganchos-diagnostico` (`super-writing-video`); efeitos psicológicos por problema, em [psychology.md](psychology.md).
 
 ## Riscos de queda no meio
 

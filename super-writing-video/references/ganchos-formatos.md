@@ -5,7 +5,7 @@ Consultar quando o tema ou o pedido justificam comparar abordagens de abertura o
 ## Formatos diretos
 
 - Indicativo: diz de saída o assunto e para quem é, filtrando quem fica; útil quando o público certo vale mais que o clique de qualquer um. Indicar não é resumir: nomeie o assunto e deixe o desfecho aberto.
-- Visual: a primeira imagem mostra conflito, resultado ou objeto fora do lugar antes da explicação. Quem assiste sem som entende o que está em jogo, e a fala nomeia o que a imagem abriu sem descrever o que já se vê ([spoken.md](spoken.md)). Padrão visual próprio ajuda a reconhecer a peça de relance, desde que ligado ao assunto e à voz; copiado por todo mundo, satura e vira ruído. Quando saturar, troque a forma mantendo a promessa reconhecível. Quadros visuais ao longo do vídeo moram em [roteiro.md](roteiro.md).
+- Visual: a primeira imagem mostra conflito, resultado ou objeto fora do lugar antes da explicação. Quem assiste sem som entende o que está em jogo, e a fala nomeia o que a imagem abriu sem descrever o que já se vê (`spoken` (`super-writing`)). Padrão visual próprio ajuda a reconhecer a peça de relance, desde que ligado ao assunto e à voz; copiado por todo mundo, satura e vira ruído. Quando saturar, troque a forma mantendo a promessa reconhecível. Quadros visuais ao longo do vídeo moram em [roteiro.md](roteiro.md).
 
 ## Arquétipos opcionais
 
@@ -43,7 +43,7 @@ Entre dois formatos possíveis, vence o contraste que o visual-chave e o materia
 Para adaptar a estrutura de um exemplo (com ou sem dados de desempenho):
 
 1. Estude ganchos de *outliers* do mesmo nicho e público comparável, separando os blocos e a ordem que abrem a previsão.
-2. Substitua cada bloco por material, lente e prova próprios ([creativity.md](creativity.md)), repetindo variando o material, nunca a frase alheia.
+2. Substitua cada bloco por material, lente e prova próprios (`creativity` (`super-writing`)), repetindo variando o material, nunca a frase alheia.
 3. Transfira a estrutura da promessa, nunca frase, número, prazo, resultado ou credibilidade do outro.
 
 Teste rápido: trocados os substantivos, se a promessa continua sendo a dele ou seu material não a paga, é cópia com roupa nova. Para pesquisa com dados de desempenho, rubrica ou biblioteca, abra [ganchos-dados.md](ganchos-dados.md).
