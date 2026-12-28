@@ -1,5 +1,10 @@
 {
  "versao": 1,
+ "orcamento": {
+  "teto_rota_simples_tokens_est": 5690,
+  "teto_rota_completa_tokens_est": 16370,
+  "justificativa": "Medido em 2026-12-28 (chars/3.8, núcleo mais módulos): maior rota simples avaliar_dados ~5415; maior rota completa escrever_roteiro com todas as condições ~15590, perto da biblioteca porque roteiro completo com abertura, ciclos, entrega, embalagem, narrador, formatos e dados é carga legítima, e por isso tem teto próprio com aviso acima do teto simples. Tetos são o máximo medido de cada classe mais cerca de 5% para edição pequena; validate_graph reprova rota canônica acima do teto e teto mais de 15% acima do máximo medido, então recalibrar exige nova medição."
+ },
  "entradas": {
   "ajuste_local": [],
   "criar_abertura": [

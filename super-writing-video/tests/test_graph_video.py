@@ -73,5 +73,67 @@ class TestGrafoVideo(unittest.TestCase):
         for arq in arquivos:
             self.assertNotIn("—", arq.read_text(encoding="utf-8"), arq.name)
 
+    def test_rotas_citadas_em_leitura_direta(self):
+        for entrada in ("escrever_roteiro", "entregar_roteiro_par"):
+            orc = route.orcamento_secoes(
+                route.resolver(self.grafo, [entrada]), self.grafo)
+            self.assertTrue(orc["rota_toda_direta"], entrada)
+            detalhe = orc["modulos"][0]
+            self.assertEqual(detalhe["modo_efetivo"], "direto", entrada)
+            self.assertGreaterEqual(orc["ganho_tokens_est"],
+                                    -detalhe["tokens_bloco_est"], entrada)
+            self.assertLess(detalhe["tokens_bloco_est"],
+                            detalhe["tokens_indice_est"], entrada)
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for entrada in ("escrever_roteiro", "entregar_roteiro_par"):
+            linha = next(l for l in skill.splitlines()
+                         if l.startswith(f"- `{entrada}`:"))
+            self.assertIn("(leitura direta)", linha, entrada)
+
+    def test_teto_de_rota_aviso_e_classes(self):
+        simples = route.orcamento_rota(
+            route.resolver(self.grafo, ["avaliar_dados"]), self.grafo)
+        self.assertEqual(simples["classe_rota"], "simples")
+        self.assertFalse(simples["acima_do_teto"])
+        self.assertIsNone(simples["aviso_teto"])
+        completa = route.orcamento_rota(
+            route.resolver(self.grafo, ["escrever_roteiro"],
+                           self.grafo["condicoes"]), self.grafo)
+        self.assertEqual(completa["classe_rota"], "completa")
+        self.assertTrue(completa["acima_do_teto_simples"])
+        self.assertFalse(completa["acima_do_teto"])
+        self.assertIn("teto de rota simples", completa["aviso_teto"])
+        gigante = route.orcamento_rota(
+            route.resolver(self.grafo, list(self.grafo["entradas"]),
+                           self.grafo["condicoes"]), self.grafo)
+        self.assertTrue(gigante["acima_do_teto"])
+        self.assertIn("AVISO", gigante["aviso_teto"])
+
+    def test_teto_ausente_baixo_ou_folgado_reprova(self):
+        g = copy.deepcopy(self.grafo)
+        del g["orcamento"]
+        self.assertTrue(any("teto de rota" in e
+                            for e in validate_graph.validar(g)))
+        g = copy.deepcopy(self.grafo)
+        g["orcamento"]["teto_rota_completa_tokens_est"] = 2000
+        erros = validate_graph.validar(g)
+        self.assertTrue(any("acima do teto de rota completa" in e
+                            for e in erros), erros)
+        g = copy.deepcopy(self.grafo)
+        g["orcamento"]["teto_rota_simples_tokens_est"] = 99999
+        g["orcamento"]["teto_rota_completa_tokens_est"] = 99999
+        erros = validate_graph.validar(g)
+        self.assertTrue(any("folgado demais" in e for e in erros), erros)
+
+    def test_fora_da_rota_ver_tambem_com_custo(self):
+        orc = route.orcamento_rota(
+            route.resolver(self.grafo, ["criar_abertura"]), self.grafo)
+        fora = {i["destino"] for i in orc["fora_da_rota"]}
+        self.assertIn("roteiro", fora)
+        self.assertIn("gancho-transcricao", fora)
+        # ativa_se sem condição não é ver_tambem: não entra como fora.
+        self.assertNotIn("ganchos-formatos", fora)
+        self.assertNotIn("ganchos-dados", fora)
+
 if __name__ == "__main__":
     unittest.main()

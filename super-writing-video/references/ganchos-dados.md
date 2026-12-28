@@ -1,6 +1,6 @@
 # Ganchos com dados: pesquisar, gerar e avaliar
 
-Consultar quando houver dados de desempenho, rubrica, biblioteca de exemplos ou avaliação comparativa. Dispensar para abertura simples ou adaptação sem dados: use [ganchos.md](ganchos.md) e [ganchos-formatos.md](ganchos-formatos.md). Resultado esperado: critérios com fonte declarada e opções avaliadas sem transformar correlação em causa.
+Consultar quando houver dados de desempenho, rubrica, biblioteca de exemplos ou avaliação comparativa. Dispensar para abertura simples ou adaptação sem dados: use [ganchos.md](ganchos.md) e [ganchos-formatos.md](ganchos-formatos.md) (+~1318 tokens est. fora da rota). Resultado esperado: critérios com fonte declarada e opções avaliadas sem transformar correlação em causa.
 
 ## 1. Pesquisar sem distorcer os dados
 

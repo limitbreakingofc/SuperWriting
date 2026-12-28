@@ -3,18 +3,18 @@
 Consultar ao montar ou revisar roteiro de vídeo ou áudio. Dispensar em texto só escrito ou ajuste pontual de uma frase.
 
 Use só os elementos que o formato pede:
-- Abertura: [ganchos.md](ganchos.md)
-- Ciclos por trecho: [ganchos-ciclo.md](ganchos-ciclo.md)
-- Forma falada: `spoken` (`super-writing`)
-- Entrega em dois arquivos sincronizados (diretor e narração): [roteiro-entrega.md](roteiro-entrega.md)
-- Embalagem de plataforma e CTA de abertura animado: [youtube.md](youtube.md)
-- Página de leitura por blocos: [narracao.md](narracao.md)
+- Abertura: [ganchos.md](ganchos.md) (se trabalhar_abertura; senão +~1127 tokens est. fora da rota)
+- Ciclos por trecho: [ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota)
+- Forma falada: `spoken` (`super-writing`, fora da rota: +~5775 tokens est.)
+- Entrega em dois arquivos sincronizados (diretor e narração): [roteiro-entrega.md](roteiro-entrega.md) (se entregar_dois_arquivos; senão +~1451 tokens est. fora da rota)
+- Embalagem de plataforma e CTA de abertura animado: [youtube.md](youtube.md) (se entregar_titulo_ou_capa ou cta_abertura_animado; senão +~2235 tokens est. fora da rota)
+- Página de leitura por blocos: [narracao.md](narracao.md) (se entregar_pagina_narrador; senão +~1629 tokens est. fora da rota)
 
-Explicação direta, crônica de percepção e resposta prática não devem ser forçadas no ciclo de aposta e reviravolta (`storytelling` (`super-writing`)).
+Explicação direta, crônica de percepção e resposta prática não devem ser forçadas no ciclo de aposta e reviravolta (`storytelling` (`super-writing`, fora da rota: +~5437 tokens est.)).
 
 ## Antes de escrever: núcleo, linha e ordem
 
-- Recorte o material: pesquise antes de roteirizar; o bruto costuma ser maior que a peça. Ache o núcleo interessante (a parte que aquele público entende rápido e quer ver resolvida, sustentada pelo material). Subtema bom fora do ângulo sai desta peça e pode virar outra. Escolher ideia e lente mora em `creativity` (`super-writing`).
+- Recorte o material: pesquise antes de roteirizar; o bruto costuma ser maior que a peça. Ache o núcleo interessante (a parte que aquele público entende rápido e quer ver resolvida, sustentada pelo material). Subtema bom fora do ângulo sai desta peça e pode virar outra. Escolher ideia e lente mora em `creativity` (`super-writing`, fora da rota: +~5682 tokens est.).
 - Peça curta tem uma linha só: uma pergunta ou mudança central, servida por cada bloco. Bloco que abre segunda história ou segunda promessa sai, mesmo que seja bom sozinho.
 - Destino decidido cedo: defina o que quem assiste leva no final para cada bloco preparar o seguinte. Sem destino, o roteiro vira lista de trechos. Em vídeo curto, a última frase prepara a primeira para o *loop*, sem quebrar a emenda nem repetir a abertura palavra por palavra.
 - Portão barato do esqueleto: em roteiro longo ou que passa por aprovação, feche primeiro o esqueleto (núcleo, promessa, blocos e destino em poucas linhas) e só escreva o roteiro inteiro depois de aprovado; consertar estrutura no esqueleto custa minutos, no roteiro pronto custa a peça.
@@ -23,22 +23,22 @@ Explicação direta, crônica de percepção e resposta prática não devem ser 
 ## Cinco elementos do roteiro
 
 ### 1. Promessa, abertura e fixação
-Título, miniatura e primeira fala assumem o mesmo compromisso, do tamanho da entrega. A abertura começa a pagar o clique sem repetir o título palavra por palavra, com aposta, pergunta concreta e contexto só o que a cena pede (pilha em [ganchos.md](ganchos.md); [ganchos-formatos.md](ganchos-formatos.md) só ao comparar abordagens ou adaptar exemplo).
+Título, miniatura e primeira fala assumem o mesmo compromisso, do tamanho da entrega. A abertura começa a pagar o clique sem repetir o título palavra por palavra, com aposta, pergunta concreta e contexto só o que a cena pede (pilha em [ganchos.md](ganchos.md) (se trabalhar_abertura; senão +~1127 tokens est. fora da rota); [ganchos-formatos.md](ganchos-formatos.md) (+~1318 tokens est. fora da rota) só ao comparar abordagens ou adaptar exemplo).
 
 Logo após o gancho vem a fixação: reafirme a promessa em termos concretos e mostre prova ou exemplo real cedo, antes de ampliar o assunto. Apresentação longa do canal, credencial sem relação com a promessa ou tópico novo nesse trecho gastam a confiança recém-comprada. Credibilidade aqui se mostra, não se declara. Se não houver prova disponível, use um exemplo concreto ou a primeira entrega parcial, sem inventar resultado.
 
 ### 2. Progressão em ciclos
-Cada bloco repete aposta, pergunta, pagamento e *rehook* mudando escala, consequência ou percepção ([ganchos-ciclo.md](ganchos-ciclo.md)). Bloco que não muda aposta, conhecimento nem percepção deve ser cortado ou fundido ao vizinho. Entre blocos, prefira causalidade à cronologia quando houver aposta (`storytelling` (`super-writing`)).
+Cada bloco repete aposta, pergunta, pagamento e *rehook* mudando escala, consequência ou percepção ([ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota)). Bloco que não muda aposta, conhecimento nem percepção deve ser cortado ou fundido ao vizinho. Entre blocos, prefira causalidade à cronologia quando houver aposta (`storytelling` (`super-writing`, fora da rota: +~5437 tokens est.)).
 
 Em formatos que disputam atenção, traga o conflito cedo e distribua picos e liberações ao longo da peça, sem guardar tudo para um clímax único no fim. A intensidade acompanha o formato, sem número nem intervalo fixo; liberação também dá respiro para o próximo pico valer.
 
 ### 3. Virada e fechamento
 A última reviravolta resolve a pergunta maior da abertura. Termine no fato, na imagem ou na consequência, sem moral declarada nem resumo repetindo o caminho.
 
-A frase final fica na memória junto com o pico (`psychology` (`super-writing`)). Quando o formato pedir reação, feche com força ligada à promessa: referência reconhecível, humor que nasce do assunto ou pergunta genuína. Piada forçada, pergunta genérica de engajamento e frase de efeito solta reprovam; fechamento sóbrio continua certo quando o assunto pede.
+A frase final fica na memória junto com o pico (`psychology` (`super-writing`, fora da rota: +~5320 tokens est.)). Quando o formato pedir reação, feche com força ligada à promessa: referência reconhecível, humor que nasce do assunto ou pergunta genuína. Piada forçada, pergunta genérica de engajamento e frase de efeito solta reprovam; fechamento sóbrio continua certo quando o assunto pede.
 
 ### 4. Imagem e edição decididas na escrita
-Toda ideia abstrata ganha imagem mostrável no bloco em que aparece (objeto, gesto, antes e depois, tela ou cena real); sem imagem possível, use exemplo concreto ou marque a lacuna, sem inventar cena. Gancho visual da primeira imagem em [ganchos-formatos.md](ganchos-formatos.md).
+Toda ideia abstrata ganha imagem mostrável no bloco em que aparece (objeto, gesto, antes e depois, tela ou cena real); sem imagem possível, use exemplo concreto ou marque a lacuna, sem inventar cena. Gancho visual da primeira imagem em [ganchos-formatos.md](ganchos-formatos.md) (+~1318 tokens est. fora da rota).
 
 Marque só o que a escrita decide antes da edição: visual-chave por bloco, *rehook* visual ou sonoro nas viradas e, em vídeo curto, retorno ao quadro inicial fechando o *loop*. Visual decorativo que não muda entendimento nem atenção sai; roteiro não vira catálogo de efeitos.
 
@@ -49,7 +49,7 @@ Na abertura, alinhe o gancho triplo (texto na tela, imagem e fala na mesma apost
 Canal divergente, só repetindo o vizinho ou só funcionando apoiado no outro se realinha antes de gravar. Sem acesso a áudio ou imagem final, declare que a conferência é análise do plano.
 
 ### 5. Forma falada
-Escreva uma ideia por respiração, repita nomes e números decisivos e marque pausa e ênfase só nas viradas; roteiro inteiro marcado vira partitura que ninguém segue (`spoken` (`super-writing`)).
+Escreva uma ideia por respiração, repita nomes e números decisivos e marque pausa e ênfase só nas viradas; roteiro inteiro marcado vira partitura que ninguém segue (`spoken` (`super-writing`, fora da rota: +~5775 tokens est.)).
 
 ## Esqueleto opcional de peça curta explicativa
 
@@ -60,7 +60,7 @@ Para explicar ideia, produto ou descoberta em peça curta, você pode organizar 
 3. Visualização do futuro (cena observável do que muda se funcionar).
 4. Mecanismo e obstáculo.
 5. Leitura própria marcada como opinião.
-6. Objeção provável respondida com material ([ganchos-ciclo.md](ganchos-ciclo.md)).
+6. Objeção provável respondida com material ([ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota)).
 7. Impacto concreto para quem assiste.
 
 Elemento sem material sai sem deixar buraco. Analogia que substitui a explicação, futuro sem base e credibilidade inventada reprovam.
@@ -74,11 +74,11 @@ O mesmo arquivo declara o contrato da peça. No cabeçalho, `Promessa [P1]: o qu
 ## Conferência do roteiro
 
 1. Núcleo e promessa: o núcleo é nomeável numa frase e a peça curta segue uma linha só? O gancho promete o que o meio entrega, a primeira fala paga título e miniatura, a abertura passa nos testes sem som e de olhos fechados, a fixação confirma a promessa com prova ou exemplo cedo e a última frase cumpre o destino (preparando o *loop* em vídeo curto)?
-2. Ciclos e imagem: cada bloco tem previsão formulável, aposta com consequência e prazo só se real, reviravolta com pista e *rehook* sem reter resposta ([ganchos-ciclo.md](ganchos-ciclo.md))? Bloco que não muda aposta, conhecimento nem percepção, ou que só liga por "e então", corta, funde ou ganha a consequência que falta. Picos e liberações estão distribuídos? Ideias abstratas têm quadro mostrável ou exemplo concreto, com marcações só nas viradas?
-3. Passadas separadas: faça uma passada em voz alta (cortando redundância e tropeço na primeira escuta, `spoken` (`super-writing`)) e outra em silêncio (fato a fato contra a fonte). Ao mexer num trecho, releia o trecho e a emenda; nunca aprove de memória. Se a peça sair em dois arquivos, aplique a conferência de sincronia de [roteiro-entrega.md](roteiro-entrega.md) (e `scripts/check_sync.py` com Python disponível).
+2. Ciclos e imagem: cada bloco tem previsão formulável, aposta com consequência e prazo só se real, reviravolta com pista e *rehook* sem reter resposta ([ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota))? Bloco que não muda aposta, conhecimento nem percepção, ou que só liga por "e então", corta, funde ou ganha a consequência que falta. Picos e liberações estão distribuídos? Ideias abstratas têm quadro mostrável ou exemplo concreto, com marcações só nas viradas?
+3. Passadas separadas: faça uma passada em voz alta (cortando redundância e tropeço na primeira escuta, `spoken` (`super-writing`, fora da rota: +~5775 tokens est.)) e outra em silêncio (fato a fato contra a fonte). Ao mexer num trecho, releia o trecho e a emenda; nunca aprove de memória. Se a peça sair em dois arquivos, aplique a conferência de sincronia de [roteiro-entrega.md](roteiro-entrega.md) (se entregar_dois_arquivos; senão +~1451 tokens est. fora da rota) (e `scripts/check_sync.py` com Python disponível).
 
 ### Revisar só a primeira frase
 
 Quando o pedido for mexer apenas na abertura, o restante do roteiro é contexto e permanece intacto. A nova abertura precisa ser compatível com o destino e com o que o meio demonstra.
 
-Exemplo: o material mostra um homem saindo quando o alarme toca e depois voltando para buscar a irmã. Abertura fraca promete "um segredo chocante que muda tudo"; abertura fiel pergunta por que ele voltou, a primeira entrega mostra o retorno e a busca, e a leitura de que a cena conduziu o julgamento entra marcada como interpretação. Extrair fala literal é outra tarefa ([gancho-transcricao.md](gancho-transcricao.md)); frase criada nunca vira citação.
+Exemplo: o material mostra um homem saindo quando o alarme toca e depois voltando para buscar a irmã. Abertura fraca promete "um segredo chocante que muda tudo"; abertura fiel pergunta por que ele voltou, a primeira entrega mostra o retorno e a busca, e a leitura de que a cena conduziu o julgamento entra marcada como interpretação. Extrair fala literal é outra tarefa ([gancho-transcricao.md](gancho-transcricao.md) (+~470 tokens est. fora da rota)); frase criada nunca vira citação.

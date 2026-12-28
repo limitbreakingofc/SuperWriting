@@ -16,6 +16,11 @@ aviso, não reprovação: uma skill pode avançar sozinha num patch.
 lançamento conjunto. Sem a irmã ao lado, a checagem é pulada e isso
 fica dito na saída.
 
+A etapa validate_graph reprova, entre outras regras, rota canônica
+acima do teto declarado no graph.json, teto folgado sem medição,
+declaração de leitura direta divergente da decisão calculada e link
+em prosa para módulo fora da rota sem marcador de custo.
+
 Prefixo estável: os .md, .py e .json da skill precisam de LF
 consistente, sem BOM e sem espaço final, e o hash do prefixo de cada
 rota (SKILL.md + arquivos, via route.hash_prefixo) e a saída de
@@ -127,6 +132,13 @@ def verificar_prefixo(pasta):
             if str(pasta.resolve()) in saidas[0][1] + saidas[0][2]:
                 erros.append(f"rota {entrada}: caminho absoluto na saída "
                              "de seções (prefixo volátil)")
+            for modulo in indice["modulos"]:
+                if modulo.get("modo_leitura") == "direto":
+                    bloco = route._bloco_modulo_texto(modulo)
+                    if "\n" in bloco or "use quando" in bloco:
+                        erros.append(
+                            f"rota {entrada}: módulo {modulo['modulo']} em "
+                            "leitura direta emitiu índice de seções")
     except (OSError, ValueError, KeyError) as e:
         erros.append(f"prefixo não verificável: {e}")
     return erros

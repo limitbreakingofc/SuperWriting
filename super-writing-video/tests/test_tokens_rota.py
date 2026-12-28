@@ -80,5 +80,30 @@ class TestTokensRotaVideo(unittest.TestCase):
         self.assertLess(tokens_por_caso_aprovado(total, 10),
                         tokens_por_caso_aprovado(total, 5))
 
+    def test_teto_simples_e_completa_com_aviso(self):
+        for entrada in self.grafo["entradas"]:
+            orc = self.orcamento(entrada)
+            self.assertLessEqual(
+                orc["tokens_carregados_est"],
+                orc["teto_rota_simples_tokens_est"], entrada)
+            self.assertIsNone(orc["aviso_teto"], entrada)
+        completa = self.orcamento("escrever_roteiro",
+                                  self.grafo["condicoes"])
+        self.assertGreater(completa["tokens_carregados_est"],
+                           completa["teto_rota_simples_tokens_est"])
+        self.assertLessEqual(completa["tokens_carregados_est"],
+                             completa["teto_rota_completa_tokens_est"])
+        self.assertIn("confirme", completa["aviso_teto"])
+
+    def test_rotas_que_perdiam_agora_direto(self):
+        for entrada in ("escrever_roteiro", "entregar_roteiro_par"):
+            resultado = self.route.resolver(self.grafo, [entrada])
+            orc = self.route.orcamento_secoes(resultado, self.grafo,
+                                              root=ROOT)
+            self.assertTrue(orc["rota_toda_direta"], entrada)
+            self.assertGreaterEqual(
+                orc["ganho_tokens_est"],
+                -orc["modulos"][0]["tokens_bloco_est"], entrada)
+
 if __name__ == "__main__":
     unittest.main()

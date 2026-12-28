@@ -3,14 +3,14 @@ name: super-writing-video
 description: "Write and revise video scripts and spoken hooks when text will be watched or heard. Do not use for non-video writing (super-writing) or source code. Covers YouTube titles, thumbnails, video/channel descriptions, transcript hooks, director/narration pairs, and teleprompter pages; never invent facts, quotes, or timestamps."
 license: "MIT"
 metadata:
-  version: "4.5"
+  version: "4.6"
 ---
 
 # SuperWriting Video
 
 Skill especializada em roteiros de vídeo e áudio, ganchos de retenção, embalagem de YouTube, seleção fiel de falas em transcrições, entrega em par sincronizado (diretor e narração) e página de leitura por blocos.
 
-Complementa a skill `super-writing` (voz, clareza, humanização, copy, storytelling e criatividade), mas funciona de forma autônoma com todas as invariantes de fidelidade abaixo.
+Complementa a skill `super-writing` (voz, clareza, humanização, copy, storytelling e criatividade; fora da rota desta skill, abrir a outra custa o núcleo dela mais o módulo), mas funciona de forma autônoma com todas as invariantes de fidelidade abaixo.
 
 ## Invariantes inegociáveis
 
@@ -31,7 +31,7 @@ Ajuste o esforço ao risco da peça:
 
 ## 2. Regras transversais de vídeo e fala
 
-- **Voz e forma falada**: escreva uma ideia por respiração, repita nomes e números decisivos para quem só ouve uma vez, fale com uma pessoa ("você" no singular) e leia em voz alta antes de entregar. Tropeço na leitura é reescrita. Para calibração por amostra ou regras detalhadas de texto falado, use a skill complementar `super-writing` (`spoken`, `voice`, `humanization`).
+- **Voz e forma falada**: escreva uma ideia por respiração, repita nomes e números decisivos para quem só ouve uma vez, fale com uma pessoa ("você" no singular) e leia em voz alta antes de entregar. Tropeço na leitura é reescrita. Para calibração por amostra ou regras detalhadas de texto falado, use a skill complementar `super-writing`, módulos `spoken`, `voice` ou `humanization` (fora da rota: núcleo dela mais o módulo).
 - **Sem moldes visíveis de IA**: evite aberturas mecânicas ("Neste vídeo, mergulhamos...", "Você acha que X. Mas na verdade Y."), travessões em excesso, dois-pontos de revelação e rótulos de arquétipos no texto final.
 - **Forma na tela e no celular**: promessa visível sem rolar, palavra importante na frente em títulos e descrições, links com destino nomeado e hashtags capitalizadas por palavra (`#CinemaEmCasa`) na última linha.
 - **Ordem de prioridade em conflito**: fatos e ressalvas decisivas; pedido, escopo e formato; voz de quem apresenta; clareza; ritmo e estética.
@@ -48,20 +48,20 @@ Ajuste o esforço ao risco da peça:
 Identifique operação, material e restrições antes de abrir qualquer arquivo em `references/`. A operação manda, não a palavra solta (corrigir acento em um gancho usa `ajuste_local`, sem abrir módulo).
 
 Com Python disponível:
-- `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve arquivos, bloqueios e verificações de `graph.json` (`--explain` para depurar, `--budget` para medir tokens carregados; `--secoes` devolve seção e faixa de linhas para ler só a parte necessária, respeitando leitura integral marcada).
+- `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve arquivos, bloqueios e verificações de `graph.json` (`--explain` para depurar; `--budget` mede tokens, teto da rota e custo fora da rota; `--secoes` decide por módulo entre leitura direta e índice de seções). Módulo marcado `(leitura direta)` no índice abaixo lê-se inteiro pelo arquivo, sem rodar `--secoes`; nos demais, leia só a seção necessária pela faixa de linhas. Aviso de teto no `--budget`: rota simples acima do teto não segue sem reduzir a carga ou justificar; rota completa acima do teto simples exige confirmar cada condição. Link ou menção com marcador de custo é fora da rota: só abra com a condição do marcador verdadeira ou decisão nova, somando o custo ao orçamento.
 - `python3 scripts/check_sync.py diretor.md narracao.md` valida deterministicamente a sincronia integral entre diretor e narração (cenas, palavras, números, negações, vazamento de produção e duração estimada).
 - `python3 scripts/retencao.py dados.csv` lê retenção exportada e reporta quedas como janela entre pontos medidos, com notas persistentes por canal.
 - `python3 scripts/pontuar_gancho.py "gancho"` pontua pelo elo mais fraco com diagnóstico; calibração nos dados de quem usa, sem promessa de resultado.
 - `python3 scripts/validar_embalagem.py` confere título, miniatura, capítulos, descrição e hashtags, com prévia de celular.
-- Página pronta de teleprompter por blocos: [assets/narracao.html](assets/narracao.html) (regras em [references/narracao.md](references/narracao.md)).
+- Página pronta de teleprompter por blocos: [assets/narracao.html](assets/narracao.html) (regras no módulo `narracao`).
 
 <!-- rotas:inicio (gerado de graph.json; não editar à mão) -->
 Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições pelas expansões ao abrir cada módulo, sem repetir; bloqueio e verificação de módulo aberto valem):
 - `ajuste_local`: só o núcleo, nenhuma referência.
 - `criar_abertura`: [references/ganchos.md](references/ganchos.md); se comparar_formatos ou adaptar_exemplo: [references/ganchos-formatos.md](references/ganchos-formatos.md); se usar_rubrica: [references/ganchos-dados.md](references/ganchos-dados.md).
 - `diagnosticar_abertura`: [references/ganchos-diagnostico.md](references/ganchos-diagnostico.md); requer [references/ganchos.md](references/ganchos.md); bloqueio se somente_diagnostico: reescrever.
-- `escrever_roteiro`: [references/roteiro.md](references/roteiro.md); se trabalhar_abertura: [references/ganchos.md](references/ganchos.md); se progressao_em_ciclos: [references/ganchos-ciclo.md](references/ganchos-ciclo.md); se entregar_dois_arquivos: [references/roteiro-entrega.md](references/roteiro-entrega.md); se entregar_titulo_ou_capa ou cta_abertura_animado: [references/youtube.md](references/youtube.md); se entregar_pagina_narrador: [references/narracao.md](references/narracao.md).
-- `entregar_roteiro_par`: [references/roteiro-entrega.md](references/roteiro-entrega.md); verificação: conferir_sincronia.
+- `escrever_roteiro`: [references/roteiro.md](references/roteiro.md) (leitura direta); se trabalhar_abertura: [references/ganchos.md](references/ganchos.md); se progressao_em_ciclos: [references/ganchos-ciclo.md](references/ganchos-ciclo.md); se entregar_dois_arquivos: [references/roteiro-entrega.md](references/roteiro-entrega.md) (leitura direta); se entregar_titulo_ou_capa ou cta_abertura_animado: [references/youtube.md](references/youtube.md); se entregar_pagina_narrador: [references/narracao.md](references/narracao.md).
+- `entregar_roteiro_par`: [references/roteiro-entrega.md](references/roteiro-entrega.md) (leitura direta); verificação: conferir_sincronia.
 - `avaliar_dados`: [references/ganchos-dados.md](references/ganchos-dados.md); requer [references/ganchos.md](references/ganchos.md).
 - `selecionar_gancho_real`: [references/gancho-transcricao.md](references/gancho-transcricao.md); requer [references/ganchos.md](references/ganchos.md); bloqueio: fabricar_fala; verificação: conferir_origem.
 - `titulo_ou_descricao`: [references/youtube.md](references/youtube.md).

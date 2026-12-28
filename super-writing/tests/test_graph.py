@@ -45,7 +45,7 @@ class TestGrafoCore(unittest.TestCase):
         for entradas, conds in combos:
             r = route.resolver(self.grafo, entradas, conds)
             linhas = route.compacto(r).splitlines()
-            arquivos = linhas[:-2] if r["arquivos"] else []
+            arquivos = linhas[:-3] if r["arquivos"] else []  # bloqueios, verificações, modo
             self.assertEqual(arquivos, r["arquivos"])
 
     def test_sem_travessao_na_skill(self):
@@ -95,6 +95,72 @@ class TestGrafoCore(unittest.TestCase):
             route.orcamento_rota(r_voz, self.grafo)["tokens_carregados_est"],
             route.orcamento_rota(r_voz_full, self.grafo)["tokens_carregados_est"],
         )
+
+    def test_rotas_citadas_em_leitura_direta(self):
+        # Rotas que perdiam no modo seções: índice desligado, perda
+        # residual só a linha de decisão.
+        for entrada in ("calibrar_voz", "humanizar", "seo"):
+            orc = route.orcamento_secoes(
+                route.resolver(self.grafo, [entrada]), self.grafo)
+            self.assertTrue(orc["rota_toda_direta"], entrada)
+            detalhe = orc["modulos"][0]
+            self.assertEqual(detalhe["modo_efetivo"], "direto", entrada)
+            self.assertGreaterEqual(orc["ganho_tokens_est"],
+                                    -detalhe["tokens_bloco_est"], entrada)
+            self.assertLess(detalhe["tokens_bloco_est"],
+                            detalhe["tokens_indice_est"], entrada)
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for entrada in ("calibrar_voz", "humanizar", "seo"):
+            linha = next(l for l in skill.splitlines()
+                         if l.startswith(f"- `{entrada}`:"))
+            self.assertIn("(leitura direta)", linha, entrada)
+
+    def test_teto_de_rota_aviso_e_classes(self):
+        simples = route.orcamento_rota(
+            route.resolver(self.grafo, ["humanizar"]), self.grafo)
+        self.assertEqual(simples["classe_rota"], "simples")
+        self.assertFalse(simples["acima_do_teto"])
+        self.assertIsNone(simples["aviso_teto"])
+        completa = route.orcamento_rota(
+            route.resolver(self.grafo, ["humanizar"], ["texto_ptbr"]),
+            self.grafo)
+        self.assertEqual(completa["classe_rota"], "completa")
+        self.assertTrue(completa["acima_do_teto_simples"])
+        self.assertFalse(completa["acima_do_teto"])
+        self.assertIn("teto de rota simples", completa["aviso_teto"])
+        gigante = route.orcamento_rota(
+            route.resolver(self.grafo, list(self.grafo["entradas"]),
+                           self.grafo["condicoes"]), self.grafo)
+        self.assertEqual(gigante["classe_rota"], "combinada")
+        self.assertTrue(gigante["acima_do_teto"])
+        self.assertIn("AVISO", gigante["aviso_teto"])
+
+    def test_teto_ausente_baixo_ou_folgado_reprova(self):
+        g = copy.deepcopy(self.grafo)
+        del g["orcamento"]
+        self.assertTrue(any("teto de rota" in e
+                            for e in validate_graph.validar(g)))
+        g = copy.deepcopy(self.grafo)
+        g["orcamento"]["teto_rota_simples_tokens_est"] = 1000
+        erros = validate_graph.validar(g)
+        self.assertTrue(any("acima do teto de rota simples" in e
+                            for e in erros), erros)
+        g = copy.deepcopy(self.grafo)
+        g["orcamento"]["teto_rota_simples_tokens_est"] = 99999
+        g["orcamento"]["teto_rota_completa_tokens_est"] = 99999
+        erros = validate_graph.validar(g)
+        self.assertTrue(any("folgado demais" in e for e in erros), erros)
+
+    def test_fora_da_rota_ver_tambem_com_custo(self):
+        orc = route.orcamento_rota(
+            route.resolver(self.grafo, ["converter"]), self.grafo)
+        fora = {i["destino"]: i for i in orc["fora_da_rota"]}
+        self.assertIn("storytelling", fora)
+        self.assertGreater(fora["storytelling"]["tokens_est"], 0)
+        self.assertEqual(fora["storytelling"]["origens"], ["copywriting"])
+        orc = route.orcamento_rota(
+            route.resolver(self.grafo, ["humanizar"]), self.grafo)
+        self.assertEqual(orc["fora_da_rota"], [])
 
 if __name__ == "__main__":
     unittest.main()

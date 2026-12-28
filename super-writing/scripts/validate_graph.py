@@ -7,6 +7,23 @@ Sem --write-index, falha se o índice estiver desatualizado.
 Sem --check-external-links, nenhuma rede é acessada (padrão offline).
 --ci imprime anotações no formato do GitHub Actions e mantém o código
 de saída (0 válido, 1 inválido) para uso em pipeline.
+
+Orçamento de rota: o graph.json declara teto de rota simples (uma
+entrada, sem condição), teto de rota completa (uma entrada, todas as
+condições) e justificativa medida. Rota canônica acima do teto da
+classe reprova; teto folgado demais sobre a maior rota medida da
+classe também reprova, para teto arbitrário não virar enfeite.
+
+Links em prosa: link para módulo que a rota de quem linka não garante
+(fora do fecho de requer) precisa de marcador de custo no ponto do
+link, "(+~N tokens est. fora da rota)", ou, havendo condição do
+grafo, "(se CONDICAO; senão +~N tokens est. fora da rota)" com as
+condições exatas da ligação ativa_se. Menção a módulo da skill irmã
+precisa de "(fora da rota: +~N tokens est.)" com núcleo da irmã mais
+módulo. Número do marcador fora da tolerância sobre o medido
+reprova. Link garantido por requer dispensa marcador: já está na
+rota orçada. maintenance.md fica fora desta regra por ser material
+de manutenção, fora do uso diário.
 """
 import pathlib, re, sys, urllib.error, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -21,6 +38,19 @@ MAX_COMPAT_CHARS = 500
 # campo de topo reprova; dados livres vão dentro de metadata.
 CAMPOS_FRONTMATTER = {"name", "description", "license", "compatibility",
                       "metadata", "allowed-tools"}
+# Folga máxima do teto sobre a maior rota medida da classe: margem
+# para edição pequena, sem deixar o teto virar número arbitrário.
+FOLGA_TETO_MAX = 0.15
+# Tolerância do número no marcador de custo sobre o tokens medido.
+TOLERANCIA_MARCADOR = 0.15
+IRMAS = {"super-writing": "super-writing-video",
+         "super-writing-video": "super-writing"}
+MARCADOR_CUSTO = re.compile(
+    r"\s*\((?:se ([a-z0-9_]+(?: ou [a-z0-9_]+)*); senão )?"
+    r"\+~(\d+) tokens est\. fora da rota\)")
+MENCAO_CRUZADA = re.compile(
+    r"`([a-z0-9-]+)` \(`(super-writing(?:-video)?)`"
+    r"(?:, fora da rota: \+~(\d+) tokens est\.)?\)")
 
 def _extrair_frontmatter(texto):
     m = re.match(r"^---\n(.*?)\n---\n", texto, re.S)
@@ -92,9 +122,274 @@ def _checar_link_externo(url, timeout=10):
             return f"sem resposta ({type(e).__name__}: {e})"
     return "sem resposta"
 
+def _tokens_texto(texto):
+    return round(len(texto) / route.CHARS_POR_TOKEN)
+
+def _erros_orcamento(grafo, tokens_modulo, tokens_nucleo):
+    """Teto de rota declarado, medido e sem folga arbitrária."""
+    orc = grafo.get("orcamento") or {}
+    teto_simples = orc.get("teto_rota_simples_tokens_est")
+    teto_completa = orc.get("teto_rota_completa_tokens_est")
+    justificativa = orc.get("justificativa")
+    if not (isinstance(teto_simples, int) and teto_simples > 0
+            and isinstance(teto_completa, int) and teto_completa > 0
+            and isinstance(justificativa, str) and len(justificativa) >= 20):
+        return ["graph.json sem teto de rota válido: declare orcamento com "
+                "teto_rota_simples_tokens_est, teto_rota_completa_tokens_est "
+                "e justificativa medida"]
+    erros = []
+    if teto_completa < teto_simples:
+        erros.append(f"teto de rota completa ({teto_completa}) menor que o de "
+                     f"rota simples ({teto_simples})")
+    condicoes = list(grafo.get("condicoes", []))
+    maiores = {"simples": (0, None), "completa": (0, None)}
+    for entrada in grafo.get("entradas", {}):
+        for classe, conds in (("simples", []), ("completa", condicoes)):
+            try:
+                resultado = route.resolver(grafo, [entrada], conds)
+            except ValueError:
+                continue  # grafo quebrado já reprova nas outras regras
+            total = tokens_nucleo + sum(tokens_modulo.get(m, 0)
+                                         for m in resultado["modulos"])
+            if total > maiores[classe][0]:
+                maiores[classe] = (total, entrada)
+            teto = teto_simples if classe == "simples" else teto_completa
+            if total > teto:
+                erros.append(
+                    f"rota {classe} {entrada} ~{total} tokens est. acima do "
+                    f"teto de rota {classe} ({teto}); reduza a carga ou "
+                    f"recalibre o teto com nova medição e justificativa")
+    for classe, teto in (("simples", teto_simples),
+                         ("completa", teto_completa)):
+        maior, entrada = maiores[classe]
+        if maior and teto > maior * (1 + FOLGA_TETO_MAX):
+            erros.append(
+                f"teto de rota {classe} ({teto}) folgado demais sobre a "
+                f"maior rota {classe} medida (~{maior}, {entrada}); teto "
+                f"sem medição não barra nada, recalibre para no máximo "
+                f"{round(FOLGA_TETO_MAX * 100)}% acima do medido")
+    return erros
+
+def _erros_modo_direto(grafo, root=None):
+    root = root if root is not None else ROOT
+    """Declaração de leitura direta confere com a decisão calculada.
+
+    O índice do SKILL.md marca "(leitura direta)" a partir da
+    declaração no grafo; a decisão de route.indice_secoes é calculada
+    dos arquivos. Divergência reprova nos dois sentidos, para a marca
+    não envelhecer quando módulo cresce ou encolhe.
+    """
+    erros = []
+    for mid, dados in grafo.get("modulos", {}).items():
+        try:
+            modulo = route.indice_secoes(
+                {"modulos": [mid], "bloqueios": [], "verificacoes": []},
+                grafo, root=root)["modulos"][0]
+        except (OSError, KeyError):
+            continue  # arquivo ausente já reprova nas outras regras
+        declarado = bool(dados.get("leitura_integral")
+                         or dados.get("leitura_direta"))
+        calculado = modulo["modo_leitura"] == "direto"
+        if calculado and not declarado:
+            erros.append(
+                f"{mid}: decisão calculada é leitura direta "
+                f"({modulo['motivo_modo']}) mas graph.json não declara "
+                f"leitura_direta; declare para o índice do SKILL.md marcar")
+        elif declarado and not calculado:
+            erros.append(
+                f"{mid}: graph.json declara leitura direta/integral mas a "
+                f"medição diz modo seções ({modulo['motivo_modo']}); remova "
+                f"a declaração ou marque leitura_integral com motivo real")
+    return erros
+
+def _fecho_requer(grafo, origem):
+    fecho, fila = set(), [origem]
+    while fila:
+        atual = fila.pop()
+        for lig in grafo.get("ligacoes", []):
+            if lig.get("origem") == atual and lig.get("tipo") == "requer":
+                destino = lig.get("destino")
+                if destino not in fecho:
+                    fecho.add(destino)
+                    fila.append(destino)
+    return fecho
+
+def _numero_marcador_ok(numero, medido):
+    return abs(numero - medido) <= max(25, TOLERANCIA_MARCADOR * medido)
+
+def _erros_mencoes_cruzadas(texto, onde, nome_skill, irma):
+    """Menção a módulo da skill irmã sem custo explícito reprova."""
+    erros = []
+    for m in MENCAO_CRUZADA.finditer(texto):
+        modulo, skill, numero = m.group(1), m.group(2), m.group(3)
+        if skill == nome_skill:
+            continue
+        if numero is None:
+            erros.append(
+                f"{onde}: menção a `{modulo}` (`{skill}`) fora da rota sem "
+                f"aviso de custo; acrescente (fora da rota: +~N tokens est.) "
+                f"com núcleo da outra skill mais o módulo")
+            continue
+        if irma and skill == irma.get("nome"):
+            if modulo not in irma.get("tokens_modulo", {}):
+                erros.append(
+                    f"{onde}: menção a módulo inexistente na skill irmã: "
+                    f"`{modulo}` (`{skill}`)")
+            else:
+                medido = (irma["tokens_nucleo"]
+                          + irma["tokens_modulo"][modulo])
+                if not _numero_marcador_ok(int(numero), medido):
+                    erros.append(
+                        f"{onde}: custo de `{modulo}` (`{skill}`) desatualizado: "
+                        f"marcador +~{numero}, medido ~{medido} tokens est. "
+                        f"(núcleo da irmã + módulo)")
+    return erros
+
+def _corpo_skill(texto):
+    """SKILL.md sem frontmatter e sem o bloco gerado de rotas."""
+    corpo = re.sub(r"^---\n.*?\n---\n", "", texto, count=1, flags=re.S)
+    return re.sub(r"<!-- rotas:inicio.*?<!-- rotas:fim -->", "", corpo,
+                  flags=re.S)
+
+def _erros_custo_links(textos_refs, skill_texto, grafo, tokens_modulo,
+                       nome_skill, irma=None):
+    """Link em prosa para módulo fora da rota exige aviso de custo.
+
+    textos_refs: {modulo: texto} das referências a conferir (quem
+    chama exclui maintenance.md). Link garantido pelo fecho de requer
+    de quem linka dispensa marcador; os demais precisam do marcador
+    com as condições exatas da ligação ativa_se, quando houver, e
+    número dentro da tolerância do medido. No corpo do SKILL.md,
+    link para módulo e menção à skill irmã seguem a mesma regra.
+    """
+    erros = []
+    modulos = grafo.get("modulos", {})
+    conds_ativa = {}
+    for lig in grafo.get("ligacoes", []):
+        if lig.get("tipo") == "ativa_se":
+            conds_ativa.setdefault((lig["origem"], lig["destino"]),
+                                   set()).add(lig.get("condicao"))
+    for origem, texto in textos_refs.items():
+        garantidos = _fecho_requer(grafo, origem)
+        for m in re.finditer(r"\]\(([a-z0-9-]+)\.md\)", texto):
+            destino = m.group(1)
+            if destino not in modulos or destino == origem:
+                continue
+            if destino in garantidos:
+                continue
+            marcador = MARCADOR_CUSTO.match(texto, m.end())
+            if not marcador:
+                erros.append(
+                    f"{origem}.md: link em prosa para {destino}.md fora da "
+                    f"rota sem aviso de custo; acrescente marcador "
+                    f"(+~N tokens est. fora da rota) ou a condição do grafo")
+                continue
+            conds_marcador = (set(marcador.group(1).split(" ou "))
+                              if marcador.group(1) else set())
+            conds_esperadas = conds_ativa.get((origem, destino), set())
+            if conds_marcador != conds_esperadas:
+                erros.append(
+                    f"{origem}.md: marcador do link para {destino}.md com "
+                    f"condições {sorted(conds_marcador)} diferentes das do "
+                    f"grafo {sorted(conds_esperadas)}")
+            medido = tokens_modulo.get(destino, 0)
+            if not _numero_marcador_ok(int(marcador.group(2)), medido):
+                erros.append(
+                    f"{origem}.md: custo do link para {destino}.md "
+                    f"desatualizado: marcador +~{marcador.group(2)}, "
+                    f"medido ~{medido} tokens est.")
+        erros.extend(_erros_mencoes_cruzadas(
+            texto, f"{origem}.md", nome_skill, irma))
+    corpo = _corpo_skill(skill_texto)
+    for m in re.finditer(r"\]\(references/([a-z0-9-]+)\.md\)", corpo):
+        destino = m.group(1)
+        if destino not in modulos:
+            continue
+        marcador = MARCADOR_CUSTO.match(corpo, m.end())
+        if not marcador or marcador.group(1):
+            erros.append(
+                f"SKILL.md: link em prosa para references/{destino}.md fora "
+                f"da rota sem aviso de custo; cite o módulo pelo id ou "
+                f"acrescente marcador (+~N tokens est. fora da rota)")
+        elif not _numero_marcador_ok(int(marcador.group(2)),
+                                      tokens_modulo.get(destino, 0)):
+            erros.append(
+                f"SKILL.md: custo do link para references/{destino}.md "
+                f"desatualizado: marcador +~{marcador.group(2)}, medido "
+                f"~{tokens_modulo.get(destino, 0)} tokens est.")
+    erros.extend(_erros_mencoes_cruzadas(corpo, "SKILL.md", nome_skill, irma))
+    nome_irma = IRMAS.get(nome_skill)
+    if nome_irma:
+        for linha in corpo.splitlines():
+            if nome_irma in linha and "fora da rota" not in linha:
+                erros.append(
+                    f"SKILL.md: menção à skill irmã {nome_irma} sem aviso de "
+                    f"custo fora da rota na mesma linha: {linha.strip()[:80]}")
+    return erros
+
+def _info_irma():
+    """Núcleo e módulos da skill irmã ao lado, ou None se ausente."""
+    nome = IRMAS.get(ROOT.name)
+    pasta = ROOT.parent / nome if nome else None
+    if not pasta or not (pasta / "SKILL.md").exists() \
+            or not (pasta / "graph.json").exists():
+        return None
+    try:
+        grafo_irma = route.carregar(pasta / "graph.json")
+        return {
+            "nome": nome,
+            "tokens_nucleo": _tokens_texto(
+                (pasta / "SKILL.md").read_text(encoding="utf-8")),
+            "tokens_modulo": {
+                mid: _tokens_texto((pasta / d["caminho"]).read_text(
+                    encoding="utf-8"))
+                for mid, d in grafo_irma.get("modulos", {}).items()},
+        }
+    except (OSError, ValueError, KeyError):
+        return None
+
+def _erros_modos_editoriais(grafo):
+    """Modos editoriais, quando declarados, íntegros e sem afrouxar fato.
+
+    Skill sem modos declarados não reprova aqui (a irmã de vídeo não
+    tem); declarando um, declara os dois, com trava de fato dura nos
+    dois, padrão para toda entrada e gênero mapeado só para modo
+    válido. Modo que afrouxa fato é o defeito que esta regra existe
+    para pegar.
+    """
+    if "modos_editoriais" not in grafo:
+        return []
+    erros = []
+    modos = grafo.get("modos_editoriais") or {}
+    for nome in route.MODOS_EDITORIAIS:
+        dados = modos.get(nome)
+        if not isinstance(dados, dict):
+            erros.append(f"modo editorial ausente: {nome}")
+            continue
+        if dados.get("trava_fato") != "dura":
+            erros.append(f"modo {nome} sem trava_fato dura")
+        for campo in ("trava_forma", "voz", "correcao_estilo", "verificacao"):
+            if not dados.get(campo):
+                erros.append(f"modo {nome} sem {campo}")
+    for nome in modos:
+        if nome not in route.MODOS_EDITORIAIS:
+            erros.append(f"modo editorial desconhecido: {nome}")
+    por_entrada = grafo.get("modo_por_entrada") or {}
+    for entrada in grafo.get("entradas", {}):
+        if por_entrada.get(entrada) not in route.MODOS_EDITORIAIS:
+            erros.append(f"entrada {entrada} sem modo editorial padrão válido")
+    for entrada in por_entrada:
+        if entrada not in grafo.get("entradas", {}):
+            erros.append(f"modo_por_entrada com entrada desconhecida: {entrada}")
+    for genero, nome in (grafo.get("modo_por_genero") or {}).items():
+        if nome not in route.MODOS_EDITORIAIS:
+            erros.append(f"gênero {genero} mapeado para modo inválido: {nome}")
+    return erros
+
 def validar(grafo=None, check_external_links=False, timeout=10):
     grafo = grafo if grafo is not None else route.carregar()
     erros = []
+    erros.extend(_erros_modos_editoriais(grafo))
     modulos = grafo.get("modulos", {})
     for mid, dados in modulos.items():
         caminho = dados.get("caminho", "")
@@ -215,6 +510,21 @@ def validar(grafo=None, check_external_links=False, timeout=10):
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     erros.extend(_validar_frontmatter(skill))
 
+    # Teto de rota, declaração de leitura direta e custo de link em prosa.
+    tokens_modulo = {}
+    for mid, dados in modulos.items():
+        caminho = ROOT / dados.get("caminho", "")
+        if caminho.exists():
+            tokens_modulo[mid] = _tokens_texto(
+                caminho.read_text(encoding="utf-8"))
+    erros.extend(_erros_orcamento(grafo, tokens_modulo, _tokens_texto(skill)))
+    erros.extend(_erros_modo_direto(grafo))
+    textos_refs = {p.stem: p.read_text(encoding="utf-8")
+                   for p in sorted((ROOT / "references").glob("*.md"))
+                   if p.name != "maintenance.md"}
+    erros.extend(_erros_custo_links(textos_refs, skill, grafo, tokens_modulo,
+                                    ROOT.name, irma=_info_irma()))
+
     linhas_skill = len(skill.splitlines())
     est_tokens = round(len(skill) / 3.8)
     if linhas_skill > MAX_SKILL_LINES:
@@ -289,7 +599,7 @@ def main(argv=None):
         if ci:
             print(_anotacao_ci("error", f"{len(erros)} erro(s) em {ROOT.name}"))
         return 1
-    ok = "grafo e arquitetura válidos: spec, orçamento, módulos, duplicatas, ligações, links e índice conferem"
+    ok = "grafo e arquitetura válidos: spec, teto de rota, leitura direta, módulos, duplicatas, ligações, custo de links e índice conferem"
     print(_anotacao_ci("notice", ok) if ci else ok)
     return 0
 

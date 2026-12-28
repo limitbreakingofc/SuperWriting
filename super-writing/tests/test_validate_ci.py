@@ -80,6 +80,134 @@ class TestSpecFrontmatter(unittest.TestCase):
         self.assertIn("100%25", anotacao)
         self.assertNotIn("\n", anotacao)
 
+
+class TestCustoLinksETeto(unittest.TestCase):
+    """Link em prosa sem aviso, teto arbitrário e declaração direta."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.validadores = {
+            pasta: _carregar(f"validate_custo_{pasta}",
+                             SKILLS / pasta / "scripts" / "validate_graph.py")
+            for pasta in ("super-writing", "super-writing-video")
+        }
+
+    def _grafo_fixture(self):
+        return {
+            "entradas": {"entrada": ["a"]},
+            "modulos": {m: {"caminho": f"references/{m}.md",
+                            "finalidade": m, "quando": m}
+                        for m in ("a", "b", "c", "d")},
+            "condicoes": ["cond_x"],
+            "ligacoes": [
+                {"origem": "a", "tipo": "requer", "destino": "b"},
+                {"origem": "a", "tipo": "ativa_se", "destino": "c",
+                 "condicao": "cond_x"},
+                {"origem": "a", "tipo": "ver_tambem", "destino": "d"},
+            ],
+        }
+
+    def _erros_links(self, texto_a, skill="# Skill\n"):
+        v = self.validadores["super-writing"]
+        irma = {"nome": "super-writing-video", "tokens_nucleo": 1000,
+                "tokens_modulo": {"roteiro": 500}}
+        return v._erros_custo_links(
+            {"a": texto_a}, skill, self._grafo_fixture(),
+            {"a": 100, "b": 100, "c": 200, "d": 300},
+            "super-writing", irma=irma)
+
+    def test_link_garantido_por_requer_dispensa_marcador(self):
+        self.assertEqual(self._erros_links("Base em [b.md](b.md)."), [])
+
+    def test_link_ver_tambem_sem_aviso_reprova(self):
+        erros = self._erros_links("Veja [d.md](d.md).")
+        self.assertTrue(any("sem aviso de custo" in e for e in erros), erros)
+        self.assertEqual(
+            self._erros_links(
+                "Veja [d.md](d.md) (+~300 tokens est. fora da rota)."), [])
+
+    def test_marcador_com_numero_errado_reprova(self):
+        erros = self._erros_links(
+            "Veja [d.md](d.md) (+~30 tokens est. fora da rota).")
+        self.assertTrue(any("desatualizado" in e for e in erros), erros)
+
+    def test_link_ativa_se_exige_condicao_do_grafo(self):
+        erros = self._erros_links(
+            "Abra [c.md](c.md) (+~200 tokens est. fora da rota).")
+        self.assertTrue(any("condições" in e for e in erros), erros)
+        erros = self._erros_links(
+            "Abra [c.md](c.md) (se outra; senão +~200 tokens est. "
+            "fora da rota).")
+        self.assertTrue(any("condições" in e for e in erros), erros)
+        self.assertEqual(
+            self._erros_links(
+                "Abra [c.md](c.md) (se cond_x; senão +~200 tokens est. "
+                "fora da rota)."), [])
+
+    def test_mencao_cruzada_sem_aviso_ou_errada_reprova(self):
+        erros = self._erros_links("Montagem em `roteiro` (`super-writing-video`).")
+        self.assertTrue(any("sem" in e and "custo" in e for e in erros), erros)
+        self.assertEqual(
+            self._erros_links(
+                "Montagem em `roteiro` (`super-writing-video`, fora da "
+                "rota: +~1500 tokens est.)."), [])
+        erros = self._erros_links(
+            "Montagem em `roteiro` (`super-writing-video`, fora da "
+            "rota: +~500 tokens est.).")
+        self.assertTrue(any("desatualizado" in e for e in erros), erros)
+        erros = self._erros_links(
+            "Montagem em `inexistente` (`super-writing-video`, fora da "
+            "rota: +~1500 tokens est.).")
+        self.assertTrue(any("inexistente" in e for e in erros), erros)
+
+    def test_skill_link_e_mencao_irma_sem_aviso_reprovam(self):
+        erros = self._erros_links(
+            "Texto.", skill="# Skill\n\nVeja [references/d.md](references/d.md).\n")
+        self.assertTrue(any("SKILL.md" in e for e in erros), erros)
+        self.assertEqual(
+            self._erros_links(
+                "Texto.",
+                skill="# Skill\n\nVeja [references/d.md](references/d.md) "
+                      "(+~300 tokens est. fora da rota).\n"), [])
+        erros = self._erros_links(
+            "Texto.", skill="# Skill\n\nUse `super-writing-video`.\n")
+        self.assertTrue(any("skill irmã" in e for e in erros), erros)
+
+    def test_orcamento_fixture_teto_medico(self):
+        v = self.validadores["super-writing"]
+        grafo = self._grafo_fixture()
+        tokens = {"a": 100, "b": 100, "c": 200, "d": 300}
+        # simples: núcleo 1000 + a + b (requer) = 1200; completa + c = 1400
+        grafo["orcamento"] = {
+            "teto_rota_simples_tokens_est": 1260,
+            "teto_rota_completa_tokens_est": 1470,
+            "justificativa": "máximo medido de cada classe mais 5%",
+        }
+        self.assertEqual(v._erros_orcamento(grafo, tokens, 1000), [])
+        grafo["orcamento"]["teto_rota_simples_tokens_est"] = 1100
+        erros = v._erros_orcamento(grafo, tokens, 1000)
+        self.assertTrue(any("acima do teto" in e for e in erros), erros)
+        grafo["orcamento"]["teto_rota_simples_tokens_est"] = 5000
+        erros = v._erros_orcamento(grafo, tokens, 1000)
+        self.assertTrue(any("folgado" in e for e in erros), erros)
+        del grafo["orcamento"]
+        self.assertTrue(v._erros_orcamento(grafo, tokens, 1000))
+
+    def test_declaracao_direta_confere_nas_duas_skills(self):
+        import copy, json
+        for pasta, v in self.validadores.items():
+            grafo = json.loads((SKILLS / pasta / "graph.json").read_text(
+                encoding="utf-8"))
+            self.assertEqual(v._erros_modo_direto(grafo), [], pasta)
+            # Declarar direto num módulo de modo seções reprova.
+            g = copy.deepcopy(grafo)
+            alvo = next(mid for mid, d in g["modulos"].items()
+                        if not d.get("leitura_integral")
+                        and not d.get("leitura_direta"))
+            g["modulos"][alvo]["leitura_direta"] = True
+            erros = v._erros_modo_direto(g)
+            self.assertTrue(any(alvo in e for e in erros), (pasta, erros))
+
 class TestCiCheck(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

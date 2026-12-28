@@ -2,7 +2,7 @@
 
 Consultar quando uma abertura já escrita precisa ser julgada ou consertada. Dispensar quando for criar do zero sem abertura enviada. Resultado esperado: causa localizada antes de qualquer reescrita. Se o pedido for só diagnóstico, pare no diagnóstico e não reescreva.
 
-Base da abertura em [ganchos.md](ganchos.md). Para gancho triplo de vídeo (imagem, texto na tela e fala sem som ou de olhos fechados), confira também [roteiro.md](roteiro.md).
+Base da abertura em [ganchos.md](ganchos.md). Para gancho triplo de vídeo (imagem, texto na tela e fala sem som ou de olhos fechados), confira também [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota).
 
 ## 1. Localizar a causa antes de mexer
 

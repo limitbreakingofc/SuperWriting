@@ -39,7 +39,12 @@ Métricas estilométricas adicionais (v4.1):
 - --diff inclui o inventário factual nomeado (nomes próprios, números, datas,
   negações) da fonte e reprova a candidata (código de saída 2) quando a trava
   é violada: entidade perdida ou inventada, número/data trocado, negação
-  acrescentada ou removida, citação/código ou URL perdida.
+  acrescentada ou removida, citação/código ou URL perdida. É um alarme
+  determinístico de fidelidade, não aprovação de qualidade ou de sentido:
+  diferença só de forma (separador PT/EN, "%" corrigido para "pontos
+  percentuais", número da base repetido, data em outro formato) sai em
+  `diferencas_forma`, separada das violações factuais, para conferência
+  humana. Número ou nome novo sem base continua violação.
 - --against/--baseline incluem distância de voz Burrows Delta com palavras
   funcionais PT-BR (exige 2+ amostras para o desvio entre amostras), com
   limiar calibrado nas próprias amostras, nunca limiar universal.
@@ -56,9 +61,10 @@ Limite conhecido: abreviação de pessoa no fim da frase seguida de maiúscula
 pode ser lida como continuação (ex.: "...falou com o Dr. Ele saiu.").
 Estimativas de tempo ignoram pausas, atuação e edição.
 """
-import argparse, collections, json, pathlib, re, statistics, sys
+import argparse, collections, decimal, json, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from contrato_saida import adicionar_argumentos_contrato, formatar_violacoes, hash_curto, violacao
+from contrato_saida import (adicionar_argumentos_contrato, deduplicar,
+                           formatar_violacoes, hash_curto, violacao)
 
 ABREV = {"dr", "dra", "sr", "sra", "prof", "profa", "ex", "etc", "pág", "pag",
          "av", "ed", "vol", "cap", "fig", "obs", "aprox", "min", "máx", "max"}
@@ -385,7 +391,6 @@ def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
 
 # --- Preservação determinística (--diff) ---
 
-NUM_TOKEN = re.compile(r"(?:R\$\s?|\$\s?)?\d+(?:[.,]\d+)*%?")
 URL_TOKEN = re.compile(r"https?://[^\s)>\]\"']+")
 CITACAO_OU_CODIGO = re.compile(r'`([^`]+)`|"([^"\n]{3,})"|“([^”\n]{3,})”')
 NEGACOES = re.compile(
@@ -402,12 +407,219 @@ ESCOPO_CERTEZA = re.compile(
     re.I,
 )
 
+# Menção numérica com valor e tipo: a comparação é por valor+tipo, não
+# pela grafia. Tipos: "numero", "percentual", "pontos_percentuais" e
+# "moeda:<código>". Percentual e pontos percentuais do mesmo valor são
+# compatíveis como diferença de forma (correção legítima, ex.: "queda de
+# 4%" -> "4 pontos percentuais"); número puro contra percentual/moeda e
+# troca de moeda continuam violação factual, para não mascarar invenção.
+_MOEDA_SIMBOLO = {"R$": "BRL", "US$": "USD", "$": "USD", "€": "EUR", "£": "GBP"}
+_MOEDA_PALAVRA = {"real": "BRL", "reais": "BRL", "dólar": "USD", "dólares": "USD",
+                  "dolar": "USD", "dolares": "USD", "dollar": "USD",
+                  "dollars": "USD", "euro": "EUR", "euros": "EUR",
+                  "libra": "GBP", "libras": "GBP", "pound": "GBP",
+                  "pounds": "GBP"}
+_ESCALA = {"mil": 1000, "thousand": 1000, "milhão": 10 ** 6,
+           "milhões": 10 ** 6, "million": 10 ** 6, "milhao": 10 ** 6,
+           "milhoes": 10 ** 6, "bilhão": 10 ** 9, "bilhões": 10 ** 9,
+           "billion": 10 ** 9, "bilhao": 10 ** 9, "bilhoes": 10 ** 9}
+# Cardinal por extenso a partir de 2: "um/uma/one" ficam fora porque são
+# artigo na maioria das ocorrências e virariam falso alarme em massa.
+_NUM_PALAVRA = {
+    "dois": 2, "duas": 2, "três": 3, "tres": 3, "quatro": 4, "cinco": 5,
+    "seis": 6, "sete": 7, "oito": 8, "nove": 9, "dez": 10, "onze": 11,
+    "doze": 12, "treze": 13, "quatorze": 14, "catorze": 14, "quinze": 15,
+    "dezesseis": 16, "dezessete": 17, "dezoito": 18, "dezenove": 19,
+    "vinte": 20, "cem": 100,
+    "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+    "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+    "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+    "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+    "hundred": 100,
+}
+_SUFIXO_NUM = (
+    r"(?:\s*(?:%|por\s+cento|percent\b|pontos?\s+percentua(?:l|is)\b"
+    r"|percentage\s+points?\b|p\.p\.|pp\b)"
+    r"|\s+(?:de\s+)?(?:reais|real|dólares|dólar|dolares|dolar|dollars?"
+    r"|euros?|libras?|pounds?)\b)?"
+)
+MENCAO_NUMERICA = re.compile(
+    r"(?P<moeda>R\$|US\$|\$|€|£)?[ ]?"
+    r"(?P<sinal>[-−+])?"
+    r"(?P<core>\d+(?:[.,]\d+)*)[ªº]?"
+    r"(?P<escala>\s+(?:mil|thousand|milh(?:ão|ões|ao|oes)"
+    r"|million|bilh(?:ão|ões|ao|oes)|billion)\b)?"
+    + _SUFIXO_NUM,
+    re.I,
+)
+MENCAO_NUM_PALAVRA = re.compile(
+    r"\b(?P<palavra>" + "|".join(sorted(_NUM_PALAVRA, key=len, reverse=True))
+    + r")\b" + _SUFIXO_NUM,
+    re.I,
+)
+
+def _valor_core(core):
+    """Valor Decimal de um núcleo numérico PT/EN, ou None se for versão.
+
+    Com os dois separadores, o último é o decimal ("1.500,25" e
+    "1,500.25" valem o mesmo). Separador único seguido de exatamente 3
+    dígitos é milhar ("1.500" = "1,500" = 1500), exceto com zero à
+    esquerda ("0,500" = 0.5). Grupo final de outro tamanho é decimal
+    ("8,5" = "8.5"). Vários separadores sem grupos de 3 são versão ou
+    identificador ("2.1.0"): identidade literal, nunca valor.
+    """
+    if "." in core and "," in core:
+        decimal_sep = "." if core.rfind(".") > core.rfind(",") else ","
+        milhar = "," if decimal_sep == "." else "."
+        return decimal.Decimal(core.replace(milhar, "").replace(decimal_sep, "."))
+    sep = "." if "." in core else "," if "," in core else None
+    if sep is None:
+        return decimal.Decimal(core)
+    partes = core.split(sep)
+    if len(partes) > 2:
+        if len(partes[0]) <= 3 and all(len(p) == 3 for p in partes[1:]):
+            return decimal.Decimal("".join(partes))
+        return None
+    inteiro, fracao = partes
+    if len(fracao) == 3 and len(inteiro) <= 3 and not inteiro.startswith("0"):
+        return decimal.Decimal(inteiro + fracao)
+    return decimal.Decimal(inteiro + "." + fracao)
+
+def _tipo_sufixo(sufixo):
+    s = re.sub(r"\s+", " ", (sufixo or "").strip().lower())
+    if not s:
+        return "numero"
+    if s in ("%", "por cento", "percent"):
+        return "percentual"
+    if ("percentua" in s or "percentage point" in s or s in ("p.p.", "pp")):
+        return "pontos_percentuais"
+    palavra = s.removeprefix("de ").strip()
+    if palavra in _MOEDA_PALAVRA:
+        return "moeda:" + _MOEDA_PALAVRA[palavra]
+    return "numero"
+
+def _extrair_mencoes_numericas(texto):
+    """Menções numéricas (dígitos e cardinal por extenso) com valor/tipo."""
+    mencoes = []
+    for m in MENCAO_NUMERICA.finditer(texto):
+        bruto = m.group(0)
+        literal = re.sub(r"\s+", " ", bruto.strip())
+        if not literal:
+            continue
+        inicio = m.start() + (len(bruto) - len(bruto.lstrip()))
+        fim = m.start() + len(bruto.rstrip())
+        valor = _valor_core(m.group("core"))
+        sinal = m.group("sinal")
+        # Hífen de intervalo ("3-5") não é sinal do segundo número.
+        if sinal and m.start("sinal") > 0 and (
+                texto[m.start("sinal") - 1].isdigit()
+                or texto[m.start("sinal") - 1].isalpha()):
+            sinal = None
+            if literal.startswith(("-", "−", "+")):
+                literal = literal[1:]
+                inicio = m.start("core")
+        if valor is not None:
+            if sinal in ("-", "−"):
+                valor = -valor
+            escala = (m.group("escala") or "").strip().lower()
+            if escala:
+                valor *= _ESCALA[escala]
+        tipo = _tipo_sufixo(m.group(0)[m.end("core") - m.start():]
+                             if not m.group("escala") else
+                             m.group(0)[m.end("escala") - m.start():])
+        if m.group("moeda"):
+            tipo = "moeda:" + _MOEDA_SIMBOLO[m.group("moeda")]
+        mencoes.append({"literal": literal, "valor": valor,
+                        "identidade": m.group("core") if valor is None else None,
+                        "tipo": tipo, "inicio": inicio, "fim": fim})
+    for m in MENCAO_NUM_PALAVRA.finditer(texto):
+        literal = re.sub(r"\s+", " ", m.group(0).strip())
+        sufixo = m.group(0)[m.end("palavra") - m.start():]
+        mencoes.append({"literal": literal,
+                        "valor": decimal.Decimal(_NUM_PALAVRA[m.group("palavra").lower()]),
+                        "identidade": None, "tipo": _tipo_sufixo(sufixo),
+                        "inicio": m.start(), "fim": m.end()})
+    return sorted(mencoes, key=lambda t: (t["inicio"], t["fim"]))
+
 def _extrair_numeros(texto):
-    achados = []
-    for m in NUM_TOKEN.finditer(texto):
-        tok = re.sub(r"\s+", " ", m.group(0).strip())
-        achados.append(tok)
-    return collections.Counter(achados)
+    return collections.Counter(t["literal"]
+                               for t in _extrair_mencoes_numericas(texto))
+
+def _tipos_compativeis(a, b):
+    return a == b or {a, b} == {"percentual", "pontos_percentuais"}
+
+def _mesmo_valor(a, b):
+    if a["valor"] is not None and b["valor"] is not None:
+        return a["valor"] == b["valor"]
+    return a["identidade"] is not None and a["identidade"] == b["identidade"]
+
+def _comparar_numeros(fonte, candidata):
+    """Perdidos/novos factuais e diferenças de forma entre os números.
+
+    Casa primeiro grafia idêntica, depois mesmo valor+tipo, depois
+    percentual <-> pontos percentuais. Ocorrência extra na candidata de
+    valor+tipo já presente na base é repetição do material-base, não
+    invenção; pontos percentuais iguais à diferença entre duas taxas da
+    base são derivação aritmética. O resto extra é número novo, e número
+    da base sem par é perdido: os dois continuam violação factual.
+    Números dentro de uma data reconhecida são comparados como data.
+    """
+    def fora_de_data(texto):
+        spans = [(m.start(), m.end()) for m in DATA_TOKEN.finditer(texto)]
+        return [t for t in _extrair_mencoes_numericas(texto)
+                if not any(ini <= t["inicio"] < fim for ini, fim in spans)]
+    src, dst = fora_de_data(fonte), fora_de_data(candidata)
+    usados_src, usados_dst, pares = set(), set(), []
+
+    def casa(condicao):
+        for i, a in enumerate(src):
+            if i in usados_src:
+                continue
+            for j, b in enumerate(dst):
+                if j not in usados_dst and condicao(a, b):
+                    usados_src.add(i); usados_dst.add(j); pares.append((a, b))
+                    break
+    casa(lambda a, b: a["tipo"] == b["tipo"]
+         and re.sub(r"\s+", "", a["literal"].lower())
+         == re.sub(r"\s+", "", b["literal"].lower()))
+    casa(lambda a, b: a["tipo"] == b["tipo"] and _mesmo_valor(a, b))
+    casa(lambda a, b: _tipos_compativeis(a["tipo"], b["tipo"])
+         and _mesmo_valor(a, b))
+
+    diferencas = []
+    for a, b in pares:
+        if re.sub(r"\s+", "", a["literal"].lower()) == \
+                re.sub(r"\s+", "", b["literal"].lower()):
+            continue
+        if a["tipo"] != b["tipo"]:
+            tipo = ("percentual_para_pontos_percentuais"
+                    if a["tipo"] == "percentual"
+                    else "pontos_percentuais_para_percentual")
+        else:
+            tipo = "formato_numero"
+        diferencas.append({"tipo": tipo, "fonte": a["literal"],
+                           "candidata": b["literal"]})
+    taxas_base = [t["valor"] for t in src
+                  if t["tipo"] == "percentual" and t["valor"] is not None]
+    novos = []
+    for j, b in enumerate(dst):
+        if j in usados_dst:
+            continue
+        base = next((a for a in src if _tipos_compativeis(a["tipo"], b["tipo"])
+                     and _mesmo_valor(a, b)), None)
+        if base is not None:
+            diferencas.append({"tipo": "repeticao_numero_base",
+                               "fonte": base["literal"],
+                               "candidata": b["literal"]})
+        elif b["tipo"] == "pontos_percentuais" and b["valor"] is not None \
+                and any(abs(x - y) == b["valor"]
+                        for x in taxas_base for y in taxas_base if x != y):
+            diferencas.append({"tipo": "pontos_percentuais_derivados",
+                               "fonte": None, "candidata": b["literal"]})
+        else:
+            novos.append(b["literal"])
+    perdidos = [a["literal"] for i, a in enumerate(src) if i not in usados_src]
+    return sorted(perdidos), sorted(novos), diferencas
 
 def _extrair_citacoes(texto):
     out = set()
@@ -428,13 +640,135 @@ def _extrair_nomes_internos(texto):
 
 MESES_PT = (r"janeiro|fevereiro|março|abril|maio|junho|julho|agosto|"
             r"setembro|outubro|novembro|dezembro")
+MESES_EN = (r"january|february|march|april|may|june|july|august|"
+            r"september|october|november|december|jan|feb|mar|apr|jun|"
+            r"jul|aug|sep|sept|oct|nov|dec")
+_DIA_SEMANA = (r"segunda(?:-feira)?|terça(?:-feira)?|quarta(?:-feira)?|"
+               r"quinta(?:-feira)?|sexta(?:-feira)?|sábado|sabado|domingo|"
+               r"monday|tuesday|wednesday|thursday|friday|saturday|sunday")
 DATA_TOKEN = re.compile(
+    r"(?:\b(?:" + _DIA_SEMANA + r"),?\s+)?(?:"
     r"\b\d{1,2}\s+de\s+(?:" + MESES_PT + r")(?:\s+de\s+\d{4})?\b"
     r"|\b(?:" + MESES_PT + r")\s+de\s+\d{4}\b"
-    r"|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b"
-    r"|\b\d{4}-\d{2}-\d{2}\b",
+    r"|\b(?:" + MESES_EN + r")\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?\b"
+    r"|\b\d{1,2}(?:st|nd|rd|th)?\s+(?:" + MESES_EN + r")\.?(?:\s+\d{4})?\b"
+    r"|\b(?:" + MESES_EN + r")\.?\s+\d{4}\b"
+    r"|(?<![\w/])\d{1,2}/\d{1,2}(?:/\d{2,4})?(?![\d/])"
+    r"|(?<![\w/])\d{1,2}/\d{4}(?![\d/])"
+    r"|(?<![\w-])\d{4}-\d{2}-\d{2}(?![\d-]))",
     re.I,
 )
+_MES_NUM = {nome: i + 1 for i, nome in enumerate(
+    "janeiro fevereiro março abril maio junho julho agosto setembro "
+    "outubro novembro dezembro".split())}
+_MES_NUM.update({nome: i + 1 for i, nome in enumerate(
+    "january february march april may june july august september "
+    "october november december".split())})
+_MES_NUM.update({"jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7,
+                 "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11,
+                 "dec": 12})
+
+def _canon_data(literal):
+    """Formas canônicas (ano, mês, dia) possíveis de uma data literal.
+
+    Data numérica com dia e mês ambos <= 12 é ambígua entre dd/mm e
+    mm/dd: as duas leituras entram, e casar pela leitura trocada sai
+    como diferença de forma para conferência, não como data nova.
+    Ano ou dia ausente é None e casa com o valor presente (a diferença
+    de forma registra o acréscimo/omissão).
+    """
+    s = literal.lower().strip()
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if m:
+        return {(int(m.group(1)), int(m.group(2)), int(m.group(3)))}
+    if "/" in s:
+        partes = [int(p) for p in s.split("/")]
+        if len(partes) == 2 and partes[1] > 31:  # mês/ano
+            return {(partes[1], partes[0], None)}
+        if len(partes) == 2:
+            a, b = partes
+            formas = {(None, b, a)}
+            if a <= 12 and b <= 12 and a != b:
+                formas.add((None, a, b))
+            return formas
+        a, b, ano = partes
+        if ano < 100:
+            ano += 2000
+        formas = {(ano, b, a)}
+        if a <= 12 and b <= 12 and a != b:
+            formas.add((ano, a, b))
+        return formas
+    mes = next((_MES_NUM[w.strip(".")] for w in re.findall(r"[a-zç]+", s)
+                if w.strip(".") in _MES_NUM), None)
+    numeros = [int(n) for n in re.findall(r"\d+", s)]
+    if mes is None:
+        return {(None, None, None)}
+    if len(numeros) == 1 and numeros[0] > 31:  # mês/ano por extenso
+        return {(numeros[0], mes, None)}
+    dia = numeros[0] if numeros else None
+    ano = numeros[1] if len(numeros) > 1 else None
+    return {(ano, mes, dia)}
+
+def _datas_compativeis(a, b):
+    for x in _canon_data(a):
+        for y in _canon_data(b):
+            if all(p is None or q is None or p == q for p, q in zip(x, y)):
+                return True
+    return False
+
+def _comparar_datas(fonte, candidata):
+    """Datas perdidas/novas factuais e reformatações como forma."""
+    src = [re.sub(r"\s+", " ", m.group(0).lower())
+           for m in DATA_TOKEN.finditer(fonte)]
+    dst = [re.sub(r"\s+", " ", m.group(0).lower())
+           for m in DATA_TOKEN.finditer(candidata)]
+    usados_src, usados_dst, pares = set(), set(), []
+    for condicao in (lambda a, b: a == b, _datas_compativeis):
+        for i, a in enumerate(src):
+            if i in usados_src:
+                continue
+            for j, b in enumerate(dst):
+                if j not in usados_dst and condicao(a, b):
+                    usados_src.add(i); usados_dst.add(j); pares.append((a, b))
+                    break
+    diferencas = [{"tipo": "formato_data", "fonte": a, "candidata": b}
+                  for a, b in pares if a != b]
+    # Repetir uma data da base não inventa data, como nos números.
+    novas = []
+    for j, b in enumerate(dst):
+        if j in usados_dst:
+            continue
+        base = next((a for a in src if _datas_compativeis(a, b)), None)
+        if base is not None:
+            diferencas.append({"tipo": "repeticao_data_base", "fonte": base,
+                               "candidata": b})
+        else:
+            novas.append(b)
+    perdidas = [a for i, a in enumerate(src) if i not in usados_src]
+    return sorted(perdidas), sorted(novas), diferencas
+
+# "no" é negação em inglês e contração (em+o) em português: só conta
+# como negação quando o texto não é predominantemente português.
+_MARCADORES_PT = {"de", "da", "do", "das", "dos", "para", "com", "que",
+                  "em", "uma", "um", "por", "pelo", "pela", "ao", "aos",
+                  "à", "é", "são", "foi", "foram", "está", "mais", "como",
+                  "não", "também", "já", "se", "os", "as", "o", "a"}
+_MARCADORES_EN = {"the", "and", "of", "to", "in", "is", "are", "for",
+                  "with", "on", "that", "this", "from", "by", "an", "be",
+                  "or", "as", "at", "it", "was", "were", "has", "have"}
+
+def _negacoes(texto):
+    palavras = [p.lower() for p in PALAVRA.findall(texto)]
+    pt = sum(p in _MARCADORES_PT or any(c in p for c in "ãõç")
+             for p in palavras)
+    en = sum(p in _MARCADORES_EN for p in palavras)
+    itens = []
+    for m in NEGACOES.finditer(texto):
+        palavra = m.group(0).lower()
+        if palavra == "no" and pt > en:
+            continue
+        itens.append(palavra)
+    return collections.Counter(itens)
 NOME_COMPOSTO = re.compile(
     r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÀ-ÿ]+"
     r"(?:\s+(?:de|da|do|das|dos|e)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÀ-ÿ]+"
@@ -456,17 +790,30 @@ def _extrair_nomes_inventario(texto):
                     nomes.add(m.group(0))
             nomes.update(SIGLA_MAIUSCULA.findall(frase))
     compostos = {n for n in nomes if " " in n}
+    # Mês/dia da semana dentro de uma data reconhecida é data, não
+    # entidade: reformatar "March 3" para "3 de março" não perde nome.
+    palavras_data = set()
+    for m in DATA_TOKEN.finditer(texto):
+        palavras_data.update(w.strip(".,").lower()
+                             for w in m.group(0).split())
+    nao_entidade = set(_MES_NUM) | {
+        "segunda", "terça", "quarta", "quinta", "sexta", "sábado",
+        "sabado", "domingo", "monday", "tuesday", "wednesday",
+        "thursday", "friday", "saturday", "sunday"}
     return {n for n in nomes
-            if " " in n or not any(n in c.split() for c in compostos)}
+            if ((" " in n or not any(n in c.split() for c in compostos))
+                and not (n.lower() in nao_entidade
+                         and n.lower() in palavras_data))}
 
 def inventario_factual(texto):
     """Inventário nomeado da fonte, extraído ANTES de reescrever.
 
     Nomes próprios, números, datas e negações que a candidata precisa
-    preservar. Formatação conta: "1.500" virar "1500" aparece como troca e
-    pede conferência humana, porque a trava é conservadora de propósito.
+    preservar. A grafia sai como está no texto; a conferência compara
+    valor e tipo, e reformatação equivalente vira diferença de forma,
+    não violação (ver conferir_inventario).
     """
-    neg = collections.Counter(m.group(0).lower() for m in NEGACOES.finditer(texto))
+    neg = _negacoes(texto)
     return {
         "nomes_proprios": sorted(_extrair_nomes_inventario(texto)),
         "numeros": sorted(_extrair_numeros(texto).elements()),
@@ -476,11 +823,16 @@ def inventario_factual(texto):
     }
 
 def conferir_inventario(fonte, candidata):
-    """Confere a candidata contra o inventário da fonte; violação = descartar.
+    """Alarme determinístico de fidelidade da candidata contra a fonte.
 
-    Reprova entidade perdida ou inventada, número/data perdido ou novo,
-    negação acrescentada ou removida (inversão de polaridade) e citação,
-    código ou URL perdida. Não julga sinônimo nem sentido: isso é leitura.
+    Violação factual: entidade perdida ou inventada, número/data perdido
+    ou novo sem base, negação acrescentada ou removida (inversão de
+    polaridade) e citação, código ou URL perdida. Diferença só de forma
+    (separador, percentual corrigido para pontos percentuais, repetição
+    de número/data da base, data reformatada) sai separada em
+    `diferencas_forma` e não reprova. Sem alarme NÃO é aprovação de
+    qualidade nem de sentido: sinônimo, ênfase e verdade são leitura.
+    `aprovado`/`veredito` são os nomes legados de `sem_alarme`.
     """
     inv_src = inventario_factual(fonte)
     inv_dst = inventario_factual(candidata)
@@ -498,14 +850,16 @@ def conferir_inventario(fonte, candidata):
         if nome.lower() not in palavras_src and nome.lower() not in fonte.lower():
             violacoes.append({"tipo": "entidade_inventada", "detalhe": nome})
 
-    for campo, perdido, novo in (("numeros", "numero_perdido", "numero_novo"),
-                                 ("datas", "data_perdida", "data_nova")):
-        src = collections.Counter(inv_src[campo])
-        dst = collections.Counter(inv_dst[campo])
-        for item in sorted((src - dst).elements()):
-            violacoes.append({"tipo": perdido, "detalhe": item})
-        for item in sorted((dst - src).elements()):
-            violacoes.append({"tipo": novo, "detalhe": item})
+    num_perdidos, num_novos, dif_numeros = _comparar_numeros(fonte, candidata)
+    for item in num_perdidos:
+        violacoes.append({"tipo": "numero_perdido", "detalhe": item})
+    for item in num_novos:
+        violacoes.append({"tipo": "numero_novo", "detalhe": item})
+    data_perdidas, data_novas, dif_datas = _comparar_datas(fonte, candidata)
+    for item in data_perdidas:
+        violacoes.append({"tipo": "data_perdida", "detalhe": item})
+    for item in data_novas:
+        violacoes.append({"tipo": "data_nova", "detalhe": item})
 
     neg_src, neg_dst = inv_src["negacoes"]["total"], inv_dst["negacoes"]["total"]
     if neg_src != neg_dst:
@@ -522,19 +876,28 @@ def conferir_inventario(fonte, candidata):
     return {
         "fonte": inv_src,
         "violacoes": violacoes,
+        "diferencas_forma": dif_numeros + dif_datas,
+        "sem_alarme": not violacoes,
+        "rotulo": "alarme_deterministico_de_fidelidade",
+        "aviso": ("sem alarme não é aprovação de qualidade nem de sentido; "
+                  "diferenças de forma pedem conferência humana"),
         "aprovado": not violacoes,
         "veredito": "aprovada" if not violacoes else "descartada",
     }
 
 def diff_preservacao(fonte, rascunho):
-    """Compara preservação objetiva de fatos, negações, escopo, citações, URLs e entidades."""
-    num_src = _extrair_numeros(fonte)
-    num_dst = _extrair_numeros(rascunho)
-    num_perdidos = sorted((num_src - num_dst).elements())
-    num_novos = sorted((num_dst - num_src).elements())
+    """Alarme determinístico de preservação: fato separado de forma.
 
-    neg_src = len(NEGACOES.findall(fonte))
-    neg_dst = len(NEGACOES.findall(rascunho))
+    `perdidos`/`acrescentados` e `violacoes_fatuais` só trazem o que não
+    tem base ou sumiu; reformatação equivalente e repetição do
+    material-base vão para `diferencas_forma`. `proxy.sem_alarme` é o
+    resumo do alarme, nunca aprovação de qualidade.
+    """
+    num_perdidos, num_novos, dif_numeros = _comparar_numeros(fonte, rascunho)
+    data_perdidas, data_novas, dif_datas = _comparar_datas(fonte, rascunho)
+
+    neg_src = sum(_negacoes(fonte).values())
+    neg_dst = sum(_negacoes(rascunho).values())
 
     esc_src = collections.Counter(m.group(0).lower() for m in ESCOPO_CERTEZA.finditer(fonte))
     esc_dst = collections.Counter(m.group(0).lower() for m in ESCOPO_CERTEZA.finditer(rascunho))
@@ -551,16 +914,19 @@ def diff_preservacao(fonte, rascunho):
     palavras_fonte = set(PALAVRA.findall(fonte))
     palavras_fonte_lower = {p.lower() for p in palavras_fonte}
     nomes_novos = sorted(
-        n for n in _extrair_nomes_internos(rascunho)
+        n for n in _extrair_nomes_inventario(rascunho)
         if n not in palavras_fonte and n.lower() not in palavras_fonte_lower
+        and n.lower() not in fonte.lower()
     )
 
     m_src = analisar(fonte)
     m_dst = analisar(rascunho)
+    inventario = conferir_inventario(fonte, rascunho)
     return {
         "palavras": [m_src["palavras"], m_dst["palavras"]],
         "perdidos": {
             "numeros": num_perdidos,
+            "datas": data_perdidas,
             "negacoes": [neg_src, neg_dst],
             "escopo_certeza": esc_perdidos,
             "citacoes_e_codigo": cit_perdidas,
@@ -568,9 +934,17 @@ def diff_preservacao(fonte, rascunho):
         },
         "acrescentados": {
             "numeros": num_novos,
+            "datas": data_novas,
             "nomes_proprios": nomes_novos,
         },
-        "inventario": conferir_inventario(fonte, rascunho),
+        "violacoes_fatuais": inventario["violacoes"],
+        "diferencas_forma": dif_numeros + dif_datas,
+        "proxy": {
+            "rotulo": "alarme_deterministico_de_fidelidade",
+            "sem_alarme": inventario["sem_alarme"],
+            "aviso": inventario["aviso"],
+        },
+        "inventario": inventario,
     }
 
 # --- Baseline autoral (--baseline / --against) ---
@@ -1138,6 +1512,43 @@ def _violacoes_lint_frases(m):
                                   nivel=item.get("severidade")))
     return saida
 
+def _cabecalho_conciso(m):
+    """Métricas e resumos pedidos em uma linha, para caber no contrato.
+
+    No modo conciso (--lint/--por-frase sem --detalhado/--json) nada sai
+    fora do teto: este cabeçalho entra como `cabecalho` de
+    formatar_violacoes, que o conta em caracteres e linhas. O que foi
+    pedido explicitamente (triagem, gênero, baseline) vem antes das
+    métricas gerais, para sobreviver ao truncamento em teto pequeno.
+    """
+    partes = []
+    if "triagem" in m:
+        t = m["triagem"]
+        fix = list(dict.fromkeys(t["fix_first"]))
+        resumo_fix = ",".join(fix[:6]) + (f",+{len(fix) - 6}" if len(fix) > 6 else "")
+        partes.append(f"triagem={t['faixa']} fix_first={resumo_fix or 'nada'}")
+    if "comparacao_genero" in m:
+        cg = m["comparacao_genero"]
+        fora = [f"{k}:{v['status']}" for k, v in cg["comparacao"].items()
+                if v["status"] != "dentro"]
+        partes.append(f"genero={cg['genero']} "
+                      f"fora_da_faixa={','.join(fora) or 'nenhuma'}")
+    if "comparacao_baseline" in m:
+        deltas = [f"{k}:{v['delta']:+}"
+                  for k, v in m["comparacao_baseline"]["comparacao"].items()]
+        partes.append("baseline_delta=" + ",".join(deltas))
+    partes.append(
+        f"palavras={m['palavras']} frases={m['frases']} "
+        f"media={m['media_palavras_frase']} maior={m['frase_mais_longa']} "
+        f"cv={m['cv_frases']} mattr50={m['mattr_50']} mtld={m['mtld']} "
+        f"ancoragem={m['taxa_ancoragem']} flesch={m['flesch_pt']} "
+        f"leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
+    return " | ".join(partes)
+
+def _imprimir_conciso(saida, max_chars):
+    """Imprime contando o newline final dentro do teto de caracteres."""
+    sys.stdout.write(saida + ("\n" if len(saida) < max_chars else ""))
+
 def main():
     ap = argparse.ArgumentParser(description="Métricas editoriais e estilométricas locais.")
     ap.add_argument("arquivo", nargs="?")
@@ -1206,15 +1617,21 @@ def main():
             print(f"negacoes: {p['negacoes'][0]} -> {p['negacoes'][1]}")
             print("numeros_perdidos:", ", ".join(p["numeros"]) or "nenhum")
             print("numeros_novos:", ", ".join(ac["numeros"]) or "nenhum")
+            print("datas_perdidas:", ", ".join(p["datas"]) or "nenhuma")
+            print("datas_novas:", ", ".join(ac["datas"]) or "nenhuma")
             print("escopo_reduzido:", json.dumps(p["escopo_certeza"], ensure_ascii=False) if p["escopo_certeza"] else "nenhum")
             print("citacoes_perdidas:", ", ".join(p["citacoes_e_codigo"]) or "nenhuma")
             print("urls_perdidas:", ", ".join(p["urls"]) or "nenhuma")
             print("nomes_proprios_novos:", ", ".join(ac["nomes_proprios"]) or "nenhum")
             inv = d["inventario"]
-            print(f"inventario: candidata {inv['veredito']}")
+            print("alarme_factual:", "sem alarme (não é aprovação de qualidade)"
+                  if inv["sem_alarme"] else "ALARME")
             for v in inv["violacoes"]:
-                print(f" - violacao {v['tipo']}: {v['detalhe']}")
-        # Trava factual: candidata reprovada sai com código 2 (portão).
+                print(f" - violacao_factual {v['tipo']}: {v['detalhe']}")
+            for dif in d["diferencas_forma"]:
+                print(f" - diferenca_forma {dif['tipo']}: "
+                      f"{dif['fonte']} -> {dif['candidata']}")
+        # Alarme factual: candidata com violação sai com código 2 (portão).
         return 0 if d["inventario"]["aprovado"] else 2
 
     if a.baseline:
@@ -1302,12 +1719,53 @@ def main():
             return 1
 
     conteudo_delta = texto + "\x00" + repr((a.lint, a.por_frase, a.publicado,
-                                            a.limite_frase, a.transcricao))
+                                            a.limite_frase, a.transcricao,
+                                            a.triagem, a.genero,
+                                            bool(a.com_baseline)))
+    conciso = (a.lint or a.por_frase) and not a.detalhado and not a.json
+    if conciso and (not isinstance(a.max_chars, int) or a.max_chars < 32
+                    or not isinstance(a.max_linhas, int) or a.max_linhas < 1):
+        print("erro: max_chars deve ser inteiro >= 32 e max_linhas >= 1",
+              file=sys.stderr)
+        return 1
     if (a.lint or a.por_frase) and a.hash_anterior and \
             a.hash_anterior.strip().lower() == hash_curto(conteudo_delta):
-        print(f"sem mudança {hash_curto(conteudo_delta)}")
+        if conciso:
+            _imprimir_conciso(f"sem mudança {hash_curto(conteudo_delta)}",
+                              a.max_chars)
+        else:
+            print(f"sem mudança {hash_curto(conteudo_delta)}")
     elif a.json:
         print(json.dumps(m, ensure_ascii=False))
+    elif conciso:
+        # Contrato de saída sobre o stdout inteiro: cabeçalho de métricas
+        # (e triagem/gênero/baseline pedidos) entra no teto como
+        # `cabecalho`, limitado a 40% dos caracteres para não esconder as
+        # violações; teto pequeno suprime o cabeçalho. O newline final
+        # conta: formata-se com max_chars-1 quando há folga para ele.
+        cabecalho = None
+        if a.max_chars >= 120 and a.max_linhas >= 3:
+            cabecalho = _cabecalho_conciso(m)
+            limite_cab = min(360, int(a.max_chars * 0.4))
+            if len(cabecalho) > limite_cab:
+                cabecalho = cabecalho[:limite_cab - 1].rstrip() + "…"
+        violacoes = _violacoes_lint_frases(m)
+        try:
+            saida = formatar_violacoes(
+                violacoes,
+                max_chars=a.max_chars - 1 if a.max_chars > 32 else a.max_chars,
+                max_linhas=a.max_linhas,
+                conteudo=conteudo_delta, cabecalho=cabecalho)
+        except (ValueError, AssertionError):
+            # Teto mínimo com omitidas demais para o rodapé do contrato:
+            # uma linha curta com contagem e hash, ainda sob o teto.
+            h = hash_curto(conteudo_delta)
+            n_omitidas = len(deduplicar(violacoes))
+            saida = (f"ok hash={h}" if not violacoes
+                     else f"+{n_omitidas} omitida(s) hash={h}")
+            if len(saida) > a.max_chars:
+                saida = f"+{n_omitidas} {h}"[:a.max_chars]
+        _imprimir_conciso(saida, a.max_chars)
     else:
         print(f"palavras={m['palavras']} frases={m['frases']} "
               f"media_palavras_frase={m['media_palavras_frase']} frase_mais_longa={m['frase_mais_longa']} "
@@ -1316,31 +1774,20 @@ def main():
               f"taxa_ancoragem={m['taxa_ancoragem']} flesch_pt={m['flesch_pt']} "
               f"leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
         print("repetidas:", ", ".join(m["repetidas"]) or "nenhuma")
-        if (a.lint or a.por_frase) and not a.detalhado:
-            # Contrato de saída: só violações de lint/por-frase, com teto.
-            try:
-                print(formatar_violacoes(_violacoes_lint_frases(m),
-                                         max_chars=a.max_chars,
-                                         max_linhas=a.max_linhas,
-                                         conteudo=conteudo_delta))
-            except ValueError as e:
-                print(f"erro: {e}", file=sys.stderr)
-                return 1
-        else:
-            if a.lint:
-                if m["lint"]:
-                    print("lint:")
-                    for item in m["lint"]:
-                        print(" -", json.dumps(item, ensure_ascii=False))
-                else:
-                    print("lint: nenhum alerta")
-            if a.por_frase:
-                if m["diagnostico_frases"]:
-                    print("diagnostico_frases:")
-                    for item in m["diagnostico_frases"]:
-                        print(f" - P{item['paragrafo']}.F{item['frase']} ({item['palavras']}p) [{', '.join(item['sinais'])}]: {item['trecho']}")
-                else:
-                    print("diagnostico_frases: nenhuma frase sinalizada")
+        if a.lint:
+            if m["lint"]:
+                print("lint:")
+                for item in m["lint"]:
+                    print(" -", json.dumps(item, ensure_ascii=False))
+            else:
+                print("lint: nenhum alerta")
+        if a.por_frase:
+            if m["diagnostico_frases"]:
+                print("diagnostico_frases:")
+                for item in m["diagnostico_frases"]:
+                    print(f" - P{item['paragrafo']}.F{item['frase']} ({item['palavras']}p) [{', '.join(item['sinais'])}]: {item['trecho']}")
+            else:
+                print("diagnostico_frases: nenhuma frase sinalizada")
         if a.triagem:
             t = m["triagem"]
             print(f"triagem: {t['faixa']} — {t['acao']} "

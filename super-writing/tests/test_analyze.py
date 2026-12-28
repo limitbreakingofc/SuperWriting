@@ -502,3 +502,201 @@ class TestTriagemInventarioDelta(unittest.TestCase):
         comp = analyze.comparar_com_baseline(mesmo, base)
         self.assertIsNotNone(comp["distancia_voz"]["delta"])
         self.assertIn("mtld", comp["comparacao"])
+
+
+class TestTetoConcisoAnalyze(unittest.TestCase):
+    """Regressão: cabeçalho de métricas fora do contrato furava o teto."""
+
+    TEXTO = "\n\n".join([
+        "Claro! Aqui está o resumo — com travessão — demais. "
+        "No cenário atual, mergulhamos numa jornada fascinante, destacando "
+        "assim a importância do trabalho de todos os envolvidos na rotina "
+        "diária da equipe inteira por toda a semana. "
+        "Não é sobre velocidade, é sobre clareza. De 4% para 6%, subiu 2%. "
+        "A implementação da organização e da otimização da administração "
+        "mudou o fluxo inteiro da rotina diária de todos os envolvidos na "
+        "operação completa da empresa durante todo o período analisado "
+        "pela equipe responsável."
+    ] * 12)
+
+    def conferir_teto(self, args, max_chars, max_linhas):
+        r = run(self.TEXTO, args=args)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertLessEqual(len(r.stdout), max_chars, r.stdout)
+        self.assertLessEqual(len(r.stdout.rstrip("\n").splitlines()),
+                             max_linhas, r.stdout)
+        return r
+
+    def test_teto_padrao_e_300_com_muitas_violacoes(self):
+        r = self.conferir_teto(("--lint", "--por-frase"), 1500, 30)
+        self.assertIn("palavras=", r.stdout)  # cabeçalho dentro do teto
+        self.assertIn("omitida(s)", r.stdout)
+        r300 = self.conferir_teto(
+            ("--lint", "--por-frase", "--max-chars", "300"), 300, 30)
+        self.assertIn("palavras=", r300.stdout)
+        self.conferir_teto(
+            ("--lint", "--por-frase", "--max-chars", "300",
+             "--max-linhas", "5"), 300, 5)
+        self.conferir_teto(
+            ("--lint", "--por-frase", "--max-linhas", "1"), 1500, 1)
+
+    def test_teto_com_triagem_e_genero(self):
+        r = self.conferir_teto(("--lint", "--por-frase", "--triagem"),
+                               1500, 30)
+        self.assertIn("triagem=reconstruir", r.stdout)
+        r = self.conferir_teto(
+            ("--lint", "--por-frase", "--genero", "noticia",
+             "--max-chars", "300"), 300, 30)
+        self.assertIn("palavras=", r.stdout)
+
+    def test_teto_minimo_e_invalido_sem_traceback(self):
+        r = self.conferir_teto(
+            ("--lint", "--por-frase", "--max-chars", "32"), 32, 30)
+        self.assertIn("omitida(s)", r.stdout)
+        for args in (("--lint", "--por-frase", "--max-chars", "31"),
+                     ("--lint", "--por-frase", "--max-linhas", "0")):
+            r = run(self.TEXTO, args=args)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertEqual(r.stdout, "")
+            self.assertNotIn("Traceback", r.stderr)
+
+    def test_detalhado_e_json_intactos(self):
+        r = run(self.TEXTO, args=("--lint", "--por-frase", "--detalhado"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertGreater(len(r.stdout), 1500)
+        self.assertIn("repetidas:", r.stdout)
+        self.assertIn("lint:", r.stdout)
+        r = run(self.TEXTO, args=("--lint", "--por-frase", "--json",
+                                  "--max-chars", "300"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        d = json.loads(r.stdout)
+        self.assertIn("lint", d)
+        self.assertIn("diagnostico_frases", d)
+
+    def test_texto_limpo_conciso(self):
+        r = run("A oficina mudou das 14h para as 10h. "
+                "Quem se inscreveu mantém a vaga.",
+                args=("--lint", "--por-frase", "--max-chars", "300"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertLessEqual(len(r.stdout), 300)
+        self.assertIn("palavras=", r.stdout)
+        self.assertIn("hash=", r.stdout)
+
+
+class TestProxyFactualForma(unittest.TestCase):
+    """Proxy é alarme: forma/repetição não alarma, invenção alarma."""
+
+    def diff(self, fonte, candidata):
+        return analyze.diff_preservacao(fonte, candidata)
+
+    def test_pontos_percentuais_correcao_e_derivacao(self):
+        d = self.diff(
+            "A rede reduziu a ruptura de 9% para 5%, uma queda de 4%.",
+            "A rede reduziu a ruptura de 9% para 5%, uma queda de "
+            "4 pontos percentuais.")
+        self.assertTrue(d["proxy"]["sem_alarme"], d["violacoes_fatuais"])
+        self.assertEqual(d["perdidos"]["numeros"], [])
+        self.assertEqual(d["acrescentados"]["numeros"], [])
+        self.assertIn("percentual_para_pontos_percentuais",
+                      {x["tipo"] for x in d["diferencas_forma"]})
+        # Derivado da diferença entre as taxas da base, mesmo sem o 4%
+        # errado na fonte.
+        d2 = self.diff("A rede reduziu de 9% para 5%.",
+                       "A rede reduziu de 9% para 5% "
+                       "(4 pontos percentuais).")
+        self.assertTrue(d2["proxy"]["sem_alarme"], d2["violacoes_fatuais"])
+        self.assertIn("pontos_percentuais_derivados",
+                      {x["tipo"] for x in d2["diferencas_forma"]})
+
+    def test_separadores_pt_en_escala_e_moeda(self):
+        d = self.diff(
+            "Valor de R$ 1.500, taxa de 8,5% e receita de R$ 1,2 milhão.",
+            "Valor de R$ 1500, taxa de 8.5% e receita de R$ 1.200.000.")
+        self.assertTrue(d["proxy"]["sem_alarme"], d["violacoes_fatuais"])
+        self.assertEqual(len(d["diferencas_forma"]), 3)
+        d = self.diff("Price $1,500 and a 2.5% fee.",
+                      "Price $1500 and a 2,5% fee.")
+        self.assertTrue(d["proxy"]["sem_alarme"], d["violacoes_fatuais"])
+        # Trocar a moeda ou perder a unidade continua violação.
+        d = self.diff("O plano custa R$ 79,90.", "O plano custa $79.90.")
+        self.assertFalse(d["proxy"]["sem_alarme"])
+        d = self.diff("Desconto de 4% hoje.", "Desconto de 4 hoje.")
+        self.assertFalse(d["proxy"]["sem_alarme"])
+
+    def test_numero_repetido_da_base_nao_e_invencao(self):
+        d = self.diff(
+            "Foram 10 itens no total da loja.",
+            "Foram 10 itens. Repetindo o total: 10 itens no fechamento.")
+        self.assertTrue(d["proxy"]["sem_alarme"], d["violacoes_fatuais"])
+        self.assertIn("repeticao_numero_base",
+                      {x["tipo"] for x in d["diferencas_forma"]})
+        # Repetir com unidade inventada não é repetição da base.
+        d = self.diff("Desconto de 4% na loja.",
+                      "Desconto de 4% e 4 brindes na loja.")
+        self.assertFalse(d["proxy"]["sem_alarme"])
+
+    def test_numero_e_nome_novos_continuam_violacao(self):
+        d = self.diff("Foram 10 itens.",
+                      "Foram 10 itens e mais 7 novos com apoio da LogiMax.")
+        self.assertFalse(d["proxy"]["sem_alarme"])
+        tipos = {v["tipo"] for v in d["violacoes_fatuais"]}
+        self.assertIn("numero_novo", tipos)
+        self.assertIn("entidade_inventada", tipos)
+        self.assertIn("7", d["acrescentados"]["numeros"])
+        self.assertIn("LogiMax", d["acrescentados"]["nomes_proprios"])
+
+    def test_data_reformatada_e_numero_por_extenso(self):
+        d = self.diff("Em 14 de março de 2026, foram dois relatórios.",
+                      "Em 14/03/2026, foram 2 relatórios.")
+        self.assertTrue(d["proxy"]["sem_alarme"], d["violacoes_fatuais"])
+        self.assertIn("formato_data",
+                      {x["tipo"] for x in d["diferencas_forma"]})
+        d = self.diff("Deadline March 3, fee $1,200.",
+                      "Prazo em 3 de março, taxa de $1200.")
+        self.assertTrue(d["proxy"]["sem_alarme"], d["violacoes_fatuais"])
+        # Data trocada de verdade alarma.
+        d = self.diff("Em 14 de março de 2026, foram dois relatórios.",
+                      "Em 15 de março de 2026, foram 2 relatórios.")
+        self.assertFalse(d["proxy"]["sem_alarme"])
+
+    def test_versao_sinal_e_negacao_pt_en(self):
+        d = self.diff("Versão 2.1.0 com queda de -4%.",
+                      "Versão 2.10.0 com queda de 4%.")
+        self.assertFalse(d["proxy"]["sem_alarme"])
+        # "no" português (em+o) não é negação; "no" inglês é.
+        d = self.diff("Foram 10 itens no total da loja.",
+                      "Foram 10 itens no fechamento da loja.")
+        self.assertEqual(d["perdidos"]["negacoes"], [0, 0])
+        d = self.diff("There is no cover for damage.",
+                      "There is cover for damage.")
+        self.assertEqual(d["perdidos"]["negacoes"], [1, 0])
+        self.assertFalse(d["proxy"]["sem_alarme"])
+
+    def test_inventario_rotulo_alarme_e_alias_legado(self):
+        inv = analyze.conferir_inventario(
+            "A queda foi de 4% em março.",
+            "A queda foi de 4 pontos percentuais em março.")
+        self.assertTrue(inv["sem_alarme"], inv["violacoes"])
+        self.assertTrue(inv["aprovado"])  # alias legado
+        self.assertIn("alarme", inv["rotulo"])
+        self.assertIn("não é aprovação", inv["aviso"])
+        self.assertTrue(inv["diferencas_forma"])
+
+    def test_cli_diff_forma_sai_zero_e_invencao_sai_dois(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            fonte, forma, invencao = (root / "f.txt", root / "a.txt",
+                                      root / "b.txt")
+            fonte.write_text("A rede reduziu de 9% para 5%, uma queda "
+                             "de 4%.", encoding="utf-8")
+            forma.write_text("A rede reduziu de 9% para 5%, uma queda "
+                             "de 4 pontos percentuais.", encoding="utf-8")
+            invencao.write_text("A rede reduziu de 9% para 5% com "
+                                "7 lojas novas.", encoding="utf-8")
+            r = run(args=("--diff", str(fonte), str(forma)))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("sem alarme", r.stdout)
+            self.assertIn("diferenca_forma", r.stdout)
+            r = run(args=("--diff", str(fonte), str(invencao)))
+            self.assertEqual(r.returncode, 2)
+            self.assertIn("violacao_factual numero_novo: 7", r.stdout)

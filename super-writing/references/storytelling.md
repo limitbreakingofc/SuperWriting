@@ -1,6 +1,6 @@
 # Storytelling
 
-Consultar quando o texto prende por uma sequência de eventos: narrativa, caso real ou cena. Dispensar quando o leitor precisa decidir rápido e uma história só atrasaria a resposta. Montagem de vídeo fica em `roteiro` (`super-writing-video`); mecanismo do gancho em `ganchos` (`super-writing-video`); ângulo para tema saturado em [creativity.md](creativity.md).
+Consultar quando o texto prende por uma sequência de eventos: narrativa, caso real ou cena. Dispensar quando o leitor precisa decidir rápido e uma história só atrasaria a resposta. Montagem de vídeo fica em `roteiro` (`super-writing-video`, fora da rota: +~5052 tokens est.); mecanismo do gancho em `ganchos` (`super-writing-video`, fora da rota: +~3436 tokens est.); ângulo para tema saturado em [creativity.md](creativity.md) (se tema_saturado; senão +~1249 tokens est. fora da rota).
 
 ## Motor da história
 

@@ -11,12 +11,12 @@ Consultar quando vários blocos disputam atenção e cada trecho precisa renovar
 
 ## Transições e ritmo entre ciclos
 
-- Mude a aposta a cada ciclo, alterando escala, consequência ou percepção. Ciclo igual ao anterior fica previsível (`attention` (`super-writing`)).
+- Mude a aposta a cada ciclo, alterando escala, consequência ou percepção. Ciclo igual ao anterior fica previsível (`attention` (`super-writing`, fora da rota: +~4731 tokens est.)).
 - Clareza antes de suspense: dosar informação só funciona se cada parte for entendida na hora. Confusão sobre o básico é custo, não suspense; a dúvida legítima fica no desfecho e na consequência.
-- Objeção na voz do público: nas transições, você pode dizer em voz alta uma dúvida plausível que o material responde logo em seguida. Só use dúvidas reais daquele público naquele ponto, sem inventar objeção fraca, presumir fatos sobre quem ouve ou repetir a fórmula a cada bloco. Objeção que decide compra fica em `copywriting` (`super-writing`).
+- Objeção na voz do público: nas transições, você pode dizer em voz alta uma dúvida plausível que o material responde logo em seguida. Só use dúvidas reais daquele público naquele ponto, sem inventar objeção fraca, presumir fatos sobre quem ouve ou repetir a fórmula a cada bloco. Objeção que decide compra fica em `copywriting` (`super-writing`, fora da rota: +~5889 tokens est.).
 
 ## Participação sem isca vazia
 
 Convide a reagir com uma posição defensável, sustentada pelo material, formulada para quem discorda responder com a própria experiência ou escolha, sem afirmação falsa, polêmica fabricada ou ofensa a grupo. Faça perguntas genuínas, sem esconder resposta só para forçar reação.
 
-Referências que aquele público reconhece de imediato ancoram a ideia nova e criam ponto comum; se for desconhecida ou só enfeite, corte. Pergunta de comentários na descrição segue [youtube.md](youtube.md).
+Referências que aquele público reconhece de imediato ancoram a ideia nova e criam ponto comum; se for desconhecida ou só enfeite, corte. Pergunta de comentários na descrição segue [youtube.md](youtube.md) (+~2235 tokens est. fora da rota).

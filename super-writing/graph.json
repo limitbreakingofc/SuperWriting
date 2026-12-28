@@ -1,5 +1,10 @@
 {
  "versao": 1,
+ "orcamento": {
+  "teto_rota_simples_tokens_est": 7670,
+  "teto_rota_completa_tokens_est": 9220,
+  "justificativa": "Medido em 2026-12-28 (chars/3.8, núcleo mais módulos): maior rota simples manutencao ~7303 (segunda, humanizar ~6751); maior rota completa texto_falado com todas as condições ~8779. Tetos são o máximo medido de cada classe mais cerca de 5% para edição pequena; validate_graph reprova rota canônica acima do teto e teto mais de 15% acima do máximo medido, então recalibrar exige nova medição."
+ },
  "entradas": {
   "ajuste_local": [],
   "calibrar_voz": [
@@ -116,13 +121,16 @@
   "seo": {
    "caminho": "references/seo.md",
    "finalidade": "busca sem sujeira",
-   "quando": "texto precisa ser encontrado"
+   "quando": "texto precisa ser encontrado",
+   "leitura_direta": true
   },
   "reviewer": {
    "caminho": "references/reviewer.md",
    "finalidade": "revisão editorial independente",
    "quando": "modo avançado com revisão separada",
-   "secoes_integrais": ["criterio-de-parada-anti-loop"]
+   "secoes_integrais": [
+    "criterio-de-parada-anti-loop"
+   ]
   },
   "maintenance": {
    "caminho": "references/maintenance.md",
@@ -188,5 +196,67 @@
    "tipo": "ver_tambem",
    "destino": "voice"
   }
- ]
+ ],
+ "modos_editoriais": {
+  "precisao": {
+   "quando": "jurídico, técnico, relatório, correção factual, e-mail formal",
+   "trava_fato": "dura",
+   "trava_forma": "dura",
+   "voz": "subordinada à clareza, ao registro e às ressalvas",
+   "correcao_estilo": "permitida quando melhora clareza sem mudar sentido, condição ou grau de certeza",
+   "verificacao": "inventário factual nomeado e diff contra a fonte quando houver material-base"
+  },
+  "autoral": {
+   "quando": "ensaio, opinião, argumentativo, voz calibrada, narrativa com posição",
+   "trava_fato": "dura",
+   "trava_forma": "frouxa",
+   "voz": "manda sobre forma: ritmo, posição e escolhas do autor ficam",
+   "correcao_estilo": "só quando obscurece sentido, quebra promessa ou soa molde; não normalizar voz",
+   "verificacao": "fato e promessa como no modo precisão, mais voz contra amostra autorizada quando houver"
+  }
+ },
+ "modo_por_entrada": {
+  "ajuste_local": "precisao",
+  "calibrar_voz": "autoral",
+  "humanizar": "autoral",
+  "forma_visual": "precisao",
+  "texto_falado": "autoral",
+  "cena_ou_narrativa": "autoral",
+  "converter": "autoral",
+  "escolher_ideia": "autoral",
+  "efeito_psicologico": "autoral",
+  "queda_de_ritmo": "autoral",
+  "jornalismo": "precisao",
+  "argumento": "autoral",
+  "seo": "precisao",
+  "revisao_independente": "precisao",
+  "manutencao": "precisao"
+ },
+ "modo_por_genero": {
+  "juridico": "precisao",
+  "juridico_regulado": "precisao",
+  "tecnico": "precisao",
+  "tecnico_api": "precisao",
+  "documentacao_tecnica": "precisao",
+  "relatorio": "precisao",
+  "texto_longo_relatorio": "precisao",
+  "correcao_factual": "precisao",
+  "email_formal": "precisao",
+  "noticia": "precisao",
+  "reportagem": "precisao",
+  "academico": "precisao",
+  "seo": "precisao",
+  "ensaio": "autoral",
+  "ensaio_criativo": "autoral",
+  "opiniao": "autoral",
+  "argumentativo": "autoral",
+  "voz_calibrada": "autoral",
+  "preservacao_voz": "autoral",
+  "narrativa": "autoral",
+  "storytelling": "autoral",
+  "copywriting": "autoral",
+  "social": "autoral",
+  "opinion_essay_rewrite_en": "autoral",
+  "personal_narrative_control_en": "autoral"
+ }
 }

@@ -92,7 +92,11 @@ class TestIndiceDaSkill(unittest.TestCase):
         modulo = next(m for m in indice["modulos"] if m["modulo"] == mid)
         self.assertTrue(modulo["leitura_integral"])
         self.assertTrue(all(s["leitura_integral"] for s in modulo["secoes"]))
-        self.assertIn("leitura integral", route.secoes_texto(indice))
+        self.assertEqual(modulo["modo_leitura"], "direto")
+        bloco = route._bloco_modulo_texto(modulo)
+        self.assertIn("leitura direta", bloco)
+        self.assertNotIn("use quando", bloco)
+        self.assertNotIn("\n", bloco)
 
         com_secao = [(mid, dados) for mid, dados in self.grafo["modulos"].items()
                      if dados.get("secoes_integrais")]
@@ -120,7 +124,11 @@ class TestIndiceDaSkill(unittest.TestCase):
         for detalhe in orc["modulos"]:
             self.assertEqual(
                 detalhe["tokens_modo_secoes_est"],
-                detalhe["tokens_indice_est"] + detalhe["tokens_secoes_est"])
+                detalhe["tokens_bloco_est"] + detalhe["tokens_secoes_est"])
+            self.assertEqual(
+                detalhe["ganho_modulo_est"],
+                detalhe["tokens_arquivo_est"]
+                - detalhe["tokens_modo_secoes_est"])
 
     def test_selecao_explicita_e_slug_desconhecido(self):
         _, resultado, mid = self._rota_com_modulo(
@@ -135,6 +143,155 @@ class TestIndiceDaSkill(unittest.TestCase):
         with self.assertRaises(ValueError):
             route.orcamento_secoes(resultado, self.grafo,
                                    selecao={mid: ["slug-que-nao-existe"]})
+
+
+def _texto_modulo(titulo, secoes):
+    """secoes: [(titulo_secao, repeticoes)] com corpo repetido."""
+    partes = [f"# {titulo}", "", f"Consultar quando {titulo} resolve.", ""]
+    for nome, repeticoes in secoes:
+        partes.append(f"## {nome}")
+        partes.append("")
+        partes.append("palavra de corpo da seção para medir tokens. " * repeticoes)
+        partes.append("")
+    return "\n".join(partes)
+
+class TestDecisaoLeitura(unittest.TestCase):
+    """Modo seções desligado onde perde, com fixtures adversariais."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._td = tempfile.TemporaryDirectory()
+        cls.raiz = pathlib.Path(cls._td.name)
+        (cls.raiz / "references").mkdir()
+        (cls.raiz / "SKILL.md").write_text("# Skill\n\nNúcleo.\n",
+                                           encoding="utf-8")
+        arquivos = {
+            "integral": _texto_modulo("Integral", [("Parte um", 40),
+                                                   ("Parte dois", 40)]),
+            "pequeno": "# Pequeno\n\nConsultar quando é curto.\n\n"
+                       "Corpo curto sem seção endereçável.\n",
+            "indice-caro": _texto_modulo(
+                "Índice caro",
+                [(f"Seção número {i}", 1) for i in range(30)]),
+            "grande": _texto_modulo("Grande", [("Parte um", 60),
+                                               ("Parte dois", 60),
+                                               ("Parte três", 60),
+                                               ("Parte quatro", 60)]),
+            "com-integral": _texto_modulo(
+                "Com integral",
+                [("Parte comum", 10), ("Seção integral grande", 90),
+                 ("Outra parte", 12), ("Última parte", 11)]),
+        }
+        for mid, texto in arquivos.items():
+            (cls.raiz / "references" / f"{mid}.md").write_text(
+                texto, encoding="utf-8")
+        cls.grafo = {
+            "entradas": {mid: [mid] for mid in arquivos},
+            "modulos": {
+                "integral": {"caminho": "references/integral.md",
+                             "finalidade": "integral", "quando": "sempre",
+                             "leitura_integral": True},
+                "pequeno": {"caminho": "references/pequeno.md",
+                            "finalidade": "pequeno", "quando": "curto",
+                            "leitura_direta": True},
+                "indice-caro": {"caminho": "references/indice-caro.md",
+                                "finalidade": "caro", "quando": "muitas",
+                                "leitura_direta": True},
+                "grande": {"caminho": "references/grande.md",
+                           "finalidade": "grande", "quando": "parte"},
+                "com-integral": {
+                    "caminho": "references/com-integral.md",
+                    "finalidade": "misto", "quando": "parte",
+                    "secoes_integrais": ["secao-integral-grande"]},
+            },
+            "condicoes": [], "acoes": [], "verificacoes": [],
+            "ligacoes": [],
+        }
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._td.cleanup()
+
+    def _indice(self, *mids):
+        resultado = {"modulos": list(mids), "bloqueios": [],
+                     "verificacoes": []}
+        return route.indice_secoes(resultado, self.grafo, root=self.raiz)
+
+    def _orcamento(self, *mids, selecao=None):
+        resultado = {"modulos": list(mids), "bloqueios": [],
+                     "verificacoes": []}
+        return route.orcamento_secoes(resultado, self.grafo,
+                                      root=self.raiz, selecao=selecao)
+
+    def test_modos_e_motivos_por_modulo(self):
+        indice = self._indice("integral", "pequeno", "indice-caro",
+                              "grande", "com-integral")
+        modos = {m["modulo"]: m["modo_leitura"] for m in indice["modulos"]}
+        self.assertEqual(modos, {"integral": "direto", "pequeno": "direto",
+                                 "indice-caro": "direto", "grande": "secoes",
+                                 "com-integral": "secoes"})
+        motivos = {m["modulo"]: m["motivo_modo"] for m in indice["modulos"]}
+        self.assertIn("leitura integral", motivos["integral"])
+        self.assertIn("sem seção endereçável", motivos["pequeno"])
+        self.assertIn(">= arquivo", motivos["indice-caro"])
+        self.assertIn("< arquivo", motivos["grande"])
+        self.assertFalse(indice["rota_toda_direta"])
+
+    def test_direto_nao_emite_indice_nem_paga_indice(self):
+        indice = self._indice("integral", "pequeno")
+        self.assertTrue(indice["rota_toda_direta"])
+        texto = route.secoes_texto(indice)
+        self.assertIn("rota toda em leitura direta", texto)
+        self.assertNotIn("use quando", texto)
+        orc = self._orcamento("integral", "pequeno")
+        for detalhe in orc["modulos"]:
+            self.assertEqual(detalhe["modo_efetivo"], "direto")
+            # Bloco emitido é uma linha curta de decisão, nunca o índice.
+            self.assertLessEqual(detalhe["tokens_bloco_est"], 40)
+            self.assertEqual(detalhe["tokens_secoes_est"],
+                             detalhe["tokens_arquivo_est"])
+            # Perda residual é só a linha de decisão, não o índice.
+            self.assertEqual(detalhe["ganho_modulo_est"],
+                             -detalhe["tokens_bloco_est"])
+
+    def test_secao_integral_conta_tokens_reais_nao_mediana(self):
+        detalhe = self._orcamento("com-integral")["modulos"][0]
+        self.assertEqual(detalhe["secoes_escolhidas"],
+                         ["secao-integral-grande"])
+        self.assertEqual(detalhe["tokens_secoes_est"],
+                         detalhe["tokens_secoes_integrais_est"])
+        self.assertGreater(detalhe["tokens_secoes_integrais_est"],
+                           detalhe["tokens_secao_mediana_est"])
+
+    def test_selecao_que_alcanca_o_arquivo_vira_direto(self):
+        indice = self._indice("grande")
+        slugs = [s["slug"] for s in indice["modulos"][0]["secoes"]]
+        detalhe = self._orcamento(
+            "grande", selecao={"grande": slugs})["modulos"][0]
+        self.assertEqual(detalhe["modo_efetivo"], "direto")
+        self.assertIn("leitura direta efetiva", detalhe["aviso"])
+        self.assertEqual(detalhe["tokens_secoes_est"],
+                         detalhe["tokens_arquivo_est"])
+
+    def test_selecao_parcial_em_integral_avisa(self):
+        detalhe = self._orcamento(
+            "integral", selecao={"integral": ["parte-um"]})["modulos"][0]
+        self.assertIn("leitura direta", detalhe["aviso"])
+
+    def test_rota_real_perda_residual_so_a_linha_de_decisao(self):
+        grafo = route.carregar()
+        for entrada in grafo["entradas"]:
+            resultado = route.resolver(grafo, [entrada])
+            orc = route.orcamento_secoes(resultado, grafo)
+            perda_maxima = sum(d["tokens_bloco_est"] for d in orc["modulos"]
+                               if d["modo_efetivo"] == "direto")
+            self.assertGreaterEqual(orc["ganho_tokens_est"], -perda_maxima,
+                                    entrada)
+            for detalhe in orc["modulos"]:
+                dados = grafo["modulos"][detalhe["modulo"]]
+                if dados.get("leitura_integral") or dados.get("leitura_direta"):
+                    self.assertEqual(detalhe["modo_leitura"], "direto",
+                                     detalhe["modulo"])
 
 class TestPrefixoEstavel(unittest.TestCase):
     @classmethod
@@ -175,6 +332,10 @@ class TestPrefixoEstavel(unittest.TestCase):
         self.assertRegex(dados["hash_prefixo"], r"^[0-9a-f]{16}$")
         self.assertIn("secoes", dados)
         self.assertIn("orcamento_secoes", dados)
+        self.assertIn("teto_aplicavel_tokens_est", dados["orcamento"])
+        for modulo in dados["secoes"]["modulos"]:
+            self.assertIn(modulo["modo_leitura"], ("direto", "secoes"))
+            self.assertTrue(modulo["motivo_modo"])
         self.assertNotIn(str(ROOT), proc.stdout)
         proc2 = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "route.py"),

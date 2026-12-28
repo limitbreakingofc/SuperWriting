@@ -1,6 +1,6 @@
 # Humanização
 
-Consultar quando o texto soar artificial, genérico ou ao revisar a voz. Dispensar em texto humano que já funciona ou em correção pontual. Para catálogo nativo de português brasileiro e listas completas de conferência, abra [humanization-ptbr.md](humanization-ptbr.md).
+Consultar quando o texto soar artificial, genérico ou ao revisar a voz. Dispensar em texto humano que já funciona ou em correção pontual. Para catálogo nativo de português brasileiro e listas completas de conferência, abra [humanization-ptbr.md](humanization-ptbr.md) (se texto_ptbr; senão +~1964 tokens est. fora da rota).
 
 ## Cinco propriedades estruturais duráveis do registro de IA
 

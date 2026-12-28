@@ -1,6 +1,6 @@
 # Identidade verbal e voz
 
-Consultar quando houver amostra do autor, pedido explícito para preservar ou calibrar voz, ou ajuste fino de leveza e carisma. Dispensar em texto de serviço direto sem amostra nem ajuste de tom. Para entrevista rápida de calibração, perfil persistente/CLI ou tabela de preservação em 10 gêneros, abra [voice-calibration.md](voice-calibration.md).
+Consultar quando houver amostra do autor, pedido explícito para preservar ou calibrar voz, ou ajuste fino de leveza e carisma. Dispensar em texto de serviço direto sem amostra nem ajuste de tom. Para entrevista rápida de calibração, perfil persistente/CLI ou tabela de preservação em 10 gêneros, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~1291 tokens est. fora da rota).
 
 ## Três camadas da identidade autoral
 
