@@ -728,11 +728,34 @@ def main():
         print(f"erro: manifesto indisponível ou inválido ({e}); use o índice do SKILL.md",
               file=sys.stderr)
         return 1
+    if a.json:
+        print(json.dumps({**resultado, **extras}, ensure_ascii=False, indent=2))
+        return 0
+    if a.compact:
+        print(compacto(resultado))
+    elif a.explain:
+        print("tarefa:", ", ".join(resultado["entradas"]),
+              "| condições:", ", ".join(resultado["condicoes"]) or "nenhuma",
+              "| modo editorial:", resultado["modo_editorial"],
+              f"({resultado['modo_origem']})")
+        for m in resultado["modulos"]:
+            print(f"  ler {m}: {resultado['motivos'][m]}")
+        for m, motivo in resultado["excluidos"].items():
+            print(f"  não ler {m}: {motivo}")
+        print("bloqueios:", ", ".join(resultado["bloqueios"]) or "nenhum")
+        print("verificações:", ", ".join(resultado["verificacoes"]) or "nenhuma")
+    elif a.secoes and not a.budget:
+        print(secoes_texto(extras["secoes"]))
+    elif not a.budget:
+        print("\n".join(resultado["arquivos"]) or "(só o núcleo)")
     if a.budget:
         orc = extras["orcamento"]
-        if a.json:
-            print(json.dumps({**resultado, **extras},
-                             ensure_ascii=False, indent=2))
+        if a.compact or a.explain:
+            print(f"orçamento: ~{orc['tokens_carregados_est']} / ~{orc['tokens_biblioteca_est']} tokens est. "
+                  f"(economia de {orc['economia_pct']}%)")
+            if orc["aviso_teto"]:
+                print(orc["aviso_teto"])
+            print(f"hash do prefixo: {extras['hash_prefixo']}")
         else:
             print(f"núcleo: {orc['nucleo']['tokens_est']} tokens est. ({orc['nucleo']['linhas']} linhas)")
             for item in orc["modulos_carregados"]:
@@ -767,29 +790,6 @@ def main():
                       f"ganho de {orc_sec['ganho_tokens_est']}, {orc_sec['ganho_pct']}%)")
                 print(f"premissa: {orc_sec['premissa']}")
             print(f"hash do prefixo: {extras['hash_prefixo']}")
-    elif a.secoes:
-        if a.json:
-            print(json.dumps({**resultado, **extras},
-                             ensure_ascii=False, indent=2))
-        else:
-            print(secoes_texto(extras["secoes"]))
-    elif a.compact:
-        print(compacto(resultado))
-    elif a.json:
-        print(json.dumps({**resultado, **extras}, ensure_ascii=False, indent=2))
-    elif a.explain:
-        print("tarefa:", ", ".join(resultado["entradas"]),
-              "| condições:", ", ".join(resultado["condicoes"]) or "nenhuma",
-              "| modo editorial:", resultado["modo_editorial"],
-              f"({resultado['modo_origem']})")
-        for m in resultado["modulos"]:
-            print(f"  ler {m}: {resultado['motivos'][m]}")
-        for m, motivo in resultado["excluidos"].items():
-            print(f"  não ler {m}: {motivo}")
-        print("bloqueios:", ", ".join(resultado["bloqueios"]) or "nenhum")
-        print("verificações:", ", ".join(resultado["verificacoes"]) or "nenhuma")
-    else:
-        print("\n".join(resultado["arquivos"]) or "(só o núcleo)")
     return 0
 
 if __name__ == "__main__":

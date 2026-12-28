@@ -28,7 +28,7 @@ python3 super-writing/tests/casos.py ED-127 saida.txt --detalhe
 python3 super-writing/scripts/analyze.py texto.md --lint --publicado --por-frase --genero noticia --json
 python3 super-writing/scripts/analyze.py --diff fonte.txt rascunho.txt --json
 
-# Benchmark científico reproduzível (10 dev + 10 held_out, pareamento cego com key.json separado)
+# Benchmark científico reproduzível (36 casos: 15 dev + 21 held_out, pareamento cego com key.json separado)
 python3 super-writing/tests/benchmark.py list
 python3 super-writing/tests/benchmark.py metrics --outputs ./saidas --systems noskill v40 v41 --split held_out
 python3 super-writing/tests/benchmark.py prepare --outputs ./saidas --systems v40 v41 --split held_out --seed 42 --out ./cego
@@ -70,8 +70,8 @@ Limitações, sem maquiagem:
 
 ## O que é verificado
 
-- **Skill universal (`super-writing/tests/`)**: segmentador de frases, transcrições, estilometria (`mattr_50`, `cv_frases`, ancoragem, `variacao_aberturas`, `densidade_conectivos`, `flesch_pt`), `--por-frase`, `--genero`, `--diff`, `--baseline`/`--against` e `--lint` PT-BR (`test_analyze.py`), cartão persistente de voz (`test_voice_profile.py`), verificador de casos (`test_casos.py`), grafo universal + módulos órfãos + duplicatas + orçamento por rota e módulos divididos (`test_graph.py`), spec Agent Skills e dataset de ativação `triggers.json` (`test_triggers.py`), e harness de benchmark (`test_benchmark.py`).
-- **Skill de vídeo (`super-writing-video/tests/`)**: grafo de vídeo + módulos órfãos + duplicatas (`test_graph_video.py`), sincronia determinística diretor ↔ narração (`test_sync.py`) e validação/persistência do teleprompter (`test_narracao.py`).
-- **Benchmark científico (`benchmark_cases.json` + `benchmark.py`)**: 20 casos multi-gênero em PT-BR e EN separados entre desenvolvimento (`dev`) e avaliação reservada (`held_out`), mantendo avaliações cegas isoladas do fluxo normal da skill.
+- **Skill universal (`super-writing/tests/`)**: segmentador de frases, transcrições, estilometria (`mattr_50`, `mtld`, `cv_frases`, ancoragem, `variacao_aberturas`, `densidade_conectivos`, `flesch_pt`), `--por-frase`, `--genero`, `--diff`, `--baseline`/`--against` e `--lint` PT-BR (`test_analyze.py`), cartão persistente de voz (`test_voice_profile.py`), verificador de casos (`test_casos.py`), grafo universal + módulos órfãos + duplicatas + orçamento por rota e módulos divididos (`test_graph.py`), spec Agent Skills e dataset de ativação `triggers.json` (`test_triggers.py`), e harness de benchmark (`test_benchmark.py`).
+- **Skill de vídeo (`super-writing-video/tests/`)**: grafo de vídeo + módulos órfãos + duplicatas (`test_graph_video.py`), sincronia determinística diretor ↔ narração e contrato narrativo (`test_sync.py`) e validação/persistência do teleprompter (`test_narracao.py`).
+- **Benchmark científico (`benchmark_cases.json` + `benchmark.py`)**: 36 casos multi-gênero em PT-BR e EN separados entre desenvolvimento (`dev`, 15) e avaliação reservada (`held_out`, 21), por escopo e modo editorial, mantendo avaliações cegas isoladas do fluxo normal da skill.
 - **Casos editoriais (`CASOS.md` + `casos.py`)**: 129 cenários fixos, dos quais 23 têm alguma checagem automática em `casos.py`: 6 exatos (`[auto]`, forma e fidelidade) e 17 parciais (só forma determinística, fidelidade pendente para leitura). Os outros 106 são leitura editorial, sem checagem mecânica honesta. Pendente nunca vira aprovado.
 - **Spec, CI e evals**: regras da spec Agent Skills no frontmatter, link externo e anotação de CI (`test_validate_ci.py`), harness de evals com divisão 60/40, captura de tokens/duração e dry-run que não chama modelo (`test_run_evals.py`), incerteza por bootstrap na apuração do benchmark (`test_benchmark.py`) e casos parciais novos (`test_casos_auto.py`).

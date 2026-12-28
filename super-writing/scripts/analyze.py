@@ -242,18 +242,31 @@ def _frases_com_span(texto):
     palavra (exemplo.com) não encerram frase.
     """
     paragrafos = []
+    # Mascara blocos cercados mantendo quebras de linha e comprimento exato
+    # para preservar spans [inicio, fim) no texto original sem contaminar prosa.
+    texto_sem_codigo = re.sub(
+        r"```.*?```",
+        lambda m: re.sub(r"[^\n]", " ", m.group(0)),
+        texto,
+        flags=re.S,
+    )
     # Blocos separados por linha em branco, com deslocamento no original.
     blocos = []
     inicio = 0
-    for m in re.finditer(r"\n\s*\n", texto):
-        blocos.append((inicio, texto[inicio:m.start()]))
+    for m in re.finditer(r"\n\s*\n", texto_sem_codigo):
+        blocos.append((inicio, texto_sem_codigo[inicio:m.start()]))
         inicio = m.end()
-    blocos.append((inicio, texto[inicio:]))
+    blocos.append((inicio, texto_sem_codigo[inicio:]))
     for desloc, bloco in blocos:
         if not bloco.strip() or bloco.lstrip().startswith("#"):
             continue
-        mascarado = re.sub(r"(?m)^(\s*)[-*+](\s+)",
-                           lambda m: m.group(1) + " " + m.group(2), bloco)
+        mascarado = re.sub(
+            r"(?m)^(\s*)(?:[-*+]|\d+[.)])(\s+)",
+            lambda m: m.group(1)
+            + (" " * (len(m.group(0)) - len(m.group(1)) - len(m.group(2))))
+            + m.group(2),
+            bloco,
+        )
         mascarado = re.sub(r"(https?://\S+)",
                            lambda m: m.group(1).replace(".", "\x00"), mascarado)
         mascarado = re.sub(r"(\d)\.(\d)", lambda m: m.group(1) + "\x00" + m.group(2), mascarado)
@@ -364,7 +377,10 @@ def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
         round(248.835 - (1.015 * media) - (84.6 * silabas_por_palavra), 1)
         if (sents and palavras_alfa) else 0.0
     )
-    conectivos = len(CONECTIVOS_DISCURSIVOS.findall(texto))
+    texto_prosa = re.sub(r"```.*?```", " ", texto, flags=re.S)
+    texto_prosa = re.sub(r"`[^`\n]+`", " ", texto_prosa)
+    texto_prosa = re.sub(r"https?://\S+", " ", texto_prosa)
+    conectivos = len(CONECTIVOS_DISCURSIVOS.findall(texto_prosa))
     dens_conectivos = round((conectivos / len(palavras)) * 100, 2) if palavras else 0.0
     anc = metricas_ancoragem(texto)
     return {
@@ -980,6 +996,9 @@ CHAVES_ESTILO = (
     "desvio_palavras_frase",
     "cv_frases",
     "diff_adjacente_frases",
+    "variacao_aberturas",
+    "densidade_conectivos",
+    "flesch_pt",
     "mattr_50",
     "mtld",
     "taxa_ancoragem",
@@ -1087,8 +1106,10 @@ def construir_baseline(textos, nomes=None):
         "voz_delta": voz_delta,
     }
 
-def comparar_com_baseline(texto, baseline):
+def comparar_com_baseline(texto, baseline, transcricao=False):
     """Compara descritivamente um rascunho contra um baseline do autor (sem metas rígidas)."""
+    if transcricao:
+        texto = limpar_transcricao(texto)
     m = analisar(texto)
     ref = baseline["metricas"]
     comp = {}
@@ -1739,7 +1760,7 @@ def main():
             perfil = json.loads(bruto)
             # Aceita tanto JSON de --baseline quanto perfil completo de voice_profile.py.
             base_obj = perfil["baseline"] if isinstance(perfil.get("baseline"), dict) else perfil
-            m["comparacao_baseline"] = comparar_com_baseline(texto, base_obj)
+            m["comparacao_baseline"] = comparar_com_baseline(base_diag, base_obj)
         except (json.JSONDecodeError, KeyError) as e:
             print(f"erro: perfil baseline inválido ({e})", file=sys.stderr)
             return 1

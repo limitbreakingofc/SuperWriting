@@ -354,11 +354,15 @@ def _avaliar_sistema(casos, outputs_dir, sistema, mapa_tokens):
             "cv_frases": m["cv_frases"],
             "mattr_50": m["mattr_50"],
             "taxa_ancoragem": m["taxa_ancoragem"],
+            "variacao_aberturas": m["variacao_aberturas"],
+            "densidade_conectivos": m["densidade_conectivos"],
+            "flesch_pt": m["flesch_pt"],
             "lint_alertas": len(lint),
             "lint_regras": [a["regra"] for a in lint],
         }
         alertas_totais += len(lint)
-        for k in ("palavras", "cv_frases", "mattr_50", "taxa_ancoragem"):
+        for k in ("palavras", "cv_frases", "mattr_50", "taxa_ancoragem",
+                  "variacao_aberturas", "densidade_conectivos", "flesch_pt"):
             totais[k].append(m[k])
         violacoes_caso = []
         diferencas_caso = []

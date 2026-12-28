@@ -42,8 +42,9 @@ MIT, no arquivo [`LICENSE`](LICENSE) e no campo `license` do frontmatter do `SKI
 ## Roteamento, validação e análise
 
 ```bash
-# Resolver módulos e medir orçamento de tokens para uma tarefa
+# Resolver módulos, modo editorial, seções e orçamento de tokens para uma tarefa
 python3 scripts/route.py humanizar --condicao texto_ptbr --compact --budget
+python3 scripts/route.py argumento --genero ensaio --secoes --budget
 
 # Validar spec Agent Skills, orçamento (--budget), módulos órfãos, duplicatas, links, travessões e índice
 # (--ci anota no formato do GitHub Actions; --check-external-links usa rede, o padrão não)
@@ -51,24 +52,24 @@ python3 scripts/validate_graph.py --budget
 python3 scripts/validate_graph.py --write-index
 python3 scripts/validate_graph.py --ci --check-external-links
 
-# CI mínimo: validate_graph + bateria de testes + sincronia de versão com a skill irmã
+# CI mínimo: validate_graph + bateria de testes + higiene de prefixo + sincronia de versão com a skill irmã
 python3 scripts/ci_check.py --ci --with-sibling
 
-# Analisar ritmo, MATTR-50, ancoragem, aberturas, conectivos, flesch_pt, --por-frase, --genero e lint PT-BR
-python3 scripts/analyze.py arquivo.md --lint --publicado --por-frase --genero noticia --json
+# Analisar ritmo, MATTR-50, MTLD, ancoragem, aberturas, conectivos, flesch_pt, triagem, --por-frase, --genero e lint PT-BR
+python3 scripts/analyze.py arquivo.md --triagem --lint --publicado --por-frase --genero noticia --json
 python3 scripts/analyze.py --diff fonte.txt rascunho.txt --json
 python3 scripts/analyze.py --against rascunho.txt amostra1.txt amostra2.txt
 python3 scripts/analyze.py arquivo.srt --transcricao --json
 
-# Cartão persistente de voz autoral (cria/atualiza/promove perfil e exporta cartão compacto)
+# Cartão persistente de voz autoral (cria/atualiza/remove/promove perfil e exporta cartão compacto)
 python3 scripts/voice_profile.py criar --nome "Autor" --amostras amostra1.txt -o /tmp/perfil.json
 python3 scripts/voice_profile.py prompt /tmp/perfil.json
 
 # Rodar a bateria de testes (estilometria, diff, perfil de voz, grafo, orçamento,
-# triggers, benchmark com incerteza, casos automáticos e harness de evals)
+# triggers, benchmark com incerteza, ablação, casos automáticos e harness de evals)
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
-# Listar casos do benchmark científico (10 dev + 10 held_out)
+# Listar casos do benchmark científico (36 casos: 15 dev + 21 held_out)
 python3 tests/benchmark.py list
 
 # Evals contra modelo: plano sem chamar modelo, e execução real com comando seu

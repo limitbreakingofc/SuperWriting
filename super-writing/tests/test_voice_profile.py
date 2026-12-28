@@ -123,3 +123,54 @@ class TestConsentimentoDestino(unittest.TestCase):
         self.assertNotIn("registro", comp3["campos_vazios"])
         cartao = voice_profile.renderizar_cartao(tres)
         self.assertIn("Confiança do perfil: alta", cartao)
+
+    def test_nome_vazio_subpasta_remocao_e_transcricao_v49(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            destino = root / "sub" / "perfil.json"
+            # Nome vazio falha limpo com codigo 1 sem criar arquivo.
+            rc_vazio = voice_profile.main(["criar", "--nome", "   ", "-o", str(destino)])
+            self.assertEqual(rc_vazio, 1)
+            self.assertFalse(destino.exists())
+
+            amostra = root / "a.txt"
+            amostra.write_text(
+                "Em março de 2026 entregamos 4 ajustes no prazo. "
+                "Cortamos o passo redundante e o erro sumiu.",
+                encoding="utf-8",
+            )
+            # Subpasta inexistente é criada automaticamente.
+            rc_ok = voice_profile.main([
+                "criar", "--nome", "Clara", "--amostras", str(amostra),
+                "-o", str(destino),
+            ])
+            self.assertEqual(rc_ok, 0)
+            self.assertTrue(destino.exists())
+
+            # Adiciona e depois remove regras/evitar.
+            self.assertEqual(voice_profile.main([
+                "atualizar", str(destino),
+                "--regra-fixa", "abrir pelo dado",
+                "--evitar", "jargao",
+            ]), 0)
+            self.assertEqual(voice_profile.main([
+                "atualizar", str(destino),
+                "--remover-regra", "abrir pelo dado",
+                "--remover-evitar", "jargao",
+            ]), 0)
+            dados = json.loads(destino.read_text(encoding="utf-8"))
+            self.assertEqual(dados["evolucao"]["regras_fixas"], [])
+            self.assertEqual(dados["estilo"]["evitar"], [])
+
+            srt = root / "fala.srt"
+            srt.write_text("1\n00:00:01,000 --> 00:00:03,000\nEntregamos quatro ajustes hoje.\n",
+                           encoding="utf-8")
+            import io, contextlib
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc_cmp = voice_profile.main([
+                    "comparar", str(destino), str(srt), "--transcricao", "--json",
+                ])
+            self.assertEqual(rc_cmp, 0)
+            comp = json.loads(buf.getvalue())
+            self.assertEqual(comp["palavras_rascunho"], 4)

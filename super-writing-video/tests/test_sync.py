@@ -81,5 +81,60 @@ class TestCheckSync(unittest.TestCase):
         self.assertNotEqual(r2.returncode, 0)
         self.assertNotIn("Traceback", r2.stderr)
 
+    def test_cena_faltando_no_meio_ainda_pega_divergencia_na_cena_seguinte(self):
+        dir_3 = DIRETOR_OK + (
+            "\n**Cena 3, fechamento.** Função: concluir.\n"
+            "- **Fala:** Mude a pasta hoje e teste o backup.\n"
+        )
+        nar_sem_c2_c3_errada = (
+            "Backup automático | v1.0\n\n"
+            "Cena 1\n"
+            "O backup automático estava ligado há seis meses. "
+            "Quando o HD queimou, a pasta voltou vazia.\n\n"
+            "Cena 3\n"
+            "Mude a pasta amanhã e teste o backup.\n"
+        )
+        res = check_sync.comparar(dir_3, nar_sem_c2_c3_errada)
+        self.assertFalse(res["ok"])
+        tipos = {e["tipo"] for e in res["erros"]}
+        self.assertIn("cenas_divergentes", tipos)
+        self.assertIn("fala_divergente", tipos)
+        fala_err = next(e for e in res["erros"] if e["tipo"] == "fala_divergente")
+        self.assertEqual(fala_err["cena"], 3)
+
+    def test_cenas_duplicadas_e_contrato_duplicado_reprovam(self):
+        dir_dup = DIRETOR_OK + (
+            "\nPromessa [P1]: mostrar a causa.\n"
+            "Promessa [P1]: outra promessa repetida.\n"
+            "Pagamento [P1]: causa revelada na Cena 2.\n"
+            "\n**Cena 2, repetida.**\n"
+            "- **Fala:** Outra fala.\n"
+        )
+        res = check_sync.comparar(dir_dup, NARRACAO_OK)
+        self.assertFalse(res["ok"])
+        tipos = {e["tipo"] for e in res["erros"]}
+        self.assertIn("cenas_duplicadas", tipos)
+        self.assertIn("promessa_duplicada", tipos)
+
+    def test_marcacoes_estendidas_comentarios_separador_e_observacoes_vazada(self):
+        nar_ok_est = """Backup automático | v1.0 | ~12s
+
+Cena 1
+<!-- nota interna -->
+O backup automático estava ligado há seis meses. [pausa curta]
+Quando o HD queimou, a pasta voltou **vazia**. [pausa 1,5s]
+---
+
+Cena 2
+Ele não estava desligado. [respiração]
+[pronúncia: do-cu-men-tos] [pausa longa]
+Só salvava **Documentos** por padrão.
+"""
+        res = check_sync.comparar(DIRETOR_OK, nar_ok_est)
+        self.assertTrue(res["ok"], res)
+        res_vaz = check_sync.comparar(DIRETOR_OK, nar_ok_est + "\nObservações: checar luz.\n")
+        self.assertFalse(res_vaz["ok"])
+        self.assertTrue(any(e["tipo"] == "vazamento_producao" for e in res_vaz["erros"]))
+
 if __name__ == "__main__":
     unittest.main()

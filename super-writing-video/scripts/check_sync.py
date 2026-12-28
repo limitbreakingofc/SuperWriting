@@ -27,7 +27,7 @@ FALA_RE = re.compile(r"^\s*(?:[-*]\s*)?(?:\*{1,2})?Fala\s*:?\s*(?:\*{1,2})?\s*:?
 CAMPO_PROD_RE = re.compile(
     r"^\s*(?:[-*]\s*)?(?:\*{1,2})?"
     r"(?:Imagem|Tela|Áudio|Audio|Edição|Edicao|Prova|Lacuna|Função|Funcao|Fonte|Crédito|Credito|Checagem"
-    r"|Promessa|Pagamento|Pergunta aberta|Fechamento|Afirmação|Afirmacao)"
+    r"|Observações|Observacoes|Promessa|Pagamento|Pergunta aberta|Fechamento|Afirmação|Afirmacao)"
     r"(?:\s+e\s+\w+)?(?:\s*\[[^\]]+\])?\s*:?\s*(?:\*{1,2})?\s*:",
     re.I,
 )
@@ -40,7 +40,11 @@ CONTRATO_RE = re.compile(
 FONTE_RE = re.compile(r"\bFonte\s*:\s*(.+)$", re.I)
 FONTE_VAZIA = {"", "pendente", "a confirmar", "sem fonte", "?", "-", "conferir", "verificar"}
 URL_RE = re.compile(r"https?://\S+", re.I)
-MARCA_LEITURA_RE = re.compile(r"\[\s*(?:pausa|pron[úu]ncia\s*:[^\]]*)\s*\]", re.I)
+MARCA_LEITURA_RE = re.compile(
+    r"\[\s*(?:pausa(?:\s+(?:curta|longa|\d+(?:[.,]\d+)?s))?"
+    r"|respira[çc][ãa]o|pron[úu]ncia\s*:[^\]]*)\s*\]",
+    re.I,
+)
 TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*|[\wÀ-ÿ]+(?:[-'][\wÀ-ÿ]+)*")
 
 def _limpar_leitura(texto):
@@ -53,7 +57,7 @@ def _tokens(texto):
     return [tok.lower() for tok in TOKEN_RE.findall(_limpar_leitura(texto))]
 
 def extrair_diretor(texto):
-    """Extrai {numero_cena: texto_fala} na ordem do arquivo do diretor."""
+    """Extrai [(numero_cena, texto_fala)] na ordem do arquivo do diretor."""
     cenas = []
     cena_atual = None
     em_fala = False
@@ -99,6 +103,7 @@ def extrair_narracao(texto):
     vazamentos = []
     cena_atual = None
     linhas_fala = []
+    em_comentario = False
 
     def fechar():
         nonlocal cena_atual, linhas_fala
@@ -108,7 +113,18 @@ def extrair_narracao(texto):
         linhas_fala = []
 
     for num_linha, linha in enumerate(texto.splitlines(), start=1):
-        mc = CENA_RE.match(linha)
+        limpa = linha
+        if em_comentario:
+            if "-->" in limpa:
+                _, _, limpa = limpa.partition("-->")
+                em_comentario = False
+            else:
+                continue
+        limpa = re.sub(r"<!--.*?-->", "", limpa)
+        if "<!--" in limpa:
+            limpa, _, _ = limpa.partition("<!--")
+            em_comentario = True
+        mc = CENA_RE.match(limpa)
         if mc:
             fechar()
             cena_atual = int(mc.group(1))
@@ -116,14 +132,16 @@ def extrair_narracao(texto):
         if cena_atual is None:
             # Cabeçalho curto antes da Cena 1 é permitido (título, versão, duração).
             continue
-        if CAMPO_PROD_RE.match(linha):
-            vazamentos.append({"linha": num_linha, "motivo": "campo de produção na narração", "trecho": linha.strip()})
+        if re.match(r"^\s*---+\s*$", limpa):
             continue
-        if URL_RE.search(linha):
-            vazamentos.append({"linha": num_linha, "motivo": "URL vazada na narração", "trecho": linha.strip()})
+        if CAMPO_PROD_RE.match(limpa):
+            vazamentos.append({"linha": num_linha, "motivo": "campo de produção na narração", "trecho": limpa.strip()})
             continue
-        if linha.strip():
-            linhas_fala.append(linha)
+        if URL_RE.search(limpa):
+            vazamentos.append({"linha": num_linha, "motivo": "URL vazada na narração", "trecho": limpa.strip()})
+            continue
+        if limpa.strip():
+            linhas_fala.append(limpa)
     fechar()
     return cenas, vazamentos
 
@@ -157,8 +175,24 @@ def conferir_contrato(texto_diretor):
     """Promessa paga, pergunta fechada e afirmação com fonte; falha alto."""
     itens = extrair_contrato(texto_diretor)
     erros = []
-    promessas = {_id_efetivo(p, "P1"): p for p in itens["promessa"]}
-    perguntas = {_id_efetivo(q, "Q1"): q for q in itens["pergunta"]}
+    promessas = {}
+    for p in itens["promessa"]:
+        pid = _id_efetivo(p, "P1")
+        if pid in promessas:
+            erros.append({"tipo": "promessa_duplicada", "id": pid, "cena": p["cena"],
+                          "linha": p["linha"],
+                          "detalhe": f"id de promessa repetido ({pid}); use ids distintos como [P1], [P2]"})
+        else:
+            promessas[pid] = p
+    perguntas = {}
+    for q in itens["pergunta"]:
+        qid = _id_efetivo(q, "Q1")
+        if qid in perguntas:
+            erros.append({"tipo": "pergunta_duplicada", "id": qid, "cena": q["cena"],
+                          "linha": q["linha"],
+                          "detalhe": f"id de pergunta aberta repetido ({qid}); use ids distintos como [Q1], [Q2]"})
+        else:
+            perguntas[qid] = q
     pagos = set()
     for pg in itens["pagamento"]:
         alvo = _id_efetivo(pg, "P1")
@@ -200,6 +234,16 @@ def conferir_contrato(texto_diretor):
     return resumo, erros
 
 
+def _duplicados(ids):
+    vistos = set()
+    dups = []
+    for n in ids:
+        if n in vistos and n not in dups:
+            dups.append(n)
+        vistos.add(n)
+    return dups
+
+
 def comparar(texto_diretor, texto_narracao, wpm=150):
     if wpm <= 0:
         raise ValueError("wpm deve ser inteiro positivo")
@@ -220,16 +264,27 @@ def comparar(texto_diretor, texto_narracao, wpm=150):
 
     ids_dir = [c[0] for c in cenas_dir]
     ids_nar = [c[0] for c in cenas_nar]
+    dups_dir = _duplicados(ids_dir)
+    dups_nar = _duplicados(ids_nar)
+    if dups_dir:
+        erros.append({"tipo": "cenas_duplicadas", "arquivo": "diretor", "cenas": dups_dir})
+    if dups_nar:
+        erros.append({"tipo": "cenas_duplicadas", "arquivo": "narracao", "cenas": dups_nar})
     if ids_dir != ids_nar:
         erros.append({"tipo": "cenas_divergentes", "diretor": ids_dir, "narracao": ids_nar})
 
-    total_palavras = 0
-    for (num_d, fala_d), (num_n, fala_n) in zip(cenas_dir, cenas_nar):
-        toks_d = _tokens(fala_d)
-        toks_n = _tokens(fala_n)
-        total_palavras += len(toks_n)
-        if num_d != num_n:
+    total_palavras = sum(len(_tokens(fala_n)) for _, fala_n in cenas_nar)
+    mapa_nar = {}
+    for num_n, fala_n in cenas_nar:
+        mapa_nar.setdefault(num_n, fala_n)
+
+    comparadas = set()
+    for num_d, fala_d in cenas_dir:
+        if num_d in comparadas or num_d not in mapa_nar:
             continue
+        comparadas.add(num_d)
+        toks_d = _tokens(fala_d)
+        toks_n = _tokens(mapa_nar[num_d])
         if toks_d != toks_n:
             pos = 0
             while pos < min(len(toks_d), len(toks_n)) and toks_d[pos] == toks_n[pos]:

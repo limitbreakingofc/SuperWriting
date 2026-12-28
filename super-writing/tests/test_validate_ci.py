@@ -72,6 +72,8 @@ class TestSpecFrontmatter(unittest.TestCase):
             self.assertIn("404", v._checar_link_externo(base + "/nada", timeout=5))
         finally:
             servidor.shutdown()
+            servidor.server_close()
+            fio.join(timeout=2)
 
     def test_anotacao_ci_escapa_percentual(self):
         v = self.validadores["super-writing"]

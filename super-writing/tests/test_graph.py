@@ -165,5 +165,26 @@ class TestGrafoCore(unittest.TestCase):
             route.resolver(self.grafo, ["humanizar"]), self.grafo)
         self.assertEqual(orc["fora_da_rota"], [])
 
+    def test_cli_compact_com_budget_e_validate_flag_invalida(self):
+        import subprocess
+        r = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "route.py"),
+             "humanizar", "--compact", "--budget"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("references/humanization.md", r.stdout)
+        self.assertIn("modo editorial:", r.stdout)
+        self.assertIn("bloqueios:", r.stdout)
+        self.assertIn("orçamento:", r.stdout)
+
+        r_inv = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "validate_graph.py"),
+             "--flag-inexistente"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_inv.returncode, 2)
+        self.assertIn("argumento desconhecido", r_inv.stderr)
+
 if __name__ == "__main__":
     unittest.main()

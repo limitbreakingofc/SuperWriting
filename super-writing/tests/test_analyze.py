@@ -700,3 +700,58 @@ class TestProxyFactualForma(unittest.TestCase):
             r = run(args=("--diff", str(fonte), str(invencao)))
             self.assertEqual(r.returncode, 2)
             self.assertIn("violacao_factual numero_novo: 7", r.stdout)
+
+
+class TestRegressoesV49(unittest.TestCase):
+    def test_lista_numerada_e_codigo_cercado_nao_geram_nome_nem_conectivo(self):
+        fonte = "Reajuste de 7,5% em setembro."
+        candidata = (
+            "Reajuste de 7,5% em setembro.\n\n"
+            "1. Foi mantida a data.\n"
+            "2) Depois saiu o aviso.\n\n"
+            "```python\n"
+            "# portanto entretanto contudo todavia\n"
+            "NomeFalso = 1\n"
+            "```\n"
+        )
+        d = analyze.diff_preservacao(fonte, candidata)
+        self.assertEqual(d["acrescentados"]["nomes_proprios"], [])
+        m = analyze.analisar(candidata)
+        self.assertEqual(m["densidade_conectivos"], 0.0)
+        # Spans de _frases_com_span permanecem alinhados no texto original.
+        for par in analyze._frases_com_span(candidata):
+            for trecho, ini, fim in par:
+                self.assertEqual(candidata[ini:fim], trecho)
+
+    def test_transcricao_com_baseline_limpa_timestamps_e_aceita_legado(self):
+        amostra = "A equipe entregou o ajuste em março. O prazo caiu para 3 dias."
+        base = analyze.construir_baseline([amostra])
+        for chave in ("variacao_aberturas", "densidade_conectivos", "flesch_pt"):
+            self.assertIn(chave, base["metricas"])
+        srt = (
+            "1\n"
+            "00:00:01,000 --> 00:00:04,500\n"
+            "A equipe entregou o ajuste.\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            f_srt = root / "fala.srt"
+            f_base = root / "base.json"
+            f_srt.write_text(srt, encoding="utf-8")
+            f_base.write_text(json.dumps(base), encoding="utf-8")
+            r = run(args=(str(f_srt), "--transcricao", "--com-baseline", str(f_base), "--json"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            res = json.loads(r.stdout)
+            self.assertEqual(res["palavras"], 5)
+            self.assertEqual(res["comparacao_baseline"]["palavras_rascunho"], 5)
+
+        # Baseline legado sem as 3 métricas novas continua comparável sem erro.
+        base_legado = {
+            "amostras": 1,
+            "palavras_totais": 12,
+            "aviso_amostra_curta": True,
+            "metricas": {"media_palavras_frase": 6.0, "cv_frases": 0.2},
+        }
+        comp = analyze.comparar_com_baseline(srt, base_legado, transcricao=True)
+        self.assertEqual(comp["palavras_rascunho"], 5)
+        self.assertEqual(set(comp["comparacao"]), {"media_palavras_frase", "cv_frases"})

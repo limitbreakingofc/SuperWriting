@@ -135,5 +135,25 @@ class TestGrafoVideo(unittest.TestCase):
         self.assertNotIn("ganchos-formatos", fora)
         self.assertNotIn("ganchos-dados", fora)
 
+    def test_cli_compact_com_budget_e_validate_flag_invalida(self):
+        import subprocess
+        r = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "route.py"),
+             "criar_abertura", "--compact", "--budget"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("references/ganchos.md", r.stdout)
+        self.assertIn("bloqueios:", r.stdout)
+        self.assertIn("orçamento:", r.stdout)
+
+        r_inv = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "validate_graph.py"),
+             "--flag-inexistente"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_inv.returncode, 2)
+        self.assertIn("argumento desconhecido", r_inv.stderr)
+
 if __name__ == "__main__":
     unittest.main()

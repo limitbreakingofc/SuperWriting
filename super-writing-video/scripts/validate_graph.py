@@ -433,18 +433,30 @@ def validar(grafo=None, check_external_links=False, timeout=10):
         texto = arquivo.read_text(encoding="utf-8")
         if "—" in texto:
             erros.append(f"{arquivo.name}: contém travessão (—), evitando priming de sinal de IA")
-        for linha in texto.splitlines():
+        texto_sem_codigo = re.sub(
+            r"```.*?```",
+            lambda m: "\n" * m.group(0).count("\n"),
+            texto,
+            flags=re.S,
+        )
+        for linha in texto_sem_codigo.splitlines():
             m_inst = re.match(r"^\s*(?:[-*+]|\d+\.)\s+(.+)$", linha)
             if m_inst:
                 norm = re.sub(r"\s+", " ", m_inst.group(1).strip().lower())
                 if len(norm) >= 75:
-                    if norm in instrucoes_vistas and instrucoes_vistas[norm] != arquivo.name:
-                        erros.append(
-                            f"instrução duplicada entre {instrucoes_vistas[norm]} e {arquivo.name}: {norm[:60]}..."
-                        )
+                    if norm in instrucoes_vistas:
+                        origem_dup = instrucoes_vistas[norm]
+                        if origem_dup == arquivo.name:
+                            erros.append(
+                                f"instrução duplicada dentro de {arquivo.name}: {norm[:60]}..."
+                            )
+                        else:
+                            erros.append(
+                                f"instrução duplicada entre {origem_dup} e {arquivo.name}: {norm[:60]}..."
+                            )
                     else:
                         instrucoes_vistas[norm] = arquivo.name
-        for alvo in re.findall(r"\]\(([^)]+)\)", texto):
+        for alvo in re.findall(r"\]\(([^)]+)\)", texto_sem_codigo):
             if alvo.startswith(("http://", "https://")):
                 links_externos.append((arquivo.name, alvo.split()[0].strip("<>")))
                 continue
@@ -510,7 +522,7 @@ def escrever_indice():
     skill = caminho.read_text(encoding="utf-8")
     bloco = route.indice_texto(grafo)
     if re.search(r"<!-- rotas:inicio.*?<!-- rotas:fim -->", skill, re.S):
-        skill = re.sub(r"<!-- rotas:inicio.*?<!-- rotas:fim -->", bloco, skill, flags=re.S)
+        skill = re.sub(r"<!-- rotas:inicio.*?<!-- rotas:fim -->", lambda _: bloco, skill, flags=re.S)
     else:
         skill = skill.rstrip() + "\n\n" + bloco + "\n"
     caminho.write_text(skill, encoding="utf-8")
@@ -533,21 +545,50 @@ def _anotacao_ci(nivel, mensagem):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    ci = "--ci" in argv
-    timeout = 10
-    if "--timeout" in argv:
-        try:
-            timeout = float(argv[argv.index("--timeout") + 1])
-        except (IndexError, ValueError):
-            print("erro: --timeout exige um número de segundos", file=sys.stderr)
+    flags_validas = {"--ci", "--write-index", "--budget", "--check-external-links", "-h", "--help"}
+    ci = False
+    write_index = False
+    budget = False
+    check_ext = False
+    timeout = 10.0
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in ("-h", "--help"):
+            print("Uso: validate_graph.py [--write-index] [--budget] [--ci] "
+                  "[--check-external-links] [--timeout SEGUNDOS]")
+            return 0
+        if arg == "--timeout":
+            if i + 1 >= len(argv):
+                print("erro: --timeout exige um número de segundos", file=sys.stderr)
+                return 2
+            try:
+                timeout = float(argv[i + 1])
+                if timeout <= 0:
+                    raise ValueError("timeout <= 0")
+            except ValueError:
+                print("erro: --timeout exige um número positivo de segundos", file=sys.stderr)
+                return 2
+            i += 2
+            continue
+        if arg not in flags_validas:
+            print(f"erro: argumento desconhecido: {arg}", file=sys.stderr)
             return 2
-    if "--write-index" in argv:
+        if arg == "--ci":
+            ci = True
+        elif arg == "--write-index":
+            write_index = True
+        elif arg == "--budget":
+            budget = True
+        elif arg == "--check-external-links":
+            check_ext = True
+        i += 1
+    if write_index:
         escrever_indice()
-    if "--budget" in argv:
+    if budget:
         imprimir_orcamento()
     try:
-        erros = validar(check_external_links="--check-external-links" in argv,
-                        timeout=timeout)
+        erros = validar(check_external_links=check_ext, timeout=timeout)
     except Exception as e:  # manifesto ilegível: mensagem clara, sem traceback
         mensagem = f"manifesto inválido ({e})"
         print(_anotacao_ci("error", mensagem) if ci else f"erro: {mensagem}",

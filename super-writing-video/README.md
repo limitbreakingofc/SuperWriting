@@ -42,18 +42,24 @@ MIT, no arquivo [`LICENSE`](LICENSE) e no campo `license` do frontmatter do `SKI
 ## Ferramentas locais
 
 ```bash
-# Resolver módulos e medir orçamento de tokens de uma tarefa de vídeo
+# Resolver módulos, índice de seções e orçamento de tokens de uma tarefa de vídeo
 python3 scripts/route.py escrever_roteiro --condicao trabalhar_abertura --condicao entregar_dois_arquivos --compact --budget
+python3 scripts/route.py criar_abertura --secoes --budget
 
-# Validar sincronia integral entre arquivo do diretor e arquivo de narração
+# Validar sincronia integral e contrato narrativo entre arquivo do diretor e arquivo de narração
 python3 scripts/check_sync.py assunto-diretor.md assunto-narracao.md
+
+# Analisar retenção real, pontuar gancho pelo elo mais fraco e validar embalagem YouTube
+python3 scripts/retencao.py dados-retencao.csv
+python3 scripts/pontuar_gancho.py "O backup estava ligado há 6 meses e voltou vazio."
+python3 scripts/validar_embalagem.py embalagem.md
 
 # Validar manifesto, spec Agent Skills, orçamento (--budget), duplicatas, links e índice
 # (--ci anota no formato do GitHub Actions; --check-external-links usa rede, o padrão não)
 python3 scripts/validate_graph.py --budget
 python3 scripts/validate_graph.py --ci --check-external-links
 
-# CI mínimo: validate_graph + bateria de testes + sincronia de versão com a skill irmã
+# CI mínimo: validate_graph + bateria de testes + higiene de prefixo + sincronia de versão com a skill irmã
 python3 scripts/ci_check.py --ci --with-sibling
 
 # Rodar os testes desta skill

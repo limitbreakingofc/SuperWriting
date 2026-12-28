@@ -42,6 +42,13 @@ def _adicionar_unico(lista, itens):
         if limpo and limpo not in lista:
             lista.append(limpo)
 
+def _remover_itens(lista, itens):
+    for item in itens or []:
+        limpo = item.strip()
+        if limpo:
+            while limpo in lista:
+                lista.remove(limpo)
+
 def dentro_de_repo_git(caminho):
     """True se o destino está dentro de um repositório git (pasta .git acima)."""
     p = pathlib.Path(caminho).expanduser().resolve()
@@ -84,12 +91,15 @@ def contar_completude(perfil):
     }
 
 def criar_perfil(nome, idioma="pt-BR", registro="", publico="", textos_amostras=None, nomes_amostras=None):
+    nome_limpo = nome.strip() if isinstance(nome, str) else ""
+    if not nome_limpo:
+        raise ValueError("nome do perfil não pode ser vazio")
     baseline = None
     if textos_amostras:
         baseline = analyze.construir_baseline(textos_amostras, nomes=nomes_amostras)
     perfil = {
         "versao": 1,
-        "nome": nome.strip(),
+        "nome": nome_limpo,
         "idioma": idioma.strip() or "pt-BR",
         "origem_amostras": "humano_confirmado",
         "atualizado_em": _agora_iso(),
@@ -209,6 +219,7 @@ def _ler_json(caminho):
 def _salvar_json(caminho, obj):
     """Grava com backup .bak do arquivo anterior; devolve o caminho do backup."""
     destino = pathlib.Path(caminho)
+    destino.parent.mkdir(parents=True, exist_ok=True)
     backup = None
     if destino.exists():
         backup = destino.with_name(destino.name + ".bak")
@@ -254,7 +265,7 @@ def main(argv=None):
     p_cr.add_argument("--sobrescrever", action="store_true",
                       help="permite sobrescrever destino existente (gera backup .bak)")
 
-    p_at = sub.add_parser("atualizar", help="atualiza campos ou adiciona traços confirmados ao perfil")
+    p_at = sub.add_parser("atualizar", help="atualiza campos ou adiciona/remove traços confirmados ao perfil")
     p_at.add_argument("perfil")
     p_at.add_argument("--registro")
     p_at.add_argument("--publico")
@@ -269,6 +280,10 @@ def main(argv=None):
     p_at.add_argument("--regra-fixa", action="append")
     p_at.add_argument("--tendencia", action="append")
     p_at.add_argument("--observacao", action="append")
+    p_at.add_argument("--remover-regra", action="append")
+    p_at.add_argument("--remover-tendencia", action="append")
+    p_at.add_argument("--remover-observacao", action="append")
+    p_at.add_argument("--remover-evitar", action="append")
     p_at.add_argument("--meio", nargs=2, action="append", metavar=("NOME", "AJUSTE"))
     p_at.add_argument("--recalcular-baseline", nargs="+", metavar="ARQ")
     p_at.add_argument("--confirmar-destino", action="store_true",
@@ -288,6 +303,8 @@ def main(argv=None):
     p_cp = sub.add_parser("comparar", help="compara rascunho contra o baseline salvo no perfil")
     p_cp.add_argument("perfil")
     p_cp.add_argument("rascunho")
+    p_cp.add_argument("--transcricao", action="store_true",
+                      help="limpa timestamps SRT/WebVTT e rótulos de locutor antes de comparar")
     p_cp.add_argument("--json", action="store_true")
 
     a = ap.parse_args(argv)
@@ -302,14 +319,18 @@ def main(argv=None):
         textos = _ler_textos(a.amostras) if a.amostras else None
         if a.amostras and textos is None:
             return 1
-        perfil = criar_perfil(
-            a.nome,
-            idioma=a.idioma,
-            registro=a.registro,
-            publico=a.publico,
-            textos_amostras=textos,
-            nomes_amostras=a.amostras,
-        )
+        try:
+            perfil = criar_perfil(
+                a.nome,
+                idioma=a.idioma,
+                registro=a.registro,
+                publico=a.publico,
+                textos_amostras=textos,
+                nomes_amostras=a.amostras,
+            )
+        except ValueError as e:
+            print(f"erro: {e}", file=sys.stderr)
+            return 1
         backup = _salvar_json(a.output, perfil)
         print(f"perfil salvo em {a.output}"
               + (f" (backup do anterior em {backup})" if backup else ""))
@@ -345,6 +366,10 @@ def main(argv=None):
         _adicionar_unico(evo.setdefault("regras_fixas", []), a.regra_fixa)
         _adicionar_unico(evo.setdefault("tendencias", []), a.tendencia)
         _adicionar_unico(evo.setdefault("observacoes", []), a.observacao)
+        _remover_itens(evo.setdefault("regras_fixas", []), a.remover_regra)
+        _remover_itens(evo.setdefault("tendencias", []), a.remover_tendencia)
+        _remover_itens(evo.setdefault("observacoes", []), a.remover_observacao)
+        _remover_itens(est.setdefault("evitar", []), a.remover_evitar)
         if a.meio:
             meios = perfil.setdefault("meios", {})
             for nome_meio, ajuste in a.meio:
@@ -393,7 +418,7 @@ def main(argv=None):
         texto = analyze._ler_arquivo(a.rascunho)
         if texto is None:
             return 1
-        comp = analyze.comparar_com_baseline(texto, base)
+        comp = analyze.comparar_com_baseline(texto, base, transcricao=a.transcricao)
         if a.json:
             print(json.dumps(comp, ensure_ascii=False))
         else:

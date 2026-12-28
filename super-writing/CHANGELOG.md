@@ -1,5 +1,28 @@
 # Changelog
 
+## 4.9
+
+Auditoria completa de bugs, integridade de scripts, despressurização do núcleo e atualização documental das duas skills (zero dependências externas, 100% Python 3 stdlib, zero regressões):
+
+- **Sincronia de roteiro mais rigorosa e sem falsos negativos (`super-writing-video/scripts/check_sync.py`)**:
+  - Comparação de falas por ID comum de cena em vez de `zip()` posicional: faltar `Cena 2` na narração não esconde mais divergência de fala na `Cena 3`, e `palavras_faladas` soma todas as cenas da narração.
+  - Detecção explícita de `cenas_duplicadas` (diretor ou narração) e de IDs repetidos no contrato (`promessa_duplicada`, `pergunta_duplicada`) sem sobrescrita silenciosa.
+  - Marcações de leitura autorizadas ampliadas para `[pausa curta]`, `[pausa longa]`, `[pausa 2s]`/`[pausa 1,5s]` e `[respiração]`; separadores `---` e comentários HTML `<!-- ... -->` ignorados na narração; `Observações:` vazada na narração agora é bloqueada como campo de produção.
+- **Preservação, conectivos e transcrições sem contaminação (`super-writing/scripts/analyze.py` e `tests/benchmark.py`)**:
+  - `_frases_com_span` mascara blocos de código cercados (`` ```...``` ``) e listas numeradas (`1. `, `2) `) mantendo comprimento e spans `[inicio, fim)` intactos no texto original, eliminando falsos nomes próprios inventados em `--diff`.
+  - `densidade_conectivos` passa a ignorar blocos cercados, código inline e URLs.
+  - `--transcricao --com-baseline` (e `comparar_com_baseline(..., transcricao=True)`) agora limpa timestamps SRT/WebVTT antes de comparar com o baseline.
+  - `CHAVES_ESTILO` e `tests/benchmark.py` incorporam `variacao_aberturas`, `densidade_conectivos` e `flesch_pt`, mantendo 100% de retrocompatibilidade com baselines legados.
+- **Roteador e validador de grafo endurecidos (ambas as skills)**:
+  - `route.py`: corrigida a composição de `--compact` ou `--explain` com `--budget` (antes `--budget` engolia `arquivos`, `modo editorial`, `bloqueios` e `verificações`).
+  - `validate_graph.py`: rejeita flags desconhecidas com código de saída `2` (antes ignorava silenciosamente retornando `0`), mascara blocos de código cercados na checagem de links e duplicatas, detecta instruções duplicadas dentro do mesmo arquivo e usa substituição segura (`lambda _: bloco`) em `escrever_indice()`.
+- **Perfil de voz mais seguro e prático (`super-writing/scripts/voice_profile.py`)**:
+  - Valida `--nome` não vazio com erro limpo (sem traceback), cria subpastas de destino automaticamente em `_salvar_json()`, adiciona `--remover-regra`, `--remover-tendencia`, `--remover-observacao` e `--remover-evitar` em `atualizar`, e adiciona `--transcricao` em `comparar`.
+- **Núcleo despressurizado e higiene de testes**:
+  - `super-writing/SKILL.md` enxugado apenas em prolixidade verbal de `~4.996` para `~4.790` tokens estimados (`+210` tokens de folga sob o teto de `5.000`, sem perder nenhuma regra).
+  - Corrigido vazamento de socket (`ResourceWarning: unclosed <socket.socket>`) em `super-writing/tests/test_validate_ci.py` com `server_close()` + `join()`.
+  - Documentação raiz (`README.md`) sincronizada da v4.3.1 para a v4.9 (27 módulos, modos editoriais, neuroescrita, scripts de vídeo e escrita, e contagem atualizada de testes).
+
 ## 4.8
 
 - **Neuroescrita aprofundada, só complemento com evidência**: estudo profundo de leitura, fala e emoção/narrativa fundido sem redundância. Leitura: bloco depende do repertório e elemento novo se nomeia/exemplifica antes de combinar, coesão explícita calibrada por conhecimento, surprisal e ordem dado antes do novo. Emoção/narrativa: lacuna com bordas e aposta possível, querer continuar separado de gostar, transporte com efeito pequeno a moderado, emoção que seleciona o centro e prejudica periferia, concreto sem selo de verdade. Fala: fronteira prosódica como pacote e não pausa isolada, um acento principal por bloco com contraste, variação melódica média, proteção do meio do bloco, velocidade pela densidade e clareza por articulação. Visual: tamanho crítico manda, serifa não decide velocidade, espaçamento como acessibilidade. Vídeo: palavra e imagem juntas, palavra-chave na tela em vez da frase narrada. Mitos barrados nomeados: ocitocina da história, fonte especial, negrito parcial que acelera, multiplicador sem estudo. Limites: laboratório, idiomas e desfechos de compreensão/memória, não retenção garantida. Relatório em `estudo-neuroescrita-2026-12-28.md` fora da skill.

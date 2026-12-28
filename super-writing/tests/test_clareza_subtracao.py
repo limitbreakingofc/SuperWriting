@@ -96,8 +96,10 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
 
     def test_nucleo_dentro_do_teto_e_versao_nao_publicada(self):
         self.assertLessEqual(round(len(self.nucleo) / 3.8), 5000)
-        self.assertIn('version: "4.8"', self.nucleo)
-        self.assertIn("## 4.8", ler("CHANGELOG.md"))
+        self.assertIn('version: "4.9"', self.nucleo)
+        changelog = ler("CHANGELOG.md")
+        self.assertIn("## 4.8", changelog)
+        self.assertIn("## 4.9", changelog)
 
     def test_subtracao_primeiro_e_faixa_nao_e_meta(self):
         self.assertIn("Subtração primeiro em reescrita e resumo", self.nucleo)
