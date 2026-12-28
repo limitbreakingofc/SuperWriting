@@ -77,5 +77,24 @@ class TestGrafoCore(unittest.TestCase):
         self.assertGreater(orc_h["tokens_carregados_est"], orc_r["tokens_carregados_est"])
         self.assertLess(orc_h["tokens_carregados_est"], orc_h["tokens_biblioteca_est"])
 
+    def test_divisao_modulos_pesados_sob_demanda(self):
+        r_hum = route.resolver(self.grafo, ["humanizar"])
+        self.assertEqual(r_hum["modulos"], ["humanization"])
+        r_hum_pt = route.resolver(self.grafo, ["humanizar"], ["texto_ptbr"])
+        self.assertEqual(r_hum_pt["modulos"], ["humanization", "humanization-ptbr"])
+        self.assertLess(
+            route.orcamento_rota(r_hum, self.grafo)["tokens_carregados_est"],
+            route.orcamento_rota(r_hum_pt, self.grafo)["tokens_carregados_est"],
+        )
+
+        r_voz = route.resolver(self.grafo, ["calibrar_voz"])
+        self.assertEqual(r_voz["modulos"], ["voice"])
+        r_voz_full = route.resolver(self.grafo, ["calibrar_voz"], ["perfil_ou_generos"])
+        self.assertEqual(r_voz_full["modulos"], ["voice", "voice-calibration"])
+        self.assertLess(
+            route.orcamento_rota(r_voz, self.grafo)["tokens_carregados_est"],
+            route.orcamento_rota(r_voz_full, self.grafo)["tokens_carregados_est"],
+        )
+
 if __name__ == "__main__":
     unittest.main()

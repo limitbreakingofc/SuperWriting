@@ -1,6 +1,6 @@
 # Identidade verbal e voz
 
-Consultar quando houver amostra do autor, pedido explícito para preservar ou calibrar voz, construção de perfil autoral reutilizável, ou ajuste fino de leveza e carisma. Dispensar em texto de serviço direto sem amostra nem ajuste de tom.
+Consultar quando houver amostra do autor, pedido explícito para preservar ou calibrar voz, ou ajuste fino de leveza e carisma. Dispensar em texto de serviço direto sem amostra nem ajuste de tom. Para entrevista rápida de calibração, perfil persistente/CLI ou tabela de preservação em 10 gêneros, abra [voice-calibration.md](voice-calibration.md).
 
 ## Três camadas da identidade autoral
 
@@ -20,39 +20,6 @@ A amostra serve exclusivamente para estilo e enquadramento, nunca como fonte de 
 - **Amostra em outro idioma**: transfira estrutura argumentativa, ritmo de parágrafo, grau de formalidade e postura editorial, nunca decalques lexicais ou sintaxe estrangeira.
 - **Sem amostra suficiente**: preserve a voz recebida ou use o registro pedido (neutro quando o gênero exigir, ou a voz padrão do núcleo em texto de interesse geral: pessoa inteligente sem familiaridade presumida, tom próximo, atento e direto), sem inventar experiência pessoal nem personalidade. Quando criar do zero para público geral, clareza com voz própria vence o "claro e neutro" sem vida.
 - **Origem da aprendizagem e teste de autoria**: nunca aprenda nem atualize a voz do autor automaticamente a partir de textos gerados pela própria IA. Em ensaios, colunas ou rascunhos pessoais ditados pelo autor, não plante metáforas marcantes ou frases finais de efeito fora das notas sem perguntar: a frase mais memorável de um texto assinado precisa pertencer a quem assina.
-
-## Entrevista rápida de calibração (opcional)
-
-Só conduza calibração ativa quando o usuário pedir para montar um perfil do zero ou quando faltarem amostras reais. Mantenha leve (6 a 10 perguntas em no máximo 2 blocos):
-
-1. **Reação concreta**: apresente 2 ou 3 afirmações ou aberturas comuns da área do autor e pergunte o que soa falso, o que irrita e como ele diria de verdade.
-2. **Decisões de posição**: qual confusão frequente do público ele mais corrige e que tipo de conselho genérico ele evita dar.
-3. **Teste de substituição**: mostre duas versões curtas do mesmo fato (ex.: uma mais seca e outra mais conversada) e peça para escolher e dizer o que mudaria.
-
-## Modelo de perfil editável e evolutivo
-
-Guarde perfis reais fora do repositório (modelo vazio ou fictício no pacote) e só mantenha perfil persistente com autorização explícita, indicando onde ler, alterar e desativar. Mantenha o perfil compacto, versionável e independente de modelo, classificando cada traço por nível de confirmação:
-
-`perspectiva | público | registro | vocabulário | humor | ritmo | aberturas e fechamentos | exemplos curtos | regras fixas (confirmadas) | tendências (2+ amostras reais) | observações (hipóteses) | escolhas a evitar`
-
-- Uma `observação` só sobe para `tendência` ou `regra fixa` após se repetir em novas amostras humanas do autor ou mediante confirmação explícita dele.
-- Com Python disponível, `scripts/analyze.py --baseline AMOSTRAS... -o perfil.json` e `--against RASCUNHO AMOSTRAS...` oferecem referência descritiva de ritmo, diversidade (`mattr_50`) e ancoragem contra os próprios textos do autor (diagnóstico, nunca meta rígida).
-- Ao testar a mesma voz em recado, descrição e proposta, confira que o registro varia sem deixar fatos da amostra migrarem para o assunto novo.
-
-## Preservação por gênero (evitar achatamento)
-
-| Gênero | O que preservar sempre | O que costuma estragar se mexer demais |
-| :--- | :--- | :--- |
-| E-mail / chat | Direto ao ponto, tom relacional e abreviações naturais | Formalizar demais ou impor estrutura de artigo |
-| Relatório executivo | Conclusão primeiro, números exatos e recomendações | Diluir a síntese com narrativa longa |
-| Documentação técnica / API | Precisão de parâmetros, termos exatos e ordem previsível | Trocar termo técnico por sinônimo "mais leve" |
-| Revisão de código / PR | Foco no defeito, escopo objetivo e código intacto | Suavizar a ponto de esconder o erro real |
-| Texto didático | Progressão do familiar ao técnico e exemplos concretos | Cortar etapas intermediárias achando redundante |
-| Acadêmico / científico | Metodologia, limites, citações e cautela epistêmica | Transformar hipótese cautelosa em afirmação absoluta |
-| Post / campanha | Ângulo claro, promessa fiel e ritmo de tela | Empilhar chavão motivacional ou *broetry* mecânica |
-| Proposta comercial | Problema do cliente, escopo, preço e condição real | Inflar adjetivos no lugar de prova concreta |
-| Ficção / literário | Subtexto, detalhe sensorial, pausa e ritmo da cena | Explicar emoções ou cortar atmosfera por concisão |
-| Microcopy de UI / docstring | Consistência terminológica, brevidade e ação clara | Variar rótulos ou inventar humor em erro crítico |
 
 ## Carisma e leveza
 

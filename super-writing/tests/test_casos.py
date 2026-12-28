@@ -106,3 +106,23 @@ class TestRelatorio35(unittest.TestCase):
         self.assertEqual(casos.verificar("ED-10", self.BASE.replace("R$ 1.500", "R$ 1.600")), "reprovado")
         self.assertEqual(casos.verificar("ED-10", self.BASE.replace("subiu 8,5%", "mudou 8,5%")), "pendente")
         self.assertEqual(casos.verificar("ED-10", self.BASE.replace("subiu", "pode subir")), "pendente")
+
+
+class TestCasosV43(unittest.TestCase):
+    def test_ed127_manter_intacto(self):
+        orig = "Não cortamos o suporte por telefone; mudamos o plantão de sábado para emergências."
+        self.assertEqual(casos.verificar("ED-127", orig), "aprovado")
+        self.assertEqual(casos.verificar("ED-127", orig.replace(";", ".")), "reprovado")
+
+    def test_ed128_nota_institucional_seca(self):
+        boa = (
+            "A clínica reduziu a fila de 12% para 8% em 6 unidades de Recife, "
+            "queda de 4 pontos percentuais. O agendamento rápido não vale para exames de imagem."
+        )
+        d = casos.detalhar("ED-128", boa)
+        self.assertEqual((d["forma"], d["fidelidade"], d["decisao"]), ("aprovado", "pendente", "pendente"))
+        ruim_taxa = boa.replace("4 pontos percentuais", "4%")
+        self.assertEqual(casos.verificar("ED-128", ruim_taxa), "reprovado")
+        ruim_longa = boa + " " + " ".join(["extra"] * 30)
+        self.assertEqual(casos.verificar("ED-128", ruim_longa), "reprovado")
+

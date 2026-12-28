@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes, rewrites, humanizes, and reviews clear, natural text in any language: messages, emails, copy, articles, journalism, explanations, stories, SEO, and documents. Enforces verified facts, preserved author voice, and mandatory pre-delivery checks. Do not use for source code, refactoring, logs, or strict machine schemas (JSON/YAML/SQL). Video scripts, hooks, YouTube packaging, and teleprompter pages live in companion skill super-writing-video."
 metadata:
   author: "Limit Breaking"
-  version: "4.2"
+  version: "4.3"
 ---
 
 # SuperWriting
@@ -60,7 +60,7 @@ Organize pela intenção:
 - Ritmo e concreto: uma ideia por frase quando o assunto pesa (frase que obriga a reler está errada). Concreto sustenta abstrato (nome, número, lugar, cena); ideia abstrata pode abrir se a frase seguinte a tornar reconhecível. Escreva em algarismo o número que a pessoa vai usar. Simplifique a redação, nunca o fato, a ressalva ou o aviso obrigatório. Em itens de ação, nomeie dono e lugar.
 - Taxas, comparações e causalidade: diferença entre porcentagens se mede em pontos percentuais, mostrando os dois valores; `%` só para variação relativa sobre o valor inicial (de 4% para 6%, subiu 2 pontos percentuais, não 2%). Sobre base zero (0% para 6%), são 6 pontos percentuais e a variação relativa é indefinida. Mudança observada descreve, mas não prova causa sem comparação controlada. Comparativos e superlativos ("mais rápido", "o melhor") exigem base, critério e período quando mudam a decisão; preferência marcada como opinião não finge medição.
 - Datas e repetições: em texto publicado ou gravado, troque "hoje", "amanhã" e "semana que vem" por dia e mês (conversa do momento e narrativa mantêm o relativo natural). Corte redundância, mas preserve retornos que esclarecem, emocionam ou mostram mudança.
-- Limites práticos: quantidade exata pede ângulos distintos do mesmo fato (variando foco entre ação, dúvida ou consequência sem inventar, nunca só trocando ordem das palavras); seleção descarta sem sustentação sem completar cota; pedido exato inviável se explica em vez de inventar. Mensagem de chat ou para encaminhar sai curta e copiável, sem bastidor nem saudação/despedida corporativa não pedida. Relatório longo traz conclusão primeiro. Áudio tem uma ideia principal (até 2 min salvo pedido).
+- Limites práticos: quantidade exata pede ângulos distintos do mesmo fato (variando foco entre ação, dúvida ou consequência sem inventar, nunca só trocando ordem das palavras); seleção descarta sem sustentação sem completar cota; pedido exato inviável se explica em vez de inventar. Mensagem de chat ou para encaminhar sai curta e copiável, sem bastidor nem saudação/despedida corporativa não pedida. Em nota ou aviso institucional curto, corte contexto óbvio e frases explicativas extras quando os fatos já bastam. Relatório longo traz conclusão primeiro. Áudio tem uma ideia principal (até 2 min salvo pedido).
 - Tela e ouvido: parágrafo curto e respiro em tela ([references/visual.md](references/visual.md)); frase numa respiração e nome/número repetidos no ouvido ([references/spoken.md](references/spoken.md)).
 
 ## 4. Sinais artificiais, atenção e qualidade
@@ -98,13 +98,13 @@ Identifique operação, material, escopo, formato e restrições antes de abrir 
 
 Com Python disponível:
 - `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve `graph.json` (`--explain` para depurar, `--budget` para medir tokens carregados). Se o manifesto falhar, siga o índice abaixo e sinalize a falha.
-- [scripts/analyze.py](scripts/analyze.py) mede palavras, frases, ritmo (`cv_frases`), `mattr_50`, ancoragem, variação de aberturas, conectivos, `flesch_pt` e duração (`--transcricao` para SRT/WebVTT; `--lint` e `--publicado` para alertas objetivos; `--diff FONTE RASCUNHO` para preservação factual; `--against` e `--baseline` para amostras do autor). Correção simples dispensa. Sem Python, faça revisão editorial e declare estimativas como estimativas. Testes, pesquisa e manutenção ([references/maintenance.md](references/maintenance.md)) ficam fora do uso diário.
+- [scripts/analyze.py](scripts/analyze.py) mede palavras, frases, ritmo (`cv_frases`), `mattr_50`, ancoragem, variação de aberturas, conectivos, `flesch_pt` e duração (`--transcricao` para SRT/WebVTT; `--lint` e `--publicado` para alertas objetivos; `--por-frase` para edição cirúrgica; `--genero` para faixas orientativas PT-BR; `--diff FONTE RASCUNHO` para preservação factual; `--against` e `--baseline` para amostras do autor). Para cartão persistente e reutilizável de voz, use [scripts/voice_profile.py](scripts/voice_profile.py). Correção simples dispensa. Sem Python, faça revisão editorial e declare estimativas como estimativas. Testes, pesquisa e manutenção ([references/maintenance.md](references/maintenance.md)) ficam fora do uso diário.
 
 <!-- rotas:inicio (gerado de graph.json; não editar à mão) -->
 Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições pelas expansões ao abrir cada módulo, sem repetir; bloqueio e verificação de módulo aberto valem):
 - `ajuste_local`: só o núcleo, nenhuma referência.
-- `calibrar_voz`: [references/voice.md](references/voice.md).
-- `humanizar`: [references/humanization.md](references/humanization.md).
+- `calibrar_voz`: [references/voice.md](references/voice.md); se perfil_ou_generos: [references/voice-calibration.md](references/voice-calibration.md).
+- `humanizar`: [references/humanization.md](references/humanization.md); se texto_ptbr: [references/humanization-ptbr.md](references/humanization-ptbr.md).
 - `forma_visual`: [references/visual.md](references/visual.md).
 - `texto_falado`: [references/spoken.md](references/spoken.md); se calibrar_com_amostra: [references/voice.md](references/voice.md).
 - `cena_ou_narrativa`: [references/storytelling.md](references/storytelling.md); se tema_saturado: [references/creativity.md](references/creativity.md).
@@ -117,4 +117,6 @@ Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condi�
 - `seo`: [references/seo.md](references/seo.md).
 - `revisao_independente`: [references/reviewer.md](references/reviewer.md).
 - `manutencao`: [references/maintenance.md](references/maintenance.md).
+Expansões ao abrir módulo (reaplicar condições sem repetir):
+- ao abrir `voice`: se perfil_ou_generos: [references/voice-calibration.md](references/voice-calibration.md).
 <!-- rotas:fim -->

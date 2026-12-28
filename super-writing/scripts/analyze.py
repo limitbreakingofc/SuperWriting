@@ -3,6 +3,7 @@
 
 Uso:
   analyze.py [arquivo] [--json] [--transcricao] [--lint] [--publicado]
+             [--por-frase] [--limite-frase N] [--genero NOME] [--listar-generos]
              [--wpm-leitura N] [--wpm-narracao N] [--com-baseline PERFIL.json]
   analyze.py --diff FONTE RASCUNHO [--json]
   analyze.py --against RASCUNHO AMOSTRA [AMOSTRA...] [--json]
@@ -567,6 +568,73 @@ def lint_texto(texto, publicado=False):
                             "sugestao": "trocar referência relativa por dia e mês em texto publicado/gravado"})
     return alertas
 
+# --- Diagnóstico cirúrgico por frase (--por-frase) e referência por gênero (--genero) ---
+
+NOMINALIZACAO = re.compile(
+    r"\b[a-zà-ÿ]{4,}(?:ção|ções|mento|mentos|dade|dades|ismo|ismos|tion|tions|ment|ments|ness)\b",
+    re.I,
+)
+
+def diagnosticar_frases(texto, limite_palavras=32):
+    """Aponta frase a frase apenas sinais objetivos acionáveis para edição cirúrgica."""
+    achados = []
+    for pi, par in enumerate(_frases_brutas_por_paragrafo(texto), start=1):
+        for fi, frase in enumerate(par, start=1):
+            palavras = PALAVRA.findall(normalizar(frase))
+            n = len(palavras)
+            sinais = []
+            if n > limite_palavras:
+                sinais.append(f"frase_longa({n}>{limite_palavras})")
+            if n >= 12 and not _frase_tem_ancora(frase):
+                sinais.append("sem_ancora")
+            if len(CONECTIVOS_DISCURSIVOS.findall(frase)) >= 2:
+                sinais.append("conectivos_acumulados")
+            if len(NOMINALIZACAO.findall(frase)) >= 3:
+                sinais.append("nominalizacao_alta")
+            if GERUNDIO_AVALIATIVO.search(frase):
+                sinais.append("gerundio_avaliativo")
+            if sinais:
+                trecho = frase if len(frase) <= 140 else frase[:137].rstrip() + "..."
+                achados.append({
+                    "paragrafo": pi,
+                    "frase": fi,
+                    "palavras": n,
+                    "sinais": sinais,
+                    "trecho": trecho,
+                })
+    return achados
+
+def carregar_generos_ptbr(caminho=None):
+    arq = pathlib.Path(caminho) if caminho else pathlib.Path(__file__).resolve().parent / "baselines_ptbr.json"
+    return json.loads(arq.read_text(encoding="utf-8"))
+
+def comparar_com_genero(metricas, genero, tabela=None):
+    """Compara métricas do texto contra faixas editoriais orientativas em PT-BR."""
+    dados = tabela if tabela is not None else carregar_generos_ptbr()
+    generos = dados.get("generos", {})
+    if genero not in generos:
+        validos = ", ".join(sorted(generos))
+        raise ValueError(f"gênero desconhecido: {genero!r} (disponíveis: {validos})")
+    info = generos[genero]
+    comp = {}
+    for k, (lo, hi) in info["faixas"].items():
+        v = metricas.get(k)
+        if v is None:
+            continue
+        if v < lo:
+            status = "abaixo"
+        elif v > hi:
+            status = "acima"
+        else:
+            status = "dentro"
+        comp[k] = {"valor": v, "faixa": [lo, hi], "status": status}
+    return {
+        "genero": genero,
+        "descricao": info.get("descricao", ""),
+        "aviso": dados.get("aviso", ""),
+        "comparacao": comp,
+    }
+
 def inteiro_positivo(valor):
     try:
         n = int(valor)
@@ -593,6 +661,10 @@ def main():
     ap.add_argument("--transcricao", action="store_true", help="ignora marcações de tempo SRT/WebVTT/[00:00:03]")
     ap.add_argument("--lint", action="store_true", help="inclui alertas objetivos de superfície editorial")
     ap.add_argument("--publicado", action="store_true", help="com --lint, sinaliza datas relativas (hoje/amanhã)")
+    ap.add_argument("--por-frase", action="store_true", help="aponta frase a frase sinais objetivos para edição cirúrgica")
+    ap.add_argument("--limite-frase", type=inteiro_positivo, default=32, help="teto de palavras para marcar frase_longa em --por-frase")
+    ap.add_argument("--genero", metavar="NOME", help="compara métricas contra faixa editorial orientativa PT-BR (ex.: noticia, tecnico, email, roteiro_falado, ensaio)")
+    ap.add_argument("--listar-generos", action="store_true", help="lista os gêneros PT-BR disponíveis para --genero")
     ap.add_argument("--wpm-leitura", type=inteiro_positivo, default=200)
     ap.add_argument("--wpm-narracao", type=inteiro_positivo, default=150)
     ap.add_argument("--diff", nargs=2, metavar=("FONTE", "RASCUNHO"),
@@ -605,6 +677,16 @@ def main():
     ap.add_argument("--com-baseline", metavar="PERFIL.json",
                     help="compara o texto analisado contra um perfil baseline salvo")
     a = ap.parse_args()
+
+    if a.listar_generos:
+        dados = carregar_generos_ptbr()
+        if a.json:
+            print(json.dumps(dados, ensure_ascii=False, indent=2))
+        else:
+            print(dados["aviso"])
+            for nome, info in dados["generos"].items():
+                print(f"- {nome}: {info['descricao']}")
+        return 0
 
     if a.diff:
         fonte = _ler_arquivo(a.diff[0])
@@ -675,16 +757,26 @@ def main():
         texto = sys.stdin.read()
 
     m = analisar(texto, a.wpm_leitura, a.wpm_narracao, a.transcricao)
+    base_diag = limpar_transcricao(texto) if a.transcricao else texto
     if a.lint:
-        base_lint = limpar_transcricao(texto) if a.transcricao else texto
-        m["lint"] = lint_texto(base_lint, publicado=a.publicado)
+        m["lint"] = lint_texto(base_diag, publicado=a.publicado)
+    if a.por_frase:
+        m["diagnostico_frases"] = diagnosticar_frases(base_diag, limite_palavras=a.limite_frase)
+    if a.genero:
+        try:
+            m["comparacao_genero"] = comparar_com_genero(m, a.genero)
+        except ValueError as e:
+            print(f"erro: {e}", file=sys.stderr)
+            return 1
     if a.com_baseline:
         bruto = _ler_arquivo(a.com_baseline)
         if bruto is None:
             return 1
         try:
             perfil = json.loads(bruto)
-            m["comparacao_baseline"] = comparar_com_baseline(texto, perfil)
+            # Aceita tanto JSON de --baseline quanto perfil completo de voice_profile.py.
+            base_obj = perfil["baseline"] if isinstance(perfil.get("baseline"), dict) else perfil
+            m["comparacao_baseline"] = comparar_com_baseline(texto, base_obj)
         except (json.JSONDecodeError, KeyError) as e:
             print(f"erro: perfil baseline inválido ({e})", file=sys.stderr)
             return 1
@@ -696,7 +788,8 @@ def main():
               f"media_palavras_frase={m['media_palavras_frase']} frase_mais_longa={m['frase_mais_longa']} "
               f"cv_frases={m['cv_frases']}")
         print(f"diversidade_lexical={m['diversidade_lexical']} mattr_50={m['mattr_50']} "
-              f"taxa_ancoragem={m['taxa_ancoragem']} leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
+              f"taxa_ancoragem={m['taxa_ancoragem']} flesch_pt={m['flesch_pt']} "
+              f"leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
         print("repetidas:", ", ".join(m["repetidas"]) or "nenhuma")
         if a.lint:
             if m["lint"]:
@@ -705,6 +798,18 @@ def main():
                     print(" -", json.dumps(item, ensure_ascii=False))
             else:
                 print("lint: nenhum alerta")
+        if a.por_frase:
+            if m["diagnostico_frases"]:
+                print("diagnostico_frases:")
+                for item in m["diagnostico_frases"]:
+                    print(f" - P{item['paragrafo']}.F{item['frase']} ({item['palavras']}p) [{', '.join(item['sinais'])}]: {item['trecho']}")
+            else:
+                print("diagnostico_frases: nenhuma frase sinalizada")
+        if "comparacao_genero" in m:
+            cg = m["comparacao_genero"]
+            print(f"comparacao_genero ({cg['genero']} — orientativo):")
+            for k, vals in cg["comparacao"].items():
+                print(f" - {k}: {vals['valor']} (faixa {vals['faixa'][0]}..{vals['faixa'][1]} -> {vals['status']})")
         if "comparacao_baseline" in m:
             comp = m["comparacao_baseline"]
             print("comparacao_baseline:")

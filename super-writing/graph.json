@@ -51,10 +51,20 @@
    "finalidade": "voz do autor por amostra",
    "quando": "calibrar com amostra"
   },
+  "voice-calibration": {
+   "caminho": "references/voice-calibration.md",
+   "finalidade": "entrevista, perfil persistente e preservação por gênero",
+   "quando": "montar perfil do zero ou adaptar entre gêneros"
+  },
   "humanization": {
    "caminho": "references/humanization.md",
-   "finalidade": "sinais de IA e camadas",
+   "finalidade": "sinais estruturais de IA e camadas",
    "quando": "texto genérico ou artificial"
+  },
+  "humanization-ptbr": {
+   "caminho": "references/humanization-ptbr.md",
+   "finalidade": "padrões nativos PT-BR e listas de conferência",
+   "quando": "humanizar texto em português brasileiro"
   },
   "visual": {
    "caminho": "references/visual.md",
@@ -119,7 +129,9 @@
  },
  "condicoes": [
   "calibrar_com_amostra",
-  "tema_saturado"
+  "perfil_ou_generos",
+  "tema_saturado",
+  "texto_ptbr"
  ],
  "acoes": [],
  "verificacoes": [],
@@ -129,6 +141,18 @@
    "tipo": "ativa_se",
    "destino": "voice",
    "condicao": "calibrar_com_amostra"
+  },
+  {
+   "origem": "voice",
+   "tipo": "ativa_se",
+   "destino": "voice-calibration",
+   "condicao": "perfil_ou_generos"
+  },
+  {
+   "origem": "humanization",
+   "tipo": "ativa_se",
+   "destino": "humanization-ptbr",
+   "condicao": "texto_ptbr"
   },
   {
    "origem": "storytelling",

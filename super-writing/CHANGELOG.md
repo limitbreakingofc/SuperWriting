@@ -1,5 +1,24 @@
 # Changelog
 
+## 4.3
+
+Implementação das cinco melhorias operacionais e de economia de contexto mapeadas após o estudo comparativo e a ablação da v4.2 (zero dependências externas, Python 3 stdlib):
+
+- **Diagnóstico cirúrgico por frase (`scripts/analyze.py --por-frase`)**:
+  - Nova função `diagnosticar_frases` e flags `--por-frase` / `--limite-frase N` (padrão 32): aponta frase a frase apenas trechos com sinais acionáveis (`frase_longa`, `sem_ancora`, `conectivos_acumulados`, `nominalizacao_alta`, `gerundio_avaliativo`), evitando reescritas amplas quando o problema é localizado.
+- **Faixas editoriais orientativas por gênero em PT-BR (`scripts/baselines_ptbr.json` + `analyze.py --genero`)**:
+  - Novo arquivo leve de referência (`noticia`, `tecnico`, `email`, `roteiro_falado`, `ensaio`) e flags `--genero NOME` / `--listar-generos`, explicitamente declarado como sinal orientativo (não corpus fechado nem meta obrigatória), indicando status `abaixo` / `dentro` / `acima` por métrica.
+- **Divisão sob demanda dos dois módulos mais pesados (`humanization.md` e `voice.md`, 14 → 16 módulos universais)**:
+  - `humanization.md` (`~2.233` → `~1.221` tokens, `-45,3%`) mantém as 5 propriedades RLHF, camadas, antídotos e exemplos triplos; o catálogo nativo PT-BR e as listas completas passam para `references/humanization-ptbr.md` (`~1.124` tokens, condição `texto_ptbr`).
+  - `voice.md` (`~2.007` → `~1.193` tokens, `-40,6%`) mantém as 3 camadas, calibração por amostra e carisma; entrevista rápida, perfil persistente/CLI e tabela de 10 gêneros passam para `references/voice-calibration.md` (`~991` tokens, condição `perfil_ou_generos`).
+  - Economia real medida via `route.py --budget`: rota `humanizar` caiu de `~6.414` para `~5.572` tokens (`-13,1%`), `calibrar_voz` de `~6.188` para `~5.544` (`-10,4%`) e a rota composta `humanizar calibrar_voz` de `~8.421` para `~6.765` (`-19,7%`, menos `1.656` tokens), sem perder nenhuma regra.
+- **Cartão persistente e editável de voz autoral (`scripts/voice_profile.py`)**:
+  - Novo CLI local em Python 3 stdlib (`criar`, `atualizar`, `promover`, `prompt`, `comparar`) combinando as 3 camadas de voz, promoção de `observacoes` → `tendencias` → `regras_fixas` sob confirmação do autor, `origem_amostras: "humano_confirmado"`, baseline numérico de `analyze.py` (compatível diretamente com `analyze.py --com-baseline`) e exportação de cartão compacto (`~150–250` tokens) reutilizável entre sessões.
+- **Concisão em notas curtas e casos de regressão (`SKILL.md`, `tests/CASOS.md`, `tests/casos.py`)**:
+  - Regra explícita de corte seco em notas e avisos institucionais curtos na seção 3 de `SKILL.md` (lição do confronto `HOLD-01` com `vinicq`).
+  - Três novos casos editoriais (`126 → 129`): `ED-127 [auto]` (manter intacto sem hipercorreção), `ED-128 [parcial]` (nota institucional seca `<= 45` palavras com ponto percentual e preservação de negação) e `ED-129` (troca de padrão / *pattern swap*).
+- **Verificação**: `92/92` testes automatizados verdes (`69` em `super-writing/tests` + `23` em `super-writing-video/tests`), ambos os `validate_graph.py` aprovados (`super-writing/SKILL.md`: 122 linhas, `~4.351` tokens; `super-writing-video/SKILL.md`: 70 linhas, `~2.010` tokens), zero travessões (`—`) e zero links quebrados.
+
 ## 4.2
 
 Consolidação da evolução científica, observabilidade de orçamento de contexto, expansão de métricas PT-BR e entrega completa da documentação de pesquisa (fora do carregamento diário da skill):

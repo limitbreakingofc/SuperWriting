@@ -1,0 +1,57 @@
+{
+  "versao": 1,
+  "idioma": "pt-BR",
+  "aviso": "Faixas editoriais orientativas por gênero em português brasileiro (não são corpus fechado nem metas obrigatórias). Use como sinal diagnóstico e prefira --baseline / voice_profile.py com amostras reais do autor sempre que disponíveis.",
+  "generos": {
+    "noticia": {
+      "descricao": "Notícia, nota institucional ou reportagem objetiva em PT-BR",
+      "faixas": {
+        "media_palavras_frase": [10.0, 22.0],
+        "cv_frases": [0.25, 0.65],
+        "taxa_ancoragem": [0.55, 1.0],
+        "densidade_conectivos": [0.0, 1.5],
+        "flesch_pt": [45.0, 75.0]
+      }
+    },
+    "tecnico": {
+      "descricao": "Artigo técnico, guia prático ou explicação especializada em PT-BR",
+      "faixas": {
+        "media_palavras_frase": [11.0, 24.0],
+        "cv_frases": [0.22, 0.65],
+        "taxa_ancoragem": [0.45, 1.0],
+        "densidade_conectivos": [0.0, 2.0],
+        "flesch_pt": [30.0, 65.0]
+      }
+    },
+    "email": {
+      "descricao": "E-mail profissional, aviso curto ou mensagem direta em PT-BR",
+      "faixas": {
+        "media_palavras_frase": [7.0, 18.0],
+        "cv_frases": [0.25, 0.75],
+        "taxa_ancoragem": [0.25, 1.0],
+        "densidade_conectivos": [0.0, 1.5],
+        "flesch_pt": [55.0, 90.0]
+      }
+    },
+    "roteiro_falado": {
+      "descricao": "Roteiro para vídeo, áudio ou apresentação falada em PT-BR",
+      "faixas": {
+        "media_palavras_frase": [6.0, 16.0],
+        "cv_frases": [0.30, 0.85],
+        "taxa_ancoragem": [0.25, 1.0],
+        "densidade_conectivos": [0.0, 1.5],
+        "flesch_pt": [60.0, 95.0]
+      }
+    },
+    "ensaio": {
+      "descricao": "Ensaio analítico, coluna de opinião ou texto argumentativo em PT-BR",
+      "faixas": {
+        "media_palavras_frase": [12.0, 26.0],
+        "cv_frases": [0.30, 0.80],
+        "taxa_ancoragem": [0.30, 1.0],
+        "densidade_conectivos": [0.0, 2.5],
+        "flesch_pt": [35.0, 70.0]
+      }
+    }
+  }
+}

@@ -13,19 +13,23 @@ Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcriç
 
 ```bash
 # Resolver módulos e medir orçamento de tokens para uma tarefa
-python3 scripts/route.py texto_falado --condicao calibrar_com_amostra --compact --budget
+python3 scripts/route.py humanizar --condicao texto_ptbr --compact --budget
 
 # Validar spec Agent Skills, orçamento (--budget), módulos órfãos, duplicatas, links, travessões e índice
 python3 scripts/validate_graph.py --budget
 python3 scripts/validate_graph.py --write-index
 
-# Analisar ritmo (cv_frases), MATTR-50, ancoragem, aberturas, conectivos, flesch_pt, transcrições e lint PT-BR
-python3 scripts/analyze.py arquivo.md --lint --publicado --json
+# Analisar ritmo, MATTR-50, ancoragem, aberturas, conectivos, flesch_pt, --por-frase, --genero e lint PT-BR
+python3 scripts/analyze.py arquivo.md --lint --publicado --por-frase --genero noticia --json
 python3 scripts/analyze.py --diff fonte.txt rascunho.txt --json
 python3 scripts/analyze.py --against rascunho.txt amostra1.txt amostra2.txt
 python3 scripts/analyze.py arquivo.srt --transcricao --json
 
-# Rodar a bateria de testes (63 testes: estilometria, diff, grafo, orçamento, triggers e benchmark)
+# Cartão persistente de voz autoral (cria/atualiza/promove perfil e exporta cartão compacto)
+python3 scripts/voice_profile.py criar --nome "Autor" --amostras amostra1.txt -o /tmp/perfil.json
+python3 scripts/voice_profile.py prompt /tmp/perfil.json
+
+# Rodar a bateria de testes (69 testes: estilometria, diff, perfil de voz, grafo, orçamento, triggers e benchmark)
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 # Listar casos do benchmark científico (10 dev + 10 held_out)

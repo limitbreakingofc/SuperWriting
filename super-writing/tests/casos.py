@@ -16,6 +16,7 @@ ESPERADO_EXATO = {
     "ED-02": "Eu, sinceramente, não compro essa ideia, não.",
     "ED-17": "bah, não acredito nisso!",
     "ED-24": "comprei uma agenda pra me organizar. agora só falta lembrar onde eu guardei.",
+    "ED-127": "Não cortamos o suporte por telefone; mudamos o plantão de sábado para emergências.",
 }
 URL_ED07 = "https://exemplo.com.br/video?id=42&origem=descricao"
 NUMEROS_ED10 = ["R$ 1.500", "27 de dezembro de 2026", "8,5%", "2.1.0"]
@@ -122,6 +123,22 @@ def detalhar(caso, saida):
         forma = "aprovado" if collections.Counter(achados) == collections.Counter(NUMEROS_ED10) else "reprovado"
         fidelidade, obs = _direcao_ed10(texto)
         return _resultado(forma, fidelidade, obs)
+    if caso == "ED-128":
+        t = texto.lower()
+        palavras = re.findall(r"[\wÀ-ÿ]+", texto)
+        tem_dados = all(x in t for x in ("12%", "8%", "6", "recife", "exames de imagem"))
+        tem_pp = bool(re.search(r"\b4\s+pontos?\s+percentuais\b", t))
+        tem_neg = bool(re.search(NEG + r"[^.\n]{0,40}exames de imagem", t))
+        sem_vicios = ("no cenário atual" not in t) and ("garantindo assim" not in t) and ("queda de 4%" not in t)
+        enxuto = len(palavras) <= 45
+        forma = "aprovado" if (tem_dados and tem_pp and tem_neg and sem_vicios and enxuto) else "reprovado"
+        return _resultado(
+            forma,
+            "pendente" if forma == "aprovado" else "reprovado",
+            "verificado só: concisão (<=45 palavras), dados, ponto percentual, negação e corte de clichês; revisão editorial completa pendente"
+            if forma == "aprovado"
+            else "falhou em dado obrigatório, ponto percentual, negação, clichê ou concisão (>45 palavras)",
+        )
     return _resultado("pendente", "pendente",
                       "caso de leitura editorial, sem checagem objetiva")
 

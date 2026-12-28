@@ -323,3 +323,35 @@ class TestEstilometriaDiffLint41(unittest.TestCase):
         )
         self.assertEqual(analyze.lint_texto(texto), [])
 
+    def test_por_frase_e_genero_ptbr_v43(self):
+        texto = (
+            "A implementação da organização e da otimização da administração mudou o fluxo, "
+            "destacando assim a importância do trabalho de todos os envolvidos na rotina diária. "
+            "Portanto, entretanto, o processo seguiu sem número nem data concreta por toda a semana. "
+            "Em 10 de maio de 2026, a fila caiu para 3 dias em Recife."
+        )
+        achados = analyze.diagnosticar_frases(texto, limite_palavras=18)
+        self.assertEqual(len(achados), 2)
+        sinais_f1 = set(achados[0]["sinais"])
+        self.assertIn("nominalizacao_alta", sinais_f1)
+        self.assertIn("gerundio_avaliativo", sinais_f1)
+        self.assertIn("sem_ancora", sinais_f1)
+        self.assertTrue(any(s.startswith("frase_longa(") for s in sinais_f1))
+        self.assertIn("conectivos_acumulados", achados[1]["sinais"])
+
+        r = run(texto, args=("--json", "--por-frase", "--genero", "noticia"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        d = json.loads(r.stdout)
+        self.assertIn("diagnostico_frases", d)
+        self.assertEqual(d["comparacao_genero"]["genero"], "noticia")
+        self.assertIn("taxa_ancoragem", d["comparacao_genero"]["comparacao"])
+
+        r_list = run(args=("--listar-generos", "--json"))
+        self.assertEqual(r_list.returncode, 0, r_list.stderr)
+        generos = json.loads(r_list.stdout)["generos"]
+        self.assertTrue({"noticia", "tecnico", "email", "roteiro_falado", "ensaio"}.issubset(generos))
+
+        r_inv = run("Texto simples.", args=("--genero", "inexistente"))
+        self.assertNotEqual(r_inv.returncode, 0)
+
+
