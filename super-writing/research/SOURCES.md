@@ -83,3 +83,14 @@ Na evolução para a v4.1 e v4.2 foram estudados cinco repositórios abertos de 
 | **Graphite (2026)** — rotatividade lexical entre gerações de modelos | Relatório técnico | 55–72% das palavras "marcadoras" variam entre versões consecutivas de modelos; manter listas rígidas gera manutenção infinita e falsos positivos. | Relatório de indústria (não revisado por pares); reforça priorizar estrutura e ancoragem em `humanization.md`. |
 
 
+
+## Neurociência da leitura e da fala (2026-12-28)
+
+| Alegação | Arquivo | Tipo | Fonte | Limite | Decisão na skill |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Memória de trabalho ~4 blocos; carga extrânea se corta | `psychology.md` | Revisão/teoria | Cowan, 2001; Sweller, carga cognitiva | Varia entre pessoas; muito estudo é de aprendizagem | Uma relação nova por vez, conhecido→novo, forma invisível |
+| Compreensão prevê sentido/sintaxe/som | `psychology.md` | Revisões e neuroimagem | Federmeier; Kuperberg & Jaeger, 2016; PNAS 2022, DOI 10.1073/pnas.2201968119 | Mecanismo disputado em nível e ubiquidade | Esquema cedo, forma previsível, surpresa no conteúdo |
+| Conectivo de contraste/causa ajuda em texto difícil; aditivo em excesso pode piorar | `psychology.md` | Estudo grande | Kleijn et al., 2019, DOI 10.1080/0163853X.2019.1605257 | Adolescentes, textos em holandês, efeito local | Relação explícita quando decide, sem conectivo decorativo |
+| Sinalização ajuda quem é novo/material complexo; pode atrapalhar quem domina | `psychology.md` | Meta-análises | Alpizar et al., 2020; Noetel et al., 2022 | Sobretudo multimídia/aprendizagem | Título/prévia/destaque só no decisivo |
+| Fronteira prosódica guia sintaxe; fronteira errada induz erro | `psychology.md`, `spoken.md`, vídeo `roteiro.md` | Experimentos | Harrington Stack & Watson, 2023, DOI 10.3390/languages8030157; Frazier et al., 2006 | Frases experimentais, línguas específicas | Pausa/ênfase onde a sintaxe vira |
+| Velocidade de fala sem número universal | `spoken.md` | Revisões de escuta/aula | Murphy et al.; meta-análises de aula acelerada | Inglês e laboratório dominam; preferência ≠ compreensão | Mais devagar em material novo/complexo; teste de primeira escuta |

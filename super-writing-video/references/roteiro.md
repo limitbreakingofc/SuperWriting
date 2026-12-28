@@ -35,7 +35,7 @@ Em formatos que disputam atenção, traga o conflito cedo e distribua picos e li
 ### 3. Virada e fechamento
 A última reviravolta resolve a pergunta maior da abertura. Termine no fato, na imagem ou na consequência, sem moral declarada nem resumo repetindo o caminho.
 
-A frase final fica na memória junto com o pico (`psychology` (`super-writing`, fora da rota: +~5320 tokens est.)). Quando o formato pedir reação, feche com força ligada à promessa: referência reconhecível, humor que nasce do assunto ou pergunta genuína. Piada forçada, pergunta genérica de engajamento e frase de efeito solta reprovam; fechamento sóbrio continua certo quando o assunto pede.
+A frase final fica na memória junto com o pico (`psychology` (`super-writing`, fora da rota: +~6871 tokens est.)). Quando o formato pedir reação, feche com força ligada à promessa: referência reconhecível, humor que nasce do assunto ou pergunta genuína. Piada forçada, pergunta genérica de engajamento e frase de efeito solta reprovam; fechamento sóbrio continua certo quando o assunto pede.
 
 ### 4. Imagem e edição decididas na escrita
 Toda ideia abstrata ganha imagem mostrável no bloco em que aparece (objeto, gesto, antes e depois, tela ou cena real); sem imagem possível, use exemplo concreto ou marque a lacuna, sem inventar cena. Gancho visual da primeira imagem em [ganchos-formatos.md](ganchos-formatos.md) (+~1318 tokens est. fora da rota).
@@ -49,7 +49,7 @@ Na abertura, alinhe o gancho triplo (texto na tela, imagem e fala na mesma apost
 Canal divergente, só repetindo o vizinho ou só funcionando apoiado no outro se realinha antes de gravar. Sem acesso a áudio ou imagem final, declare que a conferência é análise do plano.
 
 ### 5. Forma falada
-Escreva uma ideia por respiração, repita nomes e números decisivos e marque pausa e ênfase só nas viradas; roteiro inteiro marcado vira partitura que ninguém segue (`spoken` (`super-writing`, fora da rota: +~5775 tokens est.)).
+Escreva uma ideia por respiração, repita nomes e números decisivos e marque pausa e ênfase só nas viradas; roteiro inteiro marcado vira partitura que ninguém segue. Quem ouve agrupa as palavras pela prosódia: fronteira de pausa onde a sintaxe vira, ênfase na palavra decisiva, ritmo variado e velocidade menor em material novo ou complexo, com pausa depois de número e nome; correr para caber no tempo cobra compreensão, então corte texto. Base e limites em `psychology` e `spoken` da skill complementar (`spoken` (`super-writing`, fora da rota: +~5775 tokens est.)).
 
 ## Esqueleto opcional de peça curta explicativa
 

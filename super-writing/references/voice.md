@@ -16,6 +16,7 @@ A amostra serve exclusivamente para estilo e enquadramento, nunca como fonte de 
 
 - **Mesma pessoa, registros diferentes**: recado informal, roteiro e proposta comercial não soam iguais, mas mantêm traços reconhecíveis sem repetir bordões, com formalidade ajustada ao contexto.
 - **Prioridade alinhada ao núcleo**: fatos e sentido primeiro; depois pedido, registro necessário e voz do autor. Empreste movimentos sem virar imitação caricata e confira a saída contra o perfil antes de entregar.
+- **Amostra sobrepõe o padrão**: traço consistente da amostra autorizada (ritmo, abertura, pontuação, fragmento que trabalha) vence preferência genérica da skill; o padrão só preenche onde a amostra cala. Sinal de IA que é hábito comprovado do autor fica.
 - **Amostra curta (< 150 palavras)**: sinal fraco. Use só o que é inequívoco (registro e abertura), declare a limitação e evite extrapolar um perfil completo.
 - **Amostra em outro idioma**: transfira estrutura argumentativa, ritmo de parágrafo, grau de formalidade e postura editorial, nunca decalques lexicais ou sintaxe estrangeira.
 - **Sem amostra suficiente**: preserve a voz recebida ou use o registro pedido (neutro quando o gênero exigir, ou a voz padrão do núcleo em texto de interesse geral: pessoa inteligente sem familiaridade presumida, tom próximo, atento e direto), sem inventar experiência pessoal nem personalidade. Quando criar do zero para público geral, clareza com voz própria vence o "claro e neutro" sem vida.

@@ -37,7 +37,7 @@ Métricas estilométricas adicionais (v4.1):
   (menor custo de correção, maior impacto primeiro). Sinal fraco só dispara
   com vizinho forte no mesmo parágrafo.
 - --diff inclui o inventário factual nomeado (nomes próprios, números, datas,
-  negações) da fonte e reprova a candidata (código de saída 2) quando a trava
+  negações, grau/alcance) da fonte e reprova a candidata (código de saída 2) quando a trava
   é violada: entidade perdida ou inventada, número/data trocado, negação
   acrescentada ou removida, citação/código ou URL perdida. É um alarme
   determinístico de fidelidade, não aprovação de qualidade ou de sentido:
@@ -53,8 +53,8 @@ Métricas estilométricas adicionais (v4.1):
   de âncoras verificáveis (números, nomes próprios internos, citações, código,
   parênteses e URLs). São sinais diagnósticos, nunca metas fixas.
 - --diff: confere preservação determinística entre fonte e rascunho (números,
-  negações, palavras de escopo/certeza, citações/código, URLs e nomes próprios
-  novos não presentes na fonte).
+  negações, escopo/certeza, grau/alcance, citações/código, URLs, nomes
+  novos e frases/parágrafos contra a fonte).
 - --against / --baseline: comparação descritiva contra amostras do próprio autor.
 
 Limite conhecido: abreviação de pessoa no fim da frase seguida de maiúscula
@@ -406,6 +406,20 @@ ESCOPO_CERTEZA = re.compile(
     r"at\s+least|roughly|typically)\b",
     re.I,
 )
+# Grau e alcance são fato: cortar "fluently", "up to", "até" ou
+# "no máximo" na simplificação perde o limite que a fonte afirmou.
+# Perda sai listada para conferência (equivalente real passa), não
+# como violação automática, porque sinônimo de grau é leitura.
+GRAU_ALCANCE = re.compile(
+    r"\b(?:até|no\s+máximo|ao\s+máximo|integral|integralmente|plenamente|"
+    r"inteiramente|fluently|up\s+to|maximum|at\s+most|full|fully|within)\b",
+    re.I,
+)
+
+def _grau_alcance(texto):
+    return collections.Counter(
+        re.sub(r"\s+", " ", m.group(0).lower())
+        for m in GRAU_ALCANCE.finditer(texto))
 
 # Menção numérica com valor e tipo: a comparação é por valor+tipo, não
 # pela grafia. Tipos: "numero", "percentual", "pontos_percentuais" e
@@ -820,6 +834,7 @@ def inventario_factual(texto):
         "datas": sorted(re.sub(r"\s+", " ", m.group(0).lower())
                         for m in DATA_TOKEN.finditer(texto)),
         "negacoes": {"total": sum(neg.values()), "itens": dict(sorted(neg.items()))},
+        "grau_alcance": dict(sorted(_grau_alcance(texto).items())),
     }
 
 def conferir_inventario(fonte, candidata):
@@ -903,6 +918,11 @@ def diff_preservacao(fonte, rascunho):
     esc_dst = collections.Counter(m.group(0).lower() for m in ESCOPO_CERTEZA.finditer(rascunho))
     esc_perdidos = {k: [esc_src[k], esc_dst.get(k, 0)] for k in sorted(esc_src) if esc_dst.get(k, 0) < esc_src[k]}
 
+    grau_src, grau_dst = _grau_alcance(fonte), _grau_alcance(rascunho)
+    grau_perdidos = {k: [grau_src[k], grau_dst.get(k, 0)]
+                     for k in sorted(grau_src)
+                     if grau_dst.get(k, 0) < grau_src[k]}
+
     cit_src = _extrair_citacoes(fonte)
     cit_dst = _extrair_citacoes(rascunho)
     cit_perdidas = sorted(cit_src - cit_dst)
@@ -924,11 +944,17 @@ def diff_preservacao(fonte, rascunho):
     inventario = conferir_inventario(fonte, rascunho)
     return {
         "palavras": [m_src["palavras"], m_dst["palavras"]],
+        # Contagem contra a fonte: reescrita com mais frases ou
+        # parágrafos que a fonte precisa pagar com clareza nomeável.
+        "frases": [m_src["frases"], m_dst["frases"]],
+        "paragrafos": [len(_frases_brutas_por_paragrafo(fonte)),
+                       len(_frases_brutas_por_paragrafo(rascunho))],
         "perdidos": {
             "numeros": num_perdidos,
             "datas": data_perdidas,
             "negacoes": [neg_src, neg_dst],
             "escopo_certeza": esc_perdidos,
+            "grau_alcance": grau_perdidos,
             "citacoes_e_codigo": cit_perdidas,
             "urls": url_perdidas,
         },
@@ -1558,7 +1584,7 @@ def main():
     ap.add_argument("--publicado", action="store_true", help="com --lint, sinaliza datas relativas (hoje/amanhã)")
     ap.add_argument("--por-frase", action="store_true", help="aponta frase a frase sinais objetivos para edição cirúrgica")
     ap.add_argument("--triagem", action="store_true", help="faixa limpo/revisar_pontual/reconstruir antes de reescrever (não é score de detector)")
-    ap.add_argument("--inventario", metavar="ARQUIVO", help="extrai inventário factual nomeado (nomes, números, datas, negações)")
+    ap.add_argument("--inventario", metavar="ARQUIVO", help="extrai inventário factual nomeado (nomes, números, datas, negações, grau/alcance)")
     ap.add_argument("--limite-frase", type=inteiro_positivo, default=32, help="teto de palavras para marcar frase_longa em --por-frase")
     ap.add_argument("--genero", metavar="NOME", help="compara métricas contra faixa editorial orientativa PT-BR (ex.: noticia, tecnico, email, roteiro_falado, ensaio)")
     ap.add_argument("--listar-generos", action="store_true", help="lista os gêneros PT-BR disponíveis para --genero")

@@ -109,6 +109,13 @@ def resolver(grafo, entradas, condicoes=(), modo=None, genero=None):
     desconhecidas = condicoes - set(grafo.get("condicoes", []))
     if desconhecidas:
         raise ValueError(f"condição desconhecida: {sorted(desconhecidas)}")
+    # Condições mutuamente exclusivas (texto_ptbr x texto_en) não
+    # coexistem num pedido: juntas são erro de rota, não carga maior.
+    for grupo in grafo.get("condicoes_exclusivas", []):
+        presentes = [c for c in grupo if c in condicoes]
+        if len(presentes) > 1:
+            raise ValueError(
+                f"condições mutuamente exclusivas juntas: {presentes}")
     modulos, motivos, bloqueios, verificacoes = [], {}, [], []
     fila = []
     for entrada in entradas:

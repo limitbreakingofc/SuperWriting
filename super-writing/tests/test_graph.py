@@ -128,9 +128,12 @@ class TestGrafoCore(unittest.TestCase):
         self.assertTrue(completa["acima_do_teto_simples"])
         self.assertFalse(completa["acima_do_teto"])
         self.assertIn("teto de rota simples", completa["aviso_teto"])
+        # Todas as condições realizáveis juntas (texto_en é exclusivo
+        # com texto_ptbr e fica fora).
         gigante = route.orcamento_rota(
             route.resolver(self.grafo, list(self.grafo["entradas"]),
-                           self.grafo["condicoes"]), self.grafo)
+                           [c for c in self.grafo["condicoes"]
+                            if c != "texto_en"]), self.grafo)
         self.assertEqual(gigante["classe_rota"], "combinada")
         self.assertTrue(gigante["acima_do_teto"])
         self.assertIn("AVISO", gigante["aviso_teto"])

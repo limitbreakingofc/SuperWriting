@@ -1,6 +1,17 @@
-# Psicologia da atenção
+# Psicologia e neurociência da leitura e da fala
 
-Consultar quando o texto precisa prender, ser lembrado ou levar a agir. Dispensar em recado simples ou correção pontual. Escolha só o efeito que o problema pede, podendo ser nenhum. Cota de técnicas cria fórmula previsível.
+Consultar quando o texto precisa ser confortável de ler ou ouvir, prender, ser lembrado ou levar a agir. Dispensar em recado simples ou correção pontual. Escolha só o efeito que o problema pede, podendo ser nenhum. Cota de técnicas cria fórmula previsível.
+
+## Conforto neurocognitivo: a forma some, o assunto fica
+
+Conforto não é texto mole nem efeito garantido: é gastar a capacidade limitada de quem lê ou ouve no assunto, não em decifrar a forma. Surpresa e esforço produtivo moram no conteúdo; sintaxe, referente e ordem são previsíveis. Evidência abaixo é de psicologia cognitiva e neurociência da linguagem, muito dela de laboratório e de material de aprendizagem; transfira como princípio de desenho, nunca como promessa sobre uma pessoa ou um texto.
+
+- **Memória de trabalho pequena (evidência forte)**: cerca de quatro blocos novos por vez (Cowan, 2001), com variação entre pessoas. Apresente uma relação nova por vez, do conhecido para o novo, agrupando o que anda junto; lista longa vira grupos nomeados. Carga do assunto (intrínseca) se sequencia; carga da apresentação (extrânea: nome trocado, ordem invertida, detalhe fora do ponto) se corta (Sweller). Exemplo resolvido antes do caso novo ajuda quem aprende; para quem já domina, explicação redundante atrapalha.
+- **Cérebro prevê (evidência forte de mecanismo, aplicação editorial)**: quem compreende antecipa sentido, sintaxe e som a partir do contexto; previsão quebrada sem pista cobra reanálise. Dê cedo o esquema (quem, onde, para quê), mantenha termo, ordem e formato consistentes e sinalize a virada antes dela. Previsível é a forma, não a ideia: lacuna e reviravolta funcionam quando há base para prever e pagamento no mesmo texto.
+- **Sintaxe incremental (evidência forte)**: a frase é montada palavra a palavra. Sujeito e verbo perto, dependência curta, constituinte pesado no fim, sem encaixe no meio de outro encaixe nem primeira leitura que depois desmente (*garden path*). Relação entre ideias explícita quando ela decide: conectivo de contraste e de causa ajuda sobretudo em texto difícil; conectivo só aditivo em excesso pode piorar (Kleijn et al., 2019). Referente repetido pelo nome vence sinônimo elegante quando há risco de perder de quem se fala.
+- **Sinalização e estrutura (evidência moderada, condicional)**: título, prévia, resumo e destaque ajudam quem é novo no material ou quando ele é complexo, guiando a atenção ao decisivo; sinal no lugar errado desvia, e sinal redundante pode atrapalhar quem já domina. Destaque um elemento por vez; estrutura que não espelha o conteúdo é decoração.
+- **Fluência e confiança (evidência moderada, com armadilha)**: forma fácil de processar tende a ser julgada melhor e o autor, mais competente; fluência não é verdade e não pode emprestar certeza ao que a evidência não sustenta. Confiança confortável vem de coerência, certeza calibrada, promessa paga e limite declarado. Em texto de aprender ou argumentar, algum esforço é produtivo: não remova a dificuldade que é o próprio pensamento, remova a que é só atrito.
+- **Fala e prosódia (evidência forte de mecanismo)**: quem ouve usa pausa, alongamento e melodia para agrupar palavras e decidir a sintaxe; fronteira prosódica no lugar errado ativamente induz a leitura errada. Agrupe por ideia respirável, fronteira onde a sintaxe vira, ênfase na palavra decisiva e ritmo variado sem monotonia nem rajada. Velocidade não tem número universal: material novo, complexo, ouvinte mais velho ou em segunda língua pedem mais devagar e mais pausa; faixas de palavras por minuto da literatura são em geral de inglês e de laboratório, referência fraca para português. O teste é a primeira escuta: quem ouve uma vez repete quem fez o quê e o que muda.
 
 ## Escolha pelo problema
 
@@ -12,7 +23,7 @@ Consultar quando o texto precisa prender, ser lembrado ou levar a agir. Dispensa
 
 ## Limites
 
-Efeito de laboratório não garante clique nem venda. Dopamina não é botão. Urgência e medo só entram com fato real. Persuada com fato, cena e argumento; enganar, nunca.
+Efeito de laboratório não garante clique, venda, retenção nem conforto de uma pessoa concreta. Dopamina não é botão, "neuro" não é selo de qualidade e nenhum princípio acima autoriza pseudociência (palavra que ativa o cérebro, frequência que persuade, cérebro esquerdo/direito do leitor). Urgência e medo só entram com fato real. Persuada com fato, cena e argumento; enganar, nunca.
 
 Teto anti-fake: prova, escassez, urgência ou autoridade falsas não são um defeito entre outros que o resto da peça compensa, elas zeram a peça. Achou uma, ou ela ganha fato real ou sai, mesmo que o texto perca força; força emprestada de mentira não conta. Escassez e prazo verdadeiros entram com o limite nomeado ("são 20 vagas porque a turma é acompanhada de perto"), nunca como pressão sem causa.
 

@@ -9,10 +9,12 @@ Sem --check-external-links, nenhuma rede é acessada (padrão offline).
 de saída (0 válido, 1 inválido) para uso em pipeline.
 
 Orçamento de rota: o graph.json declara teto de rota simples (uma
-entrada, sem condição), teto de rota completa (uma entrada, todas as
-condições) e justificativa medida. Rota canônica acima do teto da
-classe reprova; teto folgado demais sobre a maior rota medida da
-classe também reprova, para teto arbitrário não virar enfeite.
+entrada, sem condição), teto de rota completa (uma entrada, maior
+combinação realizável de condições, respeitando
+condicoes_exclusivas) e justificativa medida. Rota canônica acima
+do teto da classe reprova; teto folgado demais sobre a maior rota
+medida da classe também reprova, para teto arbitrário não virar
+enfeite.
 
 Links em prosa: link para módulo que a rota de quem linka não garante
 (fora do fecho de requer) precisa de marcador de custo no ponto do
@@ -142,23 +144,36 @@ def _erros_orcamento(grafo, tokens_modulo, tokens_nucleo):
         erros.append(f"teto de rota completa ({teto_completa}) menor que o de "
                      f"rota simples ({teto_simples})")
     condicoes = list(grafo.get("condicoes", []))
+    # Rota completa é a maior combinação realizável de condições:
+    # condições mutuamente exclusivas (texto_ptbr x texto_en) nunca
+    # somam, porque nenhum pedido carrega as duas.
+    exclusivas = [set(g) for g in grafo.get("condicoes_exclusivas", [])]
+    combinacoes = [[]]
+    for cond in condicoes:
+        combinacoes += [c + [cond] for c in combinacoes
+                        if not any(cond in g and set(c) & g
+                                   for g in exclusivas)]
     maiores = {"simples": (0, None), "completa": (0, None)}
     for entrada in grafo.get("entradas", {}):
-        for classe, conds in (("simples", []), ("completa", condicoes)):
-            try:
-                resultado = route.resolver(grafo, [entrada], conds)
-            except ValueError:
-                continue  # grafo quebrado já reprova nas outras regras
-            total = tokens_nucleo + sum(tokens_modulo.get(m, 0)
-                                         for m in resultado["modulos"])
-            if total > maiores[classe][0]:
-                maiores[classe] = (total, entrada)
-            teto = teto_simples if classe == "simples" else teto_completa
-            if total > teto:
-                erros.append(
-                    f"rota {classe} {entrada} ~{total} tokens est. acima do "
-                    f"teto de rota {classe} ({teto}); reduza a carga ou "
-                    f"recalibre o teto com nova medição e justificativa")
+        for classe, lista_conds in (("simples", [[]]),
+                                    ("completa", combinacoes)):
+            for conds in lista_conds:
+                try:
+                    resultado = route.resolver(grafo, [entrada], conds)
+                except ValueError:
+                    continue  # grafo quebrado já reprova nas outras regras
+                total = tokens_nucleo + sum(
+                    tokens_modulo.get(m, 0) for m in resultado["modulos"])
+                if total > maiores[classe][0]:
+                    maiores[classe] = (total, entrada)
+                teto = teto_simples if classe == "simples" else teto_completa
+                if total > teto:
+                    erros.append(
+                        f"rota {classe} {entrada} {sorted(conds)} ~{total} "
+                        f"tokens est. acima do teto de rota {classe} "
+                        f"({teto}); reduza a carga ou recalibre o teto com "
+                        f"nova medição e justificativa")
+                    break
     for classe, teto in (("simples", teto_simples),
                          ("completa", teto_completa)):
         maior, entrada = maiores[classe]
@@ -464,6 +479,15 @@ def validar(grafo=None, check_external_links=False, timeout=10):
     condicoes_usadas = {lig["condicao"] for lig in grafo.get("ligacoes", []) if lig.get("condicao")}
     for cond in sorted(condicoes - condicoes_usadas):
         erros.append(f"condição declarada sem uso em ligações: {cond}")
+
+    for grupo in grafo.get("condicoes_exclusivas", []):
+        if not isinstance(grupo, list) or len(grupo) < 2:
+            erros.append(f"grupo de condições exclusivas inválido: {grupo!r}")
+            continue
+        for cond in grupo:
+            if cond not in condicoes:
+                erros.append(
+                    f"condição exclusiva desconhecida: {cond}")
 
     # Links locais, ausência de travessões, paridade links <-> graph.json e duplicatas exatas.
     instrucoes_vistas = {}
