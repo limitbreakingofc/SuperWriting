@@ -10,7 +10,18 @@ Use só os elementos que o formato pede:
 - Embalagem de plataforma e CTA de abertura animado: [youtube.md](youtube.md) (se entregar_titulo_ou_capa ou cta_abertura_animado; senão +~2235 tokens est. fora da rota)
 - Página de leitura por blocos: [narracao.md](narracao.md) (se entregar_pagina_narrador; senão +~1629 tokens est. fora da rota)
 
-Explicação direta, crônica de percepção e resposta prática não devem ser forçadas no ciclo de aposta e reviravolta (`storytelling` (`super-writing`, fora da rota: +~5437 tokens est.)).
+## Arquitetura padrão do roteiro que disputa atenção
+
+Roteiro narrado que precisa fazer parar, ficar e voltar segue esta ordem por padrão; é esqueleto, não molde de frases. Peça de serviço, resposta direta ou crônica sem aposta real declara a dispensa no esqueleto, sem forçar conflito. Havendo aposta, pular etapa exige motivo no material.
+
+1. **Ideia e lente**: núcleo único numa frase repetível, por ângulo reconhecível e sustentado. Se não cabe numa frase, são duas peças.
+2. **Gancho**: contexto que situa e conflito que move; assunto, ganho, aposta com consequência e pergunta com base para prever ([ganchos.md](ganchos.md) (se trabalhar_abertura; senão +~1127 tokens est. fora da rota)).
+3. **Fixação**: primeira dose de valor e prova ou exemplo real cedo, confirmando a promessa.
+4. **Ciclos**: aposta, pergunta, pagamento e *rehook* da consequência ([ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota)). Entre blocos, "mas" (complicação) ou "portanto" (consequência); só "e então" é cronologia: corte, funda ou ache a consequência. Resistência nomeada pelo efeito concreto, sem vilão inventado.
+5. **Travas**: nomeie só o conceito central, depois de mostrá-lo funcionando; verbalize a dúvida provável só com resposta logo em seguida; perda só a real. Trava não cria fato.
+6. **Fechamento**: última reviravolta paga a pergunta maior, frase final realiza o destino e, em vídeo curto, prepara o *loop*. Entrega acima da previsão constrói retorno; abaixo, ensina a não esperar.
+
+Esqueleto mínimo, uma linha por item: núcleo e lente; promessa; aposta e pergunta; prova; por bloco, aposta, pagamento e *rehook*; destino. Item sem material sai ou vira lacuna declarada. A arquitetura amarra a ordem; não substitui ganchos nem ciclo, que se abrem nas condições da rota.
 
 ## Antes de escrever: núcleo, linha e ordem
 
@@ -23,14 +34,10 @@ Explicação direta, crônica de percepção e resposta prática não devem ser 
 ## Cinco elementos do roteiro
 
 ### 1. Promessa, abertura e fixação
-Título, miniatura e primeira fala assumem o mesmo compromisso, do tamanho da entrega. A abertura começa a pagar o clique sem repetir o título palavra por palavra, com aposta, pergunta concreta e contexto só o que a cena pede (pilha em [ganchos.md](ganchos.md) (se trabalhar_abertura; senão +~1127 tokens est. fora da rota); [ganchos-formatos.md](ganchos-formatos.md) (+~1318 tokens est. fora da rota) só ao comparar abordagens ou adaptar exemplo).
-
-Logo após o gancho vem a fixação: reafirme a promessa em termos concretos e mostre prova ou exemplo real cedo, antes de ampliar o assunto. Apresentação longa do canal, credencial sem relação com a promessa ou tópico novo nesse trecho gastam a confiança recém-comprada. Credibilidade aqui se mostra, não se declara. Se não houver prova disponível, use um exemplo concreto ou a primeira entrega parcial, sem inventar resultado.
+Título, miniatura e primeira fala assumem o mesmo compromisso, do tamanho da entrega, sem repetir o título palavra por palavra ([ganchos-formatos.md](ganchos-formatos.md) (+~1318 tokens est. fora da rota) só ao comparar abordagens). Na fixação, reafirme a promessa em termos concretos com prova, exemplo ou primeira entrega parcial, sem inventar resultado. Apresentação longa e credencial sem relação com a promessa gastam a confiança recém-comprada: credibilidade se mostra, não se declara.
 
 ### 2. Progressão em ciclos
-Cada bloco repete aposta, pergunta, pagamento e *rehook* mudando escala, consequência ou percepção ([ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota)). Bloco que não muda aposta, conhecimento nem percepção deve ser cortado ou fundido ao vizinho. Entre blocos, prefira causalidade à cronologia quando houver aposta (`storytelling` (`super-writing`, fora da rota: +~5437 tokens est.)).
-
-Em formatos que disputam atenção, traga o conflito cedo e distribua picos e liberações ao longo da peça, sem guardar tudo para um clímax único no fim. A intensidade acompanha o formato, sem número nem intervalo fixo; liberação também dá respiro para o próximo pico valer.
+Cada ciclo muda escala, consequência ou percepção; bloco que não muda aposta, conhecimento nem percepção corta ou funde ao vizinho. Conflito cedo, picos e liberações distribuídos, sem guardar tudo para um clímax único nem fixar número ou intervalo: liberação dá respiro para o próximo pico valer.
 
 ### 3. Virada e fechamento
 A última reviravolta resolve a pergunta maior da abertura. Termine no fato, na imagem ou na consequência, sem moral declarada nem resumo repetindo o caminho.
@@ -74,7 +81,7 @@ O mesmo arquivo declara o contrato da peça. No cabeçalho, `Promessa [P1]: o qu
 ## Conferência do roteiro
 
 1. Núcleo e promessa: o núcleo é nomeável numa frase e a peça curta segue uma linha só? O gancho promete o que o meio entrega, a primeira fala paga título e miniatura, a abertura passa nos testes sem som e de olhos fechados, a fixação confirma a promessa com prova ou exemplo cedo e a última frase cumpre o destino (preparando o *loop* em vídeo curto)?
-2. Ciclos e imagem: cada bloco tem previsão formulável, aposta com consequência e prazo só se real, reviravolta com pista e *rehook* sem reter resposta ([ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota))? Bloco que não muda aposta, conhecimento nem percepção, ou que só liga por "e então", corta, funde ou ganha a consequência que falta. Picos e liberações estão distribuídos? Ideias abstratas têm quadro mostrável ou exemplo concreto, com marcações só nas viradas?
+2. Arquitetura, ciclos e imagem: o esqueleto mostra núcleo, promessa, aposta, prova, blocos e destino, ou a dispensa declarada de peça direta ou crônica? Cada bloco tem previsão formulável, aposta com consequência e prazo só se real, reviravolta com pista e *rehook* sem reter resposta ([ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota))? Entre blocos cabe "mas" ou "portanto", ou só "e então"? Bloco que não muda aposta, conhecimento nem percepção corta, funde ou ganha a consequência que falta. Conceito central nomeado uma vez, dúvida provável verbalizada só com resposta no material e perda só real? Picos e liberações estão distribuídos e a entrega final paga acima da previsão, sem prometer retorno? Ideias abstratas têm quadro mostrável ou exemplo concreto, com marcações só nas viradas?
 3. Passadas separadas: faça uma passada em voz alta (cortando redundância e tropeço na primeira escuta, `spoken` (`super-writing`, fora da rota: +~6679 tokens est.)) e outra em silêncio (fato a fato contra a fonte). Ao mexer num trecho, releia o trecho e a emenda; nunca aprove de memória. Se a peça sair em dois arquivos, aplique a conferência de sincronia de [roteiro-entrega.md](roteiro-entrega.md) (se entregar_dois_arquivos; senão +~1451 tokens est. fora da rota) (e `scripts/check_sync.py` com Python disponível).
 
 ### Revisar só a primeira frase

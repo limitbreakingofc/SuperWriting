@@ -3,7 +3,7 @@ name: super-writing-video
 description: "Write and revise video scripts and spoken hooks when text will be watched or heard. Do not use for non-video writing (super-writing) or source code. Covers YouTube titles, thumbnails, video/channel descriptions, transcript hooks, director/narration pairs, and teleprompter pages; never invent facts, quotes, or timestamps."
 license: "MIT"
 metadata:
-  version: "4.9"
+  version: "4.10"
 ---
 
 # SuperWriting Video
@@ -32,6 +32,7 @@ Ajuste o esforço ao risco da peça:
 ## 2. Regras transversais de vídeo e fala
 
 - **Voz e forma falada**: escreva uma ideia por respiração, repita nomes e números decisivos para quem só ouve uma vez, fale com uma pessoa ("você" no singular) e leia em voz alta antes de entregar. Conforto de quem ouve: forma previsível e conteúdo que pode surpreender; pausa e ênfase agrupam a sintaxe onde a ideia vira, velocidade cai em material novo ou complexo e nunca se corre para caber no tempo, corta-se texto. Tropeço na leitura é reescrita. Para calibração por amostra ou regras detalhadas de texto falado, use a skill complementar `super-writing`, módulos `spoken`, `voice` ou `humanization` (fora da rota: núcleo dela mais o módulo).
+- **Arquitetura de roteiro**: roteiro que disputa atenção segue a arquitetura padrão do módulo `roteiro` (ideia e lente, gancho de contexto e conflito, fixação com prova, ciclos aposta/pergunta/pagamento/*rehook* ligados por "mas" ou "portanto", travas de permanência e fechamento que paga a promessa), abrindo ganchos e ciclo nas condições da rota. Peça direta ou crônica sem aposta real declara a dispensa no esqueleto, sem forçar conflito.
 - **Sem moldes visíveis de IA**: evite aberturas mecânicas ("Neste vídeo, mergulhamos...", "Você acha que X. Mas na verdade Y."), travessões em excesso, dois-pontos de revelação e rótulos de arquétipos no texto final.
 - **Forma na tela e no celular**: promessa visível sem rolar, palavra importante na frente em títulos e descrições, links com destino nomeado e hashtags capitalizadas por palavra (`#CinemaEmCasa`) na última linha.
 - **Ordem de prioridade em conflito**: fatos e ressalvas decisivas; pedido, escopo e formato; voz de quem apresenta; clareza; ritmo e estética.

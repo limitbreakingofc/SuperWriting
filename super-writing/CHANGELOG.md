@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.10
+
+- **Arquitetura padrão de roteiro amarrada na skill de vídeo**: revisão contra a estrutura de storytelling e ganchos já estudada (2026-12-27) mostrou gancho, ciclo, fixação e *loop* presentes, mas frouxos na rota padrão e com contexto/conflito, teste "mas/portanto", resistência e travas morando fora da skill de vídeo. `roteiro.md` ganha a arquitetura única (ideia e lente, gancho, fixação, ciclos, travas, fechamento) com esqueleto mínimo e dispensa declarada para peça direta ou crônica sem aposta real, sem forçar conflito nem inventar vilão, perda ou fato. Núcleo da skill de vídeo manda seguir a arquitetura abrindo ganchos e ciclo nas condições da rota. Redundância dos cinco elementos enxugada para caber no teto de rota simples. Testes novos de arquitetura (vídeo 111 OK).
+
 ## 4.9
 
 Auditoria completa de bugs, integridade de scripts, despressurização do núcleo e atualização documental das duas skills (zero dependências externas, 100% Python 3 stdlib, zero regressões):
