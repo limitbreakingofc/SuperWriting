@@ -10,6 +10,37 @@ class TestNarracao(unittest.TestCase):
         self.assertIn("oferecerRecuperacao", HTML)
     def test_exporta_identidade(self):
         self.assertIn("id:state.id,revision:state.revision,title:state.title", HTML)
+    def test_voz_opcional_desligada_por_padrao_com_avisos(self):
+        # Manual é o padrão; voz é opt-in por sessão, nunca herdada.
+        self.assertIn("advance:'manual'", HTML)
+        self.assertIn("if(state.advance==='voice')state.advance='manual'", HTML)
+        self.assertIn('value="voice"', HTML)
+        for aviso in ["nunca é o padrão", "pode enviar o áudio para a nuvem",
+                      "exige HTTPS ou localhost", "pode falhar ou nem existir em alguns navegadores",
+                      "volta ao avanço manual"]:
+            self.assertIn(aviso, HTML)
+        # Degrada sem travar: sem suporte ou sem contexto seguro vira manual.
+        self.assertIn("SpeechRecognition||window.webkitSpeechRecognition", HTML)
+        self.assertIn("isSecureContext", HTML)
+        self.assertIn("function degradarVoz", HTML)
+    @unittest.skipUnless(shutil.which("node"), "node indisponível")
+    def test_casa_fim_do_bloco(self):
+        fn = re.search(r"// voz:inicio.*?// voz:fim", HTML, re.S).group(0)
+        casos = """
+const atual=['Ele abriu a porta devagar','e viu a sala vazia.'];
+const proximo=['Ninguém tinha voltado ainda.'];
+const casos=[
+ ['ele abriu a porta devagar e viu a sala vazia',true],   // fim completo, sem acento/pontuação
+ ['viu a sala vazia',true],                                 // últimas palavras bastam
+ ['ninguem tinha voltado',true],                            // lookahead: já começou o próximo
+ ['ele abriu a porta',false],                               // meio do bloco não avança
+ ['sala vazia',false],                                      // duas palavras comuns não bastam
+ ['',false]];
+for(const [ouvido,ok] of casos)
+  if(casaFimDoBloco(ouvido,atual,proximo)!==ok)throw new Error(ouvido+' -> esperado '+ok);
+console.log('ok')"""
+        r = subprocess.run(["node", "-e", fn + casos], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
     @unittest.skipUnless(shutil.which("node"), "node indisponível")
     def test_validar_roteiro_e_sintaxe(self):
         script = re.search(r"<script>(.*)</script>", HTML, re.S).group(1)

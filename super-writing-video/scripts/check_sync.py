@@ -6,6 +6,16 @@ Extrai as falas por cena do diretor e compara bloco a bloco com a narração,
 ignorando apenas marcações de leitura autorizadas ([pausa], [pronúncia: ...],
 negrito de ênfase). Bloqueia divergência no meio da cena, cenas faltantes e
 vazamento de marcação de produção na narração (ED-119, ED-124).
+
+Contrato opcional no arquivo do diretor (sem as marcações, nada muda):
+  Promessa [P1]: o que o gancho promete entregar   (cabeçalho ou cena)
+  Pagamento [P1]: onde a cena entrega a promessa   (dentro de uma cena)
+  Pergunta aberta [Q1]: dúvida que o bloco abre    (dentro de uma cena)
+  Fechamento [Q1]: onde a pergunta é respondida    (cena igual ou posterior)
+  Afirmação [A1]: fato afirmado. Fonte: origem conferível
+Promessa sem pagamento, pergunta sem fechamento, pagamento ou fechamento
+de id inexistente e afirmação sem fonte reprovam com código de saída 1.
+O id entre colchetes é opcional quando há uma promessa e uma pergunta só.
 """
 import argparse, json, pathlib, re, sys
 
@@ -13,10 +23,19 @@ CENA_RE = re.compile(r"^\s*(?:#{1,6}\s*)?(?:\*{1,2})?Cena\s+(\d+)\b", re.I)
 FALA_RE = re.compile(r"^\s*(?:[-*]\s*)?(?:\*{1,2})?Fala\s*:?\s*(?:\*{1,2})?\s*:?\s*(.*)$", re.I)
 CAMPO_PROD_RE = re.compile(
     r"^\s*(?:[-*]\s*)?(?:\*{1,2})?"
-    r"(?:Imagem|Tela|Áudio|Audio|Edição|Edicao|Prova|Lacuna|Função|Funcao|Fonte|Crédito|Credito|Checagem)"
-    r"(?:\s+e\s+\w+)?\s*:?\s*(?:\*{1,2})?\s*:",
+    r"(?:Imagem|Tela|Áudio|Audio|Edição|Edicao|Prova|Lacuna|Função|Funcao|Fonte|Crédito|Credito|Checagem"
+    r"|Promessa|Pagamento|Pergunta aberta|Fechamento|Afirmação|Afirmacao)"
+    r"(?:\s+e\s+\w+)?(?:\s*\[[^\]]+\])?\s*:?\s*(?:\*{1,2})?\s*:",
     re.I,
 )
+CONTRATO_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\*{1,2})?"
+    r"(Promessa|Pagamento|Pergunta aberta|Fechamento|Afirmação|Afirmacao)"
+    r"\s*(?:\[([^\]]+)\])?\s*(?:\*{1,2})?\s*:\s*(.*)$",
+    re.I,
+)
+FONTE_RE = re.compile(r"\bFonte\s*:\s*(.+)$", re.I)
+FONTE_VAZIA = {"", "pendente", "a confirmar", "sem fonte", "?", "-", "conferir", "verificar"}
 URL_RE = re.compile(r"https?://\S+", re.I)
 MARCA_LEITURA_RE = re.compile(r"\[\s*(?:pausa|pron[úu]ncia\s*:[^\]]*)\s*\]", re.I)
 TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*|[\wÀ-ÿ]+(?:[-'][\wÀ-ÿ]+)*")
@@ -105,6 +124,79 @@ def extrair_narracao(texto):
     fechar()
     return cenas, vazamentos
 
+def extrair_contrato(texto_diretor):
+    """Extrai promessas, pagamentos, perguntas, fechamentos e afirmações."""
+    itens = {"promessa": [], "pagamento": [], "pergunta": [], "fechamento": [], "afirmacao": []}
+    cena_atual = None
+    for num_linha, linha in enumerate(texto_diretor.splitlines(), start=1):
+        mc = CENA_RE.match(linha)
+        if mc:
+            cena_atual = int(mc.group(1))
+            continue
+        m = CONTRATO_RE.match(linha)
+        if not m:
+            continue
+        rotulo = m.group(1).lower()
+        chave = {"promessa": "promessa", "pagamento": "pagamento",
+                 "pergunta aberta": "pergunta", "fechamento": "fechamento"}.get(rotulo, "afirmacao")
+        itens[chave].append({
+            "id": (m.group(2) or "").strip() or None,
+            "texto": m.group(3).strip(),
+            "cena": cena_atual,
+            "linha": num_linha,
+        })
+    return itens
+
+def _id_efetivo(item, padrao):
+    return item["id"] or padrao
+
+def conferir_contrato(texto_diretor):
+    """Promessa paga, pergunta fechada e afirmação com fonte; falha alto."""
+    itens = extrair_contrato(texto_diretor)
+    erros = []
+    promessas = {_id_efetivo(p, "P1"): p for p in itens["promessa"]}
+    perguntas = {_id_efetivo(q, "Q1"): q for q in itens["pergunta"]}
+    pagos = set()
+    for pg in itens["pagamento"]:
+        alvo = _id_efetivo(pg, "P1")
+        if alvo not in promessas:
+            erros.append({"tipo": "pagamento_sem_promessa", "id": alvo, "cena": pg["cena"],
+                          "linha": pg["linha"], "detalhe": "pagamento referencia promessa não declarada"})
+        else:
+            pagos.add(alvo)
+    for pid, promessa in promessas.items():
+        if pid not in pagos:
+            erros.append({"tipo": "promessa_sem_pagamento", "id": pid, "linha": promessa["linha"],
+                          "detalhe": f"promessa do gancho sem pagamento marcado: {promessa['texto']}"})
+    fechadas = set()
+    for fe in itens["fechamento"]:
+        alvo = _id_efetivo(fe, "Q1")
+        if alvo not in perguntas:
+            erros.append({"tipo": "fechamento_sem_pergunta", "id": alvo, "cena": fe["cena"],
+                          "linha": fe["linha"], "detalhe": "fechamento referencia pergunta não declarada"})
+            continue
+        pergunta = perguntas[alvo]
+        if fe["cena"] is not None and pergunta["cena"] is not None and fe["cena"] < pergunta["cena"]:
+            erros.append({"tipo": "fechamento_antes_da_pergunta", "id": alvo, "cena": fe["cena"],
+                          "linha": fe["linha"], "detalhe": "fechamento em cena anterior à pergunta aberta"})
+            continue
+        fechadas.add(alvo)
+    for qid, pergunta in perguntas.items():
+        if qid not in fechadas:
+            erros.append({"tipo": "pergunta_sem_fechamento", "id": qid, "cena": pergunta["cena"],
+                          "linha": pergunta["linha"],
+                          "detalhe": f"pergunta aberta sem fechamento marcado: {pergunta['texto']}"})
+    for af in itens["afirmacao"]:
+        m = FONTE_RE.search(af["texto"])
+        fonte = m.group(1).strip().strip(".").lower() if m else ""
+        if fonte in FONTE_VAZIA:
+            erros.append({"tipo": "afirmacao_sem_fonte", "id": af["id"], "cena": af["cena"],
+                          "linha": af["linha"],
+                          "detalhe": f"afirmação do livro-razão sem fonte conferível: {af['texto']}"})
+    resumo = {chave: len(lista) for chave, lista in itens.items()}
+    return resumo, erros
+
+
 def comparar(texto_diretor, texto_narracao, wpm=150):
     if wpm <= 0:
         raise ValueError("wpm deve ser inteiro positivo")
@@ -119,6 +211,9 @@ def comparar(texto_diretor, texto_narracao, wpm=150):
 
     for v in vazamentos:
         erros.append({"tipo": "vazamento_producao", **v})
+
+    contrato_resumo, contrato_erros = conferir_contrato(texto_diretor)
+    erros.extend(contrato_erros)
 
     ids_dir = [c[0] for c in cenas_dir]
     ids_nar = [c[0] for c in cenas_nar]
@@ -151,6 +246,7 @@ def comparar(texto_diretor, texto_narracao, wpm=150):
         "cenas": len(cenas_dir),
         "palavras_faladas": total_palavras,
         "duracao_estimada_seg": round(total_palavras / wpm * 60, 1) if total_palavras else 0.0,
+        "contrato": contrato_resumo,
         "erros": erros,
     }
 
@@ -184,7 +280,12 @@ def main():
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         if res["ok"]:
-            print(f"sincronia ok: {res['cenas']} cenas, {res['palavras_faladas']} palavras (~{res['duracao_estimada_seg']}s a {a.wpm} ppm)")
+            extra = ""
+            if any(res["contrato"].values()):
+                c = res["contrato"]
+                extra = (f"; contrato ok: {c['promessa']} promessa(s) paga(s), "
+                         f"{c['pergunta']} pergunta(s) fechada(s), {c['afirmacao']} afirmação(ões) com fonte")
+            print(f"sincronia ok: {res['cenas']} cenas, {res['palavras_faladas']} palavras (~{res['duracao_estimada_seg']}s a {a.wpm} ppm){extra}")
         else:
             print(f"sincronia reprovada ({len(res['erros'])} erro(s)):", file=sys.stderr)
             for e in res["erros"]:

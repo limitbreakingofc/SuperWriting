@@ -7,12 +7,18 @@ Subcomandos:
   list [--split dev|held_out]
   prepare --outputs DIR --systems SYS1 SYS2 [--split held_out] [--seed 42] --out OUTDIR
   metrics --outputs DIR --systems SYS1 [SYS2...] [--split held_out] [--json]
-  score --key KEY.json --judgments JUDGMENTS.json [--evaluator human|llm-judge] [--json]
+  score --key KEY.json --judgments JUDGMENTS.json [--evaluator human|llm-judge]
+        [--seed 42] [--bootstrap 10000] [--json]
+
+A apuração de vitórias sai com incerteza: diferença média por caso com
+erro-padrão e intervalo de confiança de 95% por bootstrap (semente
+fixa, só stdlib) e teste de sinal exato nos casos decisivos. Placar
+sem incerteza engana: 11 a 9 em 20 casos não separa os sistemas.
 
 Estrutura esperada em --outputs DIR:
   DIR/<system>/<case_id>.txt
 """
-import argparse, collections, json, pathlib, random, sys
+import argparse, collections, json, math, pathlib, random, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 CASES_PATH = HERE / "benchmark_cases.json"
@@ -125,7 +131,84 @@ def avaliar_metricas(casos, outputs_dir, systems):
         }
     return resumo
 
-def apurar_julgamentos(chave, julgamentos, evaluator="human"):
+def intervalo_bootstrap(valores, seed=42, n_boot=10000, nivel=0.95):
+    """Média, erro-padrão e IC percentílico por bootstrap com semente fixa.
+
+    Reamostra os casos julgados com reposição. Com poucos casos o
+    intervalo é largo de propósito: é a incerteza real do placar.
+    """
+    valores = list(valores)
+    n = len(valores)
+    if n == 0:
+        return {"n": 0, "media": None, "erro_padrao": None, "ic": None,
+                "nivel": nivel, "n_bootstrap": n_boot, "seed": seed}
+    rng = random.Random(seed)
+    medias = []
+    for _ in range(n_boot):
+        medias.append(sum(valores[rng.randrange(n)] for _ in range(n)) / n)
+    medias.sort()
+    alfa = (1 - nivel) / 2
+    lo = medias[max(0, int(alfa * n_boot))]
+    hi = medias[min(n_boot - 1, int((1 - alfa) * n_boot))]
+    media = sum(valores) / n
+    variancia = sum((m - sum(medias) / n_boot) ** 2 for m in medias) / n_boot
+    return {"n": n, "media": round(media, 4),
+            "erro_padrao": round(math.sqrt(variancia), 4),
+            "ic": [round(lo, 4), round(hi, 4)],
+            "nivel": nivel, "n_bootstrap": n_boot, "seed": seed}
+
+def _p_sinal_exato(vitorias_a, vitorias_b):
+    """p bicaudal do teste de sinal nos casos decisivos (binomial exata).
+
+    Guarda contra o bootstrap degenerado: 5 a 0 dá IC fechado em 1,
+    mas p = 0,0625, ainda não significativo a 5%.
+    """
+    n = vitorias_a + vitorias_b
+    if n == 0:
+        return None
+    k = min(vitorias_a, vitorias_b)
+    cauda = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return round(min(1.0, 2 * cauda), 4)
+
+def incerteza_vitorias(detalhes, sistemas, seed=42, n_boot=10000):
+    """Incerteza da diferença entre os dois sistemas, caso a caso."""
+    a, b = sistemas[0], sistemas[1]
+    pontos = [1 if d["winner_system"] == a else -1 if d["winner_system"] == b else 0
+              for d in detalhes]
+    boot = intervalo_bootstrap(pontos, seed=seed, n_boot=n_boot)
+    va = sum(1 for p in pontos if p == 1)
+    vb = sum(1 for p in pontos if p == -1)
+    p_sinal = _p_sinal_exato(va, vb)
+    ic = boot["ic"]
+    significativo = bool(ic and (ic[0] > 0 or ic[1] < 0)
+                         and p_sinal is not None and p_sinal < 0.05)
+    if not detalhes:
+        leitura = "nenhum caso julgado; nada a concluir"
+    elif significativo:
+        lider = a if va > vb else b
+        leitura = (f"diferença significativa a 95%: {lider} lidera neste conjunto "
+                   f"({va} a {vb}, {len(detalhes) - va - vb} empate(s))")
+    else:
+        leitura = (f"diferença NÃO significativa neste n ({va} a {vb} em "
+                   f"{len(detalhes)} caso(s) julgado(s)): o intervalo inclui zero "
+                   "ou o teste de sinal não passa de 5%; não trate o placar "
+                   "como vitória comprovada, julgue mais casos")
+    return {
+        "metrica": "diferenca_media_por_caso (1 = vitória do primeiro sistema, "
+                   "-1 = do segundo, 0 = empate)",
+        "sistema_a": a, "sistema_b": b,
+        "vitorias_a": va, "vitorias_b": vb,
+        "empates": len(detalhes) - va - vb,
+        "diferenca_media": boot["media"],
+        "erro_padrao": boot["erro_padrao"],
+        "ic95": ic,
+        "p_sinal_exato": p_sinal,
+        "significativo_95": significativo,
+        "bootstrap": {"n_reamostragens": n_boot, "seed": seed},
+        "leitura": leitura,
+    }
+
+def apurar_julgamentos(chave, julgamentos, evaluator="human", seed=42, n_boot=10000):
     """Desbloqueia julgamentos cegos e registra explicitamente o tipo de avaliador."""
     vitorias = collections.Counter()
     empates = 0
@@ -157,6 +240,8 @@ def apurar_julgamentos(chave, julgamentos, evaluator="human"):
         "wins": {s: vitorias[s] for s in chave["systems"]},
         "ties": empates,
         "total_judged": len(detalhes),
+        "incerteza": incerteza_vitorias(detalhes, chave["systems"],
+                                        seed=seed, n_boot=n_boot),
         "details": detalhes,
     }
 
@@ -184,6 +269,10 @@ def main():
     p_sc.add_argument("--key", required=True)
     p_sc.add_argument("--judgments", required=True)
     p_sc.add_argument("--evaluator", choices=("human", "llm-judge"), default="human")
+    p_sc.add_argument("--seed", type=int, default=42,
+                      help="semente do bootstrap (fixa por padrão, reproduzível)")
+    p_sc.add_argument("--bootstrap", type=int, default=10000,
+                      help="número de reamostragens do bootstrap")
     p_sc.add_argument("--json", action="store_true")
 
     a = ap.parse_args()
@@ -219,13 +308,21 @@ def main():
     if a.cmd == "score":
         chave = json.loads(pathlib.Path(a.key).read_text(encoding="utf-8"))
         julg = json.loads(pathlib.Path(a.judgments).read_text(encoding="utf-8"))
-        res = apurar_julgamentos(chave, julg, evaluator=a.evaluator)
+        res = apurar_julgamentos(chave, julg, evaluator=a.evaluator,
+                                 seed=a.seed, n_boot=a.bootstrap)
         if a.json:
             print(json.dumps(res, ensure_ascii=False, indent=2))
         else:
             print(f"Avaliador: {res['evaluator']} | Total: {res['total_judged']} | Empates: {res['ties']}")
             for s, v in res["wins"].items():
                 print(f" - {s}: {v} vitória(s)")
+            inc = res["incerteza"]
+            if inc["ic95"] is not None:
+                print(f"Diferença média por caso ({inc['sistema_a']} menos {inc['sistema_b']}): "
+                      f"{inc['diferenca_media']} (erro-padrão {inc['erro_padrao']}, "
+                      f"IC95% bootstrap [{inc['ic95'][0]}, {inc['ic95'][1]}], "
+                      f"p do teste de sinal {inc['p_sinal_exato']})")
+            print(f"Leitura: {inc['leitura']}")
             print(f"Aviso: {res['caveat']}")
         return 0
     return 0

@@ -40,3 +40,7 @@ Entregue o diagnóstico fora do texto final, em três blocos curtos:
 - Encerre assim que não restar nenhum achado de gravidade `alta` ou `média`. Nunca entre em ciclo por preferência estética de gravidade `baixa`.
 - Limite rígido: no máximo 2 rodadas de ajuste após a primeira revisão independente (3 passadas no total).
 - Se um problema factual não puder ser resolvido com o material fornecido, pare e declare a lacuna ao usuário em vez de insistir em novas reescritas.
+
+## Consenso multi-revisor (só texto estratégico)
+
+O padrão continua o revisor único e barato acima. Consenso de vários revisores independentes é opção cara, reservada a texto estratégico ou de alto risco (publicação assinada, decisão irreversível, fato contestado), nunca rotina: cada revisor recebe o mesmo pacote mínimo, sem ler o achado do outro, e só entra o que mais de um aponta ou o que se verifica no material-base. **Verifique cada achado antes de aplicar**, inclusive os consensuais: consenso de modelo também erra junto, e achado sem trecho exato e sem fonte não vira correção. Enviar o texto a revisor de terceiro (outro serviço ou pessoa) exige consentimento prévio de quem é dono do texto, dizendo o que vai, para onde e o que volta; sem consentimento, a revisão fica no ambiente autorizado. Custo declarado antes: várias chamadas e uma rodada de verificação, contra uma passada do revisor padrão; se o risco não paga esse custo, fique no padrão.

@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Valida graph.json, spec Agent Skills, orçamento do SKILL.md, links e índice.
 
-Uso: validate_graph.py [--write-index]
+Uso: validate_graph.py [--write-index] [--budget] [--ci]
+                       [--check-external-links] [--timeout SEGUNDOS]
 Sem --write-index, falha se o índice estiver desatualizado.
+Sem --check-external-links, nenhuma rede é acessada (padrão offline).
+--ci imprime anotações no formato do GitHub Actions e mantém o código
+de saída (0 válido, 1 inválido) para uso em pipeline.
 """
-import pathlib, re, sys
+import pathlib, re, sys, urllib.error, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import route
 
@@ -12,6 +16,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MAX_SKILL_LINES = 500
 MAX_SKILL_EST_TOKENS = 5000
 MAX_DESC_CHARS = 1024
+MAX_COMPAT_CHARS = 500
+# Lista fechada de campos de topo da spec Agent Skills. Qualquer outro
+# campo de topo reprova; dados livres vão dentro de metadata.
+CAMPOS_FRONTMATTER = {"name", "description", "license", "compatibility",
+                      "metadata", "allowed-tools"}
 
 def _extrair_frontmatter(texto):
     m = re.match(r"^---\n(.*?)\n---\n", texto, re.S)
@@ -24,7 +33,66 @@ def _extrair_frontmatter(texto):
             campos[k.strip()] = v.strip().strip('"').strip("'")
     return campos
 
-def validar(grafo=None):
+def _validar_frontmatter(texto, pasta=None):
+    """Regras da spec Agent Skills sobre o frontmatter do SKILL.md."""
+    pasta = pasta if pasta is not None else ROOT.name
+    m = re.match(r"^---\n(.*?)\n---\n", texto, re.S)
+    if not m:
+        return ["SKILL.md sem frontmatter YAML válido"]
+    erros = []
+    vistos = []
+    for linha in m.group(1).splitlines():
+        if re.match(r"^[a-zA-Z0-9_-]+:", linha):
+            vistos.append(linha.partition(":")[0].strip())
+    for campo in vistos:
+        if campo not in CAMPOS_FRONTMATTER:
+            erros.append(f"SKILL.md campo de frontmatter fora da spec Agent Skills: {campo!r} "
+                         f"(permitidos: {', '.join(sorted(CAMPOS_FRONTMATTER))})")
+        if vistos.count(campo) > 1:
+            erros.append(f"SKILL.md campo de frontmatter duplicado: {campo!r}")
+    fm = _extrair_frontmatter(texto) or {}
+    nome = fm.get("name", "")
+    desc = fm.get("description", "")
+    if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?", nome):
+        erros.append(f"SKILL.md name fora da spec Agent Skills: {nome!r}")
+    if "--" in nome:
+        erros.append(f"SKILL.md name com hífen consecutivo: {nome!r}")
+    if nome and nome != pasta:
+        erros.append(f"SKILL.md name {nome!r} diferente do nome da pasta {pasta!r}")
+    if not desc or len(desc) > MAX_DESC_CHARS:
+        erros.append(f"SKILL.md description ausente ou acima de {MAX_DESC_CHARS} chars ({len(desc)})")
+    if "license" in fm:
+        if not fm["license"]:
+            erros.append("SKILL.md license vazio")
+        elif not (ROOT / "LICENSE").exists():
+            erros.append("SKILL.md declara license mas falta o arquivo LICENSE na skill")
+    if len(fm.get("compatibility", "")) > MAX_COMPAT_CHARS:
+        erros.append(f"SKILL.md compatibility acima de {MAX_COMPAT_CHARS} chars")
+    return erros
+
+def _checar_link_externo(url, timeout=10):
+    """None se o link responde; mensagem de erro caso contrário.
+
+    HEAD primeiro; servidor que recusa HEAD (405/501) recebe GET.
+    Só é chamado com --check-external-links: o padrão não usa rede.
+    """
+    cabecalhos = {"User-Agent": "superwriting-validate-graph/1.0"}
+    for metodo in ("HEAD", "GET"):
+        pedido = urllib.request.Request(url, method=metodo, headers=cabecalhos)
+        try:
+            with urllib.request.urlopen(pedido, timeout=timeout) as resposta:
+                if resposta.status >= 400:
+                    return f"HTTP {resposta.status}"
+                return None
+        except urllib.error.HTTPError as e:
+            if metodo == "HEAD" and e.code in (405, 501):
+                continue
+            return f"HTTP {e.code}"
+        except Exception as e:  # DNS, timeout, TLS: link não confirmado
+            return f"sem resposta ({type(e).__name__}: {e})"
+    return "sem resposta"
+
+def validar(grafo=None, check_external_links=False, timeout=10):
     grafo = grafo if grafo is not None else route.carregar()
     erros = []
     modulos = grafo.get("modulos", {})
@@ -104,6 +172,7 @@ def validar(grafo=None):
 
     # Links locais, ausência de travessões, paridade links <-> graph.json e duplicatas exatas.
     instrucoes_vistas = {}
+    links_externos = []
     for arquivo in [ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md")):
         texto = arquivo.read_text(encoding="utf-8")
         if "—" in texto:
@@ -120,7 +189,10 @@ def validar(grafo=None):
                     else:
                         instrucoes_vistas[norm] = arquivo.name
         for alvo in re.findall(r"\]\(([^)]+)\)", texto):
-            if alvo.startswith(("http://", "https://", "#", "mailto:")):
+            if alvo.startswith(("http://", "https://")):
+                links_externos.append((arquivo.name, alvo.split()[0].strip("<>")))
+                continue
+            if alvo.startswith(("#", "mailto:")):
                 continue
             alvo_limpo = alvo.split("#")[0]
             if alvo_limpo and not (arquivo.parent / alvo_limpo).resolve().exists():
@@ -131,18 +203,17 @@ def validar(grafo=None):
                     if (arquivo.stem, destino_id) not in ligacoes_mod:
                         erros.append(f"{arquivo.name}: link para {destino_id}.md não registrado em graph.json")
 
+    # Links externos só com flag explícita: validar sem rede é o padrão,
+    # para CI comum e uso offline não dependerem de site de terceiro.
+    if check_external_links:
+        for arquivo_nome, url in links_externos:
+            problema = _checar_link_externo(url, timeout=timeout)
+            if problema:
+                erros.append(f"{arquivo_nome}: link externo não confirmado {url} ({problema})")
+
     # Validações específicas do SKILL.md (spec Agent Skills, orçamento, seções e índice).
     skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    fm = _extrair_frontmatter(skill)
-    if not fm:
-        erros.append("SKILL.md sem frontmatter YAML válido")
-    else:
-        nome = fm.get("name", "")
-        desc = fm.get("description", "")
-        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", nome):
-            erros.append(f"SKILL.md name fora da spec Agent Skills: {nome!r}")
-        if not desc or len(desc) > MAX_DESC_CHARS:
-            erros.append(f"SKILL.md description ausente ou acima de {MAX_DESC_CHARS} chars ({len(desc)})")
+    erros.extend(_validar_frontmatter(skill))
 
     linhas_skill = len(skill.splitlines())
     est_tokens = round(len(skill) / 3.8)
@@ -184,21 +255,42 @@ def imprimir_orcamento():
         print(f"{str(rel):34s} {len(txt.splitlines()):4d} linhas  {len(txt.split()):5d} palavras  ~{tok:5d} tokens")
     print(f"{'TOTAL':34s} {'':21s} ~{total_tok:5d} tokens")
 
-def main():
-    if "--write-index" in sys.argv:
+def _anotacao_ci(nivel, mensagem):
+    # Formato de anotação do GitHub Actions; % e quebras escapados.
+    limpa = mensagem.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return f"::{nivel} title=validate_graph ({ROOT.name})::{limpa}"
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    ci = "--ci" in argv
+    timeout = 10
+    if "--timeout" in argv:
+        try:
+            timeout = float(argv[argv.index("--timeout") + 1])
+        except (IndexError, ValueError):
+            print("erro: --timeout exige um número de segundos", file=sys.stderr)
+            return 2
+    if "--write-index" in argv:
         escrever_indice()
-    if "--budget" in sys.argv:
+    if "--budget" in argv:
         imprimir_orcamento()
     try:
-        erros = validar()
+        erros = validar(check_external_links="--check-external-links" in argv,
+                        timeout=timeout)
     except Exception as e:  # manifesto ilegível: mensagem clara, sem traceback
-        print(f"erro: manifesto inválido ({e})", file=sys.stderr)
+        mensagem = f"manifesto inválido ({e})"
+        print(_anotacao_ci("error", mensagem) if ci else f"erro: {mensagem}",
+              file=sys.stderr)
         return 1
     if erros:
         for erro in erros:
-            print("erro:", erro, file=sys.stderr)
+            print(_anotacao_ci("error", erro) if ci else f"erro: {erro}",
+                  file=sys.stderr)
+        if ci:
+            print(_anotacao_ci("error", f"{len(erros)} erro(s) em {ROOT.name}"))
         return 1
-    print("grafo e arquitetura válidos: spec, orçamento, módulos, duplicatas, ligações, links e índice conferem")
+    ok = "grafo e arquitetura válidos: spec, orçamento, módulos, duplicatas, ligações, links e índice conferem"
+    print(_anotacao_ci("notice", ok) if ci else ok)
     return 0
 
 if __name__ == "__main__":

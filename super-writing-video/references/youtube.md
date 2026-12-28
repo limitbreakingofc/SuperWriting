@@ -11,6 +11,10 @@ Título e miniatura formam uma única embalagem:
 - A miniatura passa o sentimento com poucas palavras legíveis no celular, sem repetir o título.
 - Use âncora concreta (obra, personagem, número ou consequência) e mantenha a promessa do tamanho da entrega.
 
+## Busca: a frase que o vídeo responde
+
+Vídeo que vive de busca começa pelo que as pessoas digitam, não pelo título bonito. Pesquise as sugestões reais de busca da plataforma e do buscador para o tema, com as palavras do público, e escolha a frase mais específica que o vídeo responde por inteiro: específica o bastante para quem busca se reconhecer, inteira o bastante para a entrega pagar a frase sem sobra nem falta. A frase escolhida entra em linguagem natural no título e na abertura da descrição, sem lista de palavras-chave e sem repetir a mesma frase em todo campo. Sem ferramenta paga e sem nota de SEO: número arbitrário de otimização não mede se o vídeo responde à busca, e frase que o vídeo não responde por inteiro vira promessa quebrada.
+
 ## CTA de abertura com animação fixa
 
 Use este bloco somente quando o canal tiver animação fixa de like, inscrição e sininho, ou quando o pedido solicitar explicitamente. Sem animação, peça ação só depois de entregar algo de valor, nunca na abertura por rotina.
@@ -54,3 +58,8 @@ O que aparece antes do "Mostrar mais" decide se a pessoa fica; o resto serve a q
 Sem repetir redes do perfil: não liste links de redes sociais que já estão no perfil do canal; só inclua se fizerem parte direta daquele vídeo (como uma live onde o assunto continua).
 
 Forma visual: linha em branco entre blocos, rótulo curto antes de lista ("Capítulos", "Vídeo reagido:"), um link por linha com rótulo e palavra importante no começo da linha. Mantenha o mesmo esqueleto entre vídeos do canal. Em correção pontual de uma palavra, respeite o escopo e não reformate a descrição inteira.
+
+## Conferência mecânica da embalagem
+
+Com Python disponível, antes de entregar rode `python3 scripts/validar_embalagem.py --titulo "..." --miniatura "..." --descricao descricao.md`. Erro é regra da plataforma que quebra em silêncio e reprova com código de saída: título acima de 100 caracteres, descrição acima de 5000 caracteres, mais de 60 hashtags (o YouTube ignora todas) e capítulo morto (primeiro fora de 00:00, menos de três capítulos, menos de dez segundos entre eles ou ordem quebrada). Aviso é regra editorial da skill para conferir a olho: corte do título por volta de 50 a 55 caracteres com prévia no tamanho de celular, palavra importante fora da frente, caixa alta excessiva, dois-pontos de revelação, texto de miniatura longo ou repetindo o título, hashtag acima do padrão sugerido ou sem capitalização por palavra. Link o validador só confere no formato e avisa: abrir e confirmar o destino continua obrigatório, como manda o item 5 da descrição. A prévia é aproximação do corte do feed, que varia por aparelho; ela serve para decidir o que vai na frente, não para prometer onde corta.
+

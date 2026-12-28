@@ -35,3 +35,10 @@ Guarde perfis reais fora do repositório (modelo vazio ou fictício no pacote) e
 | Proposta comercial | Problema do cliente, escopo, preço e condição real | Inflar adjetivos no lugar de prova concreta |
 | Ficção / literário | Subtexto, detalhe sensorial, pausa e ritmo da cena | Explicar emoções ou cortar atmosfera por concisão |
 | Microcopy de UI / docstring | Consistência terminológica, brevidade e ação clara | Variar rótulos ou inventar humor em erro crítico |
+
+## Consentimento, destino e completude do perfil
+
+Perfil de voz é dado pessoal do autor e só existe com autorização explícita, com destino dito em voz alta: onde fica, quem lê, como altera e como apaga. O CLI (`scripts/voice_profile.py`) aplica o protocolo: escrever dentro de repositório git exige `--confirmar-destino`, porque o arquivo pode ser commitado e compartilhado sem perceber; sobrescrever perfil existente exige `--sobrescrever` e gera backup `.bak` antes; atualizar e promover também geram backup. Nunca sobrescreva em silêncio nem guarde perfil real dentro do pacote da skill.
+
+- **Ausência contada**: o perfil registra em `completude` quantas fontes (amostras) o sustentam, quais campos estão vazios e a confiança derivada do nº de fontes (alta 3+, média 2, baixa 1 ou nenhuma). Campo vazio é ausência declarada, não traço neutro: não preencha por inferência nem trate perfil de baixa confiança como regra.
+- **Frases-assinatura por n-gramas**: sequência repetida nas amostras entra no máximo como observação, com aviso de instabilidade quando há pouca amostra ou um assunto só; promoção segue a regra de confirmação acima.

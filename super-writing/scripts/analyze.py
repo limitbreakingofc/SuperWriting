@@ -3,9 +3,11 @@
 
 Uso:
   analyze.py [arquivo] [--json] [--transcricao] [--lint] [--publicado]
-             [--por-frase] [--limite-frase N] [--genero NOME] [--listar-generos]
-             [--wpm-leitura N] [--wpm-narracao N] [--com-baseline PERFIL.json]
-  analyze.py --diff FONTE RASCUNHO [--json]
+             [--por-frase] [--triagem] [--limite-frase N] [--genero NOME]
+             [--listar-generos] [--wpm-leitura N] [--wpm-narracao N]
+             [--com-baseline PERFIL.json]
+  analyze.py --diff FONTE RASCUNHO [--json]   (sai 2 se a trava factual reprova)
+  analyze.py --inventario ARQUIVO [--json]
   analyze.py --against RASCUNHO AMOSTRA [AMOSTRA...] [--json]
   analyze.py --baseline AMOSTRA [AMOSTRA...] [-o PERFIL.json] [--json]
 
@@ -26,6 +28,21 @@ lexical preserva a identidade de cada valor/URL/e-mail protegido.
 
 Métricas estilométricas adicionais (v4.1):
 - mattr_50: Moving-Average TTR (janela de 50 palavras), independente do tamanho.
+- mtld: Measure of Textual Lexical Diversity (limiar TTR 0,72, ida e volta),
+  menos sensível ao tamanho que o TTR bruto; complementa o MATTR.
+- --triagem: faixa interna (limpo / revisar_pontual / reconstruir) a partir dos
+  sinais existentes. Faixa NÃO é score de detector nem meta; texto limpo não
+  se reescreve. Lint e triagem mascaram código, citação, URL e bloco marcado
+  (<!-- ignorar -->...<!-- /ignorar -->); alertas saem em ordem "Fix first"
+  (menor custo de correção, maior impacto primeiro). Sinal fraco só dispara
+  com vizinho forte no mesmo parágrafo.
+- --diff inclui o inventário factual nomeado (nomes próprios, números, datas,
+  negações) da fonte e reprova a candidata (código de saída 2) quando a trava
+  é violada: entidade perdida ou inventada, número/data trocado, negação
+  acrescentada ou removida, citação/código ou URL perdida.
+- --against/--baseline incluem distância de voz Burrows Delta com palavras
+  funcionais PT-BR (exige 2+ amostras para o desvio entre amostras), com
+  limiar calibrado nas próprias amostras, nunca limiar universal.
 - desvio_palavras_frase, cv_frases, diff_adjacente_frases: variação de ritmo.
 - taxa_ancoragem, par_abertura_sem_ancora, par_fechamento_sem_ancora: presença
   de âncoras verificáveis (números, nomes próprios internos, citações, código,
@@ -156,6 +173,41 @@ def calcular_mattr(palavras, janela=50):
         soma += len(cont) / janela
     return round(soma / passos, 3)
 
+def _mtld_um_sentido(tokens, limiar=0.72):
+    """Fatores MTLD num sentido: trecho até o TTR cair ao limiar conta 1 fator."""
+    fatores = 0.0
+    tipos = set()
+    contagem = 0
+    for tok in tokens:
+        tipos.add(tok)
+        contagem += 1
+        if len(tipos) / contagem <= limiar:
+            fatores += 1
+            tipos = set()
+            contagem = 0
+    if contagem:
+        ttr = len(tipos) / contagem
+        # Fator parcial proporcional ao quanto o TTR desceu rumo ao limiar.
+        fatores += (1.0 - ttr) / (1.0 - limiar) if ttr < 1.0 else 0.0
+    return fatores
+
+def calcular_mtld(palavras, limiar=0.72):
+    """MTLD (McCarthy & Jarvis): comprimento médio do trecho que mantém TTR >= limiar.
+
+    Média dos sentidos ida e volta. Texto curto e sem repetição não fecha
+    fator: o valor satura no nº de palavras, por isso MTLD de texto curto é
+    sinal fraco. Maior = vocabulário sustentado por mais tempo, não "melhor".
+    """
+    tokens = [p.lower() for p in palavras]
+    n = len(tokens)
+    if n == 0:
+        return 0.0
+    valores = []
+    for seq in (tokens, tokens[::-1]):
+        fatores = _mtld_um_sentido(seq, limiar)
+        valores.append(n / fatores if fatores > 0 else float(n))
+    return round(sum(valores) / len(valores), 2)
+
 ANCORA_INTERNA = re.compile(
     r"\d"                                  # número, ano, percentual, valor
     r"|https?://\S+"                       # URL
@@ -172,19 +224,30 @@ NOME_INTERNO = re.compile(
 # Palavras capitalizadas comuns que não configuram nome próprio no meio da frase em inglês.
 NAO_NOME_EN = {"I", "I'm", "I've", "I'll", "I'd"}
 
-def _frases_brutas_por_paragrafo(texto):
-    """Divide texto preservando maiúsculas/números para análise de ancoragem."""
+def _frases_com_span(texto):
+    """Frases por parágrafo com span [início, fim) no texto original.
+
+    texto[inicio:fim] é o trecho da frase (sem espaços das bordas). Título
+    Markdown que abre o bloco fica fora; marcador de lista vira espaço (mesmo
+    comprimento, span intacto) para a primeira palavra do item não virar nome
+    próprio interno. Pontos de URL, decimal, abreviação e ponto colado em
+    palavra (exemplo.com) não encerram frase.
+    """
     paragrafos = []
-    for bloco in re.split(r"\n\s*\n", texto.strip()):
-        bloco = bloco.strip()
-        if not bloco or bloco.startswith("#"):
+    # Blocos separados por linha em branco, com deslocamento no original.
+    blocos = []
+    inicio = 0
+    for m in re.finditer(r"\n\s*\n", texto):
+        blocos.append((inicio, texto[inicio:m.start()]))
+        inicio = m.end()
+    blocos.append((inicio, texto[inicio:]))
+    for desloc, bloco in blocos:
+        if not bloco.strip() or bloco.lstrip().startswith("#"):
             continue
-        # Remove marcadores de lista Markdown no início das linhas para não confundir
-        # a primeira palavra capitalizada de um item com nome próprio interno.
-        linhas_limpas = [re.sub(r"^\s*[-*+]\s+", "", l) for l in bloco.splitlines()]
-        bloco_limpo = "\n".join(linhas_limpas)
-        # Protege pontos em decimais, URLs e abreviações comuns antes de fatiar.
-        mascarado = re.sub(r"(https?://\S+)", lambda m: m.group(1).replace(".", "\x00"), bloco_limpo)
+        mascarado = re.sub(r"(?m)^(\s*)[-*+](\s+)",
+                           lambda m: m.group(1) + " " + m.group(2), bloco)
+        mascarado = re.sub(r"(https?://\S+)",
+                           lambda m: m.group(1).replace(".", "\x00"), mascarado)
         mascarado = re.sub(r"(\d)\.(\d)", lambda m: m.group(1) + "\x00" + m.group(2), mascarado)
         mascarado = re.sub(
             r"\b(" + "|".join(sorted(ABREV)) + r")\.",
@@ -192,10 +255,22 @@ def _frases_brutas_por_paragrafo(texto):
             mascarado,
             flags=re.I,
         )
-        partes = [p.replace("\x00", ".").strip() for p in re.split(r"(?:[.!?…]+(?:\s+|$)|\n+)", mascarado) if p.strip()]
-        if partes:
-            paragrafos.append(partes)
+        mascarado = re.sub(r"\.(?=\S)", "\x00", mascarado)
+        frases = []
+        for m in re.finditer(r"[^\n.!?…]+(?:[.!?…]+(?=\s|$))?", mascarado):
+            bruto = m.group(0)
+            trecho = bruto.replace("\x00", ".").strip()
+            if not trecho:
+                continue
+            ini = desloc + m.start() + (len(bruto) - len(bruto.lstrip()))
+            frases.append((trecho, ini, ini + len(trecho)))
+        if frases:
+            paragrafos.append(frases)
     return paragrafos
+
+def _frases_brutas_por_paragrafo(texto):
+    """Divide texto preservando maiúsculas/números para análise de ancoragem."""
+    return [[frase for frase, _, _ in par] for par in _frases_com_span(texto)]
 
 def _eh_nome_proprio_interno(tok):
     return tok not in NAO_NOME_EN and any(c.islower() for c in tok)
@@ -297,6 +372,7 @@ def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
         "flesch_pt": flesch_pt,
         "diversidade_lexical": round(len({p.lower() for p in palavras}) / len(palavras), 2) if palavras else 0.0,
         "mattr_50": calcular_mattr(palavras, 50),
+        "mtld": calcular_mtld(palavras),
         "taxa_ancoragem": anc["taxa_ancoragem"],
         "par_abertura_sem_ancora": anc["par_abertura_sem_ancora"],
         "par_fechamento_sem_ancora": anc["par_fechamento_sem_ancora"],
@@ -348,6 +424,106 @@ def _extrair_nomes_internos(texto):
                     nomes.add(m.group(1))
     return nomes
 
+MESES_PT = (r"janeiro|fevereiro|março|abril|maio|junho|julho|agosto|"
+            r"setembro|outubro|novembro|dezembro")
+DATA_TOKEN = re.compile(
+    r"\b\d{1,2}\s+de\s+(?:" + MESES_PT + r")(?:\s+de\s+\d{4})?\b"
+    r"|\b(?:" + MESES_PT + r")\s+de\s+\d{4}\b"
+    r"|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b"
+    r"|\b\d{4}-\d{2}-\d{2}\b",
+    re.I,
+)
+NOME_COMPOSTO = re.compile(
+    r"[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÀ-ÿ]+"
+    r"(?:\s+(?:de|da|do|das|dos|e)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÀ-ÿ]+"
+    r"|\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÀ-ÿ]+)+"
+)
+
+def _extrair_nomes_inventario(texto):
+    """Nomes próprios candidatos: internos à frase, compostos internos e siglas.
+
+    Nome sozinho abrindo frase fica fora (maiúscula inicial é ambígua); ele
+    entra se também aparecer dentro de alguma frase. Título Markdown fora.
+    É inventário para conferência, não reconhecimento de entidade perfeito.
+    """
+    nomes = _extrair_nomes_internos(texto)
+    for par in _frases_brutas_por_paragrafo(texto):
+        for frase in par:
+            for m in NOME_COMPOSTO.finditer(frase):
+                if m.start() > 0:  # composto interno, não abertura de frase
+                    nomes.add(m.group(0))
+            nomes.update(SIGLA_MAIUSCULA.findall(frase))
+    compostos = {n for n in nomes if " " in n}
+    return {n for n in nomes
+            if " " in n or not any(n in c.split() for c in compostos)}
+
+def inventario_factual(texto):
+    """Inventário nomeado da fonte, extraído ANTES de reescrever.
+
+    Nomes próprios, números, datas e negações que a candidata precisa
+    preservar. Formatação conta: "1.500" virar "1500" aparece como troca e
+    pede conferência humana, porque a trava é conservadora de propósito.
+    """
+    neg = collections.Counter(m.group(0).lower() for m in NEGACOES.finditer(texto))
+    return {
+        "nomes_proprios": sorted(_extrair_nomes_inventario(texto)),
+        "numeros": sorted(_extrair_numeros(texto).elements()),
+        "datas": sorted(re.sub(r"\s+", " ", m.group(0).lower())
+                        for m in DATA_TOKEN.finditer(texto)),
+        "negacoes": {"total": sum(neg.values()), "itens": dict(sorted(neg.items()))},
+    }
+
+def conferir_inventario(fonte, candidata):
+    """Confere a candidata contra o inventário da fonte; violação = descartar.
+
+    Reprova entidade perdida ou inventada, número/data perdido ou novo,
+    negação acrescentada ou removida (inversão de polaridade) e citação,
+    código ou URL perdida. Não julga sinônimo nem sentido: isso é leitura.
+    """
+    inv_src = inventario_factual(fonte)
+    inv_dst = inventario_factual(candidata)
+    violacoes = []
+
+    palavras_dst = {p.lower() for p in PALAVRA.findall(candidata)}
+    texto_dst = candidata.lower()
+    for nome in inv_src["nomes_proprios"]:
+        presente = (nome.lower() in texto_dst if " " in nome
+                    else nome.lower() in palavras_dst)
+        if not presente:
+            violacoes.append({"tipo": "entidade_perdida", "detalhe": nome})
+    palavras_src = {p.lower() for p in PALAVRA.findall(fonte)}
+    for nome in inv_dst["nomes_proprios"]:
+        if nome.lower() not in palavras_src and nome.lower() not in fonte.lower():
+            violacoes.append({"tipo": "entidade_inventada", "detalhe": nome})
+
+    for campo, perdido, novo in (("numeros", "numero_perdido", "numero_novo"),
+                                 ("datas", "data_perdida", "data_nova")):
+        src = collections.Counter(inv_src[campo])
+        dst = collections.Counter(inv_dst[campo])
+        for item in sorted((src - dst).elements()):
+            violacoes.append({"tipo": perdido, "detalhe": item})
+        for item in sorted((dst - src).elements()):
+            violacoes.append({"tipo": novo, "detalhe": item})
+
+    neg_src, neg_dst = inv_src["negacoes"]["total"], inv_dst["negacoes"]["total"]
+    if neg_src != neg_dst:
+        violacoes.append({"tipo": "negacao_alterada",
+                          "detalhe": f"{neg_src} -> {neg_dst}"})
+
+    for item in sorted(_extrair_citacoes(fonte) - _extrair_citacoes(candidata)):
+        violacoes.append({"tipo": "citacao_ou_codigo_perdido", "detalhe": item})
+    url_src = {u.rstrip(".,;:!?") for u in URL_TOKEN.findall(fonte)}
+    url_dst = {u.rstrip(".,;:!?") for u in URL_TOKEN.findall(candidata)}
+    for item in sorted(url_src - url_dst):
+        violacoes.append({"tipo": "url_perdida", "detalhe": item})
+
+    return {
+        "fonte": inv_src,
+        "violacoes": violacoes,
+        "aprovado": not violacoes,
+        "veredito": "aprovada" if not violacoes else "descartada",
+    }
+
 def diff_preservacao(fonte, rascunho):
     """Compara preservação objetiva de fatos, negações, escopo, citações, URLs e entidades."""
     num_src = _extrair_numeros(fonte)
@@ -392,6 +568,7 @@ def diff_preservacao(fonte, rascunho):
             "numeros": num_novos,
             "nomes_proprios": nomes_novos,
         },
+        "inventario": conferir_inventario(fonte, rascunho),
     }
 
 # --- Baseline autoral (--baseline / --against) ---
@@ -402,8 +579,83 @@ CHAVES_ESTILO = (
     "cv_frases",
     "diff_adjacente_frases",
     "mattr_50",
+    "mtld",
     "taxa_ancoragem",
 )
+
+# Palavras funcionais PT-BR: frequências relativas delas carregam hábito de
+# escrita e quase nada do assunto, por isso são a base do Burrows Delta.
+PALAVRAS_FUNCIONAIS_PT = tuple(dict.fromkeys((
+    "de a o que e do da em um para é com não uma os no se na por mais as dos "
+    "como mas foi ao ele das tem à seu sua ou ser quando muito há nos já está "
+    "eu também só pelo pela até isso ela entre era depois sem mesmo aos ter "
+    "seus quem nas me esse eles estão você tinha foram essa num nem suas meu "
+    "às minha têm numa pelos elas havia seja qual será nós tenho lhe deles "
+    "essas esses pelas este fosse dele esta estes estas aquele aquela isto "
+    "aquilo estou estamos dela delas nosso nossa nossos nossas dela"
+).split()))
+
+def _frequencias_funcionais(texto):
+    tokens = [p.lower() for s in unidades(texto) for p in s]
+    n = len(tokens)
+    cont = collections.Counter(tokens)
+    freq = {w: (cont.get(w, 0) / n if n else 0.0) for w in PALAVRAS_FUNCIONAIS_PT}
+    return freq, n
+
+def _referencia_delta(textos):
+    """Média e desvio das frequências funcionais entre amostras do autor."""
+    if len(textos) < 2:
+        return None
+    freqs = [_frequencias_funcionais(t)[0] for t in textos]
+    ref = {}
+    for w in PALAVRAS_FUNCIONAIS_PT:
+        vals = [f[w] for f in freqs]
+        # Piso no desvio evita z explosivo quando as amostras coincidem.
+        ref[w] = [round(statistics.mean(vals), 6),
+                  round(max(statistics.pstdev(vals), 0.0005), 6)]
+    return ref
+
+def _delta_contra_referencia(texto, referencia):
+    freq, n = _frequencias_funcionais(texto)
+    zs = [abs(freq[w] - referencia[w][0]) / referencia[w][1]
+          for w in PALAVRAS_FUNCIONAIS_PT]
+    return round(statistics.mean(zs), 3), n
+
+def distancia_voz(rascunho, amostras):
+    """Burrows Delta do rascunho contra amostras do próprio autor.
+
+    Delta menor = frequências funcionais mais perto do hábito das amostras.
+    Exige 2+ amostras (o desvio é entre amostras). O limiar é calibrado nas
+    próprias amostras (maior Delta de uma amostra contra a referência que a
+    inclui, portanto otimista) e serve de faixa descritiva, nunca de prova
+    de autoria nem de meta a otimizar. Sem limiar universal.
+    """
+    palavras_amostras = sum(_frequencias_funcionais(t)[1] for t in amostras)
+    base = {
+        "metodo": "burrows_delta_palavras_funcionais_ptbr",
+        "amostras": len(amostras),
+        "palavras_amostras": palavras_amostras,
+        "aviso_amostra_curta": palavras_amostras < 500,
+        "delta": None,
+        "limiar_calibrado": None,
+        "dentro_da_faixa_das_amostras": None,
+    }
+    referencia = _referencia_delta(amostras)
+    if referencia is None:
+        base["aviso"] = "Delta exige 2+ amostras do autor (desvio entre amostras)"
+        return base
+    delta, n_rascunho = _delta_contra_referencia(rascunho, referencia)
+    deltas_amostras = [_delta_contra_referencia(t, referencia)[0] for t in amostras]
+    limiar = max(deltas_amostras)
+    base.update({
+        "palavras_rascunho": n_rascunho,
+        "aviso_rascunho_curto": n_rascunho < 100,
+        "delta": delta,
+        "deltas_das_amostras": deltas_amostras,
+        "limiar_calibrado": limiar,
+        "dentro_da_faixa_das_amostras": delta <= limiar,
+    })
+    return base
 
 def construir_baseline(textos, nomes=None):
     """Cria baseline descritivo a partir de amostras do próprio autor."""
@@ -415,12 +667,22 @@ def construir_baseline(textos, nomes=None):
         k: round(sum(r[k] for r in resultados) / len(resultados), 3)
         for k in CHAVES_ESTILO
     }
+    referencia = _referencia_delta(textos)
+    voz_delta = None
+    if referencia is not None:
+        voz_delta = {
+            "referencia": referencia,
+            "limiar_calibrado": max(
+                _delta_contra_referencia(t, referencia)[0] for t in textos),
+            "aviso_amostra_curta": palavras_totais < 500,
+        }
     return {
         "amostras": len(resultados),
         "fontes": list(nomes) if nomes else [],
         "palavras_totais": palavras_totais,
         "aviso_amostra_curta": palavras_totais < 150,
         "metricas": medias,
+        "voz_delta": voz_delta,
     }
 
 def comparar_com_baseline(texto, baseline):
@@ -429,10 +691,25 @@ def comparar_com_baseline(texto, baseline):
     ref = baseline["metricas"]
     comp = {}
     for k in CHAVES_ESTILO:
+        if k not in ref:  # baseline salvo antes da métrica existir
+            continue
         comp[k] = {
             "rascunho": m[k],
             "baseline": ref[k],
             "delta": round(m[k] - ref[k], 3),
+        }
+    distancia = None
+    voz = baseline.get("voz_delta")
+    if isinstance(voz, dict) and voz.get("referencia"):
+        delta, _ = _delta_contra_referencia(texto, voz["referencia"])
+        distancia = {
+            "metodo": "burrows_delta_palavras_funcionais_ptbr",
+            "delta": delta,
+            "limiar_calibrado": voz.get("limiar_calibrado"),
+            "dentro_da_faixa_das_amostras": (
+                delta <= voz["limiar_calibrado"]
+                if voz.get("limiar_calibrado") is not None else None),
+            "aviso_amostra_curta": voz.get("aviso_amostra_curta", False),
         }
     return {
         "palavras_rascunho": m["palavras"],
@@ -440,6 +717,7 @@ def comparar_com_baseline(texto, baseline):
         "palavras_baseline": baseline.get("palavras_totais", 0),
         "aviso_amostra_curta": baseline.get("aviso_amostra_curta", False),
         "comparacao": comp,
+        "distancia_voz": distancia,
     }
 
 # --- Lint objetivo de superfície (--lint) ---
@@ -513,8 +791,73 @@ def _titulos_title_case_ptbr(texto):
                 achados.append(titulo)
     return achados
 
+def mascarar_para_lint(texto):
+    """Apaga (com espaços, mesmo comprimento) o que não é prosa do autor.
+
+    Código cercado ou inline, citação em bloco (>) ou entre aspas, URL e
+    bloco marcado <!-- ignorar -->...<!-- /ignorar --> (ou [ignorar]...
+    [/ignorar]) não pontuam no lint nem na triagem: sinal dentro de código
+    ou de fala alheia não é vício de quem escreveu o texto.
+    """
+    def apaga(m):
+        return re.sub(r"[^\n]", " ", m.group(0))
+    texto = re.sub(r"<!--\s*ignorar\s*-->.*?<!--\s*/ignorar\s*-->",
+                   apaga, texto, flags=re.S | re.I)
+    texto = re.sub(r"\[ignorar\].*?\[/ignorar\]", apaga, texto, flags=re.S | re.I)
+    texto = re.sub(r"(```|~~~).*?\1", apaga, texto, flags=re.S)
+    texto = re.sub(r"(?m)^\s*>.*$", apaga, texto)
+    texto = re.sub(r"`[^`\n]+`", apaga, texto)
+    texto = re.sub(r"https?://\S+|www\.\S+", apaga, texto)
+    texto = re.sub(r"“[^”]*”|\"[^\"\n]*\"", apaga, texto)
+    return texto
+
+# Gradação de força: forte dispara sozinho; fraco só com vizinho forte no
+# mesmo parágrafo (sinal isolado costuma ser escolha legítima ou formalidade,
+# e falso positivo achata a voz); objetivo é erro conferível, não estilo.
+META_ALERTA = {
+    "travessao_em_excesso": ("fraco", "baixa", "baixo"),
+    "fechamento_cliche": ("fraco", "baixa", "baixo"),
+    "vocabulario_ia_em_conjunto": ("forte", "media", "medio"),
+    "contraste_falso": ("forte", "alta", "medio"),
+    "artefato_chatbot": ("forte", "alta", "baixo"),
+    "gerundio_avaliativo_final": ("forte", "media", "baixo"),
+    "evitacao_copula": ("forte", "media", "baixo"),
+    "titulo_title_case_ptbr": ("objetivo", "media", "baixo"),
+    "excesso_hashtags": ("objetivo", "alta", "baixo"),
+    "hashtag_sem_capitalizacao": ("objetivo", "baixa", "baixo"),
+    "ponto_percentual": ("objetivo", "media", "baixo"),
+    "data_relativa_publicada": ("objetivo", "media", "baixo"),
+}
+_CUSTO_RANK = {"baixo": 0, "medio": 1, "alto": 2}
+_SEV_RANK = {"alta": 0, "media": 1, "baixa": 2}
+
+def _paragrafo_tem_sinal_forte(paragrafo):
+    if (CONTRASTE_FALSO.search(paragrafo) or ARTEFATO_CHATBOT.search(paragrafo)
+            or GERUNDIO_AVALIATIVO.search(paragrafo)
+            or EVITACAO_COPULA.search(paragrafo)):
+        return True
+    return len({m.group(0).lower() for m in VOCAB_IA.finditer(paragrafo)}) >= 2
+
+def _fraco_tem_vizinho_forte(mascarado, posicoes):
+    spans = []
+    inicio = 0
+    for m in re.finditer(r"\n\s*\n", mascarado):
+        spans.append((inicio, m.start()))
+        inicio = m.end()
+    spans.append((inicio, len(mascarado)))
+    for pos in posicoes:
+        for ini, fim in spans:
+            if ini <= pos < fim and _paragrafo_tem_sinal_forte(mascarado[ini:fim]):
+                return True
+    return False
+
 def lint_texto(texto, publicado=False):
-    """Alertas objetivos de superfície. Auxilia a revisão, não substitui julgamento."""
+    """Alertas de superfície em ordem Fix first (custo baixo, impacto alto).
+
+    Código, citação, URL e bloco marcado são mascarados antes de pontuar.
+    Sinal fraco sem vizinho forte no parágrafo não vira alerta.
+    """
+    texto = mascarar_para_lint(texto)
     alertas = []
     travessoes = texto.count("—")
     if travessoes >= 2:
@@ -566,7 +909,25 @@ def lint_texto(texto, publicado=False):
         if relativas:
             alertas.append({"regra": "data_relativa_publicada", "itens": relativas,
                             "sugestao": "trocar referência relativa por dia e mês em texto publicado/gravado"})
-    return alertas
+    posicoes_fracas = {
+        "travessao_em_excesso": [m.start() for m in re.finditer("—", texto)],
+        "fechamento_cliche": [m.start() for m in FECHAMENTO_CLICHE.finditer(texto)],
+    }
+    mantidos = []
+    for alerta in alertas:
+        forca, severidade, custo = META_ALERTA.get(
+            alerta["regra"], ("forte", "media", "medio"))
+        if forca == "fraco" and not _fraco_tem_vizinho_forte(
+                texto, posicoes_fracas.get(alerta["regra"], [])):
+            continue
+        alerta.update({"forca": forca, "severidade": severidade,
+                       "custo_correcao": custo})
+        mantidos.append(alerta)
+    mantidos.sort(key=lambda a: (_CUSTO_RANK[a["custo_correcao"]],
+                                 _SEV_RANK[a["severidade"]], a["regra"]))
+    for i, alerta in enumerate(mantidos, start=1):
+        alerta["fix_first"] = i
+    return mantidos
 
 # --- Diagnóstico cirúrgico por frase (--por-frase) e referência por gênero (--genero) ---
 
@@ -575,11 +936,33 @@ NOMINALIZACAO = re.compile(
     re.I,
 )
 
+# Sinal por frase: (força, severidade, correção sugerida). Fraco só aparece
+# com vizinho forte no mesmo parágrafo, mesma regra do lint.
+META_SINAL_FRASE = {
+    "frase_longa": ("forte", "media",
+                    "quebrar onde o sujeito ou a ideia muda, não em fragmentos de efeito"),
+    "gerundio_avaliativo": ("forte", "media",
+                            "cortar a cauda em gerúndio ou transformá-la em fato concreto"),
+    "sem_ancora": ("fraco", "media",
+                   "nomear fato verificável (nome, número, data, exemplo) ou cortar a afirmação solta"),
+    "nominalizacao_alta": ("fraco", "media",
+                           "trocar substantivo abstrato pelo verbo da ação"),
+    "conectivos_acumulados": ("fraco", "baixa",
+                              "cortar conectivo que só anuncia a frase seguinte"),
+}
+
 def diagnosticar_frases(texto, limite_palavras=32):
-    """Aponta frase a frase apenas sinais objetivos acionáveis para edição cirúrgica."""
+    """Diagnóstico por frase com span, severidade e correção sugerida.
+
+    span é [início, fim) no texto original: texto[inicio:fim] é a frase.
+    Só sinais objetivos acionáveis; sinal fraco exige vizinho forte no
+    parágrafo. Arquitetura no espírito de linter declarativo (regra, escopo,
+    severidade, correção), sem embutir ferramenta externa.
+    """
     achados = []
-    for pi, par in enumerate(_frases_brutas_por_paragrafo(texto), start=1):
-        for fi, frase in enumerate(par, start=1):
+    for pi, par in enumerate(_frases_com_span(texto), start=1):
+        brutos = []
+        for fi, (frase, ini, fim) in enumerate(par, start=1):
             palavras = PALAVRA.findall(normalizar(frase))
             n = len(palavras)
             sinais = []
@@ -593,16 +976,91 @@ def diagnosticar_frases(texto, limite_palavras=32):
                 sinais.append("nominalizacao_alta")
             if GERUNDIO_AVALIATIVO.search(frase):
                 sinais.append("gerundio_avaliativo")
-            if sinais:
-                trecho = frase if len(frase) <= 140 else frase[:137].rstrip() + "..."
-                achados.append({
-                    "paragrafo": pi,
-                    "frase": fi,
-                    "palavras": n,
-                    "sinais": sinais,
-                    "trecho": trecho,
-                })
+            brutos.append((fi, frase, ini, fim, n, sinais))
+        tem_forte = any(
+            META_SINAL_FRASE[s.split("(")[0]][0] == "forte"
+            for *_, sinais in brutos for s in sinais)
+        for fi, frase, ini, fim, n, sinais in brutos:
+            if not tem_forte:
+                sinais = [s for s in sinais
+                          if META_SINAL_FRASE[s.split("(")[0]][0] == "forte"]
+            if not sinais:
+                continue
+            detalhados = []
+            for s in sinais:
+                forca, severidade, correcao = META_SINAL_FRASE[s.split("(")[0]]
+                detalhados.append({"regra": s, "forca": forca,
+                                   "severidade": severidade,
+                                   "correcao_sugerida": correcao})
+            severidade = min((d["severidade"] for d in detalhados),
+                             key=lambda sev: _SEV_RANK[sev])
+            principal = next(d for d in detalhados
+                             if d["severidade"] == severidade)
+            trecho = frase if len(frase) <= 140 else frase[:137].rstrip() + "..."
+            achados.append({
+                "paragrafo": pi,
+                "frase": fi,
+                "palavras": n,
+                "span": [ini, fim],
+                "severidade": severidade,
+                "sinais": sinais,
+                "sinais_detalhados": detalhados,
+                "correcao_sugerida": principal["correcao_sugerida"],
+                "trecho": trecho,
+            })
     return achados
+
+def triagem(texto, publicado=False):
+    """Triagem antes de reescrever: limpo / revisar_pontual / reconstruir.
+
+    Decide a partir dos sinais existentes (lint com mascaramento, diagnóstico
+    por frase e métricas estruturais), contando sinais, sem nota composta.
+    A faixa é triagem interna de trabalho: NÃO é score de detector, não mede
+    autoria e não é meta a otimizar. Texto limpo não se reescreve; revisar
+    pontual corrige só o sinalizado; reconstruir volta aos fatos.
+    """
+    mascarado = mascarar_para_lint(texto)
+    alertas = lint_texto(texto, publicado=publicado)
+    fortes = sorted({a["regra"] for a in alertas if a["forca"] == "forte"})
+    fracos = sorted({a["regra"] for a in alertas if a["forca"] == "fraco"})
+    objetivos = sorted({a["regra"] for a in alertas if a["forca"] == "objetivo"})
+    diagnostico = diagnosticar_frases(mascarado)
+    frases_fortes = sum(
+        1 for d in diagnostico
+        if any(s["forca"] == "forte" for s in d["sinais_detalhados"]))
+    m = analisar(mascarado)
+    estruturais = []
+    if m["frases"] >= 4 and m["taxa_ancoragem"] < 0.34:
+        estruturais.append("ancoragem_baixa")
+    if m["par_abertura_sem_ancora"] + m["par_fechamento_sem_ancora"] >= 2:
+        estruturais.append("bordas_de_paragrafo_sem_ancora")
+    if m["frases"] >= 4 and m["cv_frases"] < 0.25:
+        estruturais.append("ritmo_plano")
+    if m["frases"] >= 4 and m["variacao_aberturas"] < 0.6:
+        estruturais.append("aberturas_repetidas")
+    if m["densidade_conectivos"] > 3.0:
+        estruturais.append("conectivos_em_excesso")
+
+    if (len(fortes) >= 3 or len(estruturais) >= 3
+            or (len(fortes) >= 2 and estruturais)
+            or (fortes and len(estruturais) >= 2)):
+        faixa, acao = "reconstruir", "voltar aos fatos e reconstruir a estrutura"
+    elif fortes or objetivos or len(estruturais) >= 2 or frases_fortes:
+        faixa, acao = "revisar_pontual", "corrigir só os trechos sinalizados"
+    else:
+        faixa, acao = "limpo", "não reescrever; no máximo correção pedida pelo autor"
+    return {
+        "faixa": faixa,
+        "acao": acao,
+        "aviso": ("faixa de triagem interna a partir de sinais de superfície e "
+                  "estrutura; não é score de detector nem meta"),
+        "sinais_fortes": fortes,
+        "sinais_fracos_com_vizinho": fracos,
+        "alertas_objetivos": objetivos,
+        "sinais_estruturais": estruturais,
+        "frases_sinalizadas": len(diagnostico),
+        "fix_first": [a["regra"] for a in alertas],
+    }
 
 def carregar_generos_ptbr(caminho=None):
     arq = pathlib.Path(caminho) if caminho else pathlib.Path(__file__).resolve().parent / "baselines_ptbr.json"
@@ -662,6 +1120,8 @@ def main():
     ap.add_argument("--lint", action="store_true", help="inclui alertas objetivos de superfície editorial")
     ap.add_argument("--publicado", action="store_true", help="com --lint, sinaliza datas relativas (hoje/amanhã)")
     ap.add_argument("--por-frase", action="store_true", help="aponta frase a frase sinais objetivos para edição cirúrgica")
+    ap.add_argument("--triagem", action="store_true", help="faixa limpo/revisar_pontual/reconstruir antes de reescrever (não é score de detector)")
+    ap.add_argument("--inventario", metavar="ARQUIVO", help="extrai inventário factual nomeado (nomes, números, datas, negações)")
     ap.add_argument("--limite-frase", type=inteiro_positivo, default=32, help="teto de palavras para marcar frase_longa em --por-frase")
     ap.add_argument("--genero", metavar="NOME", help="compara métricas contra faixa editorial orientativa PT-BR (ex.: noticia, tecnico, email, roteiro_falado, ensaio)")
     ap.add_argument("--listar-generos", action="store_true", help="lista os gêneros PT-BR disponíveis para --genero")
@@ -688,6 +1148,20 @@ def main():
                 print(f"- {nome}: {info['descricao']}")
         return 0
 
+    if a.inventario:
+        texto_inv = _ler_arquivo(a.inventario)
+        if texto_inv is None:
+            return 1
+        inv = inventario_factual(texto_inv)
+        if a.json:
+            print(json.dumps(inv, ensure_ascii=False))
+        else:
+            print("nomes_proprios:", ", ".join(inv["nomes_proprios"]) or "nenhum")
+            print("numeros:", ", ".join(inv["numeros"]) or "nenhum")
+            print("datas:", ", ".join(inv["datas"]) or "nenhuma")
+            print(f"negacoes: {inv['negacoes']['total']} {inv['negacoes']['itens']}")
+        return 0
+
     if a.diff:
         fonte = _ler_arquivo(a.diff[0])
         rascunho = _ler_arquivo(a.diff[1])
@@ -707,7 +1181,12 @@ def main():
             print("citacoes_perdidas:", ", ".join(p["citacoes_e_codigo"]) or "nenhuma")
             print("urls_perdidas:", ", ".join(p["urls"]) or "nenhuma")
             print("nomes_proprios_novos:", ", ".join(ac["nomes_proprios"]) or "nenhum")
-        return 0
+            inv = d["inventario"]
+            print(f"inventario: candidata {inv['veredito']}")
+            for v in inv["violacoes"]:
+                print(f" - violacao {v['tipo']}: {v['detalhe']}")
+        # Trava factual: candidata reprovada sai com código 2 (portão).
+        return 0 if d["inventario"]["aprovado"] else 2
 
     if a.baseline:
         textos = []
@@ -740,6 +1219,7 @@ def main():
             amostras.append(t)
         perfil = construir_baseline(amostras, nomes=a.against[1:])
         comp = comparar_com_baseline(rascunho, perfil)
+        comp["distancia_voz"] = distancia_voz(rascunho, amostras)
         if a.json:
             print(json.dumps(comp, ensure_ascii=False))
         else:
@@ -747,6 +1227,15 @@ def main():
                 print("aviso: amostras do autor somam menos de 150 palavras; trate como sinal fraco")
             for k, vals in comp["comparacao"].items():
                 print(f"{k}: rascunho={vals['rascunho']} baseline={vals['baseline']} delta={vals['delta']:+}")
+            dv = comp["distancia_voz"]
+            if dv["delta"] is None:
+                print("distancia_voz: indisponível (" + dv.get("aviso", "") + ")")
+            else:
+                if dv["aviso_amostra_curta"]:
+                    print("aviso: amostras somam menos de 500 palavras; Delta instável")
+                print(f"distancia_voz_delta={dv['delta']} "
+                      f"limiar_calibrado_nas_amostras={dv['limiar_calibrado']} "
+                      f"dentro_da_faixa={dv['dentro_da_faixa_das_amostras']}")
         return 0
 
     if a.arquivo:
@@ -762,6 +1251,8 @@ def main():
         m["lint"] = lint_texto(base_diag, publicado=a.publicado)
     if a.por_frase:
         m["diagnostico_frases"] = diagnosticar_frases(base_diag, limite_palavras=a.limite_frase)
+    if a.triagem:
+        m["triagem"] = triagem(base_diag, publicado=a.publicado)
     if a.genero:
         try:
             m["comparacao_genero"] = comparar_com_genero(m, a.genero)
@@ -787,7 +1278,7 @@ def main():
         print(f"palavras={m['palavras']} frases={m['frases']} "
               f"media_palavras_frase={m['media_palavras_frase']} frase_mais_longa={m['frase_mais_longa']} "
               f"cv_frases={m['cv_frases']}")
-        print(f"diversidade_lexical={m['diversidade_lexical']} mattr_50={m['mattr_50']} "
+        print(f"diversidade_lexical={m['diversidade_lexical']} mattr_50={m['mattr_50']} mtld={m['mtld']} "
               f"taxa_ancoragem={m['taxa_ancoragem']} flesch_pt={m['flesch_pt']} "
               f"leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
         print("repetidas:", ", ".join(m["repetidas"]) or "nenhuma")
@@ -805,6 +1296,11 @@ def main():
                     print(f" - P{item['paragrafo']}.F{item['frase']} ({item['palavras']}p) [{', '.join(item['sinais'])}]: {item['trecho']}")
             else:
                 print("diagnostico_frases: nenhuma frase sinalizada")
+        if a.triagem:
+            t = m["triagem"]
+            print(f"triagem: {t['faixa']} — {t['acao']} "
+                  f"(fortes={t['sinais_fortes']} estruturais={t['sinais_estruturais']})")
+            print("fix_first:", ", ".join(t["fix_first"]) or "nada a corrigir")
         if "comparacao_genero" in m:
             cg = m["comparacao_genero"]
             print(f"comparacao_genero ({cg['genero']} — orientativo):")

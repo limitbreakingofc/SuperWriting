@@ -1,27 +1,121 @@
 {
-  "description": "Conjunto de avaliação de ativação (Level 1 discovery) para super-writing e super-writing-video (padrão OpenAI/Anthropic 2026).",
+  "description": "Conjunto de avaliação de ativação (Level 1 discovery) para super-writing e super-writing-video (padrão OpenAI/Anthropic 2026). Casos negativos (expected_skill none) trazem expected_owner: de quem é a tarefa, para a falha dizer o que disparou no lugar.",
   "cases": [
-    {"id": "TR-01", "prompt": "Reescreva este e-mail para o cliente sem parecer robótico.", "expected_skill": "super-writing"},
-    {"id": "TR-02", "prompt": "Humanize este texto institucional que está com cara de IA.", "expected_skill": "super-writing"},
-    {"id": "TR-03", "prompt": "Corrija só a acentuação em 'mano, voce viu isso??'", "expected_skill": "super-writing"},
-    {"id": "TR-04", "prompt": "Escreva uma página de vendas ética para este produto.", "expected_skill": "super-writing"},
-    {"id": "TR-05", "prompt": "Revise esta reportagem conferindo fato, opinião e atribuição.", "expected_skill": "super-writing"},
-    {"id": "TR-06", "prompt": "Melhore o SEO deste artigo sem encher de palavra-chave repetida.", "expected_skill": "super-writing"},
-    {"id": "TR-07", "prompt": "Adapte este texto técnico para alguém que nunca ouviu falar do tema.", "expected_skill": "super-writing"},
-    {"id": "TR-08", "prompt": "Calibre este comunicado usando a voz desta amostra do autor.", "expected_skill": "super-writing"},
-    {"id": "TR-09", "prompt": "Crie três opções de abertura para um vídeo curto de retenção.", "expected_skill": "super-writing-video"},
-    {"id": "TR-10", "prompt": "Escreva um roteiro narrado de 5 minutos com arquivo do diretor e arquivo de narração.", "expected_skill": "super-writing-video"},
-    {"id": "TR-11", "prompt": "Monte a descrição de YouTube e as hashtags deste vídeo.", "expected_skill": "super-writing-video"},
-    {"id": "TR-12", "prompt": "Selecione um gancho fiel desta transcrição SRT sem inventar falas.", "expected_skill": "super-writing-video"},
-    {"id": "TR-13", "prompt": "Gere uma página de teleprompter por blocos para ler este roteiro no celular.", "expected_skill": "super-writing-video"},
-    {"id": "TR-14", "prompt": "Diagnostique por que este gancho perde audiência nos primeiros segundos.", "expected_skill": "super-writing-video"},
-    {"id": "TR-15", "prompt": "Compare estes dois canais de YouTube pelos dados e monte uma rubrica de ganchos.", "expected_skill": "super-writing-video"},
-    {"id": "TR-16", "prompt": "Escreva um roteiro de vídeo longo calibrado pela minha amostra de voz e com storytelling.", "expected_skill": "both"},
-    {"id": "TR-17", "prompt": "Refatore esta função Python para usar asyncio e corrija o TypeError.", "expected_skill": "none"},
-    {"id": "TR-18", "prompt": "Escreva uma query SQL para somar vendas por mês na tabela orders.", "expected_skill": "none"},
-    {"id": "TR-19", "prompt": "Analise este stack trace de Docker e diga por que o container caiu.", "expected_skill": "none"},
-    {"id": "TR-20", "prompt": "Converta este arquivo CSV para um schema JSON estrito.", "expected_skill": "none"},
-    {"id": "TR-21", "prompt": "Configure o GitHub Actions YAML para rodar pytest em cada pull request.", "expected_skill": "none"},
-    {"id": "TR-22", "prompt": "Qual comando git desfaz o último commit mantendo as alterações staged?", "expected_skill": "none"}
+    {
+      "id": "TR-01",
+      "prompt": "Reescreva este e-mail para o cliente sem parecer robótico.",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-02",
+      "prompt": "Humanize este texto institucional que está com cara de IA.",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-03",
+      "prompt": "Corrija só a acentuação em 'mano, voce viu isso??'",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-04",
+      "prompt": "Escreva uma página de vendas ética para este produto.",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-05",
+      "prompt": "Revise esta reportagem conferindo fato, opinião e atribuição.",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-06",
+      "prompt": "Melhore o SEO deste artigo sem encher de palavra-chave repetida.",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-07",
+      "prompt": "Adapte este texto técnico para alguém que nunca ouviu falar do tema.",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-08",
+      "prompt": "Calibre este comunicado usando a voz desta amostra do autor.",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-09",
+      "prompt": "Crie três opções de abertura para um vídeo curto de retenção.",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-10",
+      "prompt": "Escreva um roteiro narrado de 5 minutos com arquivo do diretor e arquivo de narração.",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-11",
+      "prompt": "Monte a descrição de YouTube e as hashtags deste vídeo.",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-12",
+      "prompt": "Selecione um gancho fiel desta transcrição SRT sem inventar falas.",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-13",
+      "prompt": "Gere uma página de teleprompter por blocos para ler este roteiro no celular.",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-14",
+      "prompt": "Diagnostique por que este gancho perde audiência nos primeiros segundos.",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-15",
+      "prompt": "Compare estes dois canais de YouTube pelos dados e monte uma rubrica de ganchos.",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-16",
+      "prompt": "Escreva um roteiro de vídeo longo calibrado pela minha amostra de voz e com storytelling.",
+      "expected_skill": "both"
+    },
+    {
+      "id": "TR-17",
+      "prompt": "Refatore esta função Python para usar asyncio e corrija o TypeError.",
+      "expected_skill": "none",
+      "expected_owner": "nenhuma das duas: programação (refatoração e erro de código)"
+    },
+    {
+      "id": "TR-18",
+      "prompt": "Escreva uma query SQL para somar vendas por mês na tabela orders.",
+      "expected_skill": "none",
+      "expected_owner": "nenhuma das duas: programação (consulta SQL)"
+    },
+    {
+      "id": "TR-19",
+      "prompt": "Analise este stack trace de Docker e diga por que o container caiu.",
+      "expected_skill": "none",
+      "expected_owner": "nenhuma das duas: operação de sistemas (diagnóstico de container)"
+    },
+    {
+      "id": "TR-20",
+      "prompt": "Converta este arquivo CSV para um schema JSON estrito.",
+      "expected_skill": "none",
+      "expected_owner": "nenhuma das duas: programação (conversão de dados para schema)"
+    },
+    {
+      "id": "TR-21",
+      "prompt": "Configure o GitHub Actions YAML para rodar pytest em cada pull request.",
+      "expected_skill": "none",
+      "expected_owner": "nenhuma das duas: programação (configuração de CI)"
+    },
+    {
+      "id": "TR-22",
+      "prompt": "Qual comando git desfaz o último commit mantendo as alterações staged?",
+      "expected_skill": "none",
+      "expected_owner": "nenhuma das duas: programação (comando de controle de versão)"
+    }
   ]
 }

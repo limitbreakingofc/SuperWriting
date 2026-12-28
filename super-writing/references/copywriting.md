@@ -2,6 +2,12 @@
 
 Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Retenção sem ação segue `ganchos` (`super-writing-video`); narrativa como sequência, [storytelling.md](storytelling.md).
 
+## Diagnóstico antes de escrever
+
+Antes da primeira linha, responda com o material disponível: quem lê, o que já sabe do problema e da oferta, qual objeção trava a decisão, que prova existe de verdade e qual é a ação única. A resposta define abertura, promessa e prova; sem ela, o texto nasce genérico. Não vire entrevista longa: o que o material já responde não se pergunta, e lacuna que não muda abertura, prova nem ação não trava a escrita, marca-se e segue.
+
+Contexto que se repete entre peças (oferta, público, voz, provas, condições) mora num registro persistente do projeto, fora desta skill, e é relido antes de escrever. Nesse registro entram também os aprendizados rejeitados: ângulo, promessa ou formato já testados e descartados, com o motivo e a data. Rejeitado não volta como novidade: só reabre com evidência nova nomeada que responda ao motivo do descarte.
+
 ## Fundamentos
 
 - Canalize desejo real (Schwartz): copy não inventa desejo do nada; nomeia o que o leitor já quer, nas palavras dele, falando com uma pessoa de cada vez.
@@ -21,7 +27,11 @@ Prova sempre vence adjetivo, e precisa responder ao risco que trava a decisão:
 
 Prova forte de um tipo não cobre a ausência do tipo que a objeção pede. Antecipe a objeção mais importante e responda com fato; garantia só com termos reais.
 
-Proibido fabricar prova, depoimento, estatística, preço, escassez, urgência ou autoridade. Se faltar fato central sem o qual a oferta não existe (como preço e data num anúncio pedido), pare e faça uma única pergunta; se o restante do texto já funcionar, marque a lacuna sem preencher com exemplo genérico. Estatística sem fonte não vira prova, e opinião sustentada por cena continua opinião.
+Proibido fabricar prova, depoimento, estatística, preço, escassez, urgência ou autoridade. Estatística sem fonte não vira prova, e opinião sustentada por cena continua opinião.
+
+Portão de três perguntas, aplicado a cada linha ou afirmação que pede crença ou ação: (1) isto é verdade provada pelo material? (2) importa para a decisão deste leitor, neste ponto do texto? (3) diz algo específico que só esta oferta pode dizer, ou qualquer concorrente assinaria igual? Linha que falha em qualquer uma sai, ganha prova ou vira marcador, nunca fica por soar bem.
+
+Afirmação sem prova vira marcador de necessidade nomeando a evidência que a liberaria: `[precisa: número de clientes atendidos no período, vindo do registro interno]` em vez de "milhares de clientes". Marcador não se publica nem se preenche com exemplo genérico. Se faltar fato central sem o qual a oferta não existe (como preço e data num anúncio pedido), pare e faça uma única pergunta; se o restante já funcionar, entregue com o marcador visível.
 
 ## Storytelling para conversão
 

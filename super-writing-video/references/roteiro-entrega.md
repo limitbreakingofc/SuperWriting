@@ -38,8 +38,11 @@ Cabeçalho com promessa, público, formato, duração estimada e destino (mais t
 - Áudio: música, efeito ou silêncio decididos na escrita, nas viradas.
 - Edição: corte, transição e *rehook* visual ou sonoro onde a escrita decide.
 - Prova e lacuna: fonte do fato afirmado e o que ainda falta confirmar, declarado abertamente.
+- Contrato (roteiro longo): promessa do gancho no cabeçalho, pagamento, pergunta aberta, fechamento e afirmação com fonte nas cenas, no formato de [roteiro.md](roteiro.md); o `check_sync.py` cobra o que foi declarado.
 
 Feche com a checagem da peça: testes sem som e de olhos fechados, links abertos e conferidos e sincronia do par. Detalhe de construção que não muda cena, fala nem edição não entra; o diretor traz o necessário para montar sem adivinhar, não ata do processo.
+
+Portão barato dos primeiros 30 segundos: em vídeo longo que passa por aprovação, aprove gancho e fixação escritos antes de produzir o vídeo inteiro, porque é esse trecho que decide se o resto é assistido.
 
 ## Exemplo curto da mesma cena nos dois formatos
 

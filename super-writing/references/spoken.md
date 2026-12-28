@@ -19,6 +19,30 @@ Módulos relacionados:
 - Fale para uma pessoa: use "você" no singular e escreva como quem conversa com alguém à frente, não como anúncio para multidão. Tom de conversa não é gíria enxertada; a voz do autor manda ([voice.md](voice.md)).
 - Teste de escuta: leia em voz alta uma vez, em tom normal. Precisa funcionar na primeira audição, inclusive para quem perder uma ironia. Linha que pede piscadela, voz caricata ou pausa para riso volta para a escrita. Tropeço é reescrita, sempre. Se recebeu só texto, nunca afirme que ouviu o áudio.
 
+## Normalização PT-BR para leitura e TTS
+
+Número, moeda, data e sigla se escrevem como se falam; quem lê em voz alta ou sintetiza não deve adivinhar. Tabela fechada: forma fora dela se escreve por extenso do jeito que se fala e se testa no ouvido:
+
+| Forma escrita | Como se fala e se escreve para a voz |
+|---|---|
+| 1.234 | mil duzentos e trinta e quatro (ponto de milhar não se lê) |
+| 3,5 | três vírgula cinco; "três e meio" só quando o registro é coloquial e não há ambiguidade |
+| R$ 1.234,56 | mil duzentos e trinta e quatro reais e cinquenta e seis centavos |
+| R$ 1,00 / R$ 2,00 | um real / dois reais (singular e plural conferidos) |
+| 12% | doze por cento |
+| 12/03/2026 | doze de março de dois mil e vinte e seis |
+| 19h30 | sete e meia da noite no registro coloquial; dezenove e trinta no formal, um só por texto |
+| 1º, 2ª | primeiro, segunda (ordinal concorda com o substantivo) |
+| 1/2, 3/4 | metade, três quartos; fração incomum, "três de quatro partes" |
+| 10–15 | de dez a quinze (intervalo falado, não "dez traço quinze") |
+| -5 °C | cinco graus negativos, ou cinco abaixo de zero |
+| 5 km, 2 kg, 30 °C | cinco quilômetros, dois quilos, trinta graus |
+| 2 milhões, 1 bilhão | dois milhões, um bilhão (concordância do milhão e do bilhão) |
+| Sigla que se soletra (CPF, CNPJ) | escrever a leitura: "cê-pê-efe"; sigla que virou palavra (ONU) se lê como palavra |
+| Telefone, código, placa | dígito a dígito, agrupado como a pessoa dita, com pausa entre grupos |
+
+Ao entregar texto para voz sintetizada ou marcação de leitura, salve duas versões sincronizadas, na mesma revisão: a **marcada** (pausas, pronúncia, ênfase e, se o destino pedir, marcação do sintetizador) e a **limpa** (só a fala normalizada, sem marcação nenhuma). A limpa é a que se confere no ouvido e a que qualquer pessoa lê sem tropeçar; as duas nunca divergem em conteúdo: mudou uma, muda a outra e a revisão sobe junta.
+
 ## Imagem e áudio
 
 Quando há imagem disponível, ela conta parte da história e a fala aponta onde olhar, dando tempo de ver sem descrever o que já se vê (gancho visual em `ganchos-formatos` (`super-writing-video`); quadros ao longo do vídeo em `roteiro` (`super-writing-video`)).

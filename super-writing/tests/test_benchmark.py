@@ -74,3 +74,53 @@ class TestBenchmarkHarness(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestIncertezaBootstrap(unittest.TestCase):
+    def _detalhes(self, va, vb, empates=0):
+        return ([{"winner_system": "A"}] * va + [{"winner_system": "B"}] * vb
+                + [{"winner_system": "tie"}] * empates)
+
+    def test_11_a_9_nao_e_significativo(self):
+        inc = benchmark.incerteza_vitorias(self._detalhes(11, 9), ["A", "B"],
+                                           n_boot=2000)
+        self.assertFalse(inc["significativo_95"])
+        self.assertLessEqual(inc["ic95"][0], 0)
+        self.assertGreaterEqual(inc["ic95"][1], 0)
+        self.assertGreater(inc["erro_padrao"], 0)
+        self.assertIn("NÃO significativa", inc["leitura"])
+
+    def test_18_a_2_e_significativo(self):
+        inc = benchmark.incerteza_vitorias(self._detalhes(18, 2), ["A", "B"],
+                                           n_boot=2000)
+        self.assertTrue(inc["significativo_95"])
+        self.assertGreater(inc["ic95"][0], 0)
+        self.assertLess(inc["p_sinal_exato"], 0.05)
+
+    def test_5_a_0_nao_passa_no_teste_de_sinal(self):
+        # Bootstrap degenera (IC fechado em 1); o sinal exato segura.
+        inc = benchmark.incerteza_vitorias(self._detalhes(5, 0), ["A", "B"],
+                                           n_boot=2000)
+        self.assertFalse(inc["significativo_95"])
+        self.assertAlmostEqual(inc["p_sinal_exato"], 0.0625)
+
+    def test_bootstrap_reproduzivel_com_semente(self):
+        valores = [1, 1, -1, 0, 1, -1, 1, 0]
+        r1 = benchmark.intervalo_bootstrap(valores, seed=7, n_boot=2000)
+        r2 = benchmark.intervalo_bootstrap(valores, seed=7, n_boot=2000)
+        self.assertEqual(r1, r2)
+        self.assertEqual(r1["media"], 0.25)
+
+    def test_sem_julgamentos_nao_conclui(self):
+        inc = benchmark.incerteza_vitorias([], ["A", "B"], n_boot=100)
+        self.assertIsNone(inc["ic95"])
+        self.assertFalse(inc["significativo_95"])
+        self.assertIn("nada a concluir", inc["leitura"])
+
+    def test_apuracao_traz_incerteza(self):
+        chave = {"systems": ["A", "B"],
+                 "pairs": {f"C{i}": {"1": "A", "2": "B"} for i in range(4)}}
+        julg = {f"C{i}": {"winner": "1"} for i in range(4)}
+        ap = benchmark.apurar_julgamentos(chave, julg, n_boot=500)
+        self.assertEqual(ap["wins"], {"A": 4, "B": 0})
+        self.assertIn("incerteza", ap)
+        self.assertEqual(ap["incerteza"]["vitorias_a"], 4)

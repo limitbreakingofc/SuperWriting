@@ -39,3 +39,11 @@ Calibre o corte mantendo intacta a força exata da afirmação original, sem cri
   - *Fatos*: na entrevista técnica, a candidata explicou como registra bugs, mas não respondeu à pergunta sobre autenticação de API.
   - *Depois fiel*: "Ela explicou como registra bugs. Não respondeu à pergunta sobre autenticação de API."
   - *Limite*: não reescreva como "não tem experiência com APIs", conclusão que exigiria evidência que não existe no material.
+
+## Linguagem simples (operações tipo PorSimples)
+
+Quando o público é leigo ou o texto é serviço público, instrução ou aviso, simplifique a forma sem trocar o fato nem a voz do autor: frase curta com uma ideia por vez, voz ativa com sujeito nomeado (*a prefeitura fechou a rua*, não *a rua foi fechada*), palavra comum no lugar da rara quando o sentido é o mesmo, termo técnico explicado na primeira vez que aparece, número e data escritos do jeito que o leitor usa. É operação sobre o texto recebido, não perfil pronto: não substitui voz calibrada, não impõe registro único e não autoriza cortar ressalva, condição ou precisão que muda o sentido.
+
+- **Guarda de falso positivo**: palavra difícil que é o termo exato do domínio fica (com explicação, se o público precisar); frase longa que carrega condição jurídica ou técnica não se parte se a quebra separar a condição do fato; simplificar nunca vira infantilizar quem lê.
+- **Ferramenta externa opcional, nunca dependência**: o LanguageTool confere gramática, concordância, regência e ortografia em português melhor que qualquer regra local; use como passada externa quando já estiver instalado ou acessível, conferindo cada sugestão contra o sentido, porque ele também erra em nome próprio e termo técnico. A skill não o embute nem o exige.
+- **Ferramenta externa opcional, nunca dependência**: o NILC-Metrix (NILC/USP) calcula métricas de complexidade e coesão em português brasileiro com base científica, úteis para comparar versões de texto longo ou didático. É pesado (serviço próprio, licença restritiva) e fica fora da skill: aqui valem as métricas locais de `scripts/analyze.py` (Flesch PT, MATTR, MTLD, ancoragem), e número de legibilidade é diagnóstico, nunca meta.

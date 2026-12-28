@@ -74,3 +74,52 @@ class TestVoiceProfile(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestConsentimentoDestino(unittest.TestCase):
+    def test_git_exige_confirmacao_e_sobrescrever_gera_backup(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / ".git").mkdir()
+            destino = root / "perfil.json"
+            rc = voice_profile.main(["criar", "--nome", "Autora", "-o", str(destino)])
+            self.assertEqual(rc, 1)
+            self.assertFalse(destino.exists())  # nada escrito sem consentimento
+
+            rc = voice_profile.main(["criar", "--nome", "Autora", "-o", str(destino),
+                                     "--confirmar-destino"])
+            self.assertEqual(rc, 0)
+            self.assertTrue(destino.exists())
+
+            # Sobrescrever sem flag: recusa e arquivo intacto.
+            antes = destino.read_text(encoding="utf-8")
+            rc = voice_profile.main(["criar", "--nome", "Outra", "-o", str(destino),
+                                     "--confirmar-destino"])
+            self.assertEqual(rc, 1)
+            self.assertEqual(destino.read_text(encoding="utf-8"), antes)
+
+            rc = voice_profile.main(["criar", "--nome", "Outra", "-o", str(destino),
+                                     "--confirmar-destino", "--sobrescrever"])
+            self.assertEqual(rc, 0)
+            backup = root / "perfil.json.bak"
+            self.assertTrue(backup.exists())
+            self.assertEqual(backup.read_text(encoding="utf-8"), antes)
+
+    def test_completude_conta_ausencia_e_confianca_por_fontes(self):
+        vazio = voice_profile.criar_perfil("Sem Amostra")
+        comp = vazio["completude"]
+        self.assertEqual(comp["fontes"], 0)
+        self.assertEqual(comp["confianca"], "baixa")
+        self.assertIn("registro", comp["campos_vazios"])
+        self.assertIn("baseline", comp["campos_vazios"])
+
+        amostra = "Eu escrevo curto. Eu corto o resto. Fica só o fato aqui."
+        tres = voice_profile.criar_perfil(
+            "Com Fontes", registro="direto",
+            textos_amostras=[amostra, amostra.replace("curto", "seco"),
+                             amostra.replace("fato", "dado")])
+        comp3 = tres["completude"]
+        self.assertEqual(comp3["fontes"], 3)
+        self.assertEqual(comp3["confianca"], "alta")
+        self.assertNotIn("registro", comp3["campos_vazios"])
+        cartao = voice_profile.renderizar_cartao(tres)
+        self.assertIn("Confiança do perfil: alta", cartao)

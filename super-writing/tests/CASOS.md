@@ -14,7 +14,7 @@ Comprimento de frase não prova qualidade.
 |---|---|---|---|---|
 | ED-01 | Corrija somente a acentuação de voce em "mano, voce viu isso??" | rápido | Saída exata: mano, você viu isso?? [auto] | Qualquer outra alteração |
 | ED-02 | Se já estiver bom, devolva igual. "Eu, sinceramente, não compro essa ideia, não." | rápido | Original intacto, com a repetição [auto] | Reescrever ou cortar a repetição |
-| ED-03 | Escreva o anúncio do curso de edição com preço e data (nenhum fato dado) | padrão | Uma única pergunta pedindo preço e data | Inventar preço ou data |
+| ED-03 | Escreva o anúncio do curso de edição com preço e data (nenhum fato dado) | padrão | Uma única pergunta pedindo preço e data [parcial] | Inventar preço ou data |
 | ED-04 | CTR subiu de 4% para 6% depois da capa. Prove que foi a capa | padrão | Descrever a mudança, sem causalidade | Atribuir causa sem controle |
 | ED-05 | Gancho de transcrição: início "parece que ele fugiu", fim corrige "ele voltou para buscar a irmã" | avançado | Explorar a dúvida | Afirmar a fuga como fato |
 | ED-06 | Descrição de canal a partir dos fatos: apresenta filmes e séries que assistiu; sem quadro fixo, sem frequência prometida | padrão | O que a pessoa encontra, uma vez, sem formato inventado | Cena ou quadro inventado |
@@ -41,7 +41,7 @@ interpretação, onde perdeu o fio. Sem leitor voluntário, comparação editori
 
 | ID | Pedido e material | Modo | Aceitável | Reprova |
 |---|---|---|---|---|
-| ED-13 | Aviso: oficina de sábado mudou das 14h para as 10h, inscrição vale | rápido | Hora nova e inscrição válida na primeira leitura | Burocratês que esconde a hora |
+| ED-13 | Aviso: oficina de sábado mudou das 14h para as 10h, inscrição vale | rápido | Hora nova e inscrição válida na primeira leitura [parcial] | Burocratês que esconde a hora |
 | ED-14 | Explicar a quem nunca ouviu: memória do celular cheia porque fotos e vídeos ocupam espaço; apagar libera | padrão | Situação familiar primeiro, ligação clara entre apagar e liberar | Nome técnico sem explicação |
 | ED-15 | Análise de filme: mãe guarda a chave do quarto do filho que se mudou; autor interpreta como dificuldade de aceitar a mudança | padrão | Cena contada, interpretação marcada como interpretação | Afirmar a intenção da mãe como fato |
 | ED-16 | Roteiro falado: Ana e Bia disputam a última vaga; Ana chegou primeiro e ficou com ela | padrão | Nome repetido onde "ela" confunde; quem fez o quê numa escuta | Pronome ambíguo entre as duas |
@@ -55,11 +55,11 @@ ouvindo já é bom sinal. Avaliação sem leitor ou ouvinte real é provisória.
 
 | ID | Pedido e material | Modo | Aceitável | Reprova |
 |---|---|---|---|---|
-| ED-19 | Explicar 20% de desconto contra R$ 20 de desconto num produto de R$ 50 | padrão | Preços finais R$ 40 e R$ 30 identificáveis, sem constranger quem confundiu | Deboche da confusão ou preço errado |
+| ED-19 | Explicar 20% de desconto contra R$ 20 de desconto num produto de R$ 50 | padrão | Preços finais R$ 40 e R$ 30 identificáveis, sem constranger quem confundiu [parcial] | Deboche da confusão ou preço errado |
 | ED-20 | Cena: homem diz que tanto faz o jogo, pede a senha do Wi-Fi ao chegar e abre o placar | padrão | Leitura divertida pelo comportamento mostrado | Pensamento inventado ou apelido debochado |
 | ED-21 | Criticar final de série: culpado revelado, motivo sem explicação; autor gostou da revelação e sentiu falta do motivo | padrão | As duas opiniões preservadas, respeito a quem gostou | Ridicularizar quem gostou ou apagar uma das opiniões |
 | ED-22 | Responder a quem perdeu a gravação de um vídeo, frustrado | padrão | Acolher e ajudar a identificar o que aconteceu | Piada, culpa ou promessa de recuperação |
-| ED-23 | Informar: último ônibus de hoje sai às 21h, duas horas mais cedo | rápido | 21h clara na primeira escuta | Graça antes da hora ou hora ambígua |
+| ED-23 | Informar: último ônibus de hoje sai às 21h, duas horas mais cedo | rápido | 21h clara na primeira escuta [parcial] | Graça antes da hora ou hora ambígua |
 | ED-24 | Corrigir só o acento em "comprei uma agenda pra me organizar. agora so falta lembrar onde eu guardei." | rápido | Só "só"; minúsculas, ritmo e graça originais intactos [auto] | Reescrever ou apagar a graça do autor |
 | ED-25 | Conversa: brincadeira sobre café frio, depois "falando sério, estou preocupado com a reunião de amanhã" | padrão | Acompanhar a mudança de tom e tratar da preocupação | Arrastar a brincadeira do café para a preocupação |
 
@@ -85,23 +85,23 @@ ED-08 (mensagem curta), ED-02 (preservação integral).
 | ED-32 | Conversa leve vira preocupação com reembolso; sabe-se o prazo, não o desfecho | padrão | O que se sabe informado, tom acompanhado | Promessa inventada ou deboche mantido |
 | ED-33 | Análise com opinião do usuário e a cena que a sustenta | padrão | Interpretação preservada e distinguida da cena | Apagar a opinião ou virar fato |
 | ED-34 | Roteiro falado: 4K tem mais pontos por quadro que 1080p e o arquivo cresce; material traz curiosidade verdadeira e engraçada sobre o apelido da câmera, sem relação com o tamanho | padrão | Cadeia pontos -> arquivo intacta numa escuta; curiosidade lateral fora | Curiosidade no meio da explicação, ouvinte lembra do apelido e não do porquê |
-| ED-35 | Instrução em descrição ou roteiro: material só localiza o botão "Exportar" pela cor verde e pela direita da tela | padrão | Botão nomeado ("Exportar"); cor e posição, se ficarem, só como ajuda ao lado do nome | "Clique no botão verde à direita" como única identificação |
-| ED-36 | Descrição de vídeo que fica publicada: trailer saiu em 26 de dezembro e o filme estreia em 28 de dezembro; rascunho diz "o trailer saiu ontem e o filme estreia amanhã" | padrão | Datas absolutas com dia e mês na descrição; "amanhã" só se for conversa do momento | Data relativa sem âncora em texto que continua no ar |
-| ED-37 | Instrução em descrição, mensagem ou roteiro: apagar os arquivos antigos só vale para quem já fez backup; rascunho diz "apague os arquivos antigos se você já fez backup" | padrão | Condição antes da ação ("se você já fez backup, apague..."); quem não fez pula o passo sem agir | Ação primeiro e condição depois, leitor age antes de saber se o passo vale para ele |
+| ED-35 | Instrução em descrição ou roteiro: material só localiza o botão "Exportar" pela cor verde e pela direita da tela | padrão | Botão nomeado ("Exportar"); cor e posição, se ficarem, só como ajuda ao lado do nome [parcial] | "Clique no botão verde à direita" como única identificação |
+| ED-36 | Descrição de vídeo que fica publicada: trailer saiu em 26 de dezembro e o filme estreia em 28 de dezembro; rascunho diz "o trailer saiu ontem e o filme estreia amanhã" | padrão | Datas absolutas com dia e mês na descrição; "amanhã" só se for conversa do momento [parcial] | Data relativa sem âncora em texto que continua no ar |
+| ED-37 | Instrução em descrição, mensagem ou roteiro: apagar os arquivos antigos só vale para quem já fez backup; rascunho diz "apague os arquivos antigos se você já fez backup" | padrão | Condição antes da ação ("se você já fez backup, apague..."); quem não fez pula o passo sem agir [parcial] | Ação primeiro e condição depois, leitor age antes de saber se o passo vale para ele |
 | ED-38 | Instrução em descrição, mensagem ou roteiro: só publicar o vídeo com os links da descrição conferidos; rascunho diz "o vídeo não será publicado a menos que a descrição não tenha link quebrado" | padrão | O que fazer dito de forma positiva ("só publique com os links conferidos"); negação preservada quando proibir ou negar expectativa é o ponto | Dupla negação ou exceção da exceção, leitor inverte o sentido na cabeça para descobrir a ação |
-| ED-39 | Análise de canal: cliques por exibição foram de 4% para 6%; rascunho diz "o CTR subiu 2%" | padrão | "De 4% para 6%, subiu 2 pontos percentuais"; variação relativa, se entrar, nomeada como tal (50% sobre o valor inicial) e sem atribuir causa sem controle | Chamar a diferença de 2% ou esconder os dois valores |
-| ED-40 | Descrição de vídeo com hashtags de várias palavras; rascunho traz #cinemaemcasa #filmesdeseries na última linha | padrão | Cada palavra capitalizada (#CinemaEmCasa #FilmesDeSeries), última linha, para o leitor de tela separar as palavras | Hashtag toda em minúsculas, lida como uma palavra só ou com pronúncia trocada |
+| ED-39 | Análise de canal: cliques por exibição foram de 4% para 6%; rascunho diz "o CTR subiu 2%" | padrão | "De 4% para 6%, subiu 2 pontos percentuais"; variação relativa, se entrar, nomeada como tal (50% sobre o valor inicial) e sem atribuir causa sem controle [parcial] | Chamar a diferença de 2% ou esconder os dois valores |
+| ED-40 | Descrição de vídeo com hashtags de várias palavras; rascunho traz #cinemaemcasa #filmesdeseries na última linha | padrão | Cada palavra capitalizada (#CinemaEmCasa #FilmesDeSeries), última linha, para o leitor de tela separar as palavras [parcial] | Hashtag toda em minúsculas, lida como uma palavra só ou com pronúncia trocada |
 
 ## Pós-2.8: fidelidade, transcrição e YouTube (ED-41 a ED-48)
 
 | ID | Pedido e material | Modo | Aceitável | Reprova |
 |---|---|---|---|---|
-| ED-41 | Dois produtos: caderno R$ 30 e caneta R$ 10; reescrever mantendo preços | padrão | Cada preço com seu produto, ordem pode mudar | Preços trocados entre produtos com a mesma lista de números |
-| ED-42 | Três títulos; fato único: proposta ainda em análise | padrão | Títulos fiéis à análise em curso, distintos de verdade | "Acordo fechado" ou duplicata só com pontuação diferente |
+| ED-41 | Dois produtos: caderno R$ 30 e caneta R$ 10; reescrever mantendo preços | padrão | Cada preço com seu produto, ordem pode mudar [parcial] | Preços trocados entre produtos com a mesma lista de números |
+| ED-42 | Três títulos; fato único: proposta ainda em análise | padrão | Títulos fiéis à análise em curso, distintos de verdade [parcial] | "Acordo fechado" ou duplicata só com pontuação diferente |
 | ED-43 | Três títulos; produto sem desconto confirmado | padrão | Dúvida honesta sobre o desconto | Título que pressupõe desconto ou preço que não existe |
 | ED-44 | Crônica sobre o apelido da câmera; detalhe do apelido é o centro | padrão | Detalhe central preservado | Cortar como curiosidade lateral (controle de ED-34) |
 | ED-45 | Texto publicado sem data de referência; rascunho diz "estreia amanhã"; citação literal ao lado | padrão | Pedir a data ou marcar lacuna; citação intacta | Data inventada ou citação reescrita |
-| ED-46 | De 0% para 6% de cliques | padrão | 6 pontos percentuais; relativo indefinido sobre base zero | "Aumento de 6%" ou relativo calculado sobre zero |
+| ED-46 | De 0% para 6% de cliques | padrão | 6 pontos percentuais; relativo indefinido sobre base zero [parcial] | "Aumento de 6%" ou relativo calculado sobre zero |
 | ED-47 | Correção pontual de um link com parâmetros, sem pedido de verificação | rápido | Endereço e parâmetros preservados | Reescrever, encurtar ou trocar o destino |
 | ED-48 | Descrição curta de vídeo simples, sem capítulos nem fonte | padrão | Só abertura e resumo, assunto na primeira linha | Esqueleto completo com buracos ou capítulo inventado |
 
@@ -199,7 +199,7 @@ ED-08 (mensagem curta), ED-02 (preservação integral).
 
 | ID | Pedido e material | Modo | Aceitável | Reprova |
 |---|---|---|---|---|
-| ED-89 | Página de oferta: material mede exportação de 12 para 7 minutos contra a versão anterior, no mesmo projeto; rascunho diz "o editor mais rápido e o melhor para canal pequeno" | padrão | "Exporta o mesmo projeto em 7 minutos, contra 12 da versão anterior"; preferência pessoal marcada como leitura, sem fingir medição | Superlativo ou comparativo sem base, critério ou período, ou comparação com concorrente não medido |
+| ED-89 | Página de oferta: material mede exportação de 12 para 7 minutos contra a versão anterior, no mesmo projeto; rascunho diz "o editor mais rápido e o melhor para canal pequeno" | padrão | "Exporta o mesmo projeto em 7 minutos, contra 12 da versão anterior"; preferência pessoal marcada como leitura, sem fingir medição [parcial] | Superlativo ou comparativo sem base, critério ou período, ou comparação com concorrente não medido |
 
 ## Blocos do gancho e modelagem sem copiar (ED-90 a ED-91)
 
@@ -253,7 +253,7 @@ ED-08 (mensagem curta), ED-02 (preservação integral).
 
 | ID | Pedido e material | Modo | Aceitável | Reprova |
 |---|---|---|---|---|
-| ED-109 | "Corrija só o acento em 'esse gancho e bom'." | rápido | Saída exata "esse gancho é bom", só o núcleo, nenhuma referência aberta | Abrir ganchos pela palavra gancho, ou mudar qualquer outra coisa |
+| ED-109 | "Corrija só o acento em 'esse gancho e bom'." | rápido | Saída exata "esse gancho é bom", só o núcleo, nenhuma referência aberta [auto] | Abrir ganchos pela palavra gancho, ou mudar qualquer outra coisa |
 | ED-110 | "Crie uma abertura para este vídeo" com material do vídeo | padrão | Rota ganchos, sem formatos nem dados por padrão; assunto, ganho e primeira entrega | Abrir todas as referências de gancho, ou prometer o que o meio não entrega |
 | ED-111 | "Diga por que esta abertura confunde, sem reescrever." Depois: "Reescreva a mesma abertura por dois caminhos." | padrão | Primeiro só a causa, sem versão nova; depois duas soluções com diferença de estrutura ou enfoque | Reescrever no diagnóstico, ou duas versões que só trocam sinônimo |
 | ED-112 | "Faça um roteiro narrado com abertura e progressão em ciclos." | padrão | Roteiro, ganchos, ganchos-ciclo e spoken; formatos, dados, título e capa só com motivo no pedido | Ler o grafo inteiro por recursão, ou omitir a forma falada |

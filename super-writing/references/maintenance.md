@@ -21,3 +21,63 @@ Conversas comuns não autorizam editar estes arquivos, salvar dados privados do 
 
 Exemplo:
 `SEG-04 | 2 frases contadas como 4 | divisão no ponto de Dr. e 1.500 | analisador | caso combinado em tests/test_analyze.py | proteger pontos internos | frases=2, bateria verde | reverter só o ajuste do segmentador`
+
+## Propostas rejeitadas
+
+Antes de propor melhoria, leia este registro: proposta rejeitada só volta com evidência nova que responda ao motivo da rejeição, nunca como novidade. Formato curto, uma linha por proposta:
+
+`data | proposta | evidência ou motivo da rejeição | condição para reabrir`
+
+- `2026-12-28 | score de detector de IA como meta de reescrita | número sem validação contra resultado real achata voz e fato; triagem serve, alvo não | estudo pareado mostrando ganho editorial sem perda de fidelidade`
+- `2026-12-28 | dependência pesada dentro da skill (parser externo, modelo embutido, plataforma de eval) | quebra o zero dependências em stdlib, que é parte do produto; ferramenta externa opcional documentada é outra coisa | versão stdlib do mecanismo ou custo medido que pague a dependência`
+- `2026-12-28 | descrição de todas as skills pagando contexto em toda conversa, bootstrap sempre ligado | oposto da economia do grafo com orçamento por rota | medição de que o custo fixo cai sem perder descoberta`
+- `2026-12-28 | placar de benchmark sem incerteza como prova de melhoria | 11 a 9 em 20 casos tem IC95% incluindo zero; apuração sai com bootstrap e teste de sinal em tests/benchmark.py | nunca: placar sempre com incerteza`
+
+## Sincronia de versão entre as duas skills
+
+`super-writing` e `super-writing-video` são um produto em duas pastas. Lançamento que mexe nas duas sobe a mesma versão nas duas. Patch que só corrige uma pode avançar sozinha: divergência de patch é aviso, não erro, e ninguém sobe a versão da outra só para igualar número sem mudança real nela. `scripts/ci_check.py` avisa a divergência quando as pastas estão lado a lado e pula a checagem, dizendo que pulou, quando a irmã não está presente. Em conferência de lançamento conjunto, rode com `--strict-version` para o aviso virar reprovação.
+
+## CI mínimo
+
+Local, sem rede por padrão, um comando por skill:
+
+```bash
+python3 super-writing/scripts/ci_check.py --ci
+python3 super-writing-video/scripts/ci_check.py --ci
+# ou, com as duas lado a lado, uma chamada cobrindo as duas:
+python3 super-writing/scripts/ci_check.py --ci --with-sibling
+```
+
+Cada chamada roda `validate_graph.py` e a bateria de testes da pasta, com código de saída para pipeline e anotações no formato do GitHub Actions com `--ci`. Link externo só entra com `--check-external-links`, porque CI comum não deve depender de site de terceiro no ar.
+
+O workflow de verdade vive na raiz do repositório que distribui as skills (`.github/workflows/`), fora das pastas da skill: dentro da pasta ele seria só mais um arquivo carregado à toa e não rodaria em repositório nenhum. Modelo para copiar para a raiz, ajustando os caminhos se o repositório guardar as pastas em outro lugar:
+
+```yaml
+name: skills-ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar e testar as duas skills
+        run: python3 super-writing/scripts/ci_check.py --ci --with-sibling
+  links-externos:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir links externos (usa rede, só manual)
+        run: python3 super-writing/scripts/ci_check.py --ci --with-sibling --check-external-links
+```
+
+Evals contra modelo (`tests/run_evals.py`) não entram no CI comum: dependem de comando e credencial de quem mantém, e rodam à mão ou em job próprio com segredo do repositório. Sem modelo configurado, o harness não executa nada e não inventa resultado.

@@ -27,3 +27,7 @@ O pedido define o grau de explicação:
 - Em cena pura, deixe o gesto falar sozinho: um casal discute num restaurante, câmera longe; o garçom se aproxima com a sobremesa, olha para os dois e volta devagar para a cozinha. Escrever "Até o garçom percebeu!" repete o que a cena já disse.
 
 Coerência é mecanismo, não enfeite: o cérebro de quem ouve alinha com o de quem conta quando a narrativa é coerente (Hasson).
+
+## Verificação barata antes de entregar
+
+Quatro testes de um minuto, sem teoria nova: (1) recontagem, o núcleo cabe numa frase que outra pessoa repetiria? (2) ligação, entre as batidas cabe "mas" ou "portanto", ou só "e então"? (3) promessa, tudo que a abertura plantou foi pago ou cortado, sem pergunta aberta esquecida? (4) motor, desejo e resistência se nomeiam a partir do material, sem inventar? Teste que falha aponta estrutura ou material faltando; conserta-se ali, não empilhando técnica por cima.

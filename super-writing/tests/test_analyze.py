@@ -355,3 +355,150 @@ class TestEstilometriaDiffLint41(unittest.TestCase):
         self.assertNotEqual(r_inv.returncode, 0)
 
 
+
+class TestTriagemInventarioDelta(unittest.TestCase):
+    def test_triagem_limpo_nao_reescreve_e_sujo_reconstroi(self):
+        limpo = ("A oficina de sábado mudou das 14h para as 10h. "
+                 "Quem já se inscreveu mantém a vaga. "
+                 "O material fica na sala 3, ao lado da biblioteca.")
+        t = analyze.triagem(limpo)
+        self.assertEqual(t["faixa"], "limpo")
+        self.assertIn("não reescrever", t["acao"])
+        self.assertIn("não é score de detector", t["aviso"])
+
+        sujo = ("Claro! Aqui está o resumo. No cenário atual, mergulhamos numa "
+                "jornada fascinante, destacando nosso compromisso robusto. "
+                "Não é sobre velocidade, é sobre clareza. "
+                "Diante do exposto, o futuro é promissor.")
+        t2 = analyze.triagem(sujo)
+        self.assertEqual(t2["faixa"], "reconstruir")
+        self.assertIn("artefato_chatbot", t2["sinais_fortes"])
+        # Fix first: custo baixo e impacto alto antes de custo médio.
+        self.assertEqual(t2["fix_first"][0], "artefato_chatbot")
+
+        pontual = "A fila caiu para 3 dias, destacando a importância do processo para todos."
+        self.assertEqual(analyze.triagem(pontual)["faixa"], "revisar_pontual")
+
+    def test_sinal_fraco_so_com_vizinho_forte(self):
+        fraco_so = "Ele chegou — cansado — e dormiu cedo naquela noite de sexta."
+        self.assertEqual(analyze.lint_texto(fraco_so), [])
+        self.assertEqual(analyze.triagem(fraco_so)["faixa"], "limpo")
+        com_vizinho = ("Não é sobre pressa, é sobre cuidado — ele chegou — "
+                       "cansado — e dormiu cedo.")
+        regras = {a["regra"] for a in analyze.lint_texto(com_vizinho)}
+        self.assertIn("travessao_em_excesso", regras)
+        self.assertIn("contraste_falso", regras)
+        for a in analyze.lint_texto(com_vizinho):
+            self.assertIn(a["forca"], ("forte", "fraco", "objetivo"))
+            self.assertIn("severidade", a)
+            self.assertIn("fix_first", a)
+
+    def test_mascaramento_codigo_citacao_url_e_bloco_marcado(self):
+        texto = (
+            "Texto limpo aqui, com fato: a reunião é às 10h na sala 3.\n\n"
+            "```\nClaro! Aqui está — mergulhamos — numa jornada fascinante\n```\n\n"
+            "> Não é sobre pressa, é sobre clareza, destacando tudo.\n\n"
+            "Veja https://exemplo.com/vale-ressaltar e o comando `alavancar`.\n\n"
+            "<!-- ignorar --> Diante do exposto, o futuro é promissor. <!-- /ignorar -->\n\n"
+            "Ela disse \"vale ressaltar que mergulhamos nisso\" e saiu."
+        )
+        self.assertEqual(analyze.lint_texto(texto), [])
+        self.assertEqual(analyze.triagem(texto)["faixa"], "limpo")
+        # Mascaramento preserva comprimento: span continua válido no original.
+        self.assertEqual(len(analyze.mascarar_para_lint(texto)), len(texto))
+
+    def test_inventario_e_trava_descarta_violacao(self):
+        fonte = ("Em 14 de março de 2026, a consultora Ana Silva entregou 42 "
+                 "relatórios em Curitiba e não cobrou R$ 180.")
+        inv = analyze.inventario_factual(fonte)
+        self.assertIn("Ana Silva", inv["nomes_proprios"])
+        self.assertIn("Curitiba", inv["nomes_proprios"])
+        self.assertIn("42", inv["numeros"])
+        self.assertIn("14 de março de 2026", inv["datas"])
+        self.assertEqual(inv["negacoes"]["total"], 1)
+
+        fiel = ("A consultora Ana Silva entregou 42 relatórios em Curitiba "
+                "em 14 de março de 2026 e não cobrou R$ 180.")
+        ok = analyze.conferir_inventario(fonte, fiel)
+        self.assertTrue(ok["aprovado"], ok["violacoes"])
+        self.assertEqual(ok["veredito"], "aprovada")
+
+        violada = ("A consultora entregou 43 relatórios e cobrou R$ 180 "
+                   "com apoio da LogiMax.")
+        ruim = analyze.conferir_inventario(fonte, violada)
+        self.assertFalse(ruim["aprovado"])
+        self.assertEqual(ruim["veredito"], "descartada")
+        tipos = {v["tipo"] for v in ruim["violacoes"]}
+        self.assertTrue({"entidade_perdida", "entidade_inventada",
+                         "numero_perdido", "numero_novo",
+                         "negacao_alterada", "data_perdida"}.issubset(tipos), tipos)
+
+        # --diff estendido: inventário presente e código de saída 2 na violação.
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            f_src, f_ok, f_ruim = root / "f.txt", root / "ok.txt", root / "r.txt"
+            f_src.write_text(fonte, encoding="utf-8")
+            f_ok.write_text(fiel, encoding="utf-8")
+            f_ruim.write_text(violada, encoding="utf-8")
+            r_ok = run(args=("--diff", str(f_src), str(f_ok), "--json"))
+            self.assertEqual(r_ok.returncode, 0, r_ok.stderr)
+            self.assertTrue(json.loads(r_ok.stdout)["inventario"]["aprovado"])
+            r_ruim = run(args=("--diff", str(f_src), str(f_ruim), "--json"))
+            self.assertEqual(r_ruim.returncode, 2)
+            self.assertFalse(json.loads(r_ruim.stdout)["inventario"]["aprovado"])
+            r_inv = run(args=("--inventario", str(f_src), "--json"))
+            self.assertEqual(r_inv.returncode, 0, r_inv.stderr)
+            self.assertIn("Ana Silva", json.loads(r_inv.stdout)["nomes_proprios"])
+
+    def test_diagnostico_span_severidade_e_correcao(self):
+        texto = ("Frase curta e ancorada em 2026. "
+                 "A implementação da organização e da otimização da administração "
+                 "mudou o fluxo inteiro da rotina diária de todos os envolvidos, "
+                 "destacando assim a importância do trabalho coletivo.")
+        achados = analyze.diagnosticar_frases(texto, limite_palavras=18)
+        self.assertEqual(len(achados), 1)
+        a = achados[0]
+        ini, fim = a["span"]
+        self.assertTrue(texto[ini:fim].startswith("A implementação"))
+        self.assertTrue(texto[ini:fim].endswith("coletivo."))
+        self.assertIn(a["severidade"], ("alta", "media", "baixa"))
+        self.assertTrue(a["correcao_sugerida"])
+        for d in a["sinais_detalhados"]:
+            self.assertIn(d["forca"], ("forte", "fraco"))
+            self.assertTrue(d["correcao_sugerida"])
+        # Sinal fraco isolado no parágrafo não vira achado.
+        fraco = ("Portanto, entretanto, o processo seguiu sem número nem data "
+                 "concreta por toda a semana de trabalho da equipe inteira.")
+        self.assertEqual(analyze.diagnosticar_frases(fraco), [])
+
+    def test_delta_mesmo_autor_mais_perto_que_outro_e_mtld(self):
+        a1 = ("Eu acho que a gente errou mas eu prefiro que fique assim porque "
+              "eu sei que ele volta e que ela também vem para cá. ") * 6
+        a2 = ("Eu disse que não era para ele mas que era para ela e que eu "
+              "ficaria aqui até que tudo se resolvesse de vez mesmo. ") * 6
+        mesmo = ("Eu sei que ele não vem mas eu fico porque ela disse que "
+                 "também fica e que a gente espera até ele voltar logo. ") * 6
+        outro = ("A análise dos dados da pesquisa foi realizada com base nos "
+                 "resultados obtidos durante o período de observação das "
+                 "amostras coletadas no laboratório da instituição. ") * 6
+        d_mesmo = analyze.distancia_voz(mesmo, [a1, a2])
+        d_outro = analyze.distancia_voz(outro, [a1, a2])
+        self.assertLess(d_mesmo["delta"], d_outro["delta"])
+        self.assertIsNotNone(d_mesmo["limiar_calibrado"])
+        self.assertTrue(d_mesmo["aviso_amostra_curta"])  # < 500 palavras
+        # Uma amostra só: Delta indisponível, sem limiar inventado.
+        d_uma = analyze.distancia_voz(mesmo, [a1])
+        self.assertIsNone(d_uma["delta"])
+        self.assertIsNone(d_uma["limiar_calibrado"])
+
+        repetido = analyze.calcular_mtld(["casa", "rua"] * 40)
+        variado = analyze.calcular_mtld([f"palavra{i}" for i in range(80)])
+        self.assertLess(repetido, variado)
+        m = analyze.analisar(" ".join(f"palavra{i}" for i in range(80)) + ".")
+        self.assertGreater(m["mtld"], 0)
+        # Baseline guarda referência do Delta e a comparação a usa.
+        base = analyze.construir_baseline([a1, a2])
+        self.assertIsNotNone(base["voz_delta"])
+        comp = analyze.comparar_com_baseline(mesmo, base)
+        self.assertIsNotNone(comp["distancia_voz"]["delta"])
+        self.assertIn("mtld", comp["comparacao"])

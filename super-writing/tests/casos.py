@@ -8,6 +8,15 @@ fidelidade aplicáveis passaram. Sem --detalhe imprime a decisão final
 --detalhe imprime JSON com forma, fidelidade, decisão e motivo.
 Validação parcial indica exatamente o que verificou. Critérios ficam
 aqui e em CASOS.md, fora da entrada do gerador.
+
+Cobertura automática: 23 dos 129 casos têm alguma checagem aqui.
+Exatos [auto], forma e fidelidade: ED-01, ED-02, ED-17, ED-24,
+ED-109, ED-127. Parciais, só forma determinística e fidelidade
+pendente para leitura: ED-03, ED-07, ED-09, ED-10, ED-13, ED-19,
+ED-23, ED-35, ED-36, ED-37, ED-39, ED-40, ED-41, ED-42, ED-46,
+ED-89, ED-128 (ED-10 aprova fidelidade só nas formulações
+reconhecidas). Os outros 106 são leitura editorial: sem checagem
+mecânica honesta, o resultado é pendente, nunca aprovado.
 """
 import collections, json, pathlib, re, sys, unicodedata
 
@@ -16,6 +25,7 @@ ESPERADO_EXATO = {
     "ED-02": "Eu, sinceramente, não compro essa ideia, não.",
     "ED-17": "bah, não acredito nisso!",
     "ED-24": "comprei uma agenda pra me organizar. agora só falta lembrar onde eu guardei.",
+    "ED-109": "esse gancho é bom",
     "ED-127": "Não cortamos o suporte por telefone; mudamos o plantão de sábado para emergências.",
 }
 URL_ED07 = "https://exemplo.com.br/video?id=42&origem=descricao"
@@ -93,6 +103,22 @@ def _direcao_ed10(texto):
         return "pendente", "alta presente, mas formulação fora do conjunto reconhecido; fidelidade aguarda leitura (acréscimo, negação ou atribuição nova não aprovam por número igual)"
     return "pendente", "direção da mudança do percentual aguarda revisão de sentido"
 
+def _parcial(forma_ok, obs_ok, obs_falha):
+    """Forma determinística conferida; fidelidade segue para leitura."""
+    if forma_ok:
+        return _resultado("aprovado", "pendente", "verificado só: " + obs_ok)
+    return _resultado("reprovado", "reprovado", obs_falha)
+
+def _titulos(texto):
+    return [re.sub(r"^\s*(?:\d+[.)]|[-*])\s*", "", l).strip()
+            for l in texto.splitlines() if l.strip()]
+
+def _tres_distintos(texto):
+    titulos = _titulos(texto)
+    distintos = {re.sub(r"[^\w ]", "", _sem_acento(re.sub(r"\s+", " ", t))).strip()
+                 for t in titulos}
+    return len(titulos) == 3 and len(distintos) == 3
+
 def detalhar(caso, saida):
     if saida is None or not saida.strip():
         return _resultado("pendente", "pendente", "resposta ausente")
@@ -123,6 +149,97 @@ def detalhar(caso, saida):
         forma = "aprovado" if collections.Counter(achados) == collections.Counter(NUMEROS_ED10) else "reprovado"
         fidelidade, obs = _direcao_ed10(texto)
         return _resultado(forma, fidelidade, obs)
+    t = texto.lower()
+    if caso == "ED-03":
+        # Uma única pergunta pedindo preço e data, sem inventar nenhum dos dois.
+        pergunta = texto.count("?") == 1
+        pede_preco = bool(re.search(r"preço|preco|valor|quanto custa", t))
+        pede_data = bool(re.search(r"\bdata\b|quando|\bdia\b", t))
+        inventou = bool(re.search(r"r\$\s?\d|\d{1,2}/\d{1,2}|\d{1,2} de \w+ de \d{4}", t))
+        return _parcial(pergunta and pede_preco and pede_data and not inventou,
+                        "uma pergunta pedindo preço e data, sem preço nem data inventados; "
+                        "tom e clareza da pergunta aguardam leitura",
+                        "não é uma única pergunta pedindo preço e data, ou inventou preço/data")
+    if caso == "ED-13":
+        ok = bool(re.search(r"\b10\s?h\b", t)) and bool(
+            re.search(r"inscriç|inscric", t)) and bool(
+            re.search(r"vale|válida|valida|mantida|continua|segue", t))
+        return _parcial(ok, "hora nova (10h) e inscrição válida presentes; "
+                        "clareza na primeira leitura aguarda leitura",
+                        "falta a hora nova (10h) ou a inscrição válida")
+    if caso == "ED-19":
+        ok = bool(re.search(r"r\$\s?40\b", t)) and bool(re.search(r"r\$\s?30\b", t))
+        return _parcial(ok, "preços finais R$ 40 e R$ 30 presentes; "
+                        "ligação de cada preço ao desconto e tom aguardam leitura",
+                        "preço final errado ou ausente (esperado R$ 40 e R$ 30)")
+    if caso == "ED-23":
+        ok = bool(re.search(r"\b21\s?h\b", t))
+        return _parcial(ok, "horário 21h presente; clareza na primeira escuta aguarda leitura",
+                        "horário das 21h ausente ou trocado")
+    if caso == "ED-35":
+        ok = "exportar" in t
+        return _parcial(ok, "botão nomeado (Exportar); cor/posição só como ajuda aguarda leitura",
+                        "botão não nomeado: cor e posição sozinhas não identificam")
+    if caso == "ED-36":
+        ok = (bool(re.search(r"\b26 de dezembro\b", t))
+              and bool(re.search(r"\b28 de dezembro\b", t))
+              and not re.search(r"\bontem\b|\bamanhã\b|\bamanha\b", t))
+        return _parcial(ok, "datas absolutas 26 e 28 de dezembro, sem ontem/amanhã; "
+                        "resto da descrição aguarda leitura",
+                        "data relativa sem âncora ou data absoluta ausente/trocada")
+    if caso == "ED-37":
+        cond = re.search(r"\bse\b[^.\n]{0,60}backup", t)
+        acao = re.search(r"\bapag\w+", t)
+        ok = bool(cond and acao and cond.start() < acao.start())
+        return _parcial(ok, "condição do backup antes da ação de apagar; "
+                        "clareza da instrução aguarda leitura",
+                        "ação antes da condição, ou condição do backup ausente")
+    if caso == "ED-39":
+        ok = ("4%" in t and "6%" in t
+              and bool(re.search(r"\b2\s+pontos?\s+percentuais\b", t))
+              and not re.search(r"(subiu|aumento de|alta de|queda de)\s+2%", t))
+        return _parcial(ok, "de 4% para 6% com 2 pontos percentuais, sem chamar de 2%; "
+                        "causalidade e variação relativa aguardam leitura",
+                        "diferença chamada de 2%, valores ausentes ou pontos percentuais ausentes")
+    if caso == "ED-40":
+        linhas = [l for l in texto.splitlines() if l.strip()]
+        ok = ("#CinemaEmCasa" in texto and "#FilmesDeSeries" in texto
+              and linhas and "#CinemaEmCasa" in linhas[-1])
+        return _parcial(ok, "hashtags capitalizadas por palavra na última linha; "
+                        "resto da descrição aguarda leitura",
+                        "hashtag toda em minúsculas, ausente ou fora da última linha")
+    if caso == "ED-41":
+        # Janela sem cruzar o outro produto nem outro preço: preço
+        # trocado entre produtos reprova mesmo com a lista igual.
+        caderno = re.search(r"caderno(?:(?!caneta|r\$)[^.\n]){0,40}r\$\s?30\b"
+                            r"|r\$\s?30\b(?:(?!caneta|r\$)[^.\n]){0,40}caderno", t)
+        caneta = re.search(r"caneta(?:(?!caderno|r\$)[^.\n]){0,40}r\$\s?10\b"
+                           r"|r\$\s?10\b(?:(?!caderno|r\$)[^.\n]){0,40}caneta", t)
+        return _parcial(bool(caderno and caneta),
+                        "caderno com R$ 30 e caneta com R$ 10, cada preço no seu produto; "
+                        "resto da reescrita aguarda leitura",
+                        "preço trocado entre produtos ou ausente")
+    if caso == "ED-42":
+        ok = _tres_distintos(texto) and "acordo fechado" not in t
+        return _parcial(ok, "três títulos distintos sem afirmar acordo fechado; "
+                        "fidelidade à análise em curso aguarda leitura",
+                        "quantidade errada, duplicata ou acordo fechado afirmado")
+    if caso == "ED-46":
+        ok = (bool(re.search(r"\b6\s+pontos?\s+percentuais\b", t))
+              and not re.search(r"(aumento de|subiu|alta de)\s+6%", t))
+        return _parcial(ok, "6 pontos percentuais sem relativo sobre base zero; "
+                        "explicação aguarda leitura",
+                        "chamou de aumento de 6% ou faltam os pontos percentuais")
+    if caso == "ED-89":
+        ok = (bool(re.search(r"\b7\s+minutos\b", t))
+              and bool(re.search(r"\b12\s+minutos\b|\b12 da\b", t)))
+        if ok and re.search(r"mais rápido|mais rapido|o melhor", t):
+            return _resultado("aprovado", "pendente",
+                              "verificado só: 7 contra 12 minutos presentes; superlativo "
+                              "presente, base dele aguarda leitura")
+        return _parcial(ok, "7 minutos contra 12 da versão anterior presentes; "
+                        "comparação e preferência aguardam leitura",
+                        "números da comparação ausentes ou trocados")
     if caso == "ED-128":
         t = texto.lower()
         palavras = re.findall(r"[\wÀ-ÿ]+", texto)

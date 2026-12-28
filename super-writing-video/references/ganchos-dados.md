@@ -43,3 +43,18 @@ Descarte ou reescreva opções abaixo do nível e ordene as aprovadas indicando 
 ## 5. Registro mínimo da comparação
 
 Registre sempre: canal, formato, duração, janela de observação, métrica, período, tamanho da amostra, critério de corte e exclusões. Observação de um canal não vira regra da skill.
+
+## 6. Retenção: ler a curva e lembrar no próximo roteiro
+
+Com o CSV de retenção exportado do YouTube Studio, leia a curva com `python3 scripts/retencao.py retencao.csv` em vez de julgar o gráfico no olho. O leitor aceita cabeçalhos em português e inglês (tempo em segundos, relógio ou percentual do vídeo, retenção absoluta), e o formato esperado está no cabeçalho do script. Com arquivo de marcos (`mm:ss texto da fala ou do quadro`), passe `--marcos marcos.txt` para ligar cada queda ao que estava na tela ou sendo dito.
+
+- Janela honesta: a exportação traz no máximo cerca de 100 pontos, então queda é janela entre dois pontos medidos ("entre 00:15 e 00:30"), nunca segundo exato inventado. Sem curva, continua valendo a regra da seção 1: não atribua saída a uma frase específica.
+- Sair versus pular: quem abandona o vídeo e quem pula para frente pedem consertos opostos, mas a curva sozinha não separa os dois. Só separe quando a exportação trouxer colunas de saída e pulo; sem elas, declare a limitação e trate a causa como hipótese.
+- Notas por canal: grave cada leitura com `--notas notas-do-canal.md --canal "..." --video "..."` (append datado, Markdown ou JSON, arquivo escolhido pelo usuário, um por canal). Antes de roteiro novo daquele canal, releia as últimas notas (`--ler-notas`) e deixe a hipótese registrada mudar a abertura ou o bloco; nota que ninguém relê é arquivo morto.
+- Limites do dado: dado público de outro canal não expõe retenção nem CTR, então comparação externa usa só o que é público. Para achar vídeo fora da curva dentro do próprio canal, outlier é visualizações divididas pela mediana do próprio canal em período comparável, com confiança declarada pelo tamanho da amostra: poucos vídeos, hipótese fraca.
+
+## 7. Pontuador de gancho calibrado no próprio canal
+
+Para avaliar abertura com número conferível, rode `python3 scripts/pontuar_gancho.py "texto do gancho"`. O painel pontua sujeito, ação, estado final concreto, contraste, pergunta ou previsão formulável, especificidade ou âncora e clareza sem confusão, de 0 a 2 por critério, com evidência e conserto por critério. A nota final é o elo mais fraco, nunca a média: um critério quebrado derruba a abertura mesmo com os outros fortes. A leitura mecânica é triagem por marcas de texto; quem escreve confirma ou corrige com `--nota-manual criterio=0|1|2`, e critério sem material no tema sai com `--nao-aplica` em vez de perder ponto inventado, como manda a avaliação holística da seção 4.
+
+Calibração é no canal de quem usa, nunca em fórmula importada: ao publicar, registre gancho e nota com `--registrar registro-do-canal.json --resultado VALOR --janela 7` e de novo aos 28 dias, na métrica que o canal acompanha (visualizações, retenção ou razão para a mediana do canal). Com oito ou mais registros, `--calibrar` confere se a nota separa acerto de erro naquele canal. Se não separar, o script declara e a nota se aposenta como número: fica só o diagnóstico por critério, ou os critérios se recalibram com os exemplos reais do canal. Nota de gancho nunca promete viralidade, CTR ou retenção.

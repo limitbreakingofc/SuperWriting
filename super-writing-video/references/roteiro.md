@@ -17,6 +17,7 @@ Explicação direta, crônica de percepção e resposta prática não devem ser 
 - Recorte o material: pesquise antes de roteirizar; o bruto costuma ser maior que a peça. Ache o núcleo interessante (a parte que aquele público entende rápido e quer ver resolvida, sustentada pelo material). Subtema bom fora do ângulo sai desta peça e pode virar outra. Escolher ideia e lente mora em `creativity` (`super-writing`).
 - Peça curta tem uma linha só: uma pergunta ou mudança central, servida por cada bloco. Bloco que abre segunda história ou segunda promessa sai, mesmo que seja bom sozinho.
 - Destino decidido cedo: defina o que quem assiste leva no final para cada bloco preparar o seguinte. Sem destino, o roteiro vira lista de trechos. Em vídeo curto, a última frase prepara a primeira para o *loop*, sem quebrar a emenda nem repetir a abertura palavra por palavra.
+- Portão barato do esqueleto: em roteiro longo ou que passa por aprovação, feche primeiro o esqueleto (núcleo, promessa, blocos e destino em poucas linhas) e só escreva o roteiro inteiro depois de aprovado; consertar estrutura no esqueleto custa minutos, no roteiro pronto custa a peça.
 - Ordem de escrita não é ordem de leitura: escreva o meio primeiro (onde a entrega acontece), depois o gancho (prometendo exatamente o que o meio entrega) e a frase final por último (realizando o destino decidido cedo). Gancho escrito antes do meio promete no escuro.
 
 ## Cinco elementos do roteiro
@@ -63,6 +64,12 @@ Para explicar ideia, produto ou descoberta em peça curta, você pode organizar 
 7. Impacto concreto para quem assiste.
 
 Elemento sem material sai sem deixar buraco. Analogia que substitui a explicação, futuro sem base e credibilidade inventada reprovam.
+
+## Roteiro longo: livro-razão de afirmações e contrato promessa e pagamento
+
+Em roteiro longo, cada afirmação factual que sustenta a peça entra etiquetada no arquivo do diretor com a fonte ao lado, no formato `Afirmação [A1]: fato afirmado. Fonte: origem conferível`. Afirmação sem fonte, com fonte pendente ou com origem que ninguém abriu não entra na fala: ou a fonte aparece, ou a frase sai, ou vira pergunta declarada. O verificador falha alto em vez de deixar passar em silêncio: `scripts/check_sync.py` reprova com código de saída afirmação etiquetada sem fonte conferível.
+
+O mesmo arquivo declara o contrato da peça. No cabeçalho, `Promessa [P1]: o que o gancho promete entregar`; na cena que entrega, `Pagamento [P1]: onde a promessa é paga`. Pergunta que um bloco abre se marca `Pergunta aberta [Q1]: dúvida` e onde ela se resolve, `Fechamento [Q1]: resposta`, em cena igual ou posterior. Promessa sem pagamento e pergunta sem fechamento reprovam no `check_sync.py`, porque promessa quebrada cobra nos vídeos seguintes e pergunta esquecida ensina a não esperar. O id entre colchetes é opcional quando há uma promessa e uma pergunta só, e arquivo sem marcação nenhuma continua válido: o contrato só cobra o que foi declarado.
 
 ## Conferência do roteiro
 

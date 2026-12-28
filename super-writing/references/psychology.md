@@ -13,3 +13,7 @@ Consultar quando o texto precisa prender, ser lembrado ou levar a agir. Dispensa
 ## Limites
 
 Efeito de laboratório não garante clique nem venda. Dopamina não é botão. Urgência e medo só entram com fato real. Persuada com fato, cena e argumento; enganar, nunca.
+
+Teto anti-fake: prova, escassez, urgência ou autoridade falsas não são um defeito entre outros que o resto da peça compensa, elas zeram a peça. Achou uma, ou ela ganha fato real ou sai, mesmo que o texto perca força; força emprestada de mentira não conta. Escassez e prazo verdadeiros entram com o limite nomeado ("são 20 vagas porque a turma é acompanhada de perto"), nunca como pressão sem causa.
+
+Teste de transparência, aplicado a qualquer mecanismo escolhido acima: se a pessoa soubesse do mecanismo e da intenção por trás dele, continuaria achando justo e ainda escolheria agir? Lacuna que se paga, prova real e enquadramento honesto passam; o que só funciona porque a pessoa não percebeu (medo fabricado, prova encenada, escolha escondida) reprova e sai.

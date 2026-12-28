@@ -26,6 +26,8 @@ Use esta checagem como diagnóstico para achar o buraco, nunca como fórmula obr
 
 Se faltar material para um bloco, deixe fora e nunca invente para completar a lista. Um gancho que já abre previsão formulável não precisa ganhar bloco extra, e a ordem de apresentação continua sendo a da pilha ([ganchos.md](ganchos.md)).
 
+Com Python disponível, o painel executável desses blocos, com nota pelo elo mais fraco e calibração no próprio canal, está em `scripts/pontuar_gancho.py` e na seção de dados de `ganchos-dados.md`.
+
 ## 3. Teste a frio
 
 Leia a abertura como alguém chegando sem contexto: dá para entender errado o tema, o sujeito, o referente ou a promessa numa primeira passada plausível? Se der, reancore na própria abertura. Explicação no meio do texto não recupera quem já saiu ou entendeu outra peça.
@@ -39,3 +41,4 @@ Quando o problema atravessa vários vídeos ou textos, suba o diagnóstico um n�
 - Ficou e não voltou: a peça não resolveu nada real ou ficou abaixo da régua de quem assiste.
 
 Afeto e confiança nascem do acúmulo de resolver problemas reais entre peças, sem reter o essencial para forçar volta. Não se constroem numa peça só nem se declaram; promessa quebrada cobra nas seguintes e intimidade fabricada não pula degrau.
+

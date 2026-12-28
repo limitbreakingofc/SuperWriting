@@ -17,6 +17,18 @@ Ao simplificar um número, preserve quem informou, o período, a unidade medida 
 
 Humanizar notícia significa mostrar consequências apuradas na rotina real de alguém, nunca inventar detalhe para dar vida ao texto. Sem apuração extra, a versão responsável termina no fato confirmado. Onde alguém mora não revela, sozinho, aonde costuma ir.
 
+## Regra com número, verificação correspondente
+
+Número só entra onde é defensável: contagem, completude ou limite da fonte, nunca meta inventada de desempenho. Cada regra carrega o seu jeito de conferir:
+
+| Regra | Verificação |
+|---|---|
+| Lide nas 2 primeiras frases responde quem, o quê e quando (e onde, se muda o sentido) | Ler só as 2 frases: quem para ali sai sabendo o fato |
+| Todo número publicado traz fonte, período e unidade, 3 de 3 | Sublinhar cada número e conferir os três itens ao lado dele |
+| Nome, data, valor e link conferidos 1 a 1 contra a fonte, antes de publicar | Marcar cada item conferido; item sem marca não publica |
+| Citação literal só com registro (gravação, documento ou anotação da fala) | Sem registro, vira paráfrase atribuída, sem aspas |
+| Correção de erro publicado é visível, no mesmo lugar do erro | Quem leu a versão errada encontra a correção sem procurar |
+
 ## Exemplos
 
 - Informação principal primeiro: "A sessão de sexta vai começar às 19h, uma hora mais cedo. Se você já comprou o ingresso, pode usar o mesmo."

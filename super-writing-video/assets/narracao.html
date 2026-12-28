@@ -448,6 +448,7 @@ body.reading .tapzones { display: grid; grid-template-columns: 1fr 1fr 1fr; }
     <div class="read" id="stage">
       <div class="anchor"><span id="anchor"></span><span id="count"></span></div>
       <div class="block" id="block"></div>
+      <div class="muted" id="voiceBadge" style="display:none;margin-top:14px"></div>
       <div class="next"><small>Próximo bloco</small><span id="nextText"></span></div>
     </div>
   </section>
@@ -480,7 +481,7 @@ body.reading .tapzones { display: grid; grid-template-columns: 1fr 1fr 1fr; }
           <select id="device"><option value="auto">Automático</option><option value="mobile">Mobile</option><option value="desktop">PC</option></select>
         </label>
         <label>Quem troca o bloco
-          <select id="advance"><option value="manual">Pessoa, no botão</option><option value="hybrid">Híbrido: tempo sinaliza</option><option value="auto">Automático pelo tempo</option></select>
+          <select id="advance"><option value="manual">Pessoa, no botão (padrão)</option><option value="hybrid">Híbrido: tempo sinaliza</option><option value="auto">Automático pelo tempo</option><option value="voice">Por voz (opcional, experimental)</option></select>
         </label>
         <label>Velocidade <strong id="speedValue"></strong>
           <input id="speed" type="range" min="80" max="220" step="5">
@@ -500,6 +501,13 @@ body.reading .tapzones { display: grid; grid-template-columns: 1fr 1fr 1fr; }
         <label>Tema
           <select id="theme"><option value="dark">Escuro</option><option value="light">Claro</option></select>
         </label>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong>Avanço por voz é opcional e nunca é o padrão</strong> (o padrão é manual, no botão; a escolha por voz vale só nesta sessão).
+        Ao apertar “Começar” nesse modo, a página ouve o microfone e avança ao reconhecer as últimas palavras do bloco atual.
+        Avisos honestos: no Chrome, o reconhecimento pode enviar o áudio para a nuvem do navegador; exige HTTPS ou localhost;
+        e pode falhar ou nem existir em alguns navegadores. Se falhar, a página avisa e volta ao avanço manual, sem travar a leitura.
+        <br><span id="voiceStatus">Voz desligada.</span>
       </div>
       <div class="row" style="margin-top:16px"><button id="fullBtn">Tela cheia</button></div>
     </div>
@@ -535,6 +543,34 @@ function validarRoteiro(data){
     if(data[f]!==undefined&&typeof data[f]!=='string')return{erro:f+' de tipo errado'};
   return{ok:true};
 }
+// voz:inicio: funções puras do avanço por voz (testáveis sem DOM)
+function normalizarFala(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/\[[^\]]*\]/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function palavrasFaladas(lines){
+  return normalizarFala((lines||[]).map(l=>String(l).replace(/^[123] · /,'')).join(' ')).split(' ').filter(Boolean);
+}
+function sequenciaPresente(ouvidas,alvo){
+  if(alvo.length<2||ouvidas.length<alvo.length)return false;
+  return (' '+ouvidas.join(' ')+' ').includes(' '+alvo.join(' ')+' ');
+}
+// Avança ao ouvir o fim do bloco atual; lookahead simples: se a pessoa já
+// começou o bloco seguinte, as primeiras palavras dele também disparam.
+function casaFimDoBloco(ouvido,linhasAtual,linhasProximo){
+  const ouvidas=normalizarFala(ouvido).split(' ').filter(Boolean);
+  if(ouvidas.length<2)return false;
+  const atual=palavrasFaladas(linhasAtual);
+  const fim=atual.slice(-Math.min(4,atual.length));
+  if(sequenciaPresente(ouvidas,fim))return true;
+  if(fim.length>3&&sequenciaPresente(ouvidas,fim.slice(-3)))return true;
+  if(linhasProximo){
+    const prox=palavrasFaladas(linhasProximo);
+    if(sequenciaPresente(ouvidas,prox.slice(0,Math.min(3,prox.length))))return true;
+  }
+  return false;
+}
+// voz:fim
 const chaveProjeto=(id,rev)=>'superwriting-narracao-projeto:'+id+':'+rev;
 const CHAVE_PREFS='superwriting-narracao-prefs';
 let state;
@@ -546,6 +582,7 @@ try{prefs=JSON.parse(localStorage.getItem(CHAVE_PREFS))}catch(e){}
 try{conteudo=JSON.parse(localStorage.getItem(chaveProjeto(PROJECT.id,PROJECT.revision)))}catch(e){}
 if(!conteudo||!validarRoteiro(conteudo).ok)conteudo={...PROJECT,blocks:structuredClone(DEFAULT_BLOCKS),index:0};
 state={...conteudo,keys:structuredClone(DEFAULT_KEYS),advance:'manual',device:'auto',speed:145,pause:.8,font:innerWidth<700?32:42,preview:'off',theme:'dark',showControls:'off',...(prefs||{})};
+if(state.advance==='voice')state.advance='manual'; // voz é opt-in por sessão, nunca padrão nem herdada
 state.blocks=conteudo.blocks;state.index=conteudo.index||0;
 state.id=conteudo.id||PROJECT.id;state.revision=conteudo.revision||PROJECT.revision;state.title=conteudo.title||PROJECT.title;
 let playing=false,timer=null,capture=null;
@@ -648,10 +685,11 @@ function show(view){
   if(view==='config')renderConfig();
   renderRead();scrollTo(0,0);
 }
-function stop(){playing=false;clearTimeout(timer);$('playBtn').textContent='▶ Começar';$('block').classList.remove('ready')}
+function stop(){playing=false;clearTimeout(timer);pararVoz();$('playBtn').textContent='▶ Começar';$('block').classList.remove('ready')}
 function schedule(){
   clearTimeout(timer);$('block').classList.remove('ready');
   if(state.advance==='manual')return;
+  if(state.advance==='voice'){iniciarVoz();return}
   timer=setTimeout(()=>{
     if(state.advance==='hybrid'){$('block').classList.add('ready');return}
     if(state.index<state.blocks.length-1)go(state.index+1);else stop();
@@ -660,9 +698,59 @@ function schedule(){
 function play(){playing=true;$('playBtn').textContent='❚❚ Pausar';schedule()}
 function go(n){
   state.index=Math.max(0,Math.min(state.blocks.length-1,n));renderRead();
+  ouvidoBuffer='';ultimoAvancoVoz=Date.now();
   const b=$('block');b.classList.add('enter');
   requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('enter')));
   if(playing)schedule();
+}
+// Avanço por voz (opcional, experimental): Web Speech API quando existir.
+// Sem suporte, sem contexto seguro ou com erro, degrada para manual sem travar.
+let reconhecimento=null,ouvidoBuffer='',ultimoAvancoVoz=0,vozFalhou=false;
+function statusVoz(msg){
+  const el=$('voiceStatus');if(el)el.textContent=msg;
+  const badge=$('voiceBadge');
+  if(badge){badge.textContent=msg;badge.style.display=(state.advance==='voice'&&playing)||vozFalhou?'block':'none'}
+}
+function degradarVoz(motivo){
+  vozFalhou=true;pararVoz();state.advance='manual';
+  statusVoz('Voz indisponível ('+motivo+'). Avanço manual continua valendo, no botão.');
+  renderConfig();save();
+}
+function iniciarVoz(){
+  if(reconhecimento||vozFalhou)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){degradarVoz('este navegador não oferece reconhecimento de voz');return}
+  if(!window.isSecureContext){degradarVoz('exige HTTPS ou localhost');return}
+  try{
+    reconhecimento=new SR();
+    reconhecimento.lang='pt-BR';reconhecimento.continuous=true;reconhecimento.interimResults=true;
+    reconhecimento.onresult=e=>{
+      let texto='';
+      for(let i=e.resultIndex;i<e.results.length;i++)texto+=e.results[i][0].transcript+' ';
+      ouvidoBuffer=(ouvidoBuffer+' '+texto).slice(-400);
+      if(Date.now()-ultimoAvancoVoz<800)return; // respiro contra avanço duplo
+      const atual=state.blocks[state.index],proximo=state.blocks[state.index+1];
+      if(casaFimDoBloco(ouvidoBuffer,atual.lines,proximo?proximo.lines:null)){
+        if(proximo)go(state.index+1);else stop();
+      }
+    };
+    reconhecimento.onerror=e=>{
+      if(e.error==='no-speech'||e.error==='aborted')return; // onend tenta de novo
+      degradarVoz('erro de reconhecimento: '+e.error);
+    };
+    reconhecimento.onend=()=>{
+      const r=reconhecimento;reconhecimento=null;
+      if(playing&&state.advance==='voice'&&!vozFalhou)setTimeout(iniciarVoz,300);
+      else if(r)statusVoz('Voz desligada.');
+    };
+    reconhecimento.start();
+    statusVoz('Ouvindo… avança ao reconhecer as últimas palavras do bloco. Manual continua valendo a qualquer momento.');
+  }catch(err){reconhecimento=null;degradarVoz('não foi possível iniciar o microfone')}
+}
+function pararVoz(){
+  const r=reconhecimento;reconhecimento=null;ouvidoBuffer='';
+  if(r){r.onend=null;r.onerror=null;try{r.stop()}catch(e){}}
+  if(!vozFalhou)statusVoz(state.advance==='voice'?'Voz pronta: aperte “Começar” para ouvir.':'Voz desligada.');
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
 $('nextBtn').onclick=()=>go(state.index+1);
@@ -691,6 +779,7 @@ $('importFile').onchange=async e=>{
 };
 ['device','advance','speed','pause','font','preview','showControls','theme'].forEach(id=>$(id).addEventListener('input',e=>{
   state[id]=['speed','pause','font'].includes(id)?+e.target.value:e.target.value;
+  if(id==='advance'){vozFalhou=false;if(state.advance!=='voice')pararVoz();else statusVoz('Voz pronta: aperte “Começar” para ouvir. No Chrome o áudio pode ir para a nuvem.')}
   applyDevice();renderConfig();renderRead();if(playing)schedule();
 }));
 $('fullBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();

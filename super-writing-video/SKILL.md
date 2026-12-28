@@ -1,9 +1,9 @@
 ---
 name: super-writing-video
 description: "Writes and revises video scripts, spoken hooks, YouTube titles, thumbnails, video and channel descriptions, transcript hook selection, synchronized director/narration script pairs, and block-by-block teleprompter pages. Companion to super-writing. Do not use for source code, emails, technical docs, or general non-video writing."
+license: "MIT"
 metadata:
-  author: "Limit Breaking"
-  version: "4.3"
+  version: "4.4"
 ---
 
 # SuperWriting Video
@@ -50,6 +50,9 @@ Identifique operação, material e restrições antes de abrir qualquer arquivo 
 Com Python disponível:
 - `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve arquivos, bloqueios e verificações de `graph.json` (`--explain` para depurar, `--budget` para medir tokens carregados).
 - `python3 scripts/check_sync.py diretor.md narracao.md` valida deterministicamente a sincronia integral entre diretor e narração (cenas, palavras, números, negações, vazamento de produção e duração estimada).
+- `python3 scripts/retencao.py dados.csv` lê retenção exportada e reporta quedas como janela entre pontos medidos, com notas persistentes por canal.
+- `python3 scripts/pontuar_gancho.py "gancho"` pontua pelo elo mais fraco com diagnóstico; calibração nos dados de quem usa, sem promessa de resultado.
+- `python3 scripts/validar_embalagem.py` confere título, miniatura, capítulos, descrição e hashtags, com prévia de celular.
 - Página pronta de teleprompter por blocos: [assets/narracao.html](assets/narracao.html) (regras em [references/narracao.md](references/narracao.md)).
 
 <!-- rotas:inicio (gerado de graph.json; não editar à mão) -->

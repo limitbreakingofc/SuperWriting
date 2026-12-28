@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Pontua um gancho em português por painel de critérios, pelo elo mais fraco.
+
+Uso:
+  pontuar_gancho.py "texto do gancho" [--nao-aplica especificidade]
+                     [--nota-manual contraste=2] [--json]
+  pontuar_gancho.py "texto" --registrar registro.json --resultado 1.8
+                     --janela 7 [--video "título ou id"] [--data AAAA-MM-DD]
+  pontuar_gancho.py --calibrar registro.json [--janela 7]
+
+Critérios (0 ausente ou falho, 1 parcial, 2 forte): sujeito, ação, estado
+final concreto, contraste, pergunta ou previsão formulável, especificidade
+ou âncora e clareza sem confusão. A nota final é o menor critério aplicável,
+nunca a média: um elo quebrado derruba a abertura inteira. A leitura
+mecânica é triagem por marcas de texto; quem escreve confirma ou corrige
+cada critério com --nota-manual, e critério sem material no tema sai com
+--nao-aplica em vez de perder ponto inventado.
+
+Calibração: registre gancho, nota e resultado medido do próprio canal aos
+7 e aos 28 dias (a métrica é do usuário: visualizações, retenção, razão
+para a mediana do canal). --calibrar confere se a nota separa acerto de
+erro nesse registro; se não separar, declara e recomenda aposentar a nota
+e ficar só com o diagnóstico por critério. Nada aqui promete viralidade,
+CTR ou retenção.
+"""
+import argparse, datetime, json, math, pathlib, re, sys, unicodedata
+
+CRITERIOS = ["sujeito", "acao", "estado_final", "contraste", "previsao", "especificidade", "clareza"]
+ROTULOS = {
+    "sujeito": "sujeito claro",
+    "acao": "ação",
+    "estado_final": "estado final concreto",
+    "contraste": "contraste",
+    "previsao": "pergunta ou previsão formulável",
+    "especificidade": "especificidade ou âncora",
+    "clareza": "clareza sem confusão",
+}
+CONSERTOS = {
+    "sujeito": "nomear quem age ou está em jogo logo na abertura",
+    "acao": "trocar estado parado por verbo de ação com consequência",
+    "estado_final": "mostrar o resultado concreto e imaginável, não o tema abstrato",
+    "contraste": "declarar os dois polos na mesma medida ou cena, com base no material",
+    "previsao": "dar informação bastante para formular uma previsão e deixar o desfecho aberto",
+    "especificidade": "ancorar em número, nome ou detalhe real; sem material, marcar não se aplica",
+    "clareza": "reancorar referente vago e cortar o que confunde na primeira passada",
+}
+CLICKBAIT = [
+    "voce nao vai acreditar", "nao vai acreditar", "vai te chocar", "chocante",
+    "muda tudo", "mudou tudo", "segredo que", "o que aconteceu depois",
+    "ninguem te conta", "voce precisa ver", "impossivel acreditar",
+]
+VAGOS = {"isso", "aquilo", "coisa", "coisas", "tudo", "nada", "algo", "segredo",
+         "verdade", "negocio", "treco", "parada", "historia", "jeito", "forma"}
+PRONOMES = {"voce", "eu", "ele", "ela", "nos", "a gente", "eles", "elas"}
+VERBOS_ACAO = {
+    "perdeu", "ganhou", "voltou", "sumiu", "quebrou", "apagou", "salvou", "comprou",
+    "vendeu", "parou", "comecou", "caiu", "subiu", "morreu", "nasceu", "fugiu",
+    "entrou", "saiu", "chegou", "descobriu", "escondeu", "roubou", "queimou",
+    "virou", "ficou", "deixou", "levou", "trouxe", "abriu", "fechou", "cortou",
+    "pagou", "cobrou", "gastou", "economizou", "aprendeu", "ensinou", "testou",
+    "trocou", "montou", "desmontou", "consertou", "estragou", "venceu", "empatou",
+}
+COPULAS = {"e", "esta", "estava", "foi", "era", "tem", "tinha", "parece", "fica"}
+RESULTADOS = {
+    "vazia", "vazio", "zerado", "zerada", "quebrado", "quebrada", "apagado", "apagada",
+    "perdido", "perdida", "morto", "morta", "preso", "presa", "sozinho", "sozinha",
+    "rico", "rica", "pobre", "limpo", "limpa", "pronto", "pronta", "de volta",
+    "sem nada", "no zero", "do zero", "pela metade", "o dobro", "metade",
+}
+CONTRASTE_MARCAS = ["mas ", "so que", "apesar", "antes", "depois", "agora", "enquanto",
+                    "porem", "ainda assim", "mesmo assim", "achando que", "em vez de"]
+MEDIDAS = {"meses", "anos", "dias", "horas", "minutos", "segundos", "reais", "kg",
+           "km", "metros", "vezes", "por cento", "%"}
+
+def _norm(texto):
+    t = unicodedata.normalize("NFKD", texto.lower())
+    return "".join(c for c in t if not unicodedata.combining(c))
+
+def _palavras(texto):
+    return re.findall(r"[\wÀ-ÿ]+(?:[-'][\wÀ-ÿ]+)*|\d+(?:[.,]\d+)*", texto.lower())
+
+def _nome_proprio(texto):
+    # Capitalizada fora do início de frase: nome de pessoa, obra ou lugar.
+    for m in re.finditer(r"[A-ZÀ-Ý][a-zà-ÿ]{2,}", texto):
+        antes = texto[: m.start()].rstrip()
+        if antes and antes[-1] not in ".!?":
+            return m.group(0)
+    return None
+
+def pontuar(texto, nao_aplica=(), notas_manuais=None):
+    """Devolve painel por critério e nota pelo elo mais fraco aplicável."""
+    notas_manuais = notas_manuais or {}
+    norm = _norm(texto)
+    palavras = _palavras(texto)
+    norm_palavras = [_norm(p) for p in palavras]
+    conjunto = set(norm_palavras)
+    numero = bool(re.search(r"\d", texto)) or bool(conjunto & {
+        "um", "uma", "dois", "duas", "tres", "quatro", "cinco", "seis", "sete",
+        "oito", "nove", "dez", "cem", "mil", "primeiro", "primeira", "dobro", "metade"})
+    nome = _nome_proprio(texto)
+    clickbait = next((c for c in CLICKBAIT if c in norm), None)
+    vagos = conjunto & VAGOS
+    painel = {}
+
+    # Sujeito
+    if conjunto & PRONOMES or "a gente" in norm:
+        painel["sujeito"] = (2, "pronome ou pessoa nomeada na abertura")
+    elif nome:
+        painel["sujeito"] = (2, f"nome próprio presente: {nome}")
+    elif re.match(r"^[A-ZÀ-Ý][a-zà-ÿ]{2,}\s+\w+(ou|eu|iu|ava|ia)\b", texto):
+        painel["sujeito"] = (2, "abre com nome próprio seguido de verbo")
+    elif norm_palavras and norm_palavras[0] in ("o", "a", "os", "as", "um", "uma") and len(norm_palavras) > 2:
+        painel["sujeito"] = (2, "abre com artigo e substantivo nomeando o sujeito")
+    elif norm_palavras and norm_palavras[0] in ("isso", "aquilo", "esse", "essa", "este", "esta"):
+        painel["sujeito"] = (0, "abre com demonstrativo vago, sem dizer de quem ou do que se trata")
+    else:
+        painel["sujeito"] = (1, "sujeito não detectado por marca de texto; conferir a olho")
+
+    # Ação
+    acoes = conjunto & VERBOS_ACAO
+    if acoes:
+        painel["acao"] = (2, f"verbo de ação presente: {sorted(acoes)[0]}")
+    elif conjunto & COPULAS:
+        painel["acao"] = (1, "só verbo de estado ou ligação; falta ação com consequência")
+    elif any(p.endswith(("ou", "eu", "iu", "ando", "endo", "indo")) and len(p) > 4 for p in norm_palavras):
+        painel["acao"] = (1, "forma verbal possível detectada; conferir se é ação de verdade")
+    else:
+        painel["acao"] = (0, "nenhum verbo de ação detectado")
+
+    # Estado final concreto
+    resultados = {r for r in RESULTADOS if r in norm}
+    if resultados:
+        painel["estado_final"] = (2, f"resultado concreto nomeado: {sorted(resultados)[0]}")
+    elif re.search(r"\bnao (foi|era|comprou|vendeu|voltou|funcionou|deu|passou)\b", norm):
+        painel["estado_final"] = (2, "resultado negado concreto fecha o estado final")
+    elif numero and (conjunto & MEDIDAS or re.search(r"\d", texto)):
+        painel["estado_final"] = (1, "há número ou medida, mas o estado final não está nomeado")
+    elif vagos:
+        painel["estado_final"] = (0, f"desfecho vago: {sorted(vagos)[0]} não é estado imaginável")
+    else:
+        painel["estado_final"] = (1, "estado final não detectado por marca; conferir se dá para imaginar o resultado")
+
+    # Contraste
+    marcas = [m for m in CONTRASTE_MARCAS if m in norm]
+    negacao_concreta = bool(re.search(r"\bnao (foi|era|comprou|vendeu|voltou|funcionou|deu|passou)\b", norm))
+    if marcas and (acoes or resultados or numero):
+        painel["contraste"] = (2, f"marca de contraste com conteúdo dos dois lados: '{marcas[0].strip()}'")
+    elif negacao_concreta and (resultados or acoes):
+        painel["contraste"] = (2, "o polo esperado é negado sobre fato concreto: os dois lados aparecem")
+    elif marcas or negacao_concreta:
+        painel["contraste"] = (1, "há negação ou marca temporal, mas os dois polos não estão declarados")
+    else:
+        painel["contraste"] = (0, "sem contraste detectado: um polo só não abre aposta")
+
+    # Pergunta ou previsão formulável
+    if clickbait:
+        painel["previsao"] = (0, f"isca vaga ('{clickbait}'): esconde o assunto em vez de abrir previsão")
+    elif "?" in texto and not vagos:
+        painel["previsao"] = (2, "pergunta explícita sobre assunto nomeado")
+    elif re.search(r"\b(por que|porque|como|sera que|o que)\b", norm) and (nome or numero or acoes):
+        painel["previsao"] = (2, "lacuna causal ou de mecanismo sobre fato concreto: dá para prever")
+    elif re.search(r"\bnao (foi|era)\b", norm) and acoes:
+        painel["previsao"] = (2, "nega a causa óbvia e deixa a causa real em aberto")
+    elif acoes and (resultados or numero):
+        painel["previsao"] = (1, "fato concreto apresentado, mas o desfecho parece fechado na abertura")
+    else:
+        painel["previsao"] = (0, "sem pergunta nem lacuna formulável detectada")
+
+    # Especificidade ou âncora
+    if numero or nome:
+        painel["especificidade"] = (2, "âncora concreta: " + (f"nome {nome}" if nome else "número ou medida"))
+    elif conjunto & MEDIDAS:
+        painel["especificidade"] = (1, "medida citada sem número que a fixe")
+    elif vagos and len(vagos) >= 2:
+        painel["especificidade"] = (0, "só termos vagos, nenhuma âncora")
+    elif len([p for p in norm_palavras if len(p) > 3]) >= 4:
+        painel["especificidade"] = (1, "sem número nem nome; âncora só verbal, conferir se o tema tem material")
+    else:
+        painel["especificidade"] = (0, "nenhuma âncora detectada")
+
+    # Clareza sem confusão
+    problemas = []
+    if clickbait:
+        problemas.append("isca vaga no lugar do assunto")
+    if norm_palavras and norm_palavras[0] in ("isso", "aquilo"):
+        problemas.append("abre com referente sem antecedente")
+    frases = [f for f in re.split(r"[.!?]", texto) if f.strip()]
+    if frases and max(len(f.split()) for f in frases) > 30:
+        problemas.append("frase longa demais para primeira passada")
+    if len(vagos) >= 2:
+        problemas.append("termos vagos repetidos")
+    if not problemas:
+        painel["clareza"] = (2, "nenhuma marca de confusão detectada")
+    elif len(problemas) == 1:
+        painel["clareza"] = (1, problemas[0])
+    else:
+        painel["clareza"] = (0, "; ".join(problemas))
+
+    criterios = {}
+    for c in CRITERIOS:
+        nota, evidencia = painel[c]
+        origem = "mecânica"
+        if c in notas_manuais:
+            nota, origem = notas_manuais[c], "manual"
+            evidencia += " (nota corrigida por quem escreve)"
+        criterios[c] = {
+            "rotulo": ROTULOS[c],
+            "nota": None if c in nao_aplica else nota,
+            "evidencia": evidencia,
+            "origem": origem,
+            "conserto": CONSERTOS[c] if (c not in nao_aplica and nota < 2) else None,
+        }
+    aplicaveis = [v["nota"] for v in criterios.values() if v["nota"] is not None]
+    nota_final = min(aplicaveis) if aplicaveis else None
+    elo = [ROTULOS[c] for c in CRITERIOS if criterios[c]["nota"] == nota_final] if aplicaveis else []
+    return {
+        "gancho": texto,
+        "criterios": criterios,
+        "nota": nota_final,
+        "elo_mais_fraco": elo,
+        "leitura": {0: "fraco: elo quebrado", 1: "parcial: elo a consertar", 2: "forte no painel"}.get(nota_final),
+        "aviso": "triagem mecânica por marcas de texto, calibrável no próprio canal; não prevê viralidade, CTR nem retenção",
+    }
+
+def _pearson(xs, ys):
+    n = len(xs)
+    if n < 2:
+        return None
+    mx, my = sum(xs) / n, sum(ys) / n
+    num = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    den = math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys))
+    return num / den if den else None
+
+def _postos(valores):
+    ordem = sorted(range(len(valores)), key=lambda i: valores[i])
+    postos = [0.0] * len(valores)
+    i = 0
+    while i < len(ordem):
+        j = i
+        while j + 1 < len(ordem) and valores[ordem[j + 1]] == valores[ordem[i]]:
+            j += 1
+        media = (i + j) / 2 + 1
+        for k in range(i, j + 1):
+            postos[ordem[k]] = media
+        i = j + 1
+    return postos
+
+def calibrar(registros, janela=None):
+    """Confere se a nota separa resultado no registro do próprio canal."""
+    if janela is not None:
+        registros = [r for r in registros if r.get("janela_dias") == janela]
+    pares = [(r["nota"], r["resultado"]) for r in registros
+             if isinstance(r.get("nota"), (int, float)) and isinstance(r.get("resultado"), (int, float))]
+    n = len(pares)
+    base = {"registros": n, "janela_dias": janela}
+    if n < 8:
+        return {**base, "veredito": "amostra insuficiente",
+                "detalhe": f"{n} registro(s) com nota e resultado; abaixo de 8 não dá para concluir nada, continue registrando"}
+    notas = [p[0] for p in pares]
+    resultados = [p[1] for p in pares]
+    if len(set(notas)) < 2 or len(set(resultados)) < 2:
+        return {**base, "veredito": "não separa",
+                "detalhe": "sem variação de nota ou de resultado no registro: a nota não está separando nada; aposente a nota e fique com o diagnóstico por critério"}
+    rho = _pearson(_postos(notas), _postos(resultados))
+    r = _pearson(notas, resultados)
+    base.update({"spearman": round(rho, 3), "pearson": round(r, 3)})
+    if rho is None or rho < 0.2:
+        return {**base, "veredito": "não separa",
+                "detalhe": "neste canal e nesta amostra a nota não separa acerto de erro; aposente a nota como número e use só o diagnóstico por critério, ou recalibre os critérios com os exemplos reais"}
+    return {**base, "veredito": "separa nesta amostra",
+            "detalhe": "a nota acompanha o resultado registrado até aqui; continue conferindo a cada leva, sem transformar isso em promessa para o próximo vídeo"}
+
+def _ler_registro(caminho):
+    p = pathlib.Path(caminho)
+    if not p.exists() or not p.read_text(encoding="utf-8-sig").strip():
+        return []
+    try:
+        dados = json.loads(p.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError:
+        raise ValueError(f"{caminho} existe e não é JSON válido; nada foi gravado")
+    if not isinstance(dados, list):
+        raise ValueError(f"{caminho} não contém uma lista JSON de registros; nada foi gravado")
+    return dados
+
+def registrar(caminho, avaliacao, resultado, janela, video, data):
+    dados = _ler_registro(caminho)
+    dados.append({
+        "data": data,
+        "gancho": avaliacao["gancho"],
+        "nota": avaliacao["nota"],
+        "criterios": {c: v["nota"] for c, v in avaliacao["criterios"].items()},
+        "resultado": resultado,
+        "janela_dias": janela,
+        "video": video,
+    })
+    pathlib.Path(caminho).write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+def texto_painel(av):
+    linhas = [f"Gancho: {av['gancho']}"]
+    for c in CRITERIOS:
+        v = av["criterios"][c]
+        nota = "não se aplica" if v["nota"] is None else f"{v['nota']}/2"
+        linhas.append(f"- {v['rotulo']}: {nota} ({v['evidencia']})")
+        if v["conserto"]:
+            linhas.append(f"  conserto: {v['conserto']}")
+    linhas.append(f"Nota pelo elo mais fraco: {av['nota']}/2, {av['leitura']} (elo: {', '.join(av['elo_mais_fraco'])})")
+    linhas.append(f"Aviso: {av['aviso']}.")
+    return "\n".join(linhas)
+
+def main():
+    ap = argparse.ArgumentParser(description="Painel de gancho pelo elo mais fraco, com calibração no próprio canal.")
+    ap.add_argument("gancho", nargs="?", help="texto do gancho entre aspas")
+    ap.add_argument("--nao-aplica", default="", help="critérios sem material no tema, separados por vírgula")
+    ap.add_argument("--nota-manual", action="append", default=[], help="correção de quem escreve, ex.: contraste=2")
+    ap.add_argument("--registrar", help="arquivo JSON de registro do canal (append)")
+    ap.add_argument("--resultado", type=float, help="resultado medido do vídeo, na métrica do usuário")
+    ap.add_argument("--janela", type=int, choices=(7, 28), help="janela do resultado em dias")
+    ap.add_argument("--video", help="título ou id do vídeo, para o registro")
+    ap.add_argument("--data", default=datetime.date.today().isoformat())
+    ap.add_argument("--calibrar", help="arquivo JSON de registro para conferir se a nota separa")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    try:
+        if a.calibrar:
+            res = calibrar(_ler_registro(a.calibrar), janela=a.janela)
+            print(json.dumps(res, ensure_ascii=False, indent=2) if a.json
+                  else f"Calibração ({res['registros']} registros): {res['veredito']}. {res['detalhe']}")
+            return 0
+        if not a.gancho:
+            ap.error("informe o texto do gancho ou use --calibrar")
+        nao_aplica = [c.strip() for c in a.nao_aplica.split(",") if c.strip()]
+        desconhecidos = [c for c in nao_aplica if c not in CRITERIOS]
+        if desconhecidos:
+            raise ValueError(f"critério desconhecido em --nao-aplica: {', '.join(desconhecidos)}; válidos: {', '.join(CRITERIOS)}")
+        manuais = {}
+        for item in a.nota_manual:
+            nome, _, valor = item.partition("=")
+            if nome.strip() not in CRITERIOS or valor.strip() not in ("0", "1", "2"):
+                raise ValueError(f"--nota-manual inválida: {item!r}; formato criterio=0|1|2")
+            manuais[nome.strip()] = int(valor)
+        av = pontuar(a.gancho, nao_aplica=nao_aplica, notas_manuais=manuais)
+        if a.registrar:
+            if a.resultado is None or a.janela is None:
+                raise ValueError("registrar pede --resultado e --janela 7 ou 28")
+            registrar(a.registrar, av, a.resultado, a.janela, a.video, a.data)
+        print(json.dumps(av, ensure_ascii=False, indent=2) if a.json else texto_painel(av))
+        if a.registrar:
+            print(f"Registrado em {a.registrar} (resultado {a.resultado:g} aos {a.janela} dias).")
+        return 0
+    except (ValueError, OSError) as e:
+        print(f"erro: {e}", file=sys.stderr)
+        return 1
+
+if __name__ == "__main__":
+    sys.exit(main())

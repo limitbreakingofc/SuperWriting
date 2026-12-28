@@ -2,11 +2,20 @@
 
 Consultar quando o pedido exigir um ângulo novo, escolher a ideia de uma peça ou sair de um tema saturado. Dispensar em texto de serviço direto ou correção pontual.
 
-## Gerar ângulos sem inventar fatos
+## Roteador: método pelo problema, não catálogo
 
-Teste internamente caminhos distintos antes de escolher: inversão de premissa, mudança de perspectiva, analogia familiar, contradição real, consequência esquecida, detalhe negligenciado, combinação inesperada ou decisão destacada.
+Escolha um método pelo problema, dois só se o primeiro travar, e pare quando existir artefato testável. Método sem artefato é brainstorm infinito.
 
-Compare as opções por fidelidade, especificidade, interesse e público, e entregue a melhor (só entregue opções se pedido). Originalidade nunca autoriza inventar fato, formato ou citação. Subtexto cabe; conflito fabricado e moral automática, não.
+| Problema | Método | Artefato e experimento pequeno | Não usar quando |
+|---|---|---|---|
+| Tema saturado, todo mundo diz o mesmo | Inversão de premissa ou contradição real do material | A frase invertida mais a evidência que a sustenta; testar se ela se mantém de pé com o material real | A inversão exige fato que o material não tem |
+| Público não se reconhece no tema | Mudança de perspectiva: contar de quem sofre, paga ou decide | A cena de abertura na voz dessa pessoa; testar se um leitor dela se reconhece na primeira frase | A perspectiva é emprestada sem material sobre ela |
+| Mecanismo difícil de enxergar | Analogia familiar com o mecanismo visível | A analogia em uma frase mais onde ela quebra; testar se quem ouve explica de volta | A analogia simplifica até mudar o sentido |
+| Ângulo óbvio, sem consequência | Consequência esquecida ou detalhe negligenciado | A consequência nomeada com quem ela atinge; testar se muda a decisão de quem lê | A consequência é especulação sem base no material |
+| Material rico, forma repetida | Combinação inesperada ou restrição imposta (formato, tamanho, ponto de vista) | O esboço da peça na forma nova; testar um trecho curto antes da peça inteira | A forma nova esconde a informação que a peça precisa entregar |
+| Não sabe se há demanda | Lente própria sobre tema validado (ver escolha de ideia abaixo) | A lente em uma frase; testar a peça curta ou o título antes de investir na longa | Só há validação alheia, sem lente nem material próprio |
+
+Compare o que sair por fidelidade, especificidade, interesse e público, e entregue o melhor (só entregue opções se pedido). Originalidade nunca autoriza inventar fato, formato ou citação. Subtexto cabe; conflito fabricado e moral automática, não.
 
 ## Escolha de ideia e lente
 

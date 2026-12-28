@@ -15,8 +15,15 @@ Uso:
 
 Regra de segurança editorial: nunca alimente --amostras com textos gerados
 pela própria IA; use apenas amostras humanas autorizadas pelo autor.
+
+Protocolo de consentimento e destino: perfil de voz é dado pessoal do autor.
+Escrever dentro de repositório git exige --confirmar-destino explícito (o
+arquivo pode ser commitado e compartilhado sem perceber); sobrescrever
+arquivo existente exige --sobrescrever e gera backup .bak antes. Ausência
+de dado é contada em "completude" e a confiança do perfil deriva do nº de
+fontes (amostras), nunca de impressão.
 """
-import argparse, datetime, json, pathlib, sys
+import argparse, datetime, json, pathlib, shutil, sys
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -35,11 +42,52 @@ def _adicionar_unico(lista, itens):
         if limpo and limpo not in lista:
             lista.append(limpo)
 
+def dentro_de_repo_git(caminho):
+    """True se o destino está dentro de um repositório git (pasta .git acima)."""
+    p = pathlib.Path(caminho).expanduser().resolve()
+    return any((ancestral / ".git").exists()
+               for ancestral in (p.parent, *p.parents))
+
+def _confianca_por_fontes(n_fontes):
+    # Régua operacional declarada: confiança sobe com fontes independentes.
+    if n_fontes >= 3:
+        return "alta"
+    if n_fontes == 2:
+        return "media"
+    return "baixa"
+
+def contar_completude(perfil):
+    """Conta ausência de dado e deriva confiança do nº de fontes."""
+    est = perfil.get("estilo", {})
+    persp = perfil.get("perspectiva", {})
+    evo = perfil.get("evolucao", {})
+    campos = {
+        "registro": est.get("registro"), "publico": est.get("publico"),
+        "ritmo": est.get("ritmo"), "humor": est.get("humor"),
+        "vocabulario": est.get("vocabulario"),
+        "aberturas_fechamentos": est.get("aberturas_fechamentos"),
+        "evitar": est.get("evitar"), "teses": persp.get("teses"),
+        "distincoes": persp.get("distincoes"), "limites": persp.get("limites"),
+        "regras_fixas": evo.get("regras_fixas"),
+        "tendencias": evo.get("tendencias"),
+        "observacoes": evo.get("observacoes"),
+        "baseline": perfil.get("baseline"),
+    }
+    vazios = sorted(k for k, v in campos.items() if not v)
+    base = perfil.get("baseline") or {}
+    fontes = base.get("amostras", 0) if isinstance(base, dict) else 0
+    return {
+        "fontes": fontes,
+        "confianca": _confianca_por_fontes(fontes),
+        "campos_preenchidos": len(campos) - len(vazios),
+        "campos_vazios": vazios,
+    }
+
 def criar_perfil(nome, idioma="pt-BR", registro="", publico="", textos_amostras=None, nomes_amostras=None):
     baseline = None
     if textos_amostras:
         baseline = analyze.construir_baseline(textos_amostras, nomes=nomes_amostras)
-    return {
+    perfil = {
         "versao": 1,
         "nome": nome.strip(),
         "idioma": idioma.strip() or "pt-BR",
@@ -67,6 +115,8 @@ def criar_perfil(nome, idioma="pt-BR", registro="", publico="", textos_amostras=
         },
         "baseline": baseline,
     }
+    perfil["completude"] = contar_completude(perfil)
+    return perfil
 
 def promover_traco(perfil, texto, destino):
     alvo = MAPA_DESTINO.get(destino)
@@ -134,6 +184,14 @@ def renderizar_cartao(perfil, meio=None):
         if nota_meio:
             linhas.append(f"- Ajuste para {meio}: {nota_meio}")
 
+    comp = perfil.get("completude")
+    if isinstance(comp, dict):
+        linhas.append(
+            f"- Confiança do perfil: {comp.get('confianca', 'baixa')} "
+            f"({comp.get('fontes', 0)} fonte(s), "
+            f"{len(comp.get('campos_vazios', []))} campo(s) vazio(s))."
+        )
+
     base = perfil.get("baseline")
     if isinstance(base, dict) and base.get("metricas"):
         m = base["metricas"]
@@ -149,7 +207,27 @@ def _ler_json(caminho):
     return json.loads(pathlib.Path(caminho).read_text(encoding="utf-8"))
 
 def _salvar_json(caminho, obj):
-    pathlib.Path(caminho).write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    """Grava com backup .bak do arquivo anterior; devolve o caminho do backup."""
+    destino = pathlib.Path(caminho)
+    backup = None
+    if destino.exists():
+        backup = destino.with_name(destino.name + ".bak")
+        shutil.copy2(destino, backup)
+    destino.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return backup
+
+def _destino_autorizado(caminho, confirmar_destino, sobrescrever=False,
+                        exigir_sobrescrever=False):
+    """Consentimento de destino; devolve mensagem de erro ou None se ok."""
+    if dentro_de_repo_git(caminho) and not confirmar_destino:
+        return (f"erro: {caminho} está dentro de um repositório git e perfil "
+                "de voz é dado pessoal do autor; ele pode ser commitado e "
+                "compartilhado. Escolha destino fora do repositório ou repita "
+                "com --confirmar-destino se for essa a intenção. Nada foi escrito.")
+    if exigir_sobrescrever and pathlib.Path(caminho).exists() and not sobrescrever:
+        return (f"erro: {caminho} já existe e não será sobrescrito sem "
+                "--sobrescrever (com backup .bak). Nada foi escrito.")
+    return None
 
 def _ler_textos(caminhos):
     textos = []
@@ -171,6 +249,10 @@ def main(argv=None):
     p_cr.add_argument("--publico", default="")
     p_cr.add_argument("--amostras", nargs="+", metavar="ARQ")
     p_cr.add_argument("-o", "--output", required=True, help="arquivo JSON de destino (fora do repositório)")
+    p_cr.add_argument("--confirmar-destino", action="store_true",
+                      help="confirma escrever dentro de repositório git")
+    p_cr.add_argument("--sobrescrever", action="store_true",
+                      help="permite sobrescrever destino existente (gera backup .bak)")
 
     p_at = sub.add_parser("atualizar", help="atualiza campos ou adiciona traços confirmados ao perfil")
     p_at.add_argument("perfil")
@@ -189,11 +271,15 @@ def main(argv=None):
     p_at.add_argument("--observacao", action="append")
     p_at.add_argument("--meio", nargs=2, action="append", metavar=("NOME", "AJUSTE"))
     p_at.add_argument("--recalcular-baseline", nargs="+", metavar="ARQ")
+    p_at.add_argument("--confirmar-destino", action="store_true",
+                      help="confirma escrever dentro de repositório git")
 
     p_pr = sub.add_parser("promover", help="promove observação ou tendência após confirmação do autor")
     p_pr.add_argument("perfil")
     p_pr.add_argument("--texto", required=True)
     p_pr.add_argument("--para", choices=("tendencia", "regra_fixa"), required=True)
+    p_pr.add_argument("--confirmar-destino", action="store_true",
+                      help="confirma escrever dentro de repositório git")
 
     p_pm = sub.add_parser("prompt", help="exporta cartão compacto pronto para colar no prompt")
     p_pm.add_argument("perfil")
@@ -207,6 +293,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     if a.cmd == "criar":
+        erro = _destino_autorizado(a.output, a.confirmar_destino,
+                                   sobrescrever=a.sobrescrever,
+                                   exigir_sobrescrever=True)
+        if erro:
+            print(erro, file=sys.stderr)
+            return 1
         textos = _ler_textos(a.amostras) if a.amostras else None
         if a.amostras and textos is None:
             return 1
@@ -218,8 +310,12 @@ def main(argv=None):
             textos_amostras=textos,
             nomes_amostras=a.amostras,
         )
-        _salvar_json(a.output, perfil)
-        print(f"perfil salvo em {a.output}")
+        backup = _salvar_json(a.output, perfil)
+        print(f"perfil salvo em {a.output}"
+              + (f" (backup do anterior em {backup})" if backup else ""))
+        comp = perfil["completude"]
+        print(f"confianca={comp['confianca']} fontes={comp['fontes']} "
+              f"campos_vazios={len(comp['campos_vazios'])}")
         return 0
 
     try:
@@ -258,19 +354,31 @@ def main(argv=None):
             if textos is None:
                 return 1
             perfil["baseline"] = analyze.construir_baseline(textos, nomes=a.recalcular_baseline)
+        erro = _destino_autorizado(a.perfil, a.confirmar_destino)
+        if erro:
+            print(erro, file=sys.stderr)
+            return 1
         perfil["atualizado_em"] = _agora_iso()
-        _salvar_json(a.perfil, perfil)
-        print(f"perfil atualizado: {a.perfil}")
+        perfil["completude"] = contar_completude(perfil)
+        backup = _salvar_json(a.perfil, perfil)
+        print(f"perfil atualizado: {a.perfil}"
+              + (f" (backup do anterior em {backup})" if backup else ""))
         return 0
 
     if a.cmd == "promover":
+        erro = _destino_autorizado(a.perfil, a.confirmar_destino)
+        if erro:
+            print(erro, file=sys.stderr)
+            return 1
         try:
             promover_traco(perfil, a.texto, a.para)
         except (ValueError, KeyError) as e:
             print(f"erro: {e}", file=sys.stderr)
             return 1
-        _salvar_json(a.perfil, perfil)
-        print(f"traço promovido para {MAPA_DESTINO[a.para]} em {a.perfil}")
+        perfil["completude"] = contar_completude(perfil)
+        backup = _salvar_json(a.perfil, perfil)
+        print(f"traço promovido para {MAPA_DESTINO[a.para]} em {a.perfil}"
+              + (f" (backup do anterior em {backup})" if backup else ""))
         return 0
 
     if a.cmd == "prompt":
@@ -293,6 +401,15 @@ def main(argv=None):
                 print("aviso: amostras do autor somam menos de 150 palavras; trate como sinal fraco")
             for k, vals in comp["comparacao"].items():
                 print(f"{k}: rascunho={vals['rascunho']} baseline={vals['baseline']} delta={vals['delta']:+}")
+            dv = comp.get("distancia_voz")
+            if dv:
+                if dv["aviso_amostra_curta"]:
+                    print("aviso: amostras somam menos de 500 palavras; Delta instável")
+                print(f"distancia_voz_delta={dv['delta']} "
+                      f"limiar_calibrado_nas_amostras={dv['limiar_calibrado']} "
+                      f"dentro_da_faixa={dv['dentro_da_faixa_das_amostras']}")
+            else:
+                print("distancia_voz: indisponível (baseline sem 2+ amostras)")
         return 0
 
     return 1
