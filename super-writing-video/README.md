@@ -15,14 +15,14 @@ cp -r super-writing-video ~/.claude/skills/super-writing-video
 ## Ferramentas locais
 
 ```bash
-# Resolver módulos de uma tarefa de vídeo
-python3 scripts/route.py escrever_roteiro --condicao trabalhar_abertura --condicao entregar_dois_arquivos --compact
+# Resolver módulos e medir orçamento de tokens de uma tarefa de vídeo
+python3 scripts/route.py escrever_roteiro --condicao trabalhar_abertura --condicao entregar_dois_arquivos --compact --budget
 
 # Validar sincronia integral entre arquivo do diretor e arquivo de narração
 python3 scripts/check_sync.py assunto-diretor.md assunto-narracao.md
 
-# Validar manifesto, spec Agent Skills, orçamento, links e índice
-python3 scripts/validate_graph.py
+# Validar manifesto, spec Agent Skills, orçamento (--budget), duplicatas, links e índice
+python3 scripts/validate_graph.py --budget
 
 # Rodar os testes desta skill
 python3 -m unittest discover -s tests -p 'test_*.py' -v

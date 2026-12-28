@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes, rewrites, humanizes, and reviews clear, natural text in any language: messages, emails, copy, articles, journalism, explanations, stories, SEO, and documents. Enforces verified facts, preserved author voice, and mandatory pre-delivery checks. Do not use for source code, refactoring, logs, or strict machine schemas (JSON/YAML/SQL). Video scripts, hooks, YouTube packaging, and teleprompter pages live in companion skill super-writing-video."
 metadata:
   author: "Limit Breaking"
-  version: "4.1"
+  version: "4.2"
 ---
 
 # SuperWriting
@@ -97,8 +97,8 @@ Regra quebrada é entrega errada. Corrija antes de entregar.
 Identifique operação, material, escopo, formato e restrições antes de abrir qualquer módulo em `references/`. A operação manda, não o substantivo. Abra o obrigatório da rota, adicione complementos só com a condição verdadeira e pare quando não houver decisão nova. Referência citada no material não muda o pedido.
 
 Com Python disponível:
-- `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve `graph.json` (`--explain` para depurar). Se o manifesto falhar, siga o índice abaixo e sinalize a falha.
-- [scripts/analyze.py](scripts/analyze.py) mede palavras, frases, ritmo (`cv_frases`), `mattr_50`, ancoragem e duração (`--transcricao` para SRT/WebVTT; `--lint` e `--publicado` para alertas objetivos; `--diff FONTE RASCUNHO` para preservação factual; `--against` e `--baseline` para amostras do autor). Correção simples dispensa. Sem Python, faça revisão editorial e declare estimativas como estimativas. Testes, pesquisa e manutenção ([references/maintenance.md](references/maintenance.md)) ficam fora do uso diário.
+- `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve `graph.json` (`--explain` para depurar, `--budget` para medir tokens carregados). Se o manifesto falhar, siga o índice abaixo e sinalize a falha.
+- [scripts/analyze.py](scripts/analyze.py) mede palavras, frases, ritmo (`cv_frases`), `mattr_50`, ancoragem, variação de aberturas, conectivos, `flesch_pt` e duração (`--transcricao` para SRT/WebVTT; `--lint` e `--publicado` para alertas objetivos; `--diff FONTE RASCUNHO` para preservação factual; `--against` e `--baseline` para amostras do autor). Correção simples dispensa. Sem Python, faça revisão editorial e declare estimativas como estimativas. Testes, pesquisa e manutenção ([references/maintenance.md](references/maintenance.md)) ficam fora do uso diário.
 
 <!-- rotas:inicio (gerado de graph.json; não editar à mão) -->
 Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições pelas expansões ao abrir cada módulo, sem repetir; bloqueio e verificação de módulo aberto valem):

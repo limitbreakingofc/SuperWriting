@@ -68,5 +68,14 @@ class TestGrafoCore(unittest.TestCase):
         erros2 = validate_graph.validar(g2)
         self.assertTrue(any("condicao_fantasma" in e for e in erros2), erros2)
 
+    def test_orcamento_rota_mede_economia(self):
+        r_rapido = route.resolver(self.grafo, ["ajuste_local"])
+        orc_r = route.orcamento_rota(r_rapido, self.grafo)
+        r_hum = route.resolver(self.grafo, ["humanizar"])
+        orc_h = route.orcamento_rota(r_hum, self.grafo)
+        self.assertGreater(orc_r["economia_pct"], 50.0)
+        self.assertGreater(orc_h["tokens_carregados_est"], orc_r["tokens_carregados_est"])
+        self.assertLess(orc_h["tokens_carregados_est"], orc_h["tokens_biblioteca_est"])
+
 if __name__ == "__main__":
     unittest.main()

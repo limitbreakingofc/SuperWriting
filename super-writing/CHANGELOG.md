@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.2
+
+Consolidação da evolução científica, observabilidade de orçamento de contexto, expansão de métricas PT-BR e entrega completa da documentação de pesquisa (fora do carregamento diário da skill):
+
+- **Linguística computacional expandida (`super-writing/scripts/analyze.py`)**:
+  - Três novas métricas determinísticas em Python 3 stdlib: `variacao_aberturas` (diversidade das aberturas de frase), `densidade_conectivos` (conectivos discursivos por 100 palavras) e `flesch_pt` (índice Flesch adaptado ao português brasileiro por Martins et al. 1996 / NILC: `248,835 - 1,015 × palavras/frase - 84,6 × sílabas/palavra`), cobertas por testes em `tests/test_analyze.py`.
+- **Observabilidade de tokens e governança anti-duplicação (`route.py` e `validate_graph.py` em ambas as skills)**:
+  - `route.py --budget` (compatível com `--json`) calcula deterministicamente os tokens estimados carregados por qualquer rota frente à biblioteca completa e a porcentagem de economia (`73,3%` em `ajuste_local` universal; `59,1%` em `humanizar`; `78,3%` em `criar_abertura` de vídeo), coberto em `tests/test_graph.py`.
+  - `validate_graph.py` passa a detectar itens de lista duplicados (normalizados, `>= 75` caracteres) entre arquivos da mesma skill e ganha `--budget` para listar linhas, palavras e tokens por arquivo (`super-writing/SKILL.md`: 120 linhas, `~4.181` tokens; `super-writing-video/SKILL.md`: 70 linhas, `~2.010` tokens).
+- **Benchmark expandido, comparação externa e ablação (`super-writing/research/BENCHMARK.md`)**:
+  - Avaliação determinística e pareamento cego A/B (juiz LLM isolado) nos 10 casos `held_out`: contra o modelo sem skill, `v4.1/v4.2` venceu por `8×1` (1 empate; `5×0` na segunda metade `HOLD-03,06,07,09,10`), com `0` perdas factuais reais e `0` nomes próprios inventados (contra `2` perdas numéricas reais e `2` nomes novos no modelo sem skill), maior ancoragem (`0,529` vs. `0,476`), menos conectivos (`0,257` vs. `0,361`) e maior legibilidade `flesch_pt` (`56,51` vs. `53,92`).
+  - Ablação (`v4.1/v4.2` completa vs. apenas `SKILL.md`, 5 casos): completa venceu `4×1`, confirmando ganho dos módulos sob demanda.
+  - Comparação com `vinicq/humanizer` (5 casos): empate técnico em qualidade (`2×2`, 1 empate) com **60,9% menos contexto** (`~8.398` vs. `~21.457` tokens estimados).
+  - Limitações e pendências registradas com transparência: julgamento cego `AshwinSathian vs. v4.2` (pacote pronto com semente `2031`, juiz interrompido por cota), avaliação humana cega, bateria multi-modelo e medição de latência/chamadas.
+- **Entregáveis de auditoria, engenharia reversa e arquitetura (isolados em `super-writing/research/`)**:
+  - Novos [`AUDITORIA.md`](research/AUDITORIA.md), [`COMPARATIVO.md`](research/COMPARATIVO.md) (com SHAs exatos e licenças dos 5 repositórios), [`ARQUITETURA.md`](research/ARQUITETURA.md), [`BENCHMARK.md`](research/BENCHMARK.md), [`RELATORIO_EXECUTIVO.txt`](research/RELATORIO_EXECUTIVO.txt) e atualização de [`SOURCES.md`](research/SOURCES.md).
+- **Verificação**: `86/86` testes automatizados verdes (`63` em `super-writing/tests` + `23` em `super-writing-video/tests`), ambos os `validate_graph.py` verdes e zero travessões (`—`) nos núcleos e módulos.
+
 ## 4.1
 
 Evolução orientada por auditoria comparativa de cinco projetos abertos (`DaganGera/humanize`, `AshwinSathian/humanize-writing-skill`, `blader/humanizer`, `vinicq/humanizer` e estudo conceitual de `senlindesign/sen-skills/i-write`) com zero dependências externas, mantendo `super-writing/SKILL.md` enxuto (`120 linhas`, `~4.158 tokens estimados`, bem abaixo do teto de 5.000) e zero travessões (`—`) em toda a skill:

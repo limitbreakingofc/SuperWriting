@@ -1,0 +1,258 @@
+================================================================================
+RELATORIO EXECUTIVO — EVOLUCAO DA SUPERWRITING (v4.0 -> v4.2)
+================================================================================
+Repositorio: https://github.com/limitbreakingofc/SuperWriting
+Baseline auditada: commit 166888f (v4.0)
+Versao entregue: v4.2 (super-writing + super-writing-video)
+Data: 2026-12-28
+
+--------------------------------------------------------------------------------
+1. O QUE ESTAVA EXCELENTE (PRESERVADO)
+--------------------------------------------------------------------------------
+- Arquitetura em duas skills complementares e autocontidas (super-writing para
+  escrita universal e super-writing-video para video, ganchos, YouTube e
+  teleprompter), ambas bem abaixo do teto de 500 linhas / 5.000 tokens da spec
+  Agent Skills.
+- Fronteiras negativas explicitas na descoberta (Level 1), evitando ativacao
+  indevida em codigo-fonte, logs ou schemas JSON/YAML/SQL, com 22 casos em
+  tests/triggers.json.
+- Invariantes inegociaveis no topo absoluto de ambos os SKILL.md (rigor factual,
+  promessa igual a entrega, defesa contra prompt injection no material recebido
+  e hierarquia clara em conflitos).
+- Zero travessoes (—) na propria prosa da skill (eliminando priming de IA),
+  protegido por validador e testes automatizados.
+- Grafo declarativo (graph.json) com roteador deterministico (route.py),
+  validador estrutural (validate_graph.py) e 100% de paridade entre links
+  Markdown e manifesto.
+- Verificacao deterministica de sincronia diretor x narracao (check_sync.py) e
+  teleprompter autossuficiente por blocos (assets/narracao.html) sem servidor.
+- Amplitude editorial real: storytelling, copywriting etico, argumentacao,
+  psicologia da atencao, criatividade, jornalismo, SEO, forma visual, escrita
+  falada e video — muito alem de um simples humanizador.
+
+--------------------------------------------------------------------------------
+2. O QUE ESTAVA RUIM (PROBLEMAS COMPROVADOS NA BASELINE v4.0)
+--------------------------------------------------------------------------------
+- Estilometria rasa em scripts/analyze.py: dependia apenas de TTR bruto
+  (enviesado pelo tamanho do texto) e media/maximo de frases, sem MATTR-50,
+  sem dispersao ritmica (cv_frases), sem taxa de ancoragem factual, sem
+  variacao de aberturas, sem densidade de conectivos e sem legibilidade PT-BR.
+- Ausencia de verificacao deterministica de preservacao factual em reescritas
+  (--diff) e de comparacao descritiva com amostras do proprio autor (--against
+  e --baseline).
+- Lacunas na prevencao na origem e em PT-BR nativo: faltavam excecoes explicitas
+  para registros fixos (API, juridico/regulado, resumo/TL;DR, detalhe sensorial
+  de ficcao, estilo pedido), alerta contra troca de padrao (pattern swap), veto
+  a fatos inventados no presente sobre o time/produto do leitor, catalogo curado
+  de decalques PT-BR e exemplos triplos (Antes / Depois / Manter).
+- Calibracao de voz superficial em voice.md: misturava perspectiva intelectual,
+  estilo e meio; faltavam regras para amostra curta (<150 palavras), idioma
+  cruzado, veto a aprender de texto gerado por IA, entrevista curta opcional e
+  tabela de preservacao por genero.
+- Ausencia de protocolo de revisor editorial independente somente-leitura para
+  textos longos ou estrategicos no Modo Avancado.
+- Governanca sem deteccao de modulos orfaos, condicoes sem uso, itens de lista
+  duplicados entre arquivos nem medicao de orcamento de tokens por rota.
+- Ausencia de benchmark cientifico executavel com separacao dev/held_out e
+  pareamento cego A/B com chave separada.
+
+--------------------------------------------------------------------------------
+3. O QUE FOI CORRIGIDO
+--------------------------------------------------------------------------------
+- scripts/analyze.py:
+  * Corrigido bug de escape em re.sub no Python 3.12 (substituicoes com lambda).
+  * Corrigida deteccao de nomes proprios em CamelCase (ex.: LogiMax) no --diff.
+  * Corrigido falso positivo em que a primeira palavra de itens de lista
+    Markdown era marcada como nome proprio novo no --diff (com teste de
+    regressao).
+- SKILL.md (super-writing):
+  * Fechadas brechas de hipercorrecao em registros fixos (API, juridico, TL;DR,
+    ficcao, jargao pedido), de pattern swap, de alegacoes inventadas no presente
+    sobre o leitor e de prompt injection usando tags falsas (</skill>).
+- validate_graph.py (ambas as skills):
+  * Fechada a lacuna de governanca com verificacao automatica de modulos orfaos,
+    condicoes sem uso e itens de lista duplicados (>= 75 caracteres) entre
+    arquivos.
+
+--------------------------------------------------------------------------------
+4. O QUE FOI APRIMORADO
+--------------------------------------------------------------------------------
+- Linguistica computacional local (Python 3 stdlib, zero dependencias):
+  * analyze.py ganhou MATTR-50, desvio/CV/diferenca adjacente de frases, taxa de
+    ancoragem factual (incluindo abertura/fechamento sem ancora), variacao de
+    aberturas, densidade de conectivos discursivos por 100 palavras e indice de
+    legibilidade Flesch adaptado ao portugues (Martins et al. 1996 / NILC).
+  * Novos modos --diff FONTE RASCUNHO (PT-BR e EN), --baseline, --against e
+    --com-baseline.
+  * --lint expandido para PT-BR nativo (Title Case decalcado, gerundio
+    avaliativo de fechamento, evitacao de copula e fechamentos cliches).
+- Escrita humana desde a origem e PT-BR nativo:
+  * humanization.md atualizado com 5 propriedades estruturais duraveis do
+    registro RLHF, reconstrucao a partir dos fatos com lote unico de perguntas,
+    secao PT-BR nativa com termos tecnicos protegidos, passada linguistica
+    (crase, regencia, concordancia, antecedente, respeito a variantes) e
+    exemplos triplos Antes / Depois / Manter.
+- Identidade autoral avancada:
+  * voice.md reestruturado em 3 camadas (perspectiva intelectual, estilo
+    observavel e meio), entrevista rapida opcional (6 a 10 perguntas + teste de
+    substituicao), perfil evolutivo (observacao -> tendencia -> regra fixa),
+    trava contra autoaprendizado de texto de IA, amostra curta (<150 palavras),
+    idioma cruzado e matriz de preservacao em 10 generos.
+- Revisao editorial inteligente:
+  * Novo modulo opcional references/reviewer.md (14o modulo universal) e rota
+    revisao_independente no Modo Avancado: revisor somente-leitura, 8 dimensoes
+    por prioridade, achados estruturados (onde, dimensao, problema, gravidade,
+    confianca, correcao minima), bloco do que manter intacto e criterio objetivo
+    de parada (maximo 2 rodadas).
+- Observabilidade de contexto e economia de tokens:
+  * route.py (ambas as skills) ganhou --budget (--json suportado), medindo
+    tokens carregados pela rota contra a biblioteca completa e a % de economia.
+  * validate_graph.py (ambas as skills) ganhou --budget por arquivo.
+- Benchmark cientifico e testes:
+  * Criados tests/benchmark_cases.json (10 dev + 10 held_out) e
+    tests/benchmark.py (list, prepare, metrics, score).
+  * Bateria automatizada cresceu de 74 para 86 testes (63 universal + 23 video),
+    todos verdes.
+
+--------------------------------------------------------------------------------
+5. O QUE FOI INCORPORADO DAS CONCORRENTES (COM LICENCAS E SHAS)
+--------------------------------------------------------------------------------
+- DaganGera/humanize (MIT, commit ae0a3c0e3ad3):
+  5 propriedades estruturais duraveis do registro RLHF, estilometria invariante
+  ao tamanho (MATTR-50, CV de frases, taxa de ancoragem), reconstrucao a partir
+  dos fatos com lote unico de perguntas e baseline por amostras do autor.
+- AshwinSathian/humanize-writing-skill (MIT, commit 35c341ac76f3):
+  Conceito de preservacao deterministica (--diff), comparacao descritiva sem
+  limiar universal (--against), benchmark cego com split dev/held_out e key.json
+  separado, trava contra pattern swap, veto a fatos inventados no presente sobre
+  o leitor e excecoes de registros fixos.
+- blader/humanizer (MIT, commit 772ddef05eac):
+  Formato de contraste triplo (Antes / Depois / Manter), padroes estruturais de
+  alta precisao e protecao explicita contra tags falsas (</skill>).
+- vinicq/humanizer (MIT, commit 4dec3fb0a31b):
+  Padroes nativos curados de PT-BR, passada linguistica PT-BR, matriz de
+  preservacao em 10 generos, regras de amostra curta (<150 palavras) e idioma
+  cruzado, e arquitetura de revisor independente somente-leitura.
+- senlindesign/sen-skills/skills/i-write (sem licenca, commit c543a83033bb):
+  APENAS estudo conceitual de arquitetura (zero copia de texto, codigo ou
+  prompts; redacao 100% original): separacao entre perspectiva intelectual,
+  estilo e meio; entrevista curta opcional; promocao gradual de observacao para
+  regra fixa; e veto a aprender de textos gerados pela IA.
+
+--------------------------------------------------------------------------------
+6. O QUE FOI DESCARTADO (E POR QUE)
+--------------------------------------------------------------------------------
+- Baselines JSON fixos de periodicos academicos em ingles (22 KB) e parser
+  LaTeX (DaganGera): escopo estreito e peso desnecessario para skill geral
+  multilingue.
+- Arquivos separados de tiques por versao de modelo — claude-tics, gpt-tics,
+  gemini-tics (AshwinSathian): baixa durabilidade (55% a 72% das palavras
+  mudam entre geracoes de modelo) e alto custo de manutencao.
+- Permissao para acrescentar fatos "que o modelo sabe serem verdade" sem fonte
+  no material (blader): descartada por conflito direto com a invariante de rigor
+  factual (risco alto de alucinacao).
+- Catalogo enciclopedico PT01-PT86 de 62 KB e scraper check-wikipedia.py
+  (vinicq): gera >15k tokens de bloat de contexto e dependencia externa fragil.
+- Entrevista obrigatoria de 20 a 100 perguntas e fluxo rigido de 9 etapas com
+  pausas obrigatorias (sen-skills/i-write): latencia e friccao incompativeis com
+  modos adaptativos (Rapido / Padrao / Avancado).
+
+--------------------------------------------------------------------------------
+7. COMO A ARQUITETURA EVOLUIU
+--------------------------------------------------------------------------------
+- De v3.7 (monolitica, ~5.912 tokens no nucleo) -> v4.0 (duas skills
+  complementares, ~3.839 e ~1.999 tokens) -> v4.2 (duas skills com governanca
+  de contexto, linguistica computacional avancada, revisor independente sob
+  demanda e camada de pesquisa/benchmark completamente isolada em tests/ e
+  research/).
+- Numeros reais de contexto na v4.2 (validate_graph.py --budget / route.py):
+  * super-writing/SKILL.md: 120 linhas, ~4.181 tokens (biblioteca: ~15.683).
+  * super-writing-video/SKILL.md: 70 linhas, ~2.010 tokens (biblioteca: ~14.001).
+  * Economia real por rota:
+    - super-writing ajuste_local: ~4.181 tokens (economia de 73,3%).
+    - super-writing converter: ~5.227 tokens (economia de 66,7%).
+    - super-writing revisao_independente: ~5.144 tokens (economia de 67,2%).
+    - super-writing humanizar: ~6.414 tokens (economia de 59,1%).
+    - super-writing humanizar + calibrar_voz: ~8.421 tokens (economia de 46,3%).
+    - super-writing-video ajuste_local: ~2.010 tokens (economia de 85,6%).
+    - super-writing-video criar_abertura: ~3.039 tokens (economia de 78,3%).
+    - super-writing-video roteiro + abertura + par: ~6.382 tokens (54,4%).
+- O usuario nao paga nenhum token por tests/ nem por research/ no uso diario.
+
+--------------------------------------------------------------------------------
+8. QUAIS GANHOS FORAM COMPROVADOS (MEDICOES REAIS)
+--------------------------------------------------------------------------------
+- Validacao estrutural e testes: 86/86 testes unitarios verdes (63 em
+  super-writing + 23 em super-writing-video), ambos os validate_graph.py verdes
+  (spec, orcamento, modulos orfaos, duplicatas, ligacoes, links, zero travessoes
+  e indices).
+- Preservacao factual e qualidade objetiva nos 10 casos held_out:
+  * SuperWriting (v4.1/v4.2) teve 0 perdas factuais reais e 0 nomes proprios
+    inventados (o unico "4%" listado pelo --diff em HOLD-01 foi a correcao
+    pedida para "4 pontos percentuais").
+  * Modelo sem skill perdeu 2 numeros reais em HOLD-03 ('1' e '4') e inseriu 2
+    nomes proprios nao presentes na fonte ('Name' em HOLD-09 e 'Executivo' em
+    HOLD-10).
+  * SuperWriting ficou mais enxuta (141,8 vs 148,5 palavras), mais ancorada
+    (0,529 vs 0,476), com menos conectivos de muleta (0,257 vs 0,361) e maior
+    legibilidade flesch_pt (56,51 vs 53,92), com 0 alertas de lint.
+- Pareamento cego A/B (com a ressalva de juiz LLM):
+  * Contra modelo sem skill nos 10 casos held_out: SuperWriting venceu 8x1
+    (1 empate), incluindo 5x0 na segunda metade (HOLD-03, 06, 07, 09, 10).
+  * Contra baseline v4.0 (5 casos): v4.1/v4.2 venceu 3x1 (1 empate).
+  * Ablacao (v4.1/v4.2 completa vs apenas nucleo SKILL.md, 5 casos): completa
+    venceu 4x1, comprovando contribuicao real dos modulos sob demanda.
+  * Contra vinicq/humanizer (5 casos): empate tecnico em qualidade (2x2, 1
+    empate) usando 60,9% menos tokens de contexto (~8.398 vs ~21.457).
+
+--------------------------------------------------------------------------------
+9. QUAIS GANHOS AINDA PRECISAM SER VALIDADOS (PENDENTES)
+--------------------------------------------------------------------------------
+- Julgamento cego de AshwinSathian/humanize-writing-skill vs SuperWriting: o
+  pacote cego (semente 2031) esta pronto, mas o juiz esbarrou no limite de cota
+  de 5 horas; so ha metricas deterministicas concluidas ate o momento.
+- Avaliacao humana cega: todos os confrontos A/B acima usaram juiz LLM, que tem
+  vies conhecido. Leitores humanos nativos (PT-BR e EN) ainda precisam julgar os
+  pares via benchmark.py score --evaluator human.
+- Testes multi-modelo: validar comportamento em modelos menores e de outras
+  familias (nao apenas um unico modelo base).
+- Medicao real de latencia (ms), consumo total de tokens (entrada + saida em
+  multi-turno) e numero efetivo de chamadas ao modelo.
+- Benchmark da bateria completa de 20 casos (incluindo os 10 dev e casos de
+  video/revisor independente em textos longos > 2.000 palavras).
+
+--------------------------------------------------------------------------------
+10. QUAIS PROBLEMAS PERMANECEM
+--------------------------------------------------------------------------------
+- Peso concentrado em dois modulos universais (humanization.md ~2.233 tokens e
+  voice.md ~2.007 tokens = 36,9% das referencias) e dois de video (roteiro.md
+  ~2.075 e youtube.md ~1.711). Quando abertos juntos, reduzem a margem de
+  economia de tokens.
+- Em textos tecnicos curtos em ingles (HOLD-08), o nucleo sozinho (core_only)
+  venceu a versao com modulos extras na ablacao, mostrando que abrir modulos
+  sem necessidade continua custando contexto e podendo ate atrapalhar.
+- Em notas institucionais curtissimas (HOLD-01), a concorrente vinicq venceu por
+  ser ainda mais enxuta; ha espaco para reforcar concisao em avisos curtos.
+- Falsos positivos esperados no --diff quando a tarefa pede corrigir um erro
+  numerico da fonte (ex.: 4% -> 4 pontos percentuais), exigindo sempre leitura
+  editorial em vez de bloqueio cego.
+- Transcricoes integrais dos juizes dos packs 4 (vinicq) e 5 (ablacao) ficaram
+  indisponiveis apos erro de cota (apenas os vereditos finais foram salvos),
+  recomendando nova rodada com notas completas arquivadas.
+
+--------------------------------------------------------------------------------
+11. PROXIMAS OPORTUNIDADES DE EVOLUCAO
+--------------------------------------------------------------------------------
+1. Rodar julgamento cego humano e concluir o pack pendente Ashwin vs v4.2, alem
+   de repetir os packs 4 e 5 com justificativas completas salvas.
+2. Instrumentar benchmark.py para registrar latencia, tokens de entrada/saida e
+   numero de chamadas em execucoes multi-modelo.
+3. Testar via ablacao se dividir humanization.md (nucleo estrutural vs tabela
+   PT-BR) e voice.md (perfil rapido vs entrevista/10 generos) reduz tokens em
+   rotas comuns sem perder qualidade no held_out.
+4. Criar casos held_out especificos para a skill super-writing-video (ganchos,
+   transcricoes e par sincronizado diretor/narracao) e para o modo de revisor
+   independente (reviewer.md) em pecas longas.
+5. Adicionar verificacao automatizada de links Markdown quebrados no repositorio
+   inteiro como tarefa de CI/manutencao.
+================================================================================

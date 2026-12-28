@@ -154,6 +154,29 @@ def indice_texto(grafo):
     linhas.append("<!-- rotas:fim -->")
     return "\n".join(linhas)
 
+def orcamento_rota(resultado, grafo=None, root=None):
+    """Mede tokens estimados (chars/3.8) carregados por uma rota vs biblioteca completa."""
+    root = pathlib.Path(root) if root else ROOT
+    grafo = grafo if grafo is not None else carregar(root / "graph.json")
+    def _medir(caminho):
+        txt = (root / caminho).read_text(encoding="utf-8")
+        return {"arquivo": caminho, "linhas": len(txt.splitlines()),
+                "palavras": len(txt.split()), "tokens_est": round(len(txt) / 3.8)}
+    nucleo = _medir("SKILL.md")
+    carregados = [_medir(c) for c in resultado["arquivos"]]
+    total_carregado = nucleo["tokens_est"] + sum(x["tokens_est"] for x in carregados)
+    total_bib = nucleo["tokens_est"] + sum(
+        _medir(d["caminho"])["tokens_est"] for d in grafo["modulos"].values()
+    )
+    economia_pct = round((1 - total_carregado / total_bib) * 100, 1) if total_bib else 0.0
+    return {
+        "nucleo": nucleo,
+        "modulos_carregados": carregados,
+        "tokens_carregados_est": total_carregado,
+        "tokens_biblioteca_est": total_bib,
+        "economia_pct": economia_pct,
+    }
+
 def main():
     ap = argparse.ArgumentParser(description="Resolve módulos da SuperWriting.")
     ap.add_argument("entradas", nargs="+")
@@ -161,15 +184,28 @@ def main():
     ap.add_argument("--explain", action="store_true")
     ap.add_argument("--compact", action="store_true",
                     help="arquivos, bloqueios e verificações, sem motivos nem excluídos")
+    ap.add_argument("--budget", action="store_true",
+                    help="mostra orçamento estimado de tokens carregados pela rota")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     try:
-        resultado = resolver(carregar(), a.entradas, a.condicao)
+        grafo = carregar()
+        resultado = resolver(grafo, a.entradas, a.condicao)
     except (OSError, ValueError, KeyError) as e:
         print(f"erro: manifesto indisponível ou inválido ({e}); use o índice do SKILL.md",
               file=sys.stderr)
         return 1
-    if a.compact:
+    if a.budget:
+        orc = orcamento_rota(resultado, grafo)
+        if a.json:
+            print(json.dumps({**resultado, "orcamento": orc}, ensure_ascii=False, indent=2))
+        else:
+            print(f"núcleo: {orc['nucleo']['tokens_est']} tokens est. ({orc['nucleo']['linhas']} linhas)")
+            for item in orc["modulos_carregados"]:
+                print(f"  + {item['arquivo']}: {item['tokens_est']} tokens est.")
+            print(f"total carregado: ~{orc['tokens_carregados_est']} / ~{orc['tokens_biblioteca_est']} tokens est. "
+                  f"(economia de {orc['economia_pct']}%)")
+    elif a.compact:
         print(compacto(resultado))
     elif a.json:
         print(json.dumps(resultado, ensure_ascii=False, indent=2))

@@ -5,15 +5,15 @@ Conjunto de testes executáveis, casos editoriais fixos e avaliação de ativaç
 ## Como rodar
 
 ```bash
-# Bateria completa da skill universal (62 testes)
+# Bateria completa da skill universal (63 testes)
 python3 -m unittest discover -s super-writing/tests -p 'test_*.py' -v
 
 # Bateria completa da skill de vídeo (23 testes: grafo, check_sync e teleprompter)
 python3 -m unittest discover -s super-writing-video/tests -p 'test_*.py' -v
 
-# Validar spec Agent Skills, orçamento, módulos órfãos, paridade de links e índices
-python3 super-writing/scripts/validate_graph.py
-python3 super-writing-video/scripts/validate_graph.py
+# Validar spec Agent Skills, orçamento (--budget), módulos órfãos, duplicatas, links e índices
+python3 super-writing/scripts/validate_graph.py --budget
+python3 super-writing-video/scripts/validate_graph.py --budget
 
 # Verificar um caso editorial automatizado/parcial em uma saída salva
 python3 super-writing/tests/casos.py ED-10 saida.txt --detalhe
@@ -34,7 +34,7 @@ python3 super-writing-video/scripts/check_sync.py diretor.md narracao.md
 
 ## O que é verificado
 
-- **Skill universal (`super-writing/tests/`)**: segmentador de frases, transcrições, estilometria (`mattr_50`, `cv_frases`, ancoragem), `--diff`, `--baseline`/`--against` e `--lint` PT-BR (`test_analyze.py`), verificador de casos (`test_casos.py`), grafo universal + detecção de módulos órfãos (`test_graph.py`), spec Agent Skills e dataset de ativação `triggers.json` (`test_triggers.py`), e harness de benchmark (`test_benchmark.py`).
-- **Skill de vídeo (`super-writing-video/tests/`)**: grafo de vídeo + detecção de módulos órfãos (`test_graph_video.py`), sincronia determinística diretor ↔ narração (`test_sync.py`) e validação/persistência do teleprompter (`test_narracao.py`).
+- **Skill universal (`super-writing/tests/`)**: segmentador de frases, transcrições, estilometria (`mattr_50`, `cv_frases`, ancoragem, `variacao_aberturas`, `densidade_conectivos`, `flesch_pt`), `--diff`, `--baseline`/`--against` e `--lint` PT-BR (`test_analyze.py`), verificador de casos (`test_casos.py`), grafo universal + módulos órfãos + duplicatas + orçamento por rota (`test_graph.py`), spec Agent Skills e dataset de ativação `triggers.json` (`test_triggers.py`), e harness de benchmark (`test_benchmark.py`).
+- **Skill de vídeo (`super-writing-video/tests/`)**: grafo de vídeo + módulos órfãos + duplicatas (`test_graph_video.py`), sincronia determinística diretor ↔ narração (`test_sync.py`) e validação/persistência do teleprompter (`test_narracao.py`).
 - **Benchmark científico (`benchmark_cases.json` + `benchmark.py`)**: 20 casos multi-gênero em PT-BR e EN separados entre desenvolvimento (`dev`) e avaliação reservada (`held_out`), mantendo avaliações cegas isoladas do fluxo normal da skill.
 - **Casos editoriais (`CASOS.md`)**: 126 cenários fixos (`[auto]` exato, `[parcial]` forma verificada com fidelidade pendente, sem marca para leitura editorial). Pendente nunca vira aprovado.

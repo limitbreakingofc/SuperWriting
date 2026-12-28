@@ -228,6 +228,16 @@ class TestEstilometriaDiffLint41(unittest.TestCase):
         self.assertGreaterEqual(m_vago["par_abertura_sem_ancora"], 2)
         self.assertGreater(m_anc["mattr_50"], 0.0)
         self.assertGreaterEqual(m_anc["cv_frases"], 0.0)
+        self.assertEqual(m_anc["variacao_aberturas"], 1.0)
+        self.assertGreater(m_anc["flesch_pt"], 0.0)
+
+        monotono = (
+            "Além disso, o sistema funciona bem. Além disso, o sistema economiza tempo. "
+            "Portanto, o sistema ajuda equipes. Entretanto, o sistema exige revisão."
+        )
+        m_mono = analyze.analisar(monotono)
+        self.assertLess(m_mono["variacao_aberturas"], 1.0)
+        self.assertGreater(m_mono["densidade_conectivos"], 5.0)
 
     def test_mattr_janela_50_estavel_por_tamanho(self):
         base = " ".join(f"palavra{i}" for i in range(60)) + "."

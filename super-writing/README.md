@@ -12,20 +12,20 @@ Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcriç
 ## Roteamento, validação e análise
 
 ```bash
-# Resolver módulos para uma tarefa
-python3 scripts/route.py texto_falado --condicao calibrar_com_amostra --compact
+# Resolver módulos e medir orçamento de tokens para uma tarefa
+python3 scripts/route.py texto_falado --condicao calibrar_com_amostra --compact --budget
 
-# Validar spec Agent Skills, orçamento de tokens, links, travessões e índice
-python3 scripts/validate_graph.py
+# Validar spec Agent Skills, orçamento (--budget), módulos órfãos, duplicatas, links, travessões e índice
+python3 scripts/validate_graph.py --budget
 python3 scripts/validate_graph.py --write-index
 
-# Analisar ritmo (cv_frases), MATTR-50, ancoragem, transcrições e lint PT-BR
+# Analisar ritmo (cv_frases), MATTR-50, ancoragem, aberturas, conectivos, flesch_pt, transcrições e lint PT-BR
 python3 scripts/analyze.py arquivo.md --lint --publicado --json
 python3 scripts/analyze.py --diff fonte.txt rascunho.txt --json
 python3 scripts/analyze.py --against rascunho.txt amostra1.txt amostra2.txt
 python3 scripts/analyze.py arquivo.srt --transcricao --json
 
-# Rodar a bateria de testes (62 testes: estilometria, diff, grafo, triggers e benchmark)
+# Rodar a bateria de testes (63 testes: estilometria, diff, grafo, orçamento, triggers e benchmark)
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 # Listar casos do benchmark científico (10 dev + 10 held_out)

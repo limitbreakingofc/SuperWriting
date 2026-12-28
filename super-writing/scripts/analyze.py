@@ -231,6 +231,28 @@ def metricas_ancoragem(texto):
         "par_fechamento_sem_ancora": fechamento_sem,
     }
 
+CONECTIVOS_DISCURSIVOS = re.compile(
+    r"\b(?:além\s+disso|portanto|entretanto|contudo|todavia|no\s+entanto|porém|"
+    r"por\s+isso|assim|dessa\s+forma|desta\s+forma|logo|ademais|consequentemente|"
+    r"moreover|furthermore|however|therefore|additionally|consequently|"
+    r"nevertheless|nonetheless)\b",
+    re.I,
+)
+GRUPOS_VOGAIS = re.compile(r"[aeiouáéíóúâêôãõàü]+", re.I)
+
+def _silabas_aprox(palavra):
+    grupos = GRUPOS_VOGAIS.findall(palavra)
+    return max(1, len(grupos))
+
+def _variacao_aberturas(sents):
+    """Proporção de aberturas únicas de frase (até 2 palavras iniciais)."""
+    if not sents:
+        return 0.0
+    if len(sents) == 1:
+        return 1.0
+    aberturas = [tuple(p.lower() for p in s[:2]) for s in sents]
+    return round(len(set(aberturas)) / len(aberturas), 3)
+
 def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
     if transcricao:
         texto = limpar_transcricao(texto)
@@ -248,6 +270,18 @@ def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
         sum(abs(a - b) for a, b in zip(lens, lens[1:])) / (len(lens) - 1)
         if len(lens) >= 2 else 0.0
     )
+    palavras_alfa = [p for p in palavras if p.isalpha()]
+    silabas_por_palavra = (
+        sum(_silabas_aprox(p) for p in palavras_alfa) / len(palavras_alfa)
+        if palavras_alfa else 0.0
+    )
+    # Flesch adaptado ao português (Martins et al., 1996 / NILC-USP); sinal diagnóstico.
+    flesch_pt = (
+        round(248.835 - (1.015 * media) - (84.6 * silabas_por_palavra), 1)
+        if (sents and palavras_alfa) else 0.0
+    )
+    conectivos = len(CONECTIVOS_DISCURSIVOS.findall(texto))
+    dens_conectivos = round((conectivos / len(palavras)) * 100, 2) if palavras else 0.0
     anc = metricas_ancoragem(texto)
     return {
         "palavras": len(palavras),
@@ -257,6 +291,9 @@ def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
         "desvio_palavras_frase": round(desvio, 2),
         "cv_frases": round(cv, 3),
         "diff_adjacente_frases": round(diff_adj, 2),
+        "variacao_aberturas": _variacao_aberturas(sents),
+        "densidade_conectivos": dens_conectivos,
+        "flesch_pt": flesch_pt,
         "diversidade_lexical": round(len({p.lower() for p in palavras}) / len(palavras), 2) if palavras else 0.0,
         "mattr_50": calcular_mattr(palavras, 50),
         "taxa_ancoragem": anc["taxa_ancoragem"],

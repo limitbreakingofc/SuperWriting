@@ -102,11 +102,23 @@ def validar(grafo=None):
     for cond in sorted(condicoes - condicoes_usadas):
         erros.append(f"condição declarada sem uso em ligações: {cond}")
 
-    # Links locais, ausência de travessões e paridade links <-> graph.json.
+    # Links locais, ausência de travessões, paridade links <-> graph.json e duplicatas exatas.
+    instrucoes_vistas = {}
     for arquivo in [ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md")):
         texto = arquivo.read_text(encoding="utf-8")
         if "—" in texto:
             erros.append(f"{arquivo.name}: contém travessão (—), evitando priming de sinal de IA")
+        for linha in texto.splitlines():
+            m_inst = re.match(r"^\s*(?:[-*+]|\d+\.)\s+(.+)$", linha)
+            if m_inst:
+                norm = re.sub(r"\s+", " ", m_inst.group(1).strip().lower())
+                if len(norm) >= 75:
+                    if norm in instrucoes_vistas and instrucoes_vistas[norm] != arquivo.name:
+                        erros.append(
+                            f"instrução duplicada entre {instrucoes_vistas[norm]} e {arquivo.name}: {norm[:60]}..."
+                        )
+                    else:
+                        instrucoes_vistas[norm] = arquivo.name
         for alvo in re.findall(r"\]\(([^)]+)\)", texto):
             if alvo.startswith(("http://", "https://", "#", "mailto:")):
                 continue
@@ -161,9 +173,22 @@ def escrever_indice():
         skill = skill.rstrip() + "\n\n" + bloco + "\n"
     caminho.write_text(skill, encoding="utf-8")
 
+def imprimir_orcamento():
+    arquivos = [ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md"))
+    total_tok = 0
+    for arq in arquivos:
+        txt = arq.read_text(encoding="utf-8")
+        tok = round(len(txt) / 3.8)
+        total_tok += tok
+        rel = arq.relative_to(ROOT)
+        print(f"{str(rel):34s} {len(txt.splitlines()):4d} linhas  {len(txt.split()):5d} palavras  ~{tok:5d} tokens")
+    print(f"{'TOTAL':34s} {'':21s} ~{total_tok:5d} tokens")
+
 def main():
     if "--write-index" in sys.argv:
         escrever_indice()
+    if "--budget" in sys.argv:
+        imprimir_orcamento()
     try:
         erros = validar()
     except Exception as e:  # manifesto ilegível: mensagem clara, sem traceback
@@ -173,7 +198,7 @@ def main():
         for erro in erros:
             print("erro:", erro, file=sys.stderr)
         return 1
-    print("grafo e arquitetura válidos: spec, orçamento, módulos, ligações, links e índice conferem")
+    print("grafo e arquitetura válidos: spec, orçamento, módulos, duplicatas, ligações, links e índice conferem")
     return 0
 
 if __name__ == "__main__":
