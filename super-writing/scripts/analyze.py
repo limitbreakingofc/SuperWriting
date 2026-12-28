@@ -437,6 +437,26 @@ def _grau_alcance(texto):
         re.sub(r"\s+", " ", m.group(0).lower())
         for m in GRAU_ALCANCE.finditer(texto))
 
+# Avaliação e perspectiva do autor também são fato: apagar "robusto",
+# "consistência", "marco" ou "bem posicionado para crescer" na subtração
+# muda o que a fonte afirma sobre qualidade, peso e direção futura.
+# Como o grau, a perda sai listada para conferência, não como violação:
+# equivalente no mesmo grau ("forte", "passo importante") é leitura e
+# passa; corte seco ou rebaixamento é fato perdido. A lista é alarme
+# de inventário, não lista de palavra banida nem de palavra obrigatória.
+AVALIACAO = re.compile(
+    r"\b(?:robust[oa]s?|consistente?s?|consistência|significativ[oa]s?|"
+    r"marco|compromisso|bem\s+posicionad[oa]s?|prepara\s+o\s+caminho|"
+    r"robust|consistent|consistency|significant|milestone|commitment|"
+    r"well\s+positioned|paves\s+the\s+way)\b",
+    re.I,
+)
+
+def _avaliacao(texto):
+    return collections.Counter(
+        re.sub(r"\s+", " ", m.group(0).lower())
+        for m in AVALIACAO.finditer(texto))
+
 # Menção numérica com valor e tipo: a comparação é por valor+tipo, não
 # pela grafia. Tipos: "numero", "percentual", "pontos_percentuais" e
 # "moeda:<código>". Percentual e pontos percentuais do mesmo valor são
@@ -851,6 +871,7 @@ def inventario_factual(texto):
                         for m in DATA_TOKEN.finditer(texto)),
         "negacoes": {"total": sum(neg.values()), "itens": dict(sorted(neg.items()))},
         "grau_alcance": dict(sorted(_grau_alcance(texto).items())),
+        "avaliacao": dict(sorted(_avaliacao(texto).items())),
     }
 
 def conferir_inventario(fonte, candidata):
@@ -938,6 +959,10 @@ def diff_preservacao(fonte, rascunho):
     grau_perdidos = {k: [grau_src[k], grau_dst.get(k, 0)]
                      for k in sorted(grau_src)
                      if grau_dst.get(k, 0) < grau_src[k]}
+    aval_src, aval_dst = _avaliacao(fonte), _avaliacao(rascunho)
+    aval_perdidos = {k: [aval_src[k], aval_dst.get(k, 0)]
+                     for k in sorted(aval_src)
+                     if aval_dst.get(k, 0) < aval_src[k]}
 
     cit_src = _extrair_citacoes(fonte)
     cit_dst = _extrair_citacoes(rascunho)
@@ -971,6 +996,7 @@ def diff_preservacao(fonte, rascunho):
             "negacoes": [neg_src, neg_dst],
             "escopo_certeza": esc_perdidos,
             "grau_alcance": grau_perdidos,
+            "avaliacao": aval_perdidos,
             "citacoes_e_codigo": cit_perdidas,
             "urls": url_perdidas,
         },
@@ -1647,6 +1673,8 @@ def main():
             print("numeros:", ", ".join(inv["numeros"]) or "nenhum")
             print("datas:", ", ".join(inv["datas"]) or "nenhuma")
             print(f"negacoes: {inv['negacoes']['total']} {inv['negacoes']['itens']}")
+            print("grau_alcance:", json.dumps(inv["grau_alcance"], ensure_ascii=False) if inv["grau_alcance"] else "nenhum")
+            print("avaliacao:", json.dumps(inv["avaliacao"], ensure_ascii=False) if inv["avaliacao"] else "nenhuma")
         return 0
 
     if a.diff:
@@ -1667,6 +1695,8 @@ def main():
             print("datas_perdidas:", ", ".join(p["datas"]) or "nenhuma")
             print("datas_novas:", ", ".join(ac["datas"]) or "nenhuma")
             print("escopo_reduzido:", json.dumps(p["escopo_certeza"], ensure_ascii=False) if p["escopo_certeza"] else "nenhum")
+            print("grau_alcance_perdido:", json.dumps(p["grau_alcance"], ensure_ascii=False) if p["grau_alcance"] else "nenhum")
+            print("avaliacao_perdida:", json.dumps(p["avaliacao"], ensure_ascii=False) if p["avaliacao"] else "nenhuma")
             print("citacoes_perdidas:", ", ".join(p["citacoes_e_codigo"]) or "nenhuma")
             print("urls_perdidas:", ", ".join(p["urls"]) or "nenhuma")
             print("nomes_proprios_novos:", ", ".join(ac["nomes_proprios"]) or "nenhum")

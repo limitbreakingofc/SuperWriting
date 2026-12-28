@@ -1,6 +1,6 @@
 # Humanização em inglês
 
-Consultar ao humanizar ou reescrever texto em inglês (condição `texto_en`, sem `texto_ptbr`). Dispensar em texto em outro idioma. As regras do núcleo valem igual: subtração primeiro, condição e exceção na mesma frase do fato, ressalva subordinada com força e escopo inalterados, grau e alcance no inventário. Este módulo só dá a operação nativa em inglês; sinal em conjunto manda, palavra isolada não reprova e nenhuma lista aqui é regra de palavra banida.
+Consultar ao humanizar ou reescrever texto em inglês (condição `texto_en`, sem `texto_ptbr`). Dispensar em texto em outro idioma. As regras do núcleo valem igual: edição mínima eficaz como padrão em humanizar, subtração da encenação sem apagar avaliação, condição e exceção junto do fato, grau, alcance e avaliação no inventário. Este módulo só dá a operação nativa em inglês; sinal em conjunto manda, palavra isolada não reprova e nenhuma lista aqui é regra de palavra banida.
 
 ## Cartões operacionais
 
@@ -24,15 +24,15 @@ Consultar ao humanizar ou reescrever texto em inglês (condição `texto_en`, se
   - Teste: a segunda frase limita a primeira? Então é uma frase só, com a condição subordinada (if, unless, except, only, subject to).
   - Transformação: "The fee is waived for students" ou "The fee is waived unless the course has already started", força e escopo inalterados.
   - Manter: ressalva em gênero analítico pode ter posição própria; disclaimer causal explícito só se o rascunho afirma causa ou o gênero pede avaliação de evidência.
-- **Copy virando ficha de fragmentos**:
-  - Sinal: sequência de frases curtas sem verbo ou sem ligação em texto que vende ou convida ("Fast. Simple. Yours.").
-  - Teste: fundir com conector perde ritmo real ou só perde o molde? Fragmento isolado de ênfase passa; rajada reprova.
-  - Transformação: frase completa com benefício e condição juntos ("It installs in five minutes and works offline, so the trip does not depend on signal").
-  - Manter: fragmento único que a voz do autor usa como ênfase, sem repetir o padrão.
+- **Copy: ritmo intencional contra ficha de fragmentos**:
+  - Sinal: sequência de frases curtas sem verbo ou ligação ("Fast. Simple. Yours."), ou o erro inverso, fundir batidas de copy numa frase longa e achatada.
+  - Teste: cada batida carrega fato ou função (oferta, prazo, preço, garantia, chamada, fecho) nesta ordem? Então a separação é ritmo da peça. Rajada vazia, sem fato nem função, é molde.
+  - Transformação: rajada vazia vira frase completa com benefício e condição juntos; batida com função fica separada, só com o enchimento cortado.
+  - Manter: fecho curto de ênfase do autor ("No fluff. Just results.") e a cadência que separa condição de chamada.
 - **Vocabulário de época e contraste encenado**:
   - Sinal: em conjunto, "delve", "tapestry", "leverage", "not just X, it's Y", gerúndio avaliativo de fechamento ("highlighting the importance of...") e moral que repete o parágrafo.
-  - Teste: troque pelo fato concreto que a palavra esconde; se não há fato, corte a cauda. Termo técnico exato do domínio fica ("leverage" em finanças, "robust" em estatística).
-  - Transformação: termine no último fato útil, sem frase nova de conclusão.
+  - Teste: a palavra esconde fato ou carrega avaliação do autor? Fato escondido se nomeia; avaliação ("significant milestone", "robust performance", perspectiva de crescimento) fica em equivalente no mesmo grau, nunca rebaixada a "step" seco nem apagada. Termo técnico exato fica ("leverage" em finanças, "robust" em estatística). Contraste "not just X, it's Y" é adição ou prioridade, não insuficiência ("X is not enough").
+  - Transformação: corte a encenação e termine no último fato ou avaliação afirmada, sem frase nova de conclusão.
   - Manter: travessão preciso e único fica; excesso é sinal, proibição absoluta não existe. Dois-pontos de revelação repetido também é sinal, não conserto do travessão.
 
 - **Esqueleto burocrático preservado**:

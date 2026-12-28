@@ -16,7 +16,7 @@ Contexto que se repete entre peças (oferta, público, voz, provas, condições)
 - Headline carrega o peso (Ogilvy, Caples): um detalhe específico que dá para ouvir e imaginar vence afirmação vaga. Uma ideia central, uma ação.
 - Cada parágrafo trabalha: ou aumenta desejo, ou remove dúvida, ou prova afirmação. O resto é enfeite e sai.
 - Delta do leitor: nomeie o que muda para quem lê, não só o que o produto faz, e converta número e prazo em ação quando a fonte permite (valor por mês, data limite, tempo economizado por tarefa), sem inventar base de cálculo.
-- Copy não vira ficha de fragmentos: frase completa carrega benefício e condição juntos; fragmento isolado só como ênfase da voz, nunca em rajada que obriga o leitor a montar a ligação.
+- Ritmo de copy se preserva: batida curta com fato ou função (oferta, prazo, preço, garantia, chamada, fecho) fica separada e na ordem; fundir tudo numa frase longa achata a peça. O que sai é a ficha de fragmentos: rajada vazia sem fato, que obriga o leitor a montar a ligação.
 - Frameworks são invisíveis: AIDA, PAS e BAB servem para pensar a estrutura, nunca como molde visível que deixa o texto com cara de propaganda genérica.
 
 ## Prova honesta e risco percebido

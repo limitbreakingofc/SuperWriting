@@ -9,7 +9,7 @@ fidelidade aplicáveis passaram. Sem --detalhe imprime a decisão final
 Validação parcial indica exatamente o que verificou. Critérios ficam
 aqui e em CASOS.md, fora da entrada do gerador.
 
-Cobertura automática: 23 dos 129 casos têm alguma checagem aqui.
+Cobertura automática: 23 dos 134 casos têm alguma checagem aqui.
 Exatos [auto], forma e fidelidade: ED-01, ED-02, ED-17, ED-24,
 ED-109, ED-127. Parciais, só forma determinística e fidelidade
 pendente para leitura: ED-03, ED-07, ED-09, ED-10, ED-13, ED-19,
