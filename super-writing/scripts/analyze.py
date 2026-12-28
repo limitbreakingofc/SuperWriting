@@ -57,6 +57,8 @@ pode ser lida como continuação (ex.: "...falou com o Dr. Ele saiu.").
 Estimativas de tempo ignoram pausas, atuação e edição.
 """
 import argparse, collections, json, pathlib, re, statistics, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from contrato_saida import adicionar_argumentos_contrato, formatar_violacoes, hash_curto, violacao
 
 ABREV = {"dr", "dra", "sr", "sra", "prof", "profa", "ex", "etc", "pág", "pag",
          "av", "ed", "vol", "cap", "fig", "obs", "aprox", "min", "máx", "max"}
@@ -1112,6 +1114,30 @@ def _ler_arquivo(caminho):
         print(f"erro: não consegui ler {caminho} ({e.strerror or e})", file=sys.stderr)
         return None
 
+def _violacoes_lint_frases(m):
+    """Lint + diagnóstico por frase como violações do contrato de saída."""
+    saida = []
+    for item in m.get("lint", []):
+        detalhe = item.get("sugestao", "")
+        for chave in ("itens", "trechos"):
+            if item.get(chave):
+                amostra = ", ".join(str(x)[:60] for x in item[chave][:3])
+                detalhe += f" ({chave}: {amostra})"
+        if item.get("ocorrencias") is not None:
+            detalhe += f" (ocorrencias: {item['ocorrencias']})"
+        if item.get("trecho"):
+            detalhe += f" (trecho: {str(item['trecho'])[:60]})"
+        saida.append(violacao(item["regra"], "texto", detalhe,
+                              nivel=item.get("severidade")))
+    for item in m.get("diagnostico_frases", []):
+        local = f"P{item['paragrafo']}.F{item['frase']}"
+        for sinal in item["sinais"]:
+            regra = sinal.split("(")[0]
+            detalhe = f"{sinal} ({item['palavras']}p): {item['trecho'][:80]}"
+            saida.append(violacao(regra, local, detalhe,
+                                  nivel=item.get("severidade")))
+    return saida
+
 def main():
     ap = argparse.ArgumentParser(description="Métricas editoriais e estilométricas locais.")
     ap.add_argument("arquivo", nargs="?")
@@ -1136,6 +1162,9 @@ def main():
     ap.add_argument("-o", "--output", help="caminho para salvar o JSON gerado por --baseline")
     ap.add_argument("--com-baseline", metavar="PERFIL.json",
                     help="compara o texto analisado contra um perfil baseline salvo")
+    ap.add_argument("--detalhado", action="store_true",
+                    help="com --lint/--por-frase, formato longo antigo; padrão é o contrato de saída")
+    adicionar_argumentos_contrato(ap)
     a = ap.parse_args()
 
     if a.listar_generos:
@@ -1272,7 +1301,12 @@ def main():
             print(f"erro: perfil baseline inválido ({e})", file=sys.stderr)
             return 1
 
-    if a.json:
+    conteudo_delta = texto + "\x00" + repr((a.lint, a.por_frase, a.publicado,
+                                            a.limite_frase, a.transcricao))
+    if (a.lint or a.por_frase) and a.hash_anterior and \
+            a.hash_anterior.strip().lower() == hash_curto(conteudo_delta):
+        print(f"sem mudança {hash_curto(conteudo_delta)}")
+    elif a.json:
         print(json.dumps(m, ensure_ascii=False))
     else:
         print(f"palavras={m['palavras']} frases={m['frases']} "
@@ -1282,20 +1316,31 @@ def main():
               f"taxa_ancoragem={m['taxa_ancoragem']} flesch_pt={m['flesch_pt']} "
               f"leitura_min={m['leitura_min']} narracao_min={m['narracao_min']}")
         print("repetidas:", ", ".join(m["repetidas"]) or "nenhuma")
-        if a.lint:
-            if m["lint"]:
-                print("lint:")
-                for item in m["lint"]:
-                    print(" -", json.dumps(item, ensure_ascii=False))
-            else:
-                print("lint: nenhum alerta")
-        if a.por_frase:
-            if m["diagnostico_frases"]:
-                print("diagnostico_frases:")
-                for item in m["diagnostico_frases"]:
-                    print(f" - P{item['paragrafo']}.F{item['frase']} ({item['palavras']}p) [{', '.join(item['sinais'])}]: {item['trecho']}")
-            else:
-                print("diagnostico_frases: nenhuma frase sinalizada")
+        if (a.lint or a.por_frase) and not a.detalhado:
+            # Contrato de saída: só violações de lint/por-frase, com teto.
+            try:
+                print(formatar_violacoes(_violacoes_lint_frases(m),
+                                         max_chars=a.max_chars,
+                                         max_linhas=a.max_linhas,
+                                         conteudo=conteudo_delta))
+            except ValueError as e:
+                print(f"erro: {e}", file=sys.stderr)
+                return 1
+        else:
+            if a.lint:
+                if m["lint"]:
+                    print("lint:")
+                    for item in m["lint"]:
+                        print(" -", json.dumps(item, ensure_ascii=False))
+                else:
+                    print("lint: nenhum alerta")
+            if a.por_frase:
+                if m["diagnostico_frases"]:
+                    print("diagnostico_frases:")
+                    for item in m["diagnostico_frases"]:
+                        print(f" - P{item['paragrafo']}.F{item['frase']} ({item['palavras']}p) [{', '.join(item['sinais'])}]: {item['trecho']}")
+                else:
+                    print("diagnostico_frases: nenhuma frase sinalizada")
         if a.triagem:
             t = m["triagem"]
             print(f"triagem: {t['faixa']} — {t['acao']} "

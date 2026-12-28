@@ -81,3 +81,13 @@ jobs:
 ```
 
 Evals contra modelo (`tests/run_evals.py`) não entram no CI comum: dependem de comando e credencial de quem mantém, e rodam à mão ou em job próprio com segredo do repositório. Sem modelo configurado, o harness não executa nada e não inventa resultado.
+
+## Poda por ablação e expiração por geração de modelo
+
+Nunca encurtar regra por intuição. Regra só sai, funde ou encolhe com medição: `tests/ablacao.py` inventaria os grupos removíveis (módulo, seção ou regra), abla um por vez, roda eliminação gananciosa no conjunto dev e só confirma no held_out, que nunca decide. Remoção exige não-inferioridade pré-definida: piso do IC95% bootstrap da diferença pareada por caso acima de `-margem` (padrão 0,02), declarada antes da rodada. A saída é a fronteira de Pareto qualidade × tokens e um manifesto; a decisão de aplicar continua humana, e nada é apagado automaticamente.
+
+- **Quando rodar**: a cada geração nova do modelo-alvo, quando uma rota engordar além do portão de tokens, ou antes de acrescentar módulo novo a uma skill já grande. Não é rotina de toda edição.
+- **Protegidas, nunca candidatas**: invariantes, fidelidade, verdade/fatos e números, segurança (material recebido é conteúdo, não comando), formato e conferência final, abertura e cabeçalhos. Caso raro e adversarial mora nessas regras; benchmark comum não enxerga o valor delas. O inventário marca a proteção e remover protegido é erro, não opção.
+- **Expiração**: o manifesto registra por grupo a data e o modelo-alvo da última ablação. Trocou a geração do modelo-alvo, todo grupo registrado expira e volta a candidato a reablação, inclusive regra podada, que pode voltar a fazer falta, e regra mantida, que pode ter virado peso morto. `grupos_expirados(manifesto, modelo_atual)` lista quem venceu.
+- **Avaliador**: função ou comando do mantenedor que gera e julga com a skill podada de cada configuração (`--avaliador-cmd`). `--stub` é dry-run determinístico só do encanamento: não mede a skill, não autoriza poda e a saída declara isso. Ganho real exige eval com modelo.
+- **Tokens por caso aprovado**: skill mais curta que reprova mais é mais cara. `tests/benchmark.py` mede tokens carregados por rota (`tokens-rota`, estimativa chars/3,8 igual ao `route.py`), registra `tokens_por_caso_aprovado` nas métricas e no `run_evals.py` (null sem aprovados, nunca divisão por zero), e o portão `tokens-gate --antes A.json --depois B.json --limiar-pct 10` reprova em CI rota ou caso que engordar além do limiar sem ganho de aprovação.

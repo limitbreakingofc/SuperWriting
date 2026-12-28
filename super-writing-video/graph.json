@@ -61,17 +61,20 @@
   "roteiro": {
    "caminho": "references/roteiro.md",
    "finalidade": "estrutura e montagem de roteiro",
-   "quando": "roteiro de vídeo ou áudio"
+   "quando": "roteiro de vídeo ou áudio",
+   "leitura_integral": true
   },
   "roteiro-entrega": {
    "caminho": "references/roteiro-entrega.md",
    "finalidade": "entrega em par sincronizado diretor e narração",
-   "quando": "vídeo narrado com cenas, teleprompter ou dois arquivos"
+   "quando": "vídeo narrado com cenas, teleprompter ou dois arquivos",
+   "leitura_integral": true
   },
   "youtube": {
    "caminho": "references/youtube.md",
    "finalidade": "plataforma YouTube e CTA de abertura animado",
-   "quando": "título, miniatura, descrição ou CTA animado"
+   "quando": "título, miniatura, descrição ou CTA animado",
+   "secoes_integrais": ["cta-de-abertura-com-animacao-fixa"]
   },
   "narracao": {
    "caminho": "references/narracao.md",

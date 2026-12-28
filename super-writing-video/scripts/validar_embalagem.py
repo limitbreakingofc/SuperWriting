@@ -4,6 +4,7 @@
 Uso:
   validar_embalagem.py --titulo "..." --miniatura "..." [--estrito] [--json]
   validar_embalagem.py --descricao descricao.md [--capitulos capitulos.txt]
+  [--max-chars N] [--max-linhas N] [--hash-anterior HASH] [--detalhado]
 
 Erros são regras da plataforma que quebram a peça em silêncio (capítulo que
 não ativa, hashtag ignorada, título ou descrição acima do limite). Avisos
@@ -14,6 +15,8 @@ aviso também reprova. Sem rede: link é conferido no formato, nunca aberto.
 """
 import argparse, json, pathlib, re, sys, unicodedata
 from urllib.parse import urlparse
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from contrato_saida import adicionar_argumentos_contrato, formatar_violacoes, hash_curto, violacao
 
 LIMITE_TITULO = 100
 CORTE_CELULAR = 52  # faixa de 50 a 55 caracteres onde o feed costuma cortar
@@ -27,8 +30,8 @@ def _norm(texto):
     t = unicodedata.normalize("NFKD", texto.lower())
     return "".join(c for c in t if not unicodedata.combining(c))
 
-def _achado(nivel, area, detalhe):
-    return {"nivel": nivel, "area": area, "detalhe": detalhe}
+def _achado(nivel, area, detalhe, regra="sem_regra"):
+    return {"nivel": nivel, "area": area, "regra": regra, "detalhe": detalhe}
 
 def previa_celular(titulo, corte=CORTE_CELULAR):
     """Aproximação do título no feed do celular: corta e marca com reticências."""
@@ -41,59 +44,59 @@ def validar_titulo(titulo):
     achados = []
     t = " ".join(titulo.split())
     if not t:
-        return [_achado("erro", "titulo", "título vazio")]
+        return [_achado("erro", "titulo", "título vazio", regra="titulo_vazio")]
     if len(t) > LIMITE_TITULO:
         achados.append(_achado("erro", "titulo",
-            f"{len(t)} caracteres, acima do limite de {LIMITE_TITULO} do YouTube"))
+            f"{len(t)} caracteres, acima do limite de {LIMITE_TITULO} do YouTube", regra="titulo_acima_limite"))
     if len(t) > 55:
         achados.append(_achado("aviso", "titulo",
             f"{len(t)} caracteres: o feed do celular corta por volta de 50 a 55; "
-            f"prévia: \"{previa_celular(t)}\""))
+            f"prévia: \"{previa_celular(t)}\"", regra="titulo_corte_celular"))
     palavras = re.findall(r"[\wÀ-ÿ]+", t)
     if palavras and _norm(palavras[0]) in PALAVRAS_FRACAS_INICIO:
         achados.append(_achado("aviso", "titulo",
             f"começa com palavra fraca ('{palavras[0]}'); a palavra importante vai na frente, "
-            "porque o celular corta o final"))
+            "porque o celular corta o final", regra="titulo_palavra_fraca"))
     ancora = re.search(r"\d|[A-ZÀ-Ý][a-zà-ÿ]{2,}", t[1:]) if len(t) > 1 else None
     if ancora and ancora.start() + 1 > CORTE_CELULAR:
         achados.append(_achado("aviso", "titulo",
-            "número ou nome só aparece depois do corte do celular; suba a âncora para a frente"))
+            "número ou nome só aparece depois do corte do celular; suba a âncora para a frente", regra="titulo_ancora_tardia"))
     letras = [c for c in t if c.isalpha()]
     if letras:
         maiusculas = sum(1 for c in letras if c.isupper())
         if len(letras) >= 10 and maiusculas / len(letras) > 0.5:
             achados.append(_achado("aviso", "titulo",
-                "caixa alta excessiva: grita no feed e cansa a leitura; reserve para uma palavra"))
+                "caixa alta excessiva: grita no feed e cansa a leitura; reserve para uma palavra", regra="titulo_caixa_alta"))
     m = re.search(r":\s*(.+)$", t)
     if m and not re.match(r"(parte|episodio|ep\.?|capitulo|\d)", _norm(m.group(1))):
         achados.append(_achado("aviso", "titulo",
             "dois-pontos de revelação: costuma ter cara de fórmula; confira se a frase "
-            "não fica mais forte sem o suspense depois dos dois-pontos"))
+            "não fica mais forte sem o suspense depois dos dois-pontos", regra="titulo_dois_pontos"))
     return achados
 
 def validar_miniatura(texto, titulo=None):
     achados = []
     t = " ".join(texto.split())
     if not t:
-        return [_achado("erro", "miniatura", "texto de miniatura vazio")]
+        return [_achado("erro", "miniatura", "texto de miniatura vazio", regra="miniatura_vazia")]
     palavras = t.split()
     if len(palavras) > 4:
         achados.append(_achado("aviso", "miniatura",
             f"{len(palavras)} palavras: miniatura legível no celular pede poucas palavras, "
-            "o sentimento em vez da frase inteira"))
+            "o sentimento em vez da frase inteira", regra="miniatura_muitas_palavras"))
     longas = [p for p in palavras if len(re.sub(r"[^\wÀ-ÿ]", "", p)) > 12]
     if longas:
         achados.append(_achado("aviso", "miniatura",
-            f"palavra longa demais para ler de relance no celular: '{longas[0]}'"))
+            f"palavra longa demais para ler de relance no celular: '{longas[0]}'", regra="miniatura_palavra_longa"))
     if len(t) > 30:
         achados.append(_achado("aviso", "miniatura",
-            f"{len(t)} caracteres no total: em tamanho de celular a letra encolhe e some"))
+            f"{len(t)} caracteres no total: em tamanho de celular a letra encolhe e some", regra="miniatura_longa"))
     if titulo:
         do_titulo = {_norm(p) for p in re.findall(r"[\wÀ-ÿ]+", titulo) if len(p) > 3}
         da_miniatura = {_norm(p) for p in re.findall(r"[\wÀ-ÿ]+", t) if len(p) > 3}
         if da_miniatura and len(da_miniatura & do_titulo) / len(da_miniatura) > 0.6:
             achados.append(_achado("aviso", "miniatura",
-                "repete o título: título informa o assunto e a dúvida, miniatura passa o sentimento"))
+                "repete o título: título informa o assunto e a dúvida, miniatura passa o sentimento", regra="miniatura_repete_titulo"))
     return achados
 
 CAPITULO_RE = re.compile(r"^\s*(?:[-*]\s*)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*[-:.]?\s*(.*)$")
@@ -124,31 +127,31 @@ def validar_capitulos(texto, obrigatorio=False):
     if not capitulos:
         if obrigatorio:
             achados.append(_achado("erro", "capitulos",
-                "nenhum capítulo reconhecido; formato esperado por linha: 00:00 Título"))
+                "nenhum capítulo reconhecido; formato esperado por linha: 00:00 Título", regra="capitulos_ausentes"))
         return achados
     for cap in capitulos:
         if cap["segundos"] < 0:
-            achados.append(_achado("erro", "capitulos", f"tempo inválido na linha: '{cap['linha']}'"))
+            achados.append(_achado("erro", "capitulos", f"tempo inválido na linha: '{cap['linha']}'", regra="capitulo_tempo_invalido"))
         if not cap["titulo"]:
-            achados.append(_achado("aviso", "capitulos", f"capítulo sem título: '{cap['linha']}'"))
+            achados.append(_achado("aviso", "capitulos", f"capítulo sem título: '{cap['linha']}'", regra="capitulo_sem_titulo"))
         elif len(cap["titulo"]) > 50:
             achados.append(_achado("aviso", "capitulos",
-                f"título de capítulo longo ({len(cap['titulo'])} caracteres): '{cap['titulo'][:40]}...'"))
+                f"título de capítulo longo ({len(cap['titulo'])} caracteres): '{cap['titulo'][:40]}...'", regra="capitulo_titulo_longo"))
     validos = [c for c in capitulos if c["segundos"] >= 0]
     if validos and validos[0]["segundos"] != 0:
         achados.append(_achado("erro", "capitulos",
-            "o primeiro capítulo precisa começar em 00:00, senão o YouTube não ativa os capítulos"))
+            "o primeiro capítulo precisa começar em 00:00, senão o YouTube não ativa os capítulos", regra="capitulo_primeiro_nao_zero"))
     if len(validos) < 3:
         achados.append(_achado("erro", "capitulos",
-            f"só {len(validos)} capítulo(s): o YouTube exige no mínimo 3, senão viram texto morto na descrição"))
+            f"só {len(validos)} capítulo(s): o YouTube exige no mínimo 3, senão viram texto morto na descrição", regra="capitulos_menos_tres"))
     for anterior, atual in zip(validos, validos[1:]):
         if atual["segundos"] <= anterior["segundos"]:
             achados.append(_achado("erro", "capitulos",
-                f"ordem não crescente: '{atual['linha']}' vem depois de '{anterior['linha']}'"))
+                f"ordem não crescente: '{atual['linha']}' vem depois de '{anterior['linha']}'", regra="capitulo_ordem"))
         elif atual["segundos"] - anterior["segundos"] < 10:
             achados.append(_achado("erro", "capitulos",
                 f"menos de 10 segundos entre '{anterior['linha']}' e '{atual['linha']}': "
-                "o YouTube exige no mínimo 10 segundos por capítulo"))
+                "o YouTube exige no mínimo 10 segundos por capítulo", regra="capitulo_intervalo_curto"))
     return achados
 
 def validar_descricao(texto):
@@ -158,40 +161,40 @@ def validar_descricao(texto):
     if caracteres > LIMITE_DESCRICAO:
         achados.append(_achado("erro", "descricao",
             f"{caracteres} caracteres ({bytes_utf8} bytes em UTF-8), acima do limite de "
-            f"{LIMITE_DESCRICAO} caracteres do YouTube"))
+            f"{LIMITE_DESCRICAO} caracteres do YouTube", regra="descricao_acima_limite"))
     hashtags = re.findall(r"#([\wÀ-ÿ]+)", texto)
     if len(hashtags) > HASHTAG_IGNORA:
         achados.append(_achado("erro", "descricao",
-            f"{len(hashtags)} hashtags: acima de {HASHTAG_IGNORA} o YouTube ignora todas"))
+            f"{len(hashtags)} hashtags: acima de {HASHTAG_IGNORA} o YouTube ignora todas", regra="hashtags_ignoradas"))
     elif len(hashtags) > HASHTAG_PADRAO:
         achados.append(_achado("aviso", "descricao",
             f"{len(hashtags)} hashtags: acima do padrão editorial sugerido de {HASHTAG_PADRAO} "
-            "(três temáticas específicas e a do canal, quando houver)"))
+            "(três temáticas específicas e a do canal, quando houver)", regra="hashtags_acima_padrao"))
     for tag in hashtags:
         if len(tag) > 12 and tag == tag.lower():
             achados.append(_achado("aviso", "descricao",
                 f"hashtag longa toda em minúsculas ('#{tag}'): capitalize cada palavra "
-                "para leitura por acessibilidade, no formato #CinemaEmCasa"))
+                "para leitura por acessibilidade, no formato #CinemaEmCasa", regra="hashtag_minusculas"))
         elif len(tag) > 3 and tag == tag.upper():
             achados.append(_achado("aviso", "descricao",
-                f"hashtag toda em caixa alta ('#{tag}'): capitalize cada palavra, no formato #CinemaEmCasa"))
+                f"hashtag toda em caixa alta ('#{tag}'): capitalize cada palavra, no formato #CinemaEmCasa", regra="hashtag_caixa_alta"))
     links = re.findall(r"https?://[^\s)]+|www\.[^\s)]+", texto)
     for link in links:
         limpo = link.rstrip(".,;")
         if limpo.startswith("www."):
             achados.append(_achado("aviso", "descricao",
-                f"link sem esquema ('{limpo}'): escreva com https:// para o YouTube reconhecer"))
+                f"link sem esquema ('{limpo}'): escreva com https:// para o YouTube reconhecer", regra="link_sem_esquema"))
             continue
         partes = urlparse(limpo)
         if not partes.netloc or "." not in partes.netloc:
-            achados.append(_achado("erro", "descricao", f"link com formato inválido: '{limpo}'"))
+            achados.append(_achado("erro", "descricao", f"link com formato inválido: '{limpo}'", regra="link_invalido"))
         else:
             achados.append(_achado("aviso", "descricao",
                 f"link não conferido ('{limpo}'): abra e confirme que funciona e que o destino "
-                "é o certo; este validador não usa rede"))
+                "é o certo; este validador não usa rede", regra="link_nao_conferido"))
     if texto.lstrip().startswith(("#", "http")):
         achados.append(_achado("aviso", "descricao",
-            "descrição abre com hashtag ou link: a abertura nomeia o assunto e o que quem assiste vai descobrir"))
+            "descrição abre com hashtag ou link: a abertura nomeia o assunto e o que quem assiste vai descobrir", regra="descricao_abre_link_hashtag"))
     achados.extend(validar_capitulos(texto))
     return achados
 
@@ -224,6 +227,9 @@ def main():
     ap.add_argument("--capitulos", help="arquivo só com as linhas de capítulos")
     ap.add_argument("--estrito", action="store_true", help="aviso também reprova")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--detalhado", action="store_true",
+                    help="formato longo antigo (prévia do celular e resumo); padrão é o contrato de saída")
+    adicionar_argumentos_contrato(ap)
     a = ap.parse_args()
     if a.titulo is None and a.miniatura is None and not a.descricao and not a.capitulos:
         ap.error("informe ao menos um de --titulo, --miniatura, --descricao ou --capitulos")
@@ -234,8 +240,22 @@ def main():
         print(f"erro: não consegui ler o arquivo ({e.strerror or e})", file=sys.stderr)
         return 1
     res = validar(titulo=a.titulo, miniatura=a.miniatura, descricao=descricao, capitulos=capitulos)
-    if a.json:
+    conteudo = "\x00".join(x or "" for x in (a.titulo, a.miniatura, descricao, capitulos))
+    if a.hash_anterior and a.hash_anterior.strip().lower() == hash_curto(conteudo):
+        print(f"sem mudança {hash_curto(conteudo)}")
+    elif a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
+    elif not a.detalhado:
+        # Contrato de saída: só violações, uma linha cada, teto rígido.
+        violacoes = [violacao(x["regra"], x["area"], x["detalhe"],
+                              nivel="ERRO" if x["nivel"] == "erro" else "aviso")
+                     for x in res["erros"] + res["avisos"]]
+        try:
+            print(formatar_violacoes(violacoes, max_chars=a.max_chars,
+                                     max_linhas=a.max_linhas, conteudo=conteudo))
+        except ValueError as e:
+            print(f"erro: {e}", file=sys.stderr)
+            return 1
     else:
         if "previa_celular" in res:
             p = res["previa_celular"]

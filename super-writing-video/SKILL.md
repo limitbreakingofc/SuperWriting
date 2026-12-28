@@ -1,9 +1,9 @@
 ---
 name: super-writing-video
-description: "Writes and revises video scripts, spoken hooks, YouTube titles, thumbnails, video and channel descriptions, transcript hook selection, synchronized director/narration script pairs, and block-by-block teleprompter pages. Companion to super-writing. Do not use for source code, emails, technical docs, or general non-video writing."
+description: "Write and revise video scripts and spoken hooks when text will be watched or heard. Do not use for non-video writing (super-writing) or source code. Covers YouTube titles, thumbnails, video/channel descriptions, transcript hooks, director/narration pairs, and teleprompter pages; never invent facts, quotes, or timestamps."
 license: "MIT"
 metadata:
-  version: "4.4"
+  version: "4.5"
 ---
 
 # SuperWriting Video
@@ -48,7 +48,7 @@ Ajuste o esforço ao risco da peça:
 Identifique operação, material e restrições antes de abrir qualquer arquivo em `references/`. A operação manda, não a palavra solta (corrigir acento em um gancho usa `ajuste_local`, sem abrir módulo).
 
 Com Python disponível:
-- `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve arquivos, bloqueios e verificações de `graph.json` (`--explain` para depurar, `--budget` para medir tokens carregados).
+- `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve arquivos, bloqueios e verificações de `graph.json` (`--explain` para depurar, `--budget` para medir tokens carregados; `--secoes` devolve seção e faixa de linhas para ler só a parte necessária, respeitando leitura integral marcada).
 - `python3 scripts/check_sync.py diretor.md narracao.md` valida deterministicamente a sincronia integral entre diretor e narração (cenas, palavras, números, negações, vazamento de produção e duração estimada).
 - `python3 scripts/retencao.py dados.csv` lê retenção exportada e reporta quedas como janela entre pontos medidos, com notas persistentes por canal.
 - `python3 scripts/pontuar_gancho.py "gancho"` pontua pelo elo mais fraco com diagnóstico; calibração nos dados de quem usa, sem promessa de resultado.

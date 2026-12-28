@@ -49,7 +49,8 @@
   "voice": {
    "caminho": "references/voice.md",
    "finalidade": "voz do autor por amostra",
-   "quando": "calibrar com amostra"
+   "quando": "calibrar com amostra",
+   "leitura_integral": true
   },
   "voice-calibration": {
    "caminho": "references/voice-calibration.md",
@@ -59,7 +60,8 @@
   "humanization": {
    "caminho": "references/humanization.md",
    "finalidade": "sinais estruturais de IA e camadas",
-   "quando": "texto genérico ou artificial"
+   "quando": "texto genérico ou artificial",
+   "leitura_integral": true
   },
   "humanization-ptbr": {
    "caminho": "references/humanization-ptbr.md",
@@ -119,7 +121,8 @@
   "reviewer": {
    "caminho": "references/reviewer.md",
    "finalidade": "revisão editorial independente",
-   "quando": "modo avançado com revisão separada"
+   "quando": "modo avançado com revisão separada",
+   "secoes_integrais": ["criterio-de-parada-anti-loop"]
   },
   "maintenance": {
    "caminho": "references/maintenance.md",

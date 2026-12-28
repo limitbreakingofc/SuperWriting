@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Valida sincronia integral entre arquivo do diretor e arquivo de narração.
 
-Uso: check_sync.py diretor.md narracao.md [--wpm N] [--json]
+Uso: check_sync.py diretor.md narracao.md [--wpm N] [--json] [--detalhado]
+     [--max-chars N] [--max-linhas N] [--hash-anterior HASH]
 Extrai as falas por cena do diretor e compara bloco a bloco com a narração,
 ignorando apenas marcações de leitura autorizadas ([pausa], [pronúncia: ...],
 negrito de ênfase). Bloqueia divergência no meio da cena, cenas faltantes e
@@ -18,6 +19,8 @@ de id inexistente e afirmação sem fonte reprovam com código de saída 1.
 O id entre colchetes é opcional quando há uma promessa e uma pergunta só.
 """
 import argparse, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from contrato_saida import adicionar_argumentos_contrato, formatar_violacoes, hash_curto, violacao
 
 CENA_RE = re.compile(r"^\s*(?:#{1,6}\s*)?(?:\*{1,2})?Cena\s+(\d+)\b", re.I)
 FALA_RE = re.compile(r"^\s*(?:[-*]\s*)?(?:\*{1,2})?Fala\s*:?\s*(?:\*{1,2})?\s*:?\s*(.*)$", re.I)
@@ -259,12 +262,35 @@ def _inteiro_positivo(valor):
         raise argparse.ArgumentTypeError("wpm deve ser inteiro positivo")
     return n
 
+def _violacoes_contrato(erros):
+    """Erros internos -> violações do contrato (local + regra + detalhe)."""
+    saida = []
+    for e in erros:
+        local = []
+        if e.get("cena") is not None:
+            local.append(f"cena{e['cena']}")
+        if e.get("linha") is not None:
+            local.append(f"linha{e['linha']}")
+        if e.get("posicao_palavra") is not None:
+            local.append(f"palavra{e['posicao_palavra']}")
+        detalhe = e.get("detalhe") or e.get("motivo") or ""
+        extras = {k: v for k, v in e.items()
+                  if k not in ("tipo", "cena", "linha", "posicao_palavra", "detalhe", "motivo")}
+        if extras:
+            detalhe = (detalhe + " " if detalhe else "") + json.dumps(extras, ensure_ascii=False)
+        saida.append(violacao(e.get("tipo", "sem_regra"), ":".join(local) or "-",
+                              detalhe, nivel="ERRO"))
+    return saida
+
 def main():
     ap = argparse.ArgumentParser(description="Valida sincronia integral diretor x narração.")
     ap.add_argument("diretor", help="Arquivo do diretor (.md)")
     ap.add_argument("narracao", help="Arquivo de narração (.md)")
     ap.add_argument("--wpm", type=_inteiro_positivo, default=150)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--detalhado", action="store_true",
+                    help="formato longo antigo; padrão é o contrato de saída (só violações, com teto)")
+    adicionar_argumentos_contrato(ap)
     a = ap.parse_args()
     try:
         dir_txt = pathlib.Path(a.diretor).read_text(encoding="utf-8-sig")
@@ -276,8 +302,20 @@ def main():
         print(f"erro: não consegui ler o arquivo ({e.strerror or e})", file=sys.stderr)
         return 1
     res = comparar(dir_txt, nar_txt, wpm=a.wpm)
-    if a.json:
+    conteudo = dir_txt + "\x00" + nar_txt
+    if a.hash_anterior and a.hash_anterior.strip().lower() == hash_curto(conteudo):
+        print(f"sem mudança {hash_curto(conteudo)}")
+    elif a.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
+    elif not a.detalhado:
+        try:
+            saida = formatar_violacoes(_violacoes_contrato(res["erros"]),
+                                       max_chars=a.max_chars, max_linhas=a.max_linhas,
+                                       conteudo=conteudo)
+        except ValueError as e:
+            print(f"erro: {e}", file=sys.stderr)
+            return 1
+        print(saida, file=sys.stdout if res["ok"] else sys.stderr)
     else:
         if res["ok"]:
             extra = ""

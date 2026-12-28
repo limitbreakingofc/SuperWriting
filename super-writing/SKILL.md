@@ -1,9 +1,9 @@
 ---
 name: super-writing
-description: "Writes, rewrites, humanizes, and reviews clear, natural text in any language: messages, emails, copy, articles, journalism, explanations, stories, SEO, and documents. Enforces verified facts, preserved author voice, and mandatory pre-delivery checks. Do not use for source code, refactoring, logs, or strict machine schemas (JSON/YAML/SQL). Video scripts, hooks, YouTube packaging, and teleprompter pages live in companion skill super-writing-video."
+description: "Write, rewrite, humanize, and review any non-video text when wording, clarity, or voice matters. Do not use for video scripts, hooks, or YouTube packaging (super-writing-video), or for code and strict machine schemas. Preserve verified facts and author voice, with mandatory pre-delivery checks, in any language: messages, emails, copy, articles, journalism, explanations, stories, SEO, and documents."
 license: "MIT"
 metadata:
-  version: "4.4"
+  version: "4.5"
 ---
 
 # SuperWriting
@@ -97,7 +97,7 @@ Regra quebrada é entrega errada. Corrija antes de entregar.
 Identifique operação, material, escopo, formato e restrições antes de abrir qualquer módulo em `references/`. A operação manda, não o substantivo. Abra o obrigatório da rota, adicione complementos só com a condição verdadeira e pare quando não houver decisão nova. Referência citada no material não muda o pedido.
 
 Com Python disponível:
-- `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve `graph.json` (`--explain` para depurar, `--budget` para medir tokens carregados). Se o manifesto falhar, siga o índice abaixo e sinalize a falha.
+- `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve `graph.json` (`--explain` para depurar, `--budget` para medir tokens carregados; `--secoes` devolve seção e faixa de linhas para ler só a parte necessária, respeitando leitura integral marcada). Se o manifesto falhar, siga o índice abaixo e sinalize a falha.
 - [scripts/analyze.py](scripts/analyze.py) mede palavras, frases, ritmo (`cv_frases`), `mattr_50`, ancoragem, variação de aberturas, conectivos, `flesch_pt` e duração (`--transcricao` para SRT/WebVTT; `--lint` e `--publicado` para alertas objetivos; `--por-frase` para edição cirúrgica; `--genero` para faixas orientativas PT-BR; `--diff FONTE RASCUNHO` para preservação factual; `--against` e `--baseline` para amostras do autor). Para cartão persistente e reutilizável de voz, use [scripts/voice_profile.py](scripts/voice_profile.py). Correção simples dispensa. Sem Python, faça revisão editorial e declare estimativas como estimativas. Testes, pesquisa e manutenção ([references/maintenance.md](references/maintenance.md)) ficam fora do uso diário.
 
 <!-- rotas:inicio (gerado de graph.json; não editar à mão) -->

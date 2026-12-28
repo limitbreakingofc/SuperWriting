@@ -7,6 +7,8 @@ Uso:
   pontuar_gancho.py "texto" --registrar registro.json --resultado 1.8
                      --janela 7 [--video "título ou id"] [--data AAAA-MM-DD]
   pontuar_gancho.py --calibrar registro.json [--janela 7]
+  pontuar_gancho.py "texto" --conciso [--max-chars N] [--max-linhas N]
+                     [--hash-anterior HASH]  (só critérios abaixo de 2, com teto)
 
 Critérios (0 ausente ou falho, 1 parcial, 2 forte): sujeito, ação, estado
 final concreto, contraste, pergunta ou previsão formulável, especificidade
@@ -24,6 +26,9 @@ e ficar só com o diagnóstico por critério. Nada aqui promete viralidade,
 CTR ou retenção.
 """
 import argparse, datetime, json, math, pathlib, re, sys, unicodedata
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from contrato_saida import (MAX_CHARS_PADRAO, MAX_LINHAS_PADRAO, adicionar_argumentos_contrato,
+                           formatar_violacoes, hash_curto, violacao)
 
 CRITERIOS = ["sujeito", "acao", "estado_final", "contraste", "previsao", "especificidade", "clareza"]
 ROTULOS = {
@@ -307,6 +312,23 @@ def texto_painel(av):
     linhas.append(f"Aviso: {av['aviso']}.")
     return "\n".join(linhas)
 
+def texto_conciso(av, max_chars=MAX_CHARS_PADRAO, max_linhas=MAX_LINHAS_PADRAO, conteudo=None, hash_anterior=None):
+    """Contrato de saída: só critérios abaixo de 2 (aprovado fora), com teto."""
+    violacoes = []
+    for c in CRITERIOS:
+        v = av["criterios"][c]
+        if v["nota"] is None or v["nota"] >= 2:
+            continue
+        detalhe = v["evidencia"]
+        if v["conserto"]:
+            detalhe += f"; conserto: {v['conserto']}"
+        violacoes.append(violacao(c, "gancho", detalhe, nivel=f"{v['nota']}/2"))
+    nota = "-" if av["nota"] is None else f"{av['nota']}/2"
+    cabecalho = f"nota={nota}"
+    return formatar_violacoes(violacoes, max_chars=max_chars, max_linhas=max_linhas,
+                              conteudo=conteudo if conteudo is not None else av["gancho"],
+                              hash_anterior=hash_anterior, cabecalho=cabecalho)
+
 def main():
     ap = argparse.ArgumentParser(description="Painel de gancho pelo elo mais fraco, com calibração no próprio canal.")
     ap.add_argument("gancho", nargs="?", help="texto do gancho entre aspas")
@@ -319,6 +341,9 @@ def main():
     ap.add_argument("--data", default=datetime.date.today().isoformat())
     ap.add_argument("--calibrar", help="arquivo JSON de registro para conferir se a nota separa")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--conciso", action="store_true",
+                    help="contrato de saída: só critérios abaixo de 2, uma linha cada, com teto")
+    adicionar_argumentos_contrato(ap)
     a = ap.parse_args()
     try:
         if a.calibrar:
@@ -343,8 +368,17 @@ def main():
             if a.resultado is None or a.janela is None:
                 raise ValueError("registrar pede --resultado e --janela 7 ou 28")
             registrar(a.registrar, av, a.resultado, a.janela, a.video, a.data)
-        print(json.dumps(av, ensure_ascii=False, indent=2) if a.json else texto_painel(av))
-        if a.registrar:
+        conteudo = a.gancho + "\x00" + ",".join(nao_aplica) + "\x00" + json.dumps(manuais, sort_keys=True)
+        if a.hash_anterior and a.hash_anterior.strip().lower() == hash_curto(conteudo):
+            print(f"sem mudança {hash_curto(conteudo)}")
+        elif a.json:
+            print(json.dumps(av, ensure_ascii=False, indent=2))
+        elif a.conciso:
+            print(texto_conciso(av, max_chars=a.max_chars, max_linhas=a.max_linhas,
+                                conteudo=conteudo))
+        else:
+            print(texto_painel(av))
+        if a.registrar and not a.conciso:
             print(f"Registrado em {a.registrar} (resultado {a.resultado:g} aos {a.janela} dias).")
         return 0
     except (ValueError, OSError) as e:

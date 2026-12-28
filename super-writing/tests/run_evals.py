@@ -39,9 +39,27 @@ Uso:
                [--split dev|held_out|all] [--out resultados.json]
                [--out-dir saidas] [--timeout 180] [--min-accuracy 0.8]
 O comando também pode vir da variável SUPERWRITING_MODEL_CMD.
+
+Tokens carregados por rota/caso: cada registro traz
+tokens_carregados_est (estimativa chars/3.8, igual ao route.py) do
+material da skill efetivamente injetado no prompt — descrições nos
+triggers, núcleo na condição com-skill, zero sem skill ou com
+--raw-triggers (aí quem carrega é o host, fora desta medição). O
+resumo agrega por rota e calcula tokens_por_caso_aprovado =
+total/aprovados (null sem aprovados; na pareada, aprovação só existe
+depois do julgamento cego, então fica null declarado, nunca proxy
+disfarçado). Isso é distinto dos tokens reportados pelo comando,
+que continuam null quando ele não reporta.
 """
 import argparse, collections, json, os, pathlib, random, re, shlex
 import subprocess, sys, time
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import benchmark as _benchmark
+
+estimar_tokens = _benchmark.estimar_tokens
+tokens_por_caso_aprovado = _benchmark.tokens_por_caso_aprovado
+portao_regressao_tokens = _benchmark.portao_regressao_tokens
 
 HERE = pathlib.Path(__file__).resolve().parent
 SKILL_DIR = HERE.parent
@@ -114,6 +132,17 @@ def _frontmatter(pasta):
     corpo = texto[m.end():] if m else texto
     return campos, corpo
 
+def descricoes_carregadas():
+    """Linhas nome+description das duas skills: o material carregado
+    no prompt de trigger e a base da estimativa de tokens dele."""
+    linhas = []
+    for nome in ("super-writing", "super-writing-video"):
+        pasta = SKILLS_DIR / nome
+        if (pasta / "SKILL.md").exists():
+            fm, _ = _frontmatter(pasta)
+            linhas.append(f"- {fm.get('name', nome)}: {fm.get('description', '')}")
+    return linhas
+
 def prompt_trigger(caso, raw=False):
     if raw:
         return caso["prompt"]
@@ -121,11 +150,7 @@ def prompt_trigger(caso, raw=False):
               "diga qual skill deve ser ativada: super-writing, "
               "super-writing-video, both (as duas) ou none (nenhuma).",
               'Responda só com JSON: {"skill": "<escolha>"}', ""]
-    for nome in ("super-writing", "super-writing-video"):
-        pasta = SKILLS_DIR / nome
-        if (pasta / "SKILL.md").exists():
-            fm, _ = _frontmatter(pasta)
-            linhas.append(f"- {fm.get('name', nome)}: {fm.get('description', '')}")
+    linhas += descricoes_carregadas()
     linhas += ["", f"Pedido: {caso['prompt']}"]
     return "\n".join(linhas)
 
@@ -257,6 +282,8 @@ def executar_triggers(args):
     conjunto.update({c["id"]: "held_out" for c in held})
     escolhidos = {"dev": dev, "held_out": held, "all": casos}[args.split]
     registros = []
+    carregados = (0 if args.raw_triggers else
+                  estimar_tokens("\n".join(descricoes_carregadas())))
     for caso in escolhidos:
         for rep in range(1, args.reps + 1):
             r = chamar_modelo(args.model_cmd,
@@ -268,6 +295,8 @@ def executar_triggers(args):
                 "expected_owner": caso.get("expected_owner"),
                 "got_skill": r["skill"],
                 "correct": r["skill"] == caso["expected_skill"],
+                "rota": "triggers:raw" if args.raw_triggers else "triggers:descriptions",
+                "tokens_carregados_est": carregados,
                 "tokens": r["tokens"], "duration_s": r["duration_s"],
                 "wall_s": r["wall_s"], "returncode": r["returncode"],
                 "stderr": r["stderr"],
@@ -279,6 +308,7 @@ def executar_pareado(args):
     casos = [c for c in carregar_benchmark()
              if args.split == "all" or c["split"] == args.split]
     _, nucleo = _frontmatter(SKILL_DIR)
+    tokens_nucleo = estimar_tokens(nucleo.strip())
     out_dir = pathlib.Path(args.out_dir)
     registros = []
     for caso in casos:
@@ -296,6 +326,8 @@ def executar_pareado(args):
                 registros.append({
                     "case_id": caso["id"], "split": caso["split"],
                     "condition": condicao, "rep": rep,
+                    "rota": f"paired:{condicao}",
+                    "tokens_carregados_est": tokens_nucleo if com_skill else 0,
                     "output_file": str(destino) if destino.exists() else None,
                     "tokens": r["tokens"], "duration_s": r["duration_s"],
                     "wall_s": r["wall_s"], "returncode": r["returncode"],
@@ -340,6 +372,34 @@ def resumir(registros_triggers, registros_pareado):
                            if com_tokens else None,
         "nota": "token só entra se o comando reportar; null não é zero",
     }
+    por_rota = {}
+    for r in todos:
+        rota = r.get("rota", "sem-rota")
+        agg = por_rota.setdefault(rota, {"chamadas": 0,
+                                         "tokens_carregados_total_est": 0,
+                                         "aprovados": None})
+        agg["chamadas"] += 1
+        agg["tokens_carregados_total_est"] += r.get("tokens_carregados_est") or 0
+        if "correct" in r:
+            agg["aprovados"] = (agg["aprovados"] or 0) + (1 if r["correct"] else 0)
+    for agg in por_rota.values():
+        agg["tokens_por_caso_aprovado"] = tokens_por_caso_aprovado(
+            agg["tokens_carregados_total_est"], agg["aprovados"])
+    resumo["tokens_carregados"] = {
+        "por_rota": por_rota,
+        "total_est": sum(a["tokens_carregados_total_est"]
+                         for a in por_rota.values()),
+        "estimativa": "chars/3.8 do material da skill injetado no prompt",
+        "nota": "tokens_por_caso_aprovado null sem aprovados conhecidos; "
+                "na pareada a aprovação vem do julgamento cego posterior",
+    }
+    if registros_triggers:
+        agg = [a for nome, a in por_rota.items() if nome.startswith("triggers:")]
+        resumo["triggers"]["tokens_carregados_total_est"] = sum(
+            a["tokens_carregados_total_est"] for a in agg)
+        resumo["triggers"]["tokens_por_caso_aprovado"] = tokens_por_caso_aprovado(
+            resumo["triggers"]["tokens_carregados_total_est"],
+            resumo["triggers"]["acertos"])
     resumo["wall_s_total"] = round(sum(r["wall_s"] for r in todos), 3)
     return resumo
 

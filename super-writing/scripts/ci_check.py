@@ -15,12 +15,22 @@ aviso, não reprovação: uma skill pode avançar sozinha num patch.
 --strict-version transforma o aviso em erro, para conferência de
 lançamento conjunto. Sem a irmã ao lado, a checagem é pulada e isso
 fica dito na saída.
+
+Prefixo estável: os .md, .py e .json da skill precisam de LF
+consistente, sem BOM e sem espaço final, e o hash do prefixo de cada
+rota (SKILL.md + arquivos, via route.hash_prefixo) e a saída de
+seções precisam ser idênticos entre duas execuções, sem caminho
+absoluto. É a higiene que mantém o prefixo reutilizável em cache de
+prompt; material em research/ fica fora por não entrar no prefixo
+carregado. Qualquer desvio reprova.
 """
-import pathlib, re, subprocess, sys
+import importlib.util, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 IRMAS = {"super-writing": "super-writing-video",
          "super-writing-video": "super-writing"}
+EXTENSOES_HIGIENE = {".md", ".py", ".json"}
+PASTAS_FORA_DO_PREFIXO = {"__pycache__", "research"}
 
 def versao_de(pasta):
     """metadata.version do SKILL.md da pasta, ou None se não houver."""
@@ -46,6 +56,80 @@ def aviso_versao(raiz=ROOT):
         return "aviso", (f"versões divergem: {raiz.name} {minha} e {irma_nome} {dela}; "
                          "patch pode avançar sozinho, lançamento conjunto pede alinhar")
     return "ok", f"versões alinhadas em {minha}"
+
+def higiene_prefixo(pasta):
+    """Erros de LF, BOM e espaço final nos .md/.py/.json da skill.
+
+    Caminhos relativos e ordem alfabética: a própria mensagem de erro
+    também não carrega nada volátil.
+    """
+    pasta = pathlib.Path(pasta)
+    erros = []
+    arquivos = sorted(
+        (p for p in pasta.rglob("*")
+         if p.is_file() and p.suffix in EXTENSOES_HIGIENE
+         and not PASTAS_FORA_DO_PREFIXO.intersection(p.relative_to(pasta).parts)
+         and not any(parte.startswith(".")
+                     for parte in p.relative_to(pasta).parts)),
+        key=lambda p: p.relative_to(pasta).as_posix())
+    for arquivo in arquivos:
+        rel = arquivo.relative_to(pasta).as_posix()
+        dados = arquivo.read_bytes()
+        if dados.startswith(b"\xef\xbb\xbf"):
+            erros.append(f"{rel}: BOM no início do arquivo")
+        if b"\r" in dados:
+            erros.append(f"{rel}: quebra de linha CR/CRLF; usar LF")
+        com_espaco = [i for i, linha in enumerate(dados.split(b"\n"), 1)
+                      if linha.rstrip(b" \t") != linha]
+        if com_espaco:
+            mostradas = ", ".join(str(i) for i in com_espaco[:5])
+            resto = f" e mais {len(com_espaco) - 5}" if len(com_espaco) > 5 else ""
+            erros.append(f"{rel}: espaço final nas linhas {mostradas}{resto}")
+    return erros
+
+def _importar_route(pasta):
+    """route.py da pasta conferida; sem ele, o route.py ao lado daqui."""
+    candidato = pathlib.Path(pasta) / "scripts" / "route.py"
+    if not candidato.exists():
+        candidato = ROOT / "scripts" / "route.py"
+    nome = "route_prefixo_" + re.sub(r"\W", "_", pathlib.Path(pasta).name)
+    spec = importlib.util.spec_from_file_location(nome, candidato)
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+def verificar_prefixo(pasta):
+    """Higiene mais hash e saída de seções estáveis entre duas execuções.
+
+    Para cada entrada do graph.json, resolve a rota duas vezes e exige
+    hash_prefixo, índice de seções em texto e em JSON idênticos, sem o
+    caminho absoluto da pasta vazando para a saída. Divergência é
+    conteúdo volátil no prefixo e reprova.
+    """
+    pasta = pathlib.Path(pasta)
+    erros = higiene_prefixo(pasta)
+    try:
+        route = _importar_route(pasta)
+        grafo = json.loads((pasta / "graph.json").read_text(encoding="utf-8"))
+        for entrada in sorted(grafo.get("entradas", {})):
+            saidas = []
+            for _ in range(2):
+                resultado = route.resolver(grafo, [entrada])
+                indice = route.indice_secoes(resultado, grafo, root=pasta)
+                saidas.append((
+                    route.hash_prefixo(resultado, root=pasta),
+                    route.secoes_texto(indice),
+                    json.dumps(indice, ensure_ascii=False, sort_keys=True),
+                ))
+            if saidas[0] != saidas[1]:
+                erros.append(f"rota {entrada}: hash ou saída de seções "
+                             "mudou entre execuções (prefixo volátil)")
+            if str(pasta.resolve()) in saidas[0][1] + saidas[0][2]:
+                erros.append(f"rota {entrada}: caminho absoluto na saída "
+                             "de seções (prefixo volátil)")
+    except (OSError, ValueError, KeyError) as e:
+        erros.append(f"prefixo não verificável: {e}")
+    return erros
 
 def _rodar(rotulo, comando, ci):
     print(f"== {rotulo}: {' '.join(comando)}", flush=True)
@@ -86,6 +170,14 @@ def main(argv=None):
     for pasta in pastas:
         for rotulo, comando in etapas_de(pasta, ci, "--check-external-links" in argv):
             ok = _rodar(rotulo, comando, ci) and ok
+        print(f"== prefixo {pasta.name}: higiene LF/BOM/espaço final "
+              "e hash estável por rota", flush=True)
+        erros_prefixo = verificar_prefixo(pasta)
+        for erro in erros_prefixo:
+            mensagem = f"prefixo {pasta.name}: {erro}"
+            print(f"::error title=ci_check ({pasta.name})::{mensagem}" if ci
+                  else f"erro: {mensagem}", file=sys.stderr)
+        ok = not erros_prefixo and ok
     nivel, mensagem = aviso_versao()
     if nivel == "aviso" and "--strict-version" in argv:
         print(f"::error title=ci_check ({ROOT.name})::{mensagem}" if ci

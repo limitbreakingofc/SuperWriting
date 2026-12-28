@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.5
+
+Cinco técnicas do relatório de arquitetura de skills de 2026-12-28, generalizadas para qualquer pessoa e qualquer canal, sem dependência externa nova e publicada como 4.5 nas duas skills:
+
+- **Leitura parcial por seção**: `route.py --secoes` nas duas skills devolve arquivo, seção endereçável por slug, faixa de linhas, tokens estimados e "use quando", com linha de contexto do módulo; leitura integral marcada no `graph.json` onde a nuance manda (voz, humanização, roteiro e entrega em par, seções específicas de revisor e YouTube). Orçamento compara arquivo inteiro contra modo seções com premissa declarada (índice + 1 seção mediana por módulo não integral).
+- **Descrição à prova de truncamento**: decisão nos primeiros 80 a 120 caracteres, fronteira negativa curta entre as duas skills na segunda frase, gêneros por último; camada opcional `agents/openai.yaml` nas duas, sem campo fora do conhecido.
+- **Contrato duro de saída dos scripts**: `scripts/contrato_saida.py` nas duas skills com teto rígido de caracteres e linhas, só violações, uma linha por violação com localização e ID de regra, deduplicação, contagem obrigatória de omitidos e delta por hash (`sem mudança <hash>`); integrado aos validadores de embalagem, sincronia e gancho (conciso) e ao lint e diagnóstico por frase, com `--detalhado` preservando o formato completo.
+- **Prefixo estável para cache**: saída do roteador sem data, versão ou caminho absoluto, ordem determinística, `hash_prefixo` por rota e etapa de CI reprovando BOM, CRLF, espaço final e prefixo instável entre execuções. Zero redução de tokens na janela; desconto só onde o host cachear prefixo reutilizado.
+- **Poda por ablação e tokens por caso aprovado**: `tests/ablacao.py` com inventário por módulo, seção e regra, protegidas de verdade e segurança nunca candidatas, eliminação gananciosa com não-inferioridade por IC95%, dev decide e held_out confirma, fronteira qualidade x tokens e cláusula de expiração por geração de modelo; benchmark e evals registram tokens carregados e tokens por caso aprovado, com portão de regressão contra rota que engorda sem ganho de aprovação.
+- **Limitações declaradas**: ganho do modo seções é estimativa chars/3.8 com premissa de seção mediana; nenhuma poda real foi executada nem eval rodou contra modelo de verdade (mecanismo testado com stub); eficácia de disparo das novas descrições exige conjunto retido de gatilhos; `openai.yaml` não validado contra host real.
+
 ## 4.4
 
 Implementação das melhorias do relatório comparativo de concorrentes de 2026-12-28, generalizadas para qualquer canal e qualquer pessoa que instalar a skill, sem nome de canal, sem dependência externa nova (só Python stdlib) e respeitando o que o relatório mandou não perseguir (score de detector, viralidade, SEO ou CTR como meta, agente que publica sozinho, pipeline faceless, dependência pesada dentro da skill, catálogo enciclopédico, bootstrap sempre ligado).
