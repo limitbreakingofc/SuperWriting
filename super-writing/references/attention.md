@@ -1,6 +1,6 @@
 # Atenção e retenção
 
-Consultar ao diagnosticar onde um texto ou roteiro perde o leitor no meio. Dispensar para criar abertura do zero ou em ajuste pontual. Causa e conserto da abertura e diagnóstico entre peças ficam em `ganchos-diagnostico` (`super-writing-video`, fora da rota: +~3198 tokens est.); efeitos psicológicos por problema, em [psychology.md](psychology.md) (+~1871 tokens est. fora da rota).
+Consultar ao diagnosticar onde um texto ou roteiro perde o leitor no meio. Dispensar para criar abertura do zero ou em ajuste pontual. Causa e conserto da abertura e diagnóstico entre peças ficam em `ganchos-diagnostico` (`super-writing-video`, fora da rota: +~3198 tokens est.); efeitos psicológicos por problema, em [psychology.md](psychology.md) (+~2304 tokens est. fora da rota).
 
 ## Riscos de queda no meio
 

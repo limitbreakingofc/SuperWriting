@@ -61,3 +61,35 @@ class TestNeuroConforto(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNeuroAprofundado(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.psy = ler(ROOT, "references/psychology.md")
+        cls.spoken = ler(ROOT, "references/spoken.md")
+        cls.visual = ler(ROOT, "references/visual.md")
+        cls.roteiro = ler(VIDEO, "references/roteiro.md")
+
+    def test_leitura_aprofundada(self):
+        for marca in ("Bloco não é palavra", "surprisal",
+                      "ordem dado antes do novo",
+                      "lacuna de informação específica com bordas",
+                      "Querer continuar não é gostar",
+                      "emoção que seleciona", "não é selo de verdade",
+                      "ocitocina da história"):
+            self.assertIn(marca, self.psy)
+
+    def test_fala_aprofundada(self):
+        for marca in ("fronteira é pacote, não silêncio isolado",
+                      "Um acento principal por bloco",
+                      "Variação melódica média", "Proteja o meio",
+                      "Velocidade pela densidade",
+                      "Clareza é articulação antes de lentidão"):
+            self.assertIn(marca, self.spoken)
+        self.assertIn("palavra-chave ou número", self.roteiro)
+
+    def test_visual_sem_mito(self):
+        self.assertIn("Tamanho manda", self.visual)
+        self.assertIn("serifa ou sem serifa não decide velocidade",
+                      self.visual)

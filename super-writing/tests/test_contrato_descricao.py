@@ -31,7 +31,7 @@ class TestDescricaoTruncamento(unittest.TestCase):
         # Lista de gêneros é sacrificável: só depois da fronteira.
         self.assertGreater(desc.index("messages"), desc.index("super-writing-video"))
         # metadata.version continua string entre aspas.
-        self.assertIsNotNone(re.search(r'^\s+version: "4\.7"$', txt, re.M))
+        self.assertIsNotNone(re.search(r'^\s+version: "4\.8"$', txt, re.M))
 
     def test_openai_yaml_existe_e_parseia_simples(self):
         caminho = ROOT / "agents" / "openai.yaml"
