@@ -21,3 +21,21 @@ Use para avaliar o conjunto repetido, nunca para caçar um sinal isolado:
 - **Conteúdo**: importância inflada, notabilidade forçada, gerúndio decorativo, tom promocional, atribuição vaga, seção de "desafios e futuro promissor", frase de efeito encenada, preparação teatral antes do ponto, reexplicar o que o leitor já sabe, falar do documento em vez do assunto, abertura com "no cenário atual" ou "em um mundo onde...", conclusão anunciando o óbvio ("em suma", "diante disso", "dessa forma"), lavagem de citação, desfile de estatística, falsa precisão de método e perguntas genéricas de engajamento em redes ("E você, concorda?").
 - **Linguagem**: vocabulário de IA em português (*além disso* em excesso, *crucial*, *fundamental*, *mergulhar em*, *vale ressaltar*, *alavancar*, *potencializar*, *ecossistema*, *jornada*, *robusto*, *abrangente*, *fomentar*, *a verdade é que...*, *espero que este e-mail o encontre bem*) e equivalentes em inglês (*delve*, *tapestry*, *leverage*, *not just X, it's Y*), fugir dos verbos *é* e *tem*, contraste falso sem adversário real, regra de três forçada, variação elegante, intervalo falso, hifenização por decalque do inglês, enchimento e *hedge* excessivo sem evidência.
 - **Forma**: travessão em excesso, dois-pontos antes de revelação, títulos em Title Case em PT-BR, lista de negações, lista perfeita demais, frase arrastando orações com vírgula, pergunta respondida logo em seguida, fragmentos dramáticos em sequência (inclusive *broetry* de uma frase por linha em redes), negrito mecânico, lista com cabeçalho em negrito em tudo, emoji decorativo, aspas curvas em texto copiável, artefato de chatbot ("Claro! Aqui está..."), bajulação, ressalva de conhecimento desnecessária e resto de copiar e colar.
+
+## Exemplos PT-BR com fatos controlados (não extrapolar)
+
+Calibre o corte mantendo intacta a força exata da afirmação original, sem criar prazos, donos nem fatos consumados:
+
+- **Condição vs. fato consumado**:
+  - *Antes*: "A revisão do contrato viabilizou a contratação da equipe."
+  - *Depois*: "A revisão do contrato permitiu contratar a equipe."
+  - *Limite*: não troque por "Contratamos a equipe". O original afirma a condição que abriu caminho, não que a contratação já aconteceu.
+- **Aviso profissional sem promessa inventada**:
+  - *Fatos*: a homologação achou 2 erros no cadastro; a publicação espera a correção; não há prazo nem responsável definidos.
+  - *Antes*: "É importante ressaltar que a homologação identificou dois erros no cadastro, evidenciando a necessidade fundamental de aguardar a correção antes da publicação."
+  - *Depois*: "A homologação encontrou 2 erros no cadastro. A publicação aguarda a correção."
+  - *Limite*: não acrescente "a equipe corrige hoje" nem "vou avisar o cliente", pois seriam compromissos ausentes nos fatos.
+- **Avaliação sem salto de conclusão**:
+  - *Fatos*: na entrevista técnica, a candidata explicou como registra bugs, mas não respondeu à pergunta sobre autenticação de API.
+  - *Depois fiel*: "Ela explicou como registra bugs. Não respondeu à pergunta sobre autenticação de API."
+  - *Limite*: não reescreva como "não tem experiência com APIs", conclusão que exigiria evidência que não existe no material.

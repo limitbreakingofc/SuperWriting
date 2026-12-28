@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.3.1
+
+Auditoria cirúrgica de exemplos de calibração comparando a SuperWriting contra os quatro repositórios MIT estudados (mantendo intactos todos os nossos exemplos em que já éramos iguais ou superiores e incorporando apenas métodos de exemplo comprovadamente superiores em módulos sob demanda, sem adicionar tokens ao `SKILL.md`):
+
+- **Exemplos de parágrafo inteiro para estilos modernos de IA (`references/humanization.md`)**:
+  - Preservados os 3 exemplos triplos `Antes / Depois / Manter` da SuperWriting.
+  - Adicionados 2 exemplos de parágrafo completo (adaptados do método *worked passages* de `AshwinSathian/humanize-writing-skill`, licença MIT, em PT-BR nativo e zero travessões) cobrindo os dois moldes modernos sem palavras banidas: **estilo fragmentado teatral** (preservando 100% dos números) e **estilo nominalizado longo** (quebrando onde muda o sujeito e cortando `"significativa"` sem inventar número).
+- **Exemplos PT-BR com fatos controlados e limite de não extrapolação (`references/humanization-ptbr.md`)**:
+  - Adicionados 3 exemplos no formato `Fatos -> Antes -> Depois -> Limite` (adaptados do método de `vinicq/humanizer`, licença MIT): condição vs. fato consumado, aviso profissional sem promessa inventada e avaliação sem salto de conclusão.
+- **Exemplo de transferência de voz sem vazamento de fatos (`references/voice.md`)**:
+  - Adicionado exemplo compacto `Amostra -> Rascunho -> Reescrita` (adaptado do método *Voice* de `blader/humanizer`, licença MIT, em PT-BR nativo) demonstrando transferência de ritmo e registro sem vazar fatos da amostra.
+- **Preservados intactos**: todos os exemplos de `SKILL.md`, `humanization.md` (triplos), `super-writing-video/references/` e demais módulos onde a SuperWriting já era igual ou superior.
+- **Verificação**: `92/92` testes verdes, `validate_graph.py` aprovado em ambas as skills (`SKILL.md` inalterado em `~4.351` tokens; `humanization.md` `~1.795`, `voice.md` `~1.338`, rota composta `humanizar calibrar_voz` `~7.484`, economia de `56,6%`), zero travessões e zero links quebrados.
+
 ## 4.3
 
 Implementação das cinco melhorias operacionais e de economia de contexto mapeadas após o estudo comparativo e a ablação da v4.2 (zero dependências externas, Python 3 stdlib):

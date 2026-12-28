@@ -41,3 +41,16 @@ O antídoto não é trocar por sinônimo nem plantar erro gramatical de propósi
   - *Antes*: "Nosso método abrangente oferece uma jornada robusta para potencializar resultados."
   - *Depois*: "O método revisa contrato, imposto e fluxo de caixa em cinco dias úteis."
   - *Manter*: "O estimador permanece robusto na presença de valores extremos na amostra." (termo estatístico exato).
+
+## Exemplos de parágrafo inteiro (estilo moderno sem palavras banidas)
+
+Modelos recentes costumam evitar palavras velhas ("robusto", "jornada"), mas mantêm dois moldes estruturais fáceis de deixar passar:
+
+- **Estilo fragmentado e teatral (contraste negado + fragmentos de efeito)**:
+  - *Antes*: "O cache não está lento; ele só faz o que mandamos. Essa distinção sustenta tudo. Cada requisição gera hash do payload inteiro de 2 KB, consumindo 40% do p99. Aqui está o ponto direto: nunca precisamos do hash completo. A chave é o ID do usuário e a rota. Nada além disso. A solução não é um hash mais rápido. É uma chave menor. Os números falam por si: o p99 cai de 310 ms para 190 ms. Mudança pequena. Grande alavanca."
+  - *Depois*: "Calcular o hash do payload inteiro (2 KB) na chave de cache consome 40% da latência p99. Como o cache só precisa do ID do usuário e da rota para identificar a entrada, montar a chave com esses dois campos reduz o p99 de 310 ms para 190 ms."
+  - *O que mudou*: saíram os dois contrastes negados sem adversário real, o anúncio ("Aqui está o ponto direto:"), os fragmentos repetitivos ("Nada além disso.", "Mudança pequena. Grande alavanca.") e os 100% dos números originais permaneceram sem inventar nada.
+- **Estilo nominalizado longo (frases encadeadas com "e" e substantivos abstratos)**:
+  - *Antes*: "A implementação da nova camada de cache resultou em uma redução significativa dos tempos de resposta e em uma melhoria da confiabilidade geral do sistema, e a utilização de uma estratégia write-through pela equipe garantiu a consistência dos dados entre serviços e reduziu a ocorrência de leituras obsoletas, demonstrando a importância do planejamento arquitetural."
+  - *Depois*: "A nova camada de cache reduziu o tempo de resposta e deixou o sistema mais confiável. A equipe adotou gravação write-through, que mantém os dados consistentes entre serviços e reduz leituras obsoletas."
+  - *O que mudou*: a frase longa se dividiu onde o sujeito muda, substantivos viraram verbos (*implementação -> reduziu*, *utilização -> adotou*), a cauda genérica em gerúndio saiu e "significativa" foi cortada sem inventar um percentual ausente na fonte.

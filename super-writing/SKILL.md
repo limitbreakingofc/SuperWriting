@@ -3,7 +3,7 @@ name: super-writing
 description: "Writes, rewrites, humanizes, and reviews clear, natural text in any language: messages, emails, copy, articles, journalism, explanations, stories, SEO, and documents. Enforces verified facts, preserved author voice, and mandatory pre-delivery checks. Do not use for source code, refactoring, logs, or strict machine schemas (JSON/YAML/SQL). Video scripts, hooks, YouTube packaging, and teleprompter pages live in companion skill super-writing-video."
 metadata:
   author: "Limit Breaking"
-  version: "4.3"
+  version: "4.3.1"
 ---
 
 # SuperWriting
