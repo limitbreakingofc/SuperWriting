@@ -23,16 +23,16 @@ class TestDescricaoTruncamento(unittest.TestCase):
         self.assertGreaterEqual(len(primeira), 80)
         self.assertLessEqual(len(primeira), 120)
         inicio = desc[:120].lower()
-        for termo in ("write", "video scripts", "spoken hooks", "do not use"):
+        for termo in ("writes", "video scripts", "spoken hooks", "does not cover"):
             self.assertIn(termo, inicio)
         # Segunda frase: fronteira negativa curta entre as duas skills.
-        self.assertTrue(frases[1].startswith("Do not use for non-video"))
+        self.assertTrue(frases[1].startswith("It does not cover non-video"))
         self.assertIn("super-writing)", frases[1])
         # Lista de peças é sacrificável: só depois da fronteira.
         self.assertGreater(desc.index("YouTube titles"),
                            desc.index("super-writing)"))
         # metadata.version continua string entre aspas.
-        self.assertIsNotNone(re.search(r'^\s+version: "4\.11"$', txt, re.M))
+        self.assertIsNotNone(re.search(r'^\s+version: "4\.12"$', txt, re.M))
 
     def test_openai_yaml_existe_e_parseia_simples(self):
         caminho = ROOT / "agents" / "openai.yaml"

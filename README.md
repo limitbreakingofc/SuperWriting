@@ -5,7 +5,7 @@
 **Suíte modular de escrita humana para agentes de IA em duas skills complementares.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.11-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.12-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Skills](https://img.shields.io/badge/skills-2%20pacotes%20(27%20módulos)-1f2937?style=flat-square)](super-writing/graph.json)
 [![Python](https://img.shields.io/badge/scripts-Python%203%20(stdlib)-3776ab?style=flat-square)](super-writing/scripts/)
@@ -15,7 +15,7 @@
 
 ---
 
-A **SuperWriting 4.11** segue o padrão aberto **Agent Skills** (*progressive disclosure*, leitura seletiva por seção e separação de domínios inspirada no *SkillsBench 2026*), dividida em **duas skills complementares e 100% autocontidas**:
+A **SuperWriting 4.12** segue o padrão aberto **Agent Skills** (*progressive disclosure*, leitura seletiva por seção e separação de domínios inspirada no *SkillsBench 2026*), dividida em **duas skills complementares e 100% autocontidas**:
 
 | Skill | Foco | Núcleo (`SKILL.md`) | Módulos | Scripts e Assets |
 | :--- | :--- | :--- | :--- | :--- |

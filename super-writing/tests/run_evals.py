@@ -96,7 +96,7 @@ def dividir_dev_heldout(casos, seed=42, fracao_dev=0.6):
     for c in casos:
         grupos[c["expected_skill"]].append(c)
     # Cota de dev por grupo pelo maior resto, mirando fracao_dev do
-    # total (22 casos: 13 dev, 9 held_out) sem esvaziar grupo com 2+.
+    # total (29 casos: 17 dev, 12 held_out) sem esvaziar grupo com 2+.
     alvo = round(len(casos) * fracao_dev)
     cotas, restos = {}, []
     for esperado, grupo in grupos.items():

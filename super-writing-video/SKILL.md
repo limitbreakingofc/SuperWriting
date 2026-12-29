@@ -1,14 +1,15 @@
 ---
 name: super-writing-video
-description: "Write and revise video scripts and spoken hooks when text will be watched or heard. Do not use for non-video writing (super-writing), generating the video (narrated-video-clips), or code. Use it even if the user only reports weak clicks or drop-off. Covers YouTube titles, thumbnails, descriptions, director/narration, and teleprompter pages; never invent facts."
+description: "Writes and revises video scripts and spoken hooks for text watched or heard aloud. It does not cover non-video writing (super-writing), generating video (narrated-video-clips), or code. It applies even when weak clicks or drop-off are reported. It covers YouTube titles, thumbnails, descriptions, director/narration and teleprompter pages, and never invents facts."
 license: "MIT"
+compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.11"
+  version: "4.12"
 ---
 
 # SuperWriting Video
 
-Skill especializada em roteiros de vídeo e áudio, ganchos de retenção, embalagem de YouTube, seleção fiel de falas em transcrições, entrega em par sincronizado (diretor e narração) e página de leitura por blocos.
+Roteiros de vídeo e áudio, ganchos, embalagem de YouTube, seleção fiel de falas, par diretor/narração e página de leitura por blocos.
 
 Complementa a skill `super-writing` (voz, clareza, humanização, copy, storytelling e criatividade; fora da rota desta skill, abrir a outra custa o núcleo dela mais o módulo), mas funciona de forma autônoma com todas as invariantes de fidelidade abaixo.
 

@@ -1,10 +1,10 @@
 ---
 name: super-writing
-description: "Write, rewrite, humanize, and review non-video text when wording, clarity, or voice matters. Do not use for video scripts, hooks, or YouTube packaging (super-writing-video), generating narrated video (narrated-video-clips), or code. Use it even if the user says a text sounds robotic or confusing. Preserve facts and author voice, in any language: messages, emails, copy, articles, SEO, and documents."
+description: "Writes, rewrites, humanizes, and reviews non-video text when wording, clarity, or voice matters. It does not cover video scripts, hooks, or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code. It applies even when a text is called robotic or confusing. It preserves facts and author voice across languages: messages, emails, copy, SEO, and documents."
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.11"
+  version: "4.12"
 ---
 
 # SuperWriting

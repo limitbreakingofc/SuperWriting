@@ -1,5 +1,5 @@
 # Camada opcional por host (Codex/OpenAI): o núcleo portátil é o SKILL.md;
 # hosts que não conhecem este arquivo simplesmente o ignoram.
 interface:
-  short_description: "Write video scripts, hooks, and YouTube packaging"
+  short_description: "Writes video scripts, hooks, and YouTube packaging"
   default_prompt: "Use $super-writing-video to write or revise this video script, hook, or YouTube packaging without inventing facts."

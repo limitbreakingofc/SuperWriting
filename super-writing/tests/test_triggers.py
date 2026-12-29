@@ -22,7 +22,7 @@ class TestTriggersAndSpec(unittest.TestCase):
             fm, txt = _frontmatter(skill_path)
             self.assertEqual(fm["name"], pasta)
             self.assertLessEqual(len(fm["description"]), 1024)
-            self.assertIn("do not use", fm["description"].lower(),
+            self.assertIn("does not cover", fm["description"].lower(),
                           f"{pasta}: description precisa declarar fronteira negativa")
             self.assertLessEqual(len(txt.splitlines()), 500)
             self.assertLessEqual(len(txt) / 3.8, 5000)

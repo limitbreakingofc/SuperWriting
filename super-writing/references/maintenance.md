@@ -1,5 +1,7 @@
 # Manutenção da skill
 
+Sumário: Processo de melhoria · Validação com modelo fresco · Formato de registro · Propostas rejeitadas · Sincronia de versão · CI mínimo · Poda por ablação · Travessia real.
+
 Consultar apenas ao revisar ou evoluir a própria skill. Dispensar em qualquer tarefa comum de escrita.
 
 Conversas comuns não autorizam editar estes arquivos, salvar dados privados do autor nem publicar alterações. Sem permissão de escrita, devolva apenas a correção proposta junto com o caso de teste.
@@ -13,7 +15,17 @@ Conversas comuns não autorizam editar estes arquivos, salvar dados privados do 
 5. Escrever teste antes ou junto: crie um caso reproduzível e faça a menor mudança eficaz.
 6. Conferir controles: compare antes e depois no caso novo e nos controles básicos (descrição de canal, descrição de vídeo, mensagem curta e preservação integral da voz).
 7. Tratar regressão: desfaça só a alteração problemática, registre a causa e teste uma alternativa melhor, preservando trabalho de terceiros.
-8. Documentar: registre no `CHANGELOG.md` com o ID do teste. Pesquise fonte externa só quando o problema exigir; busca externa não é rotina de mensagem comum.
+8. Testar entre tamanhos de modelo: modelo menor pode precisar de mais orientação, modelo forte sofre com explicação demais; instrução boa funciona nos dois sem inchar.
+9. Observar a navegação real: caminho inesperado, referência importante ignorada, seção relida sempre (candidata ao núcleo) e arquivo nunca aberto (mal sinalizado ou desnecessário) mandam na correção, não a suposição.
+10. Documentar: registre no `CHANGELOG.md` com o ID do teste. Pesquise fonte externa só quando o problema exigir; busca externa não é rotina de mensagem comum.
+
+## Validação com modelo fresco
+
+Antes de mexer em descrição, rota ou núcleo, valide com contexto limpo, sem a conversa que criou a regra:
+
+1. **Descoberta**: mostre só nome e descrição das duas skills e peça três pedidos que devem disparar cada uma, três parecidos que não devem disparar nenhuma (near-miss: mesmo vocabulário, outra tarefa) e crítica de largura. Pedido gerado que cai na skill errada vira caso em `tests/triggers.json`, não ajuste de palavra-chave solto.
+2. **Lógica**: simule a execução passo a passo de uma tarefa representativa só com o `SKILL.md` e a árvore de arquivos, marcando cada ponto em que o agente é forçado a adivinhar arquivo, ordem ou critério. Ponto de adivinhação é defeito da instrução, não do modelo: corrija o sinal, não acrescente prosa.
+3. **Casos extremos antes da correção**: liste de três a cinco perguntas de falha (material contraditório, script indisponível, rota vizinha, pedido que mistura as duas skills) e responda cada uma com a regra vigente ou com o buraco nomeado. Só então edite.
 
 ## Formato de registro
 
