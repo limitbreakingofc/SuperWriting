@@ -1,6 +1,6 @@
 ---
 name: super-writing-video
-description: "Write and revise video scripts and spoken hooks when text will be watched or heard. Do not use for non-video writing (super-writing) or source code. Covers YouTube titles, thumbnails, video/channel descriptions, transcript hooks, director/narration pairs, and teleprompter pages; never invent facts, quotes, or timestamps."
+description: "Write and revise video scripts and spoken hooks when text will be watched or heard. Do not use for non-video writing (super-writing), generating the video (narrated-video-clips), or code. Use it even if the user only reports weak clicks or drop-off. Covers YouTube titles, thumbnails, descriptions, director/narration, and teleprompter pages; never invent facts."
 license: "MIT"
 metadata:
   version: "4.11"

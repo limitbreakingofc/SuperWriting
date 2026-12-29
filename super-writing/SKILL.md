@@ -1,6 +1,6 @@
 ---
 name: super-writing
-description: "Write, rewrite, humanize, and review any non-video text when wording, clarity, or voice matters. Do not use for video scripts, hooks, or YouTube packaging (super-writing-video), or for code and strict machine schemas. Preserve verified facts and author voice, with mandatory pre-delivery checks, in any language: messages, emails, copy, articles, journalism, explanations, stories, SEO, and documents."
+description: "Write, rewrite, humanize, and review any non-video text when wording, clarity, or voice matters. Do not use for video scripts, hooks, or YouTube packaging (super-writing-video), generating narrated video (narrated-video-clips), or code. Use it even if the user only says a text sounds robotic or confusing. Preserve facts and author voice, in any language: messages, emails, copy, articles, stories, SEO, and documents."
 license: "MIT"
 metadata:
   version: "4.11"

@@ -116,6 +116,45 @@
       "prompt": "Qual comando git desfaz o último commit mantendo as alterações staged?",
       "expected_skill": "none",
       "expected_owner": "nenhuma das duas: programação (comando de controle de versão)"
+    },
+    {
+      "id": "TR-23",
+      "prompt": "Isso aqui tá com cara de robô, arruma pra eu mandar pro cliente sem passar vergonha.",
+      "expected_skill": "super-writing"
+    },
+    {
+      "id": "TR-24",
+      "prompt": "Ninguém clica e quem entra sai nos primeiros segundos. O que eu mudo na abertura e na embalagem?",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-25",
+      "prompt": "meu video ta morrendo no comeco, arruma a abertura ai pra segurar o povo",
+      "expected_skill": "super-writing-video"
+    },
+    {
+      "id": "TR-26",
+      "prompt": "Gera o vídeo narrando este roteiro inteiro, em trechinhos de dez segundos, e junta tudo num filme só.",
+      "expected_skill": "none",
+      "expected_owner": "narrated-video-clips: gerar o vídeo a partir do roteiro pronto, não escrever o roteiro"
+    },
+    {
+      "id": "TR-27",
+      "prompt": "faz em video narrando isso aqui do comeco ao fim, mantendo o mesmo personagem",
+      "expected_skill": "none",
+      "expected_owner": "narrated-video-clips: gerar o vídeo narrado com coerência de personagem"
+    },
+    {
+      "id": "TR-28",
+      "prompt": "Corta os silêncios desta gravação que eu já fiz e coloca legenda no vídeo editado.",
+      "expected_skill": "none",
+      "expected_owner": "nenhuma das duas: edição de vídeo já gravado"
+    },
+    {
+      "id": "TR-29",
+      "prompt": "Humanize os nomes das variáveis deste código Python e refatore a função.",
+      "expected_skill": "none",
+      "expected_owner": "nenhuma das duas: programação, apesar da palavra humanize"
     }
   ]
 }
