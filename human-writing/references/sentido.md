@@ -9,7 +9,7 @@ correção válida ⇔ quebra nomeável ∧ sentido da fonte restaurado
 
 Esta peça é a conferência final da humanização: cada frase fazendo sentido, a ligação entre as ideias explícita onde precisa ser, e nada obrigando a reler para entender. Ela começa com as peças anteriores prontas e o inventário na mão. Sem inventário, volte e faça o inventário: sem ele, não há contra o que conferir.
 
-Ela não escolhe palavra, não redesenha frase e não reorganiza a página — isso foram as peças anteriores. Achou problema de palavra, ritmo ou visual, volte à peça dona dele em vez de corrigir aqui por cima. Ela não cria ideia, argumento nem conclusão: texto que não afirma o bastante se aponta, não se completa. Diagnosticar não corrige: sem pedido de reescrita, aponte a quebra e pare. No texto do zero, a fonte é o conjunto de fatos dados, e a conferência compara o texto com esses fatos e com o pedido. Fato fora do texto, verdade do mundo e fonte externa são da parte de escrita em geral; aqui, o sentido conferido é o do texto contra a fonte dele.
+Ela não escolhe palavra, não redesenha frase e não reorganiza a página — isso foram as peças anteriores. Achou problema de palavra, ritmo ou visual, volte à peça dona dele em vez de corrigir aqui por cima. Ela não cria ideia, argumento nem conclusão: texto que não afirma o bastante se aponta, não se completa. Diagnosticar não corrige: sem pedido de reescrita, aponte a quebra e pare. Em rascunho gerado na hora, a fonte é o conjunto de fatos dados, e a conferência compara o texto com esses fatos e com o pedido. Fato fora do texto, verdade do mundo e fonte externa são da parte de escrita em geral; aqui, o sentido conferido é o do texto contra a fonte dele.
 
 ## 1. As palavras desta regra
 
@@ -29,7 +29,7 @@ Use só estes nomes para estes conceitos, do começo ao fim. Os nomes travado, t
 4. Para cada quebra confirmada, nomeie o problema em uma frase curta.
 5. Proponha a menor correção que restaura o sentido da fonte: explicitar a ligação que a fonte afirma, repetir o nome onde a referência se perde, devolver a condição ao que ela limita.
 6. Passe a correção pelo teste da seção 3.
-7. Aplique só a correção aprovada, releia o trecho corrigido com os vizinhos e confira o documento inteiro pela seção 6.
+7. Aplique só a correção aprovada, releia o trecho corrigido com os vizinhos e confira o documento inteiro pela seção 7. Fora do escopo pedido, confira sem corrigir; quebra fora do escopo se aponta depois do texto.
 
 Texto que já faz sentido volta igual. Quebra dispara sozinha quando obriga a reler: referência sem dono, contradição interna, condição separada do que limita. Estranheza sem quebra não dispara: frase incomum, ordem inesperada e ambiguidade que o autor construiu são voz, não defeito. Edição mínima eficaz é o padrão: refazer o texto inteiro só com quebra em conjunto nele ou pedido explícito. O ganho nomeado é interno: não entra na entrega, salvo pedido.
 
@@ -53,13 +53,13 @@ Categoria não decide a correção. Cada linha abaixo só vale se a correção p
 |---|---|---|
 | referência sem dono: "ele", "isso", "o mesmo" com dois candidatos | repita o nome que a fonte afirma | se a fonte não resolve quem é, declare a dúvida; não escolha o candidato mais provável em silêncio |
 | ligação que falta entre ideias que a fonte relaciona | explicite a relação com o conectivo da relação afirmada | relação que a fonte não afirma não entra; duas frases vizinhas não viram causa |
-| salto: conclusão maior que as premissas dadas | devolva a conclusão ao tamanho das premissas, ou aponte o passo que falta | não invente premissa, dado nem exemplo para sustentar a conclusão |
+| salto: conclusão maior que as premissas dadas | aponte o passo que falta; encolher a conclusão só se ela nasceu na humanização ou o pedido autoriza | conclusão do autor é travada e não encolhe em silêncio; não invente premissa, dado nem exemplo para sustentá-la |
 | contradição interna: o texto afirma e nega a mesma coisa | restaure o lado que o inventário e a fonte sustentam | fonte contraditória de verdade se declara ou se pergunta; não escolha um lado em silêncio |
 | condição, exceção ou ressalva separada do que limita | devolva a condição junto da ação ou da regra que ela limita | condição antes da ação quando a obrigação depende dela; exceção não vira regra geral |
 | quantificador ou grau trocado: "todos" por "muitos", "pode" por "vai" | restaure o quantificador, a certeza e o grau da fonte | grau é travado: correção de sentido não reforça nem enfraquece a afirmação |
 | tempo ou ordem trocados: efeito antes da causa afirmada, passo fora da sequência | restaure a ordem que a fonte afirma | ordem de revelação e suspense do autor ficam; o que se corrige é a ordem dos fatos afirmados |
 | pergunta que não diz o que quer saber, ou resposta que responde outra pergunta | nomeie o objeto da pergunta com palavra da fonte; aponte a resposta desencontrada | não invente a pergunta que o autor faria nem a resposta que falta |
-| promessa da abertura não paga no corpo, ou fecho que afirma o que o corpo não mostrou | aponte o desencontro; ajuste a promessa ao tamanho da entrega, com palavra da fonte | não invente entrega para pagar promessa nem apague a posição do autor para fechar redondo |
+| promessa da abertura não paga no corpo, ou fecho que afirma o que o corpo não mostrou | aponte o desencontro; ajustar a promessa ao tamanho da entrega, com palavra da fonte, só se ela nasceu na humanização ou o pedido autoriza | não invente entrega para pagar promessa nem apague a posição do autor para fechar redondo |
 | frase que obriga a reler: sujeito longe do verbo, negação com alcance incerto | volte à peça do ritmo ou da palavra, dona do desenho e da escolha | esta peça aponta e devolve; não redesenha frase nem troca palavra por cima |
 
 ## 5. Exemplos no ponto de decisão

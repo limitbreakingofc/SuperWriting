@@ -1,15 +1,17 @@
 ---
 name: human-writing
-description: "Humanizes text and removes AI traits in five approved pieces: it builds the text inventory, marking each item as locked in meaning, locked in form, or free, then changes only free word choice, sentence rhythm, and visual organization, and finally rereads the whole text checking meaning against the source, preserving meaning, register, referent, relation, order, and emphasis. This part of SuperWriting was built from zero piece by piece, each piece reviewed and approved before entering. It does not cover general writing (super-writing), video scripts or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code."
+description: "Humanizes text, removes AI traits, or diagnoses AI traits without rewriting, in five approved pieces: it builds the text inventory, marking each item as locked in meaning, locked in form, or free, then changes only free word choice, sentence rhythm, and visual organization, and finally rereads the whole text checking meaning against the source, preserving meaning, register, referent, relation, order, and emphasis. This part of SuperWriting was built from zero piece by piece, each piece reviewed and approved before entering. It does not cover general writing, summarizing, translating, or writing from scratch (super-writing), video scripts or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code."
 license: "MIT"
 compatibility: "Any Agent Skills host; no script required."
 metadata:
-  version: "4.19"
+  version: "4.20"
 ---
 
 # Human Writing
 
-Parte da infraestrutura SuperWriting responsável, no desenho final, por humanizar texto e remover característica de IA. Ela está sendo construída do zero, pedacinho por pedacinho: cada peça entra só depois de revisão e aprovação. As cinco peças aprovadas são o inventário, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido, nesta ordem. Não prometa texto "indetectável" nem aprovação em detector.
+Parte da infraestrutura SuperWriting responsável por humanizar texto e remover característica de IA. Ela foi construída do zero, pedacinho por pedacinho, com cada peça revisada e aprovada antes de entrar. As cinco peças aprovadas são o inventário, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido, nesta ordem. Não prometa texto "indetectável" nem aprovação em detector, e diagnóstico aponta característica, nunca prova que o texto foi gerado por IA.
+
+A ordem é fixa, mas peça sem objeto pula: ajuste pontual trabalha só o trecho pedido e as dependências dele, conferindo o resto sem corrigir fora do escopo; texto que não será lido em tela, ou bloco único sem molde, dispensa o visual; diagnóstico aponta o padrão e para, sem reescrever, com inventário curto do trecho. Criar texto do zero, resumir e traduzir são da parte de escrita em geral; aqui, texto gerado na hora a partir de fatos dados entra como rascunho para humanizar e conferir contra esses fatos. Entregue o texto humanizado; lacuna, dúvida ou problema fora do escopo vão depois do texto, separados e rotulados, nunca dentro dele.
 
 ## Inventário: primeiro, o que não pode mudar
 

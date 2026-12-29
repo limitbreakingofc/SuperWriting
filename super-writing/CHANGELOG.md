@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.19**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte construída do zero pedacinho por pedacinho cujas cinco peças aprovadas são o inventário do texto, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.20**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte construída do zero pedacinho por pedacinho cujas cinco peças aprovadas são o inventário do texto, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,18 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.20
+
+Revisão funcional da `human-writing` fechada nas cinco peças: execução ponta a ponta simulada por agentes independentes em textos variados e adversariais, com os defeitos corrigidos.
+
+- Referência cruzada errada nas quatro peças depois do inventário: a ordem de trabalho mandava conferir pela seção de regras duras; agora aponta a conferência final.
+- Descrição e gatilhos alinhados ao corpo: diagnosticar característica de IA sem reescrever entra na descrição; resumir, traduzir e escrever do zero saem dos casos de disparo e entram como fronteira nomeada, porque são da parte de escrita em geral e a invariante de preservação não cobre seleção nem criação. Texto gerado na hora a partir de fatos dados entra como rascunho para humanizar e conferir.
+- Núcleo proporcional: peça sem objeto pula, ajuste pontual corrige só o escopo pedido e confere o resto sem corrigir, diagnóstico aponta e para sem provar autoria, e lacuna ou dúvida vai depois do texto, separada e rotulada.
+- Critério que faltava entre avaliação travada e elogio livre: avaliação é a afirmação principal sobre coisa nomeada, com grau; elogio livre é cauda sem referente que só enfeita afirmação completa. Sinal forte que dispara sozinho é a expressão inequívoca inteira, nunca palavra isolada de lista. Fórmulas das peças passam a declarar todos os termos dos testes, incluindo carga, compreensão, relação e voz.
+- Contradições internas resolvidas: ponto que sobe para a abertura é exceção declarada só em texto de serviço ou notícia; conclusão e promessa do autor não encolhem em silêncio na peça do sentido; item travado não reordena ideias.
+- Registro corrigido: a limpeza da `human-writing` foi a 4.16 e a escolha da palavra, a 4.17; as entradas abaixo passam a dizer isso.
+- Limite honesto: a revisão foi simulação de execução e auditoria de coerência, não medição contra modelo com casos rotulados. Disparo real, vantagem de resultado e conforto com leitor real seguem sem medição completa, e nenhuma peça promete texto indetectável nem aprovação em detector.
 
 ## 4.19
 
@@ -30,6 +42,10 @@ Ritmo da frase entra na `human-writing` como terceira peça aprovada, depois do 
 - Limite honesto: a peça remove regularidade artificial do desenho das frases e não promete texto indetectável nem aprovação em detector. Organização visual e conferência do sentido do texto inteiro ainda não entraram; disparo real e vantagem de resultado seguem sem medição completa.
 
 ## 4.17
+
+Escolha da palavra entra na `human-writing` como segunda peça aprovada, depois do inventário: trocar palavra só no livre, com ganho nomeável e candidata aprovada no teste de sentido, referente, registro e carga, compreensão e ganho. Na dúvida, a palavra atual fica; precisão sem fonte é fato novo; sinônimo raro, gíria forçada e erro plantado ficam fora. Limite honesto: a peça remove característica de IA da palavra e não promete texto indetectável nem aprovação em detector.
+
+## 4.16
 
 Limpeza da `human-writing`: ela nasceu agora e passa a ser construída do zero, pedacinho por pedacinho.
 

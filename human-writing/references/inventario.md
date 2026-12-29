@@ -8,7 +8,7 @@ invariante: sentido(travado na saída) = sentido(travado na fonte)
             forma literal idêntica  ∧  fato novo = ∅
 ```
 
-O inventário é interno: não entra na entrega, salvo pedido. Ele é proporcional ao risco: texto curto ou ajuste pontual, inventário curto do trecho e das dependências dele; texto longo, denso ou de precisão, registro escrito item a item. Escrever do zero usa como fonte os fatos e o pedido dados — não crie item para o que não foi dado. Diagnosticar não reescreve, e texto já limpo volta igual: nos dois casos, inventário completo é burocracia.
+O inventário é interno: não entra na entrega, salvo pedido. Ele é proporcional ao risco: texto curto ou ajuste pontual, inventário curto do trecho e das dependências dele; texto longo, denso ou de precisão, registro escrito item a item. Texto gerado na hora a partir de fatos dados usa como fonte esses fatos e o pedido — não crie item para o que não foi dado, e criar o rascunho é da parte de escrita em geral. Diagnosticar não reescreve: inventário curto do trecho basta para apontar o padrão. Texto já limpo volta igual; nos dois casos, inventário completo é burocracia.
 
 ## 1. As palavras desta regra
 
@@ -28,7 +28,7 @@ Use só estes nomes para estes conceitos, do começo ao fim.
 2. Liste os itens, incluindo a ligação entre eles quando mudar a ordem quebraria referência, condição ou causa.
 3. Marque cada item pelo teste da seção 3.
 4. Se faltar fato central ou houver contradição, resolva pela seção 5 antes de escrever.
-5. Humanize só o livre. Item travado pode mudar de lugar e de palavra equivalente; não pode mudar de sentido.
+5. Humanize só o livre. Item travado pode trocar de palavra equivalente e de lugar dentro da mesma relação; reordenar as ideias não é desta skill e ordem de revelação do autor é travada. Não pode mudar de sentido.
 6. Confira pela seção 7 antes de entregar.
 
 Registro, quando escrito, um item por linha:
@@ -53,6 +53,8 @@ Para cada item, pergunte: **se eu mudar isto, muda alguma destas coisas?**
 
 Um "sim" marca **travado**. Nenhum "sim" marca **livre**. Não saber responder marca **travado**.
 
+Avaliação do autor é travada quando é a afirmação principal sobre coisa nomeada, com grau: "foi um marco", "a reunião foi produtiva". Elogio é livre quando é cauda sem referente que só enfeita afirmação já completa: ", destacando seu compromisso robusto". Teste: apagar perde um juízo que o leitor usaria para decidir? Perde, travado no grau; não perde, livre. Na dúvida, travado.
+
 Categoria não decide a marca. Ordem, transição, ritmo, abertura, fechamento e repetição só são livres quando não carregam sentido, voz nem ênfase: "mas" e "portanto" carregam relação, condição antes da ação carrega obrigação, repetição pode ser a ênfase do autor. Voz do autor e registro do gênero são travados; maneirismo de IA não é voz do autor — é o alvo da humanização. Sem amostra do autor, não invente voz.
 
 ## 4. Exemplos no ponto de decisão
@@ -67,7 +69,7 @@ Categoria não decide a marca. Ordem, transição, ritmo, abertura, fechamento e
 
 ## 5. Quando falta, contradiz ou não dá para saber
 
-- **Falta fato central**, sem o qual o texto não existe, e a operação exige completar: pergunte, se a resposta muda o centro do texto; se não der para perguntar, entregue só o sustentado e declare a lacuna fora do texto. Humanizar a forma não para por lacuna que já estava na fonte — ela continua lacuna, não vira invenção.
+- **Falta fato central**, sem o qual o texto não existe, e a operação exige completar: pergunte, se a resposta muda o centro do texto; se não der para perguntar, inclusive quando o pedido exige entrega imediata, entregue só o sustentado e declare a lacuna fora do texto, separada e rotulada, depois dele. Humanizar a forma não para por lacuna que já estava na fonte — ela continua lacuna, não vira invenção.
 - **Fonte contraditória ou ambígua** em ponto que muda o sentido: não escolha em silêncio. Pergunte ou declare a ambiguidade fora do texto. Ambiguidade intencional — humor, suspense, poesia — é travada: não resolva o que o autor deixou aberto.
 - **Erro óbvio de digitação** que não muda o sentido: corrija. Se a correção pode mudar o sentido, trate como ambiguidade.
 

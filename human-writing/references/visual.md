@@ -4,12 +4,12 @@ Contrato: organizar o texto na página só quando a organização clareia a leit
 
 ```text
 mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ ordem igual
-                 ∧ ênfase igual ∧ destino claro
+                 ∧ relação, ênfase e voz iguais ∧ destino claro
 ```
 
 Esta peça cuida de como o texto se apresenta para quem lê: quebra e respiro de parágrafo, título e subtítulo, lista, destaque, tabela, link e a primeira tela no celular. Ela começa com o inventário pronto, a palavra escolhida e o ritmo acertado. Visual antes da palavra é maquiagem em texto artificial. Sem inventário, volte e faça o inventário.
 
-Ela não escolhe palavra nova nem redesenha frase — isso foram as peças anteriores; se organizar exigir palavra que a fonte não tem, volte à peça da palavra em vez de inventar aqui. Ela não muda a ordem das ideias para caber no layout: ordem de revelação, suspense e progressão do autor são travados. Diagnosticar não reorganiza: sem pedido de reescrita, aponte o padrão e pare. No texto do zero, a fonte é o conjunto de fatos dados, e a forma nasce funcional, sem desenho para corrigir. Ela não confere o sentido do texto inteiro — isso é a peça do sentido, a seguinte. Áudio puro, página do narrador e roteiro são da parte de vídeo; texto que não será lido em tela dispensa esta peça.
+Ela não escolhe palavra nova nem redesenha frase — isso foram as peças anteriores; se organizar exigir palavra que a fonte não tem, volte à peça da palavra em vez de inventar aqui. Ela não muda a ordem das ideias para caber no layout: ordem de revelação, suspense e progressão do autor são travados. Diagnosticar não reorganiza: sem pedido de reescrita, aponte o padrão e pare. Em rascunho gerado na hora, a fonte é o conjunto de fatos dados, e a forma nasce funcional, sem desenho para corrigir. Ela não confere o sentido do texto inteiro — isso é a peça do sentido, a seguinte. Áudio puro, página do narrador e roteiro são da parte de vídeo; texto que não será lido em tela dispensa esta peça.
 
 ## 1. As palavras desta regra
 
@@ -29,7 +29,7 @@ Use só estes nomes para estes conceitos, do começo ao fim. Os nomes travado, t
 4. Para cada marca, nomeie o problema em uma frase curta.
 5. Proponha a menor mudança que resolve: quebrar ou juntar bloco, titular, listar ou desfazer lista, destacar ou tirar destaque.
 6. Passe a mudança pelo teste da seção 3.
-7. Aplique só a mudança aprovada e confira o documento inteiro pela seção 6, incluindo a primeira tela no celular quando o destino for tela.
+7. Aplique só a mudança aprovada e confira o documento inteiro pela seção 7, incluindo a primeira tela no celular quando o destino for tela. Fora do escopo pedido, confira sem corrigir.
 
 Texto já bem organizado volta igual. Parede de texto — ideias independentes no mesmo bloco, sem respiro, a ponto de esconder onde uma acaba e outra começa — dispara sozinha. Molde visual só dispara em conjunto: forma repetida **e** mesmo peso visual para ideias de pesos diferentes **e** nenhum bloco se distinguindo na varredura. Dois blocos parecidos não são molde. Edição mínima eficaz é o padrão: reorganizar o documento inteiro só com molde em conjunto nele ou pedido explícito. O ganho nomeado é interno: não entra na entrega, salvo pedido.
 
@@ -60,7 +60,7 @@ Categoria não decide a mudança. Cada linha abaixo só vale se a mudança passa
 | hierarquia quebrada: subtítulo sem título, nível pulado, título maior que o assunto | um nível por vez, na ordem em que o assunto se divide | documento curto sem divisão real dispensa subtítulo; não crie hierarquia para parecer organizado |
 | tabela forçando comparação que a fonte não faz, ou célula com parágrafo inteiro | tabela só para dado que se compara linha a linha; o resto volta a bloco | não invente coluna, linha de total nem ordem de ranking que a fonte não afirma |
 | link sem destino nomeado: "clique aqui", "saiba mais" solto | o texto do link nomeia o destino ou a ação | link é travado na forma: o endereço não muda, só o rótulo, e só com destino confirmado |
-| promessa escondida: o ponto do texto só aparece depois de rolar a tela | o assunto e o ponto sobem para a abertura, com palavra da fonte | subir não muda a ordem das ideias nem desfaz suspense do autor; se a abertura já diz o ponto, não mexe |
+| promessa escondida: o ponto do texto só aparece depois de rolar a tela | em texto de serviço ou notícia, o assunto e o ponto sobem para a abertura, com palavra da fonte | exceção declarada à ordem igual, só onde o gênero ou o pedido põe o ponto primeiro; ordem de revelação e suspense do autor vencem e não sobem; se a abertura já diz o ponto, não mexe |
 
 ## 5. Exemplos no ponto de decisão
 

@@ -4,12 +4,12 @@ Contrato: mudar o ritmo só quando a mudança remove regularidade artificial ou 
 
 ```text
 mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ relação igual
-                 ∧ ênfase igual ∧ referência clara
+                 ∧ ênfase e voz iguais ∧ referência clara
 ```
 
 Esta peça cuida da frase e da sequência de frases dentro do parágrafo: onde a frase quebra, onde duas frases se fundem, a ordem das orações, a abertura da frase e a pontuação que marca a pausa. Ela começa com o inventário pronto e a palavra já escolhida. Sem inventário, volte e faça o inventário.
 
-Ela não escolhe palavra nova — isso foi a peça anterior; se a mudança de ritmo exigir palavra que a fonte não tem, além de repetir sujeito, condição ou limite já afirmados, volte à peça da palavra em vez de inventar aqui. Diagnosticar não reescreve: sem pedido de reescrita, aponte o padrão e pare. No texto do zero, a fonte é o conjunto de fatos dados, e o ritmo nasce funcional, sem desenho para corrigir. Ela não quebra nem funde parágrafo, não cria título nem lista — isso é a organização visual, peça seguinte. Ela não confere o sentido do texto inteiro — isso é a peça do sentido. Texto para ler em voz alta, roteiro e página do narrador são da parte de vídeo.
+Ela não escolhe palavra nova — isso foi a peça anterior; se a mudança de ritmo exigir palavra que a fonte não tem, além de repetir sujeito, condição ou limite já afirmados, volte à peça da palavra em vez de inventar aqui. Diagnosticar não reescreve: sem pedido de reescrita, aponte o padrão e pare. Em rascunho gerado na hora, a fonte é o conjunto de fatos dados, e o ritmo nasce funcional, sem desenho para corrigir. Ela não quebra nem funde parágrafo, não cria título nem lista — isso é a organização visual, peça seguinte. Ela não confere o sentido do texto inteiro — isso é a peça do sentido. Texto para ler em voz alta, roteiro e página do narrador são da parte de vídeo.
 
 ## 1. As palavras desta regra
 
@@ -28,7 +28,7 @@ Use só estes nomes para estes conceitos, do começo ao fim. Os nomes travado, t
 4. Para cada marca, nomeie o problema em uma frase curta.
 5. Proponha a menor mudança que resolve: quebrar, fundir, reordenar oração ou trocar a pausa.
 6. Passe a mudança pelo teste da seção 3.
-7. Aplique só a mudança aprovada e confira o documento inteiro pela seção 6.
+7. Aplique só a mudança aprovada e confira o documento inteiro pela seção 7. Fora do escopo pedido, confira sem corrigir.
 
 Texto já com ritmo próprio volta igual. Frase sobrecarregada — ideias independentes disputando a mesma frase sem hierarquia clara, a ponto de obrigar a reler — dispara sozinha. Frase composta com hierarquia clara não é sobrecarga. Regularidade artificial só dispara em conjunto: tamanho parecido **e** abertura ou estrutura repetida **e** mesmo peso para ideias de pesos diferentes, no mesmo trecho. Duas frases parecidas não são padrão. Edição mínima eficaz é o padrão: refazer o desenho do trecho inteiro só com regularidade em conjunto nele ou pedido explícito. O ganho nomeado é interno: não entra na entrega, salvo pedido.
 
@@ -66,7 +66,7 @@ Categoria não decide a mudança. Cada linha abaixo só vale se a mudança passa
 | fonte | mudança | decisão | por quê |
 |---|---|---|---|
 | "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." em aviso | fundir tudo numa frase só | reprova | cada frase carrega uma obrigação; a separação é clareza do gênero, não regularidade |
-| "Se o cliente aprovar, envie o contrato. Sem aprovação, não envie." | "Envie o contrato se o cliente aprovar. Não envie sem aprovação." | reprova a segunda | condição depois da ação enfraquece a obrigação; condição antes da ação é relação travada |
+| "Se o cliente aprovar, envie o contrato. Sem aprovação, não envie." | "Envie o contrato se o cliente aprovar. Não envie sem aprovação." | reprova | condição depois da ação enfraquece a obrigação nas duas frases; condição antes da ação é relação travada |
 | "Rápido. Simples. Seu." em copy, sem fato em nenhuma batida | fundir ou cortar a rajada | aprova | batida sem fato nem função é molde; com oferta, prazo e preço, a mesma forma fica |
 | "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas, e as equipes seguem no local." | quebrar em "Até 300 pessoas podem ter sido afetadas. Segundo a prefeitura, as equipes seguem no local." | reprova | a quebra separa a atribuição do número; possibilidade atribuída viraria fato |
 | "A rede cortou a espera de 14 para 3 dias, o que reduziu as reclamações, embora o custo tenha subido no trimestre." | quebrar depois de "dias", repetindo o sujeito | aprova | duas ideias independentes; a ressalva do custo continua ligada ao que limita |

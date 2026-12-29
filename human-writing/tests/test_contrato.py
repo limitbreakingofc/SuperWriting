@@ -17,7 +17,9 @@ class TestDescricao(unittest.TestCase):
         self.assertEqual(re.search(r"^name: (.+)$", fm, re.M).group(1), ROOT.name)
         desc = re.search(r'^description: "(.*)"$', fm, re.M).group(1)
         self.assertLessEqual(len(desc), 1024)
-        self.assertTrue(desc.startswith("Humanizes text and removes AI traits in five approved pieces"))
+        self.assertTrue(desc.startswith("Humanizes text, removes AI traits, or diagnoses AI traits without rewriting, in five approved pieces"))
+        for fora in ("summarizing", "translating", "writing from scratch"):
+            self.assertIn(fora, desc)
         self.assertNotIn("Use this skill", desc)
         self.assertIn("built from zero piece by piece", desc)
         self.assertIn("each piece reviewed and approved", desc)
@@ -114,6 +116,23 @@ class TestTriggers(unittest.TestCase):
         self.assertGreaterEqual(len(dados["dispara"]), 6)
         self.assertGreaterEqual(len(dados["nao_dispara"]), 6)
         self.assertFalse(set(dados["dispara"]) & set(dados["nao_dispara"]))
+        self.assertTrue(any("diagnostica" in x for x in dados["dispara"]))
+        self.assertTrue(any(x.startswith("resume") for x in dados["nao_dispara"]))
+        self.assertTrue(any(x.startswith("escreve uma mensagem") for x in dados["nao_dispara"]))
+
+
+class TestCoerenciaEntrePecas(unittest.TestCase):
+    def test_conferencia_aponta_secao_certa(self):
+        for nome in ("palavra", "ritmo", "visual", "sentido"):
+            txt = (ROOT / "references" / f"{nome}.md").read_text(encoding="utf-8")
+            self.assertIn("pela seção 7", txt, nome)
+            self.assertNotIn("pela seção 6", txt, nome)
+
+    def test_nucleo_proporcional_e_fronteira(self):
+        for marca in ("peça sem objeto pula", "diagnóstico aponta o padrão e para",
+                      "nunca prova que o texto foi gerado por IA",
+                      "separados e rotulados"):
+            self.assertIn(marca, SKILL)
 
 
 if __name__ == "__main__":
