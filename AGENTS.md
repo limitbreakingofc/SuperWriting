@@ -2,7 +2,7 @@
 
 SuperWriting is one writing infrastructure with specialized parts inside it, not separate projects. Route each task to the part that owns it.
 
-For humanizing text, removing AI traits, or organizing text visually for reading, follow `human-writing/SKILL.md`. It is the only part responsible for humanization.
+For building the inventory of a text before any word changes, follow `human-writing/SKILL.md`. That part is under construction piece by piece; the inventory is its only approved piece so far, so do not treat it as complete humanization.
 
 For general writing, rewriting, copy, journalism, or review tasks in this repository, follow `super-writing/SKILL.md`.
 
