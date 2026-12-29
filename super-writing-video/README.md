@@ -1,8 +1,8 @@
-# SuperWriting Video
+# SuperWriting — super-writing-video
 
-Skill especializada em roteiros de vídeo e áudio, ganchos de retenção, YouTube, transcrições, entrega em par sincronizado (diretor e narração) e página do narrador. Fonte oficial única: [`SKILL.md`](SKILL.md).
+Parte da SuperWriting especializada em roteiros de vídeo e áudio, ganchos de retenção, YouTube, transcrições, entrega em par sincronizado (diretor e narração) e página do narrador. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Funciona de forma autônoma e se integra com as skills complementares `super-writing` (voz, clareza, copy, storytelling e criatividade) e `human-writing`, única responsável por humanizar texto, remover característica de IA e organizar visualmente o texto para leitura.
+Funciona de forma autônoma e se integra com as outras partes da SuperWriting: `super-writing` (voz, clareza, copy, storytelling e criatividade) e `human-writing`, única responsável por humanizar texto, remover característica de IA e organizar visualmente o texto para leitura.
 
 ## Instalação
 
@@ -14,7 +14,7 @@ Três caminhos, do mais completo ao mais simples. A skill não tem dependência 
 npx skills add limitbreakingofc/SuperWriting
 ```
 
-A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as três skills e o agente de destino nas opções da CLI.
+A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as três partes da SuperWriting e o agente de destino nas opções da CLI.
 
 ### 2. Manual, pela pasta
 
@@ -26,7 +26,7 @@ cp -r super-writing ~/.claude/skills/super-writing
 cp -r human-writing ~/.claude/skills/human-writing
 ```
 
-Ajuste o destino ao diretório da sua ferramenta. Manter as skills lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão entre elas.
+Ajuste o destino ao diretório da sua ferramenta. Manter as partes lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão da SuperWriting.
 
 ### 3. Colar só o núcleo, para web sem arquivos
 
@@ -56,7 +56,7 @@ python3 scripts/validar_embalagem.py embalagem.md
 python3 scripts/validate_graph.py --budget
 python3 scripts/validate_graph.py --ci --check-external-links
 
-# CI mínimo: validate_graph + bateria de testes + higiene de prefixo + sincronia de versão com a skill irmã
+# CI mínimo: validate_graph + bateria de testes + higiene de prefixo + sincronia de versão entre as partes
 python3 scripts/ci_check.py --ci --with-sibling
 
 # Rodar os testes desta skill

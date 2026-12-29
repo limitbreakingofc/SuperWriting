@@ -8,7 +8,6 @@ Consultar na etapa 2, depois da escolha de palavras já humanizada (etapa 1), qu
 - Listas e destaque com critério: use lista só para itens paralelos. Destaque (negrito, itálico, caixa alta) no máximo 1 por parágrafo, ou deixa de significar alguma coisa. Verificação: contar os destaques da página; se tudo grita, nada se destaca.
 - Celular primeiro: a promessa precisa aparecer sem rolar a tela; se ficou escondida, reescreva a abertura. Verificação: abrir na largura do celular e ler só o que cabe na primeira tela.
 - Instruções acessíveis (WCAG 1.3.3): nomeie o item ou o destino. Cor, forma, posição ou "aqui" sozinhos não identificam nada; ao lado do nome, ajudam como pista extra.
-- Página de narração em tela: quando o texto for lido em voz alta por blocos sem rolagem, siga a página do narrador da skill irmã `super-writing-video`.
 
 ## Português técnico controlado, só onde é instrução
 

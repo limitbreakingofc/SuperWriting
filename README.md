@@ -2,18 +2,18 @@
 
 # SuperWriting
 
-**Escrita humana para agentes de IA, em três skills que se completam.**
+**Uma infraestrutura de escrita humana para agentes de IA, com partes especializadas dentro dela.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.13-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.14-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 
 </div>
 
-A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA e sem inventar fato. São três skills no formato aberto Agent Skills, cada uma com uma responsabilidade. Cada uma carrega só o que a tarefa pede: o núcleo fica sempre, os módulos entram sob demanda.
+A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA e sem inventar fato. É uma infraestrutura só, não três projetos separados: dentro dela, três partes especializadas dividem o trabalho, cada uma com uma responsabilidade e no formato aberto Agent Skills para a ferramenta descobrir e carregar só o que a tarefa pede. O núcleo de cada parte fica sempre; os módulos entram sob demanda.
 
-| Skill | O que faz |
+| Parte da SuperWriting | Responsabilidade |
 | :--- | :--- |
 | [`human-writing`](human-writing/SKILL.md) | Humanizar texto e remover qualquer característica de IA. Primeiro escolhe as palavras de forma natural e humana; depois organiza visualmente o texto para leitura; por último relê tudo conferindo se cada frase faz sentido humano. É a única responsável por isso. |
 | [`super-writing`](super-writing/SKILL.md) | Texto em geral: mensagens, e-mails, artigos, copy, SEO e documentos, em português, inglês e outros idiomas. Preserva fato e voz de quem escreveu. |
@@ -32,13 +32,13 @@ A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA 
 - **Dois modos editoriais.** Precisão trava fato e forma em texto jurídico, técnico e formal. Autoral trava o fato e deixa voz, ritmo e posição mandarem em ensaio e opinião.
 - **Conforto de leitura e de fala.** Frase que obriga a reler está errada. A base de neurociência entra com limite declarado: nenhum princípio garante clique, retenção ou conforto de uma pessoa concreta.
 - **Conferência antes de entregar.** Scripts locais comparam rascunho e fonte, medem ritmo e legibilidade e validam título, capítulos e descrição. Rodam em Python 3, só com a biblioteca padrão.
-- **Fronteira clara.** Cada descrição diz o que a skill faz e o que não cobre, para não disparar em código nem na tarefa da skill vizinha.
+- **Fronteira clara.** Cada parte declara o que faz e o que não cobre, para não disparar em código nem na tarefa de outra parte da SuperWriting.
 
 Limite honesto: vantagem sobre o modelo sem skill, disparo real das descrições e uso em cada plataforma ainda não têm medição completa. O que foi medido e o que falta estão no [changelog](super-writing/CHANGELOG.md).
 
 ## Instalação
 
-Instale as três pastas lado a lado, ou só `human-writing/` para humanizar texto.
+Instale a SuperWriting inteira, com as três partes lado a lado. Só `human-writing/` também funciona para humanizar texto, sem o resto da infraestrutura.
 
 ```bash
 # Pela CLI skills (exige Node.js)
@@ -81,30 +81,30 @@ python3 super-writing/scripts/analyze.py --diff fonte.txt rascunho.txt --json
 # Diretor e narração dizem a mesma fala?
 python3 super-writing-video/scripts/check_sync.py assunto-diretor.md assunto-narracao.md
 
-# Testes das skills
+# Testes da SuperWriting
 python3 super-writing/scripts/ci_check.py --with-sibling
 ```
 
-A lista completa de comandos fica no README de cada skill: [humanização](human-writing/README.md), [escrita](super-writing/README.md) e [vídeo](super-writing-video/README.md).
+A lista completa de comandos fica no README de cada parte: [humanização](human-writing/README.md), [escrita](super-writing/README.md) e [vídeo](super-writing-video/README.md).
 
 ## Estrutura
 
 ```text
 SuperWriting/
 ├── README.md                  # Esta página
-├── AGENTS.md                  # Aponta agentes para as três skills
-├── human-writing/             # Humanizar e organizar visualmente
+├── AGENTS.md                  # Aponta agentes para cada parte da SuperWriting
+├── human-writing/             # Parte que humaniza e organiza visualmente
 │   ├── SKILL.md               # Núcleo
 │   ├── references/            # 8 módulos sob demanda
 │   └── tests/                 # Testes
-├── super-writing/             # Escrita em geral
+├── super-writing/             # Parte de escrita em geral
 │   ├── SKILL.md               # Núcleo
 │   ├── references/            # 13 módulos sob demanda
 │   ├── scripts/               # Rota, análise, voz, validação
 │   ├── tests/                 # Testes e benchmark
 │   ├── research/              # Fontes, auditoria e medições
 │   └── CHANGELOG.md           # O que cada versão mudou
-└── super-writing-video/       # Vídeo, YouTube e narração
+└── super-writing-video/       # Parte de vídeo, YouTube e narração
     ├── SKILL.md               # Núcleo
     ├── references/            # 10 módulos sob demanda
     ├── scripts/               # Sincronia, retenção, gancho, embalagem

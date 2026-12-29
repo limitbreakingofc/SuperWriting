@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.13**, publicada em 2026-12-29 com aprovação do usuário. São três skills complementares, com versão sincronizada: `human-writing`, única responsável por humanizar texto, remover característica de IA e organizar visualmente o texto para leitura; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.14**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, única responsável por humanizar texto, remover característica de IA e organizar visualmente o texto para leitura; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,14 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.14
+
+Tudo é SuperWriting: apresentação reorganizada e parte de humanização enxugada, sem mudar responsabilidade de nenhuma parte.
+
+- README raiz, AGENTS.md e textos das partes passam a apresentar a SuperWriting como uma infraestrutura só, com partes especializadas dentro dela (`human-writing`, `super-writing` e `super-writing-video`), não skills separadas. Cada parte continua no formato Agent Skills, com fronteira e responsabilidade próprias: humanizar e organizar visualmente é só da `human-writing`; escrita em geral, da `super-writing`; vídeo e áudio, da `super-writing-video`.
+- `human-writing` enxugada: textos da parte de 526 para 468 linhas e núcleo de 141 para 120, cortando repetição e texto sem efeito. Ficou só o que remove característica de IA, organiza para ler ou confere sentido, nas três etapas palavra, visual e sentido.
+- Limite honesto mantido: disparo real entre as descrições das partes, teste entre modelos e hosts e vantagem de resultado seguem sem medição completa. Nenhuma correção garante aprovação em detector algum.
 
 ## 4.13
 

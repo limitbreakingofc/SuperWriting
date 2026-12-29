@@ -4,14 +4,14 @@ description: "Writes and revises video scripts and spoken hooks for text watched
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.13"
+  version: "4.14"
 ---
 
-# SuperWriting Video
+# SuperWriting: vídeo e áudio
 
-Roteiros de vídeo e áudio, ganchos, embalagem de YouTube, seleção fiel de falas, par diretor/narração e página de leitura por blocos.
+Parte de vídeo da SuperWriting. Roteiros de vídeo e áudio, ganchos, embalagem de YouTube, seleção fiel de falas, par diretor/narração e página de leitura por blocos.
 
-Complementa `super-writing` e `human-writing` (humanização; fora da rota), mas funciona de forma autônoma com todas as invariantes de fidelidade abaixo.
+Complementa `super-writing` (fora da rota) e `human-writing`, mas funciona sozinha com todas as invariantes de fidelidade abaixo.
 
 ## Invariantes inegociáveis
 

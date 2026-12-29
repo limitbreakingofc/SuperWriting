@@ -1,8 +1,8 @@
-# SuperWriting
+# SuperWriting — super-writing
 
-Skill universal de escrita humana para agentes de IA. Fonte oficial única: [`SKILL.md`](SKILL.md).
+Parte de escrita em geral da SuperWriting, a infraestrutura de escrita humana para agentes de IA. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Humanizar texto, remover característica de IA e organizar visualmente o texto para leitura é responsabilidade exclusiva da skill complementar `human-writing/`. Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcrições e página do narrador, instale também `super-writing-video/`.
+Humanizar texto, remover característica de IA e organizar visualmente o texto para leitura é responsabilidade exclusiva da parte `human-writing/` da mesma SuperWriting. Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcrições e página do narrador, a parte é `super-writing-video/`.
 
 ## Instalação
 
@@ -14,7 +14,7 @@ Três caminhos, do mais completo ao mais simples. A skill não tem dependência 
 npx skills add limitbreakingofc/SuperWriting
 ```
 
-A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as três skills e o agente de destino nas opções da CLI.
+A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as três partes da SuperWriting e o agente de destino nas opções da CLI.
 
 ### 2. Manual, pela pasta
 
@@ -26,7 +26,7 @@ cp -r human-writing ~/.claude/skills/human-writing
 cp -r super-writing-video ~/.claude/skills/super-writing-video
 ```
 
-Ajuste o destino ao diretório da sua ferramenta. Manter as skills lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão entre elas.
+Ajuste o destino ao diretório da sua ferramenta. Manter as partes lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão da SuperWriting.
 
 ### 3. Colar só o núcleo, para web sem arquivos
 
@@ -49,7 +49,7 @@ python3 scripts/validate_graph.py --budget
 python3 scripts/validate_graph.py --write-index
 python3 scripts/validate_graph.py --ci --check-external-links
 
-# CI mínimo: validate_graph + bateria de testes + higiene de prefixo + sincronia de versão com a skill irmã
+# CI mínimo: validate_graph + bateria de testes + higiene de prefixo + sincronia de versão entre as partes
 python3 scripts/ci_check.py --ci --with-sibling
 
 # Analisar ritmo, MATTR-50, MTLD, ancoragem, aberturas, conectivos, flesch_pt, triagem, --por-frase, --genero e lint PT-BR
