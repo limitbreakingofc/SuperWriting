@@ -1,8 +1,17 @@
 # SuperWriting — human-writing
 
-Parte da SuperWriting que humaniza texto, remove característica de IA ou diagnostica característica de IA sem reescrever. Ela foi construída do zero, pedacinho por pedacinho, com cada peça revisada e aprovada antes de entrar. Criar texto do zero, resumir e traduzir são da parte de escrita em geral.
+Skill para humanizar textos, reduzir marcas artificiais de IA ou diagnosticar padrões sem reescrever. O foco é melhorar a leitura sem alterar fatos, números, links, condições, atribuições ou intenção.
 
-As cinco peças aprovadas, nesta ordem, são o inventário, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido: antes de trocar uma palavra, o inventário separa o que está travado, o que está travado na forma e o que está livre; depois, só no livre, a palavra troca com ganho nomeável, o desenho das frases perde a regularidade artificial e a página perde o molde visual, sem mudar sentido, relação, ordem nem ênfase; por último, o texto inteiro é relido contra o inventário, corrigindo só onde o sentido quebra e sem fato novo. O núcleo traz o mapa das cinco peças; o inventário escrito usa schema fechado e `scripts/verificar_travados.py` confere deterministicamente número, link, citação, código, placeholder e item travado na forma. Fonte oficial única: [`SKILL.md`](SKILL.md), com os procedimentos em [`references/inventario.md`](references/inventario.md), [`references/palavra.md`](references/palavra.md), [`references/ritmo.md`](references/ritmo.md), [`references/visual.md`](references/visual.md) e [`references/sentido.md`](references/sentido.md).
+Ordem das etapas:
+1. Inventário (o que trava vs. o que pode mudar)
+2. Palavra (trocas com ganho claro, sem inflar ou inventar)
+3. Ritmo (quebra de simetria sem perder hierarquia)
+4. Visual (respiro, listas e destaques sem reordenar argumentos)
+5. Sentido (conferência final contra a fonte e os itens travados)
+
+Se o texto já estiver limpo, ou exigir suposição para fechar, ele volta sem mexer no ponto, com a ressalva fora do corpo principal.
+
+O núcleo [`SKILL.md`](SKILL.md) é o roteador: mapa das cinco etapas, três modos de inventário (curto, padrão e auditoria com JSON), gate global de cinco perguntas, fallback para voz sem amostra e formato de saída de cada modo. As referências em `references/` trazem só gatilho, limite da camada, exceção e exemplo: [`inventario.md`](references/inventario.md), [`palavra.md`](references/palavra.md), [`ritmo.md`](references/ritmo.md), [`visual.md`](references/visual.md) e [`sentido.md`](references/sentido.md). `SKILL.md` e `scripts/verificar_travados.py` são versionados junto das referências; sem o script, a verificação mecânica é opcional e os mesmos itens se conferem um a um.
 
 ## Instalação
 

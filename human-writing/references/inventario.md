@@ -8,7 +8,7 @@ invariante: sentido(travado na saída) = sentido(travado na fonte)
             forma literal idêntica  ∧  fato novo = ∅
 ```
 
-O inventário é interno: não entra na entrega, salvo pedido. Ele é proporcional ao risco: texto curto ou ajuste pontual, inventário curto do trecho e das dependências dele; texto longo, denso ou de precisão, registro escrito item a item. Texto gerado na hora a partir de fatos dados usa como fonte esses fatos e o pedido — não crie item para o que não foi dado, e criar o rascunho é da parte de escrita em geral. Diagnosticar não reescreve: inventário curto do trecho basta para apontar o padrão. Texto já limpo volta igual; nos dois casos, inventário completo é burocracia.
+O inventário é interno: não entra na entrega, salvo pedido. O modo vem do roteador (`SKILL.md`): curto e padrão trabalham mentalmente, só com travados e dependências; auditoria escreve o registro em JSON. Texto gerado na hora a partir de fatos dados usa como fonte esses fatos e o pedido: não crie item para o que não foi dado. Diagnosticar não reescreve. Texto já limpo volta igual.
 
 ## 1. As palavras desta regra
 
@@ -20,7 +20,6 @@ O inventário é interno: não entra na entrega, salvo pedido. Ele é proporcion
 - **Livre** é a forma de contar que não carrega sentido, voz nem ênfase.
 - **Fato novo** é afirmação factual sem fonte e sem pedido. Conectivo e organização não são fato novo, desde que não afirmem relação que a fonte não afirma.
 
-Use só estes nomes para estes conceitos, do começo ao fim.
 
 ## 2. Ordem de trabalho
 
@@ -31,7 +30,7 @@ Use só estes nomes para estes conceitos, do começo ao fim.
 5. Humanize só o livre. Item travado pode trocar de palavra equivalente e de lugar dentro da mesma relação; reordenar as ideias não é desta skill e ordem de revelação do autor é travada. Não pode mudar de sentido.
 6. Confira pela seção 7 antes de entregar.
 
-Registro escrito usa schema fechado: é o estado que passa de peça em peça, sem campo inventado no caminho. Inventário curto pode ficar mental, com os mesmos campos na cabeça.
+Só o modo auditoria escreve registro, e ele usa schema fechado: estado que passa de peça em peça, sem campo inventado. Nos modos curto e padrão, os mesmos campos guiam o julgamento sem formulário.
 
 ```json
 [
@@ -46,7 +45,7 @@ Registro escrito usa schema fechado: é o estado que passa de peça em peça, se
 ]
 ```
 
-Regras do schema: todo item tem exatamente os seis campos `item`, `marca`, `literal`, `referente`, `relacao` e `restricao`; `marca` é só `travado`, `travado na forma` ou `livre`; `literal` é o trecho exato, caractere a caractere, só em `travado na forma`, e `null` nos outros; `referente`, `relacao` e `restricao` são texto curto ou `null`. Campo fora do schema, marca nova ou `literal` em item livre reprova o registro: corrija o inventário antes de humanizar, não durante.
+Regras do schema (modo auditoria): todo item tem exatamente os seis campos `item`, `marca`, `literal`, `referente`, `relacao` e `restricao`; `marca` é só `travado`, `travado na forma` ou `livre`; `literal` é o trecho exato, caractere a caractere, só em `travado na forma`, e `null` nos outros; `referente`, `relacao` e `restricao` são texto curto ou `null`. Campo fora do schema, marca nova ou `literal` em item livre reprova o registro: corrija o inventário antes de humanizar, não durante.
 
 ## 3. O teste da marca
 
@@ -78,6 +77,9 @@ Categoria não decide a marca. Ordem, transição, ritmo, abertura, fechamento e
 | "a clínica passou a fechar às 21h, destacando seu compromisso robusto" | o elogio final | livre | não acrescenta informação; o dado travado é o horário |
 | "atualizou o servidor, reduzindo a resposta de 480 ms para 190 ms" | o gerúndio final | travado | carrega dado mensurável; apagar perde fato |
 
+| "É vedado o compartilhamento de credenciais. O acesso será revogado imediatamente em caso de descumprimento." | obrigação e consequência | travado | manter igual: suavizar o tom enfraquece a obrigação e abre margem para disputa |
+| "A entrega sai amanhã, mas o prazo oficial continua indefinido." | os dois prazos afirmados | travado | contradição da fonte: não escolher uma versão; ressalva fora do corpo principal |
+
 ## 5. Quando falta, contradiz ou não dá para saber
 
 - **Falta fato central**, sem o qual o texto não existe, e a operação exige completar: pergunte, se a resposta muda o centro do texto; se não der para perguntar, inclusive quando o pedido exige entrega imediata, entregue só o sustentado e declare a lacuna fora do texto, separada e rotulada, depois dele. Humanizar a forma não para por lacuna que já estava na fonte — ela continua lacuna, não vira invenção.
@@ -86,7 +88,7 @@ Categoria não decide a marca. Ordem, transição, ritmo, abertura, fechamento e
 
 Nunca invente número, caso, experiência do autor ou intimidade com o leitor para preencher o livre. Inventado é fato novo, e fato novo reprova.
 
-## 6. Regras duras
+## 6. Limites da camada
 
 1. Item travado não some, não enfraquece, não fortalece e não muda de sentido — nem com frase mais bonita. Troca que muda item travado se desfaz.
 2. Item travado na forma fica literal, caractere a caractere.

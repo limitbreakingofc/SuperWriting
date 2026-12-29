@@ -45,7 +45,7 @@ class TestSoAprovado(unittest.TestCase):
         self.assertFalse((ROOT / "sync-manifest.json").exists())
 
     def test_nucleo_minimo_e_honesto(self):
-        self.assertLess(len(SKILL.splitlines()), 60)
+        self.assertLess(len(SKILL.splitlines()), 80)
         self.assertIn("construída do zero, pedacinho por pedacinho", SKILL)
         self.assertIn("cinco peças aprovadas são o inventário, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido", SKILL)
         self.assertIn('Não prometa texto "indetectável"', SKILL)
@@ -71,8 +71,8 @@ class TestSoAprovado(unittest.TestCase):
         self.assertTrue(txt.startswith("# Palavra: depois do inventário, só no livre"))
         for proibido in ("Proposta", "Texto para análise", "Ainda não entrou na skill"):
             self.assertNotIn(proibido, txt)
-        for marca in ("troca válida ⇔ ganho nomeável", "Na dúvida em qualquer pergunta, mantenha a palavra atual",
-                      "desligamento", "não promete texto indetectável"):
+        for marca in ("troca válida ⇔ ganho nomeável", "Na dúvida, mantenha a palavra atual",
+                      "desligamento"):
             self.assertIn(marca, txt)
         self.assertIn("references/palavra.md", SKILL)
 
@@ -84,8 +84,7 @@ class TestSoAprovado(unittest.TestCase):
             self.assertNotIn(proibido, txt)
         for marca in ("mudança válida ⇔ ganho nomeável",
                       "Regularidade artificial só dispara em conjunto",
-                      "Comprimento de frase é alarme, não meta",
-                      "não promete texto indetectável"):
+                      "Comprimento de frase é alarme, não meta"):
             self.assertIn(marca, txt)
         self.assertIn("references/ritmo.md", SKILL)
 
@@ -95,7 +94,7 @@ class TestSoAprovado(unittest.TestCase):
         for proibido in ("Proposta", "Texto para análise", "Ainda não entrou na skill"):
             self.assertNotIn(proibido, txt)
         for marca in ("mudança válida ⇔ ganho nomeável", "Molde visual só dispara em conjunto",
-                      "número inventa ranking", "não promete texto indetectável"):
+                      "número inventa ranking"):
             self.assertIn(marca, txt)
         self.assertIn("references/visual.md", SKILL)
 
@@ -105,7 +104,7 @@ class TestSoAprovado(unittest.TestCase):
         for proibido in ("Proposta", "Texto para análise", "Ainda não entrou na skill"):
             self.assertNotIn(proibido, txt)
         for marca in ("correção válida ⇔ quebra nomeável", "Fato novo é proibido",
-                      "vizinhança não é causa afirmada", "não promete texto indetectável"):
+                      "vizinhança não é causa afirmada"):
             self.assertIn(marca, txt)
         self.assertIn("references/sentido.md", SKILL)
 
@@ -137,7 +136,7 @@ class TestCoerenciaEntrePecas(unittest.TestCase):
 
     def test_mapa_schema_exemplos_e_verificador(self):
         for marca in ("## Mapa", "[1 inventário]", "[5 sentido]",
-                      "volta à peça dona", "diagnóstico: inventário curto",
+                      "correção mínima no trecho", "diagnóstico: inventário curto",
                       "verificar_travados.py", "Abra só a referência da peça"):
             self.assertIn(marca, SKILL)
         inv = (ROOT / "references" / "inventario.md").read_text(encoding="utf-8")
@@ -159,3 +158,33 @@ class TestCoerenciaEntrePecas(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDiagnostico422(unittest.TestCase):
+    def test_roteador_modos_gate_e_fallback(self):
+        for marca in ("## Modos de inventário e saída", "| curto |", "| padrão |", "| auditoria |",
+                      "Schema fechado vale só no modo auditoria",
+                      "## Gate global: cinco perguntas, uma vez",
+                      "Sem amostra, não invente voz",
+                      "Português direto e vivo, sem gíria forçada",
+                      "Script ausente não bloqueia",
+                      "sem reabrir etapa"):
+            self.assertIn(marca, SKILL)
+        self.assertNotIn("volta à peça dona", SKILL)
+
+    def test_referencias_sem_redundancia_e_com_casos(self):
+        textos = {n: (ROOT / "references" / f"{n}.md").read_text(encoding="utf-8")
+                  for n in ("inventario", "palavra", "ritmo", "visual", "sentido")}
+        for nome, txt in textos.items():
+            self.assertNotIn("Use só estes nomes", txt, nome)
+            self.assertNotIn("não promete texto indetectável", txt, nome)
+            self.assertLess(len(txt.splitlines()), 115, nome)
+        for nome in ("palavra", "ritmo", "visual", "sentido"):
+            self.assertIn("Vale o gate global", textos[nome], nome)
+        self.assertIn("cenário contemporâneo", textos["ritmo"])
+        self.assertIn("https://app.exemplo.com/beta", textos["palavra"])
+        self.assertIn("outliers", textos["palavra"])
+        self.assertIn("É vedado o compartilhamento de credenciais", textos["inventario"])
+        self.assertIn("prazo oficial continua indefinido", textos["sentido"])
+        self.assertIn("correção local mínima", textos["sentido"])
+        self.assertNotIn("volta à peça dona", textos["sentido"])

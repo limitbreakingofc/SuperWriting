@@ -1,6 +1,6 @@
 # Palavra: depois do inventário, só no livre
 
-Contrato: trocar palavra só quando a troca remove característica de IA ou clareia, sem mudar item travado, registro nem referente. Sem ganho nomeável, não troca.
+Critério: trocar palavra só quando a troca remove característica de IA ou clareia, sem mudar item travado, registro nem referente. Sem ganho nomeável, não troca.
 
 ```text
 troca válida ⇔ ganho nomeável ∧ sentido igual ∧ referente igual
@@ -16,7 +16,6 @@ Diagnosticar não troca: sem pedido de reescrita, aponte o sinal e pare. Palavra
 - **Ganho** é o que a troca melhora, dito em uma frase curta: remove qual sinal ou clareia o quê.
 - **Referente** é aquilo de que a palavra fala. Trocar o nome do referente sugere outra coisa.
 
-Use só estes nomes para estes conceitos, do começo ao fim. Os nomes travado, travado na forma, livre e fato novo são do inventário e valem aqui iguais.
 
 ## 2. Ordem de trabalho
 
@@ -24,29 +23,19 @@ Use só estes nomes para estes conceitos, do começo ao fim. Os nomes travado, t
 2. Varra só o livre, trecho por trecho, procurando sinal em conjunto.
 3. Para cada sinal, nomeie o problema em uma frase curta.
 4. Proponha uma candidata. Se não houver candidata melhor, mantenha a palavra atual.
-5. Passe a candidata pelo teste da seção 3.
+5. Passe a candidata pelo gate da seção 3.
 6. Aplique só a troca aprovada, na menor extensão que resolve o sinal.
 7. Confira o documento inteiro pela seção 7: inventário, consistência de termo e registro. Fora do escopo pedido, confira sem corrigir; problema fora do escopo se aponta depois do texto.
 
 Texto já limpo volta igual. Sinal forte e inequívoco dispara sozinho: anúncio vazio, decalque estranho no idioma, gerúndio avaliativo sem fato. Sinal fraco, como palavra de lista, só dispara com vizinho forte no mesmo trecho. Edição mínima eficaz é o padrão: reconstruir a frase só com sinal em conjunto nela ou pedido explícito, sem mudar ordem de ideias nem tamanho de parágrafo. O ganho nomeado é interno: não entra na entrega, salvo pedido.
 
-## 3. O teste da troca
+## 3. Gate nesta camada
 
-A candidata só entra se passar nas cinco perguntas:
-
-1. **Sentido igual?** Compare com o inventário e o pedido: dado, atribuição, negação, certeza, obrigação, grau, avaliação, relação, objetivo, tempo, aspecto, agente e restrição do pedido iguais. Mudou um, reprova. Hedge de certeza, como "talvez" e "de certa forma", é grau travado, não qualificador vago.
-2. **Referente igual?** A candidata fala da mesma coisa, sem estreitar nem alargar. "Empresa" não vira "startup" sem fonte; "alguns" não vira "vários".
-3. **Registro e carga iguais?** Formal continua formal, técnico continua técnico, voz e ênfase do autor continuam as dele, e a conotação não muda: "desligamento" e "demissão" afirmam o mesmo fato com carga diferente. Informalizar, forçar gíria ou fabricar intimidade reprova.
-4. **Leitor entende sem esforço extra?** Candidata precisa mas rara reprova se existe palavra comum com o mesmo sentido. Termo técnico exato fica, mesmo difícil; explicar o termo é escrita em geral ou pedido explícito, não troca de palavra.
-5. **Ganho nomeável?** Diga o sinal removido ou o que clareou. "Ficou mais bonito" não é ganho. Sem ganho, mantenha a palavra atual.
-
-A candidata também precisa caber na frase: regência, concordância e colocação naturais no idioma e na variedade do autor. Variedade regional do autor não se padroniza à força. Catálogo de palavra vale só para o idioma dele: sinal de português não se aplica a texto em inglês, e o princípio se aplica a qualquer idioma.
-
-Na dúvida em qualquer pergunta, mantenha a palavra atual. Palavra atual que funciona não se troca para variar.
+Vale o gate global do `SKILL.md`. Delta da palavra: hedge de certeza ("talvez", "de certa forma") é grau travado, não qualificador vago; conotação conta ("desligamento" e "demissão" afirmam o mesmo fato com carga diferente); candidata precisa mas rara reprova se existe palavra comum com o mesmo sentido; termo técnico exato fica, mesmo difícil. A candidata precisa caber na frase: regência, concordância e colocação naturais no idioma e na variedade do autor, que não se padroniza à força. Catálogo de palavra vale só para o idioma dele. Na dúvida, mantenha a palavra atual.
 
 ## 4. Problemas de palavra e a correção
 
-Categoria não decide a troca. Cada linha abaixo só vale se a candidata passar no teste da seção 3. Antes da tabela, a guarda: termo técnico do domínio, termo definido, nome de marca e palavra que carrega avaliação ou voz do autor não são sinal. "Robusto" em estatística, "jornada do cliente" como termo definido e "ecossistema" em biologia ficam.
+Categoria não decide a troca. Cada linha abaixo só vale se a candidata passar no gate. Antes da tabela, a guarda: termo técnico do domínio, termo definido, nome de marca e palavra que carrega avaliação ou voz do autor não são sinal. "Robusto" em estatística, "jornada do cliente" como termo definido e "ecossistema" em biologia ficam.
 
 | problema no livre | correção | limite |
 |---|---|---|
@@ -71,7 +60,13 @@ Par contrastivo completo, antes e depois com o ganho nomeado:
 - **Antes:** "Vale ressaltar que a atualização viabiliza a redução do tempo de resposta, destacando nosso compromisso robusto com a qualidade."
 - **Depois:** "A atualização reduz o tempo de resposta."
 - **Ganho:** anúncio vazio, verbo inflado e gerúndio avaliativo saíram; o fato que a fonte afirma ficou, sem número inventado para o "compromisso".
-- **Não mexer:** "estimador robusto na presença de extremos" fica como está. "Robusto" ali é termo estatístico exato, não qualificador vago; trocar por "forte" perde precisão.
+- **Não mexer:** "estimador robusto na presença de extremos" fica como está. "Robusto" ali é termo estatístico exato, não qualificador vago; trocar por "forte" perde precisão. O mesmo vale para "O modelo mostrou robustez diante de outliers, mantendo a precisão mesmo com dados ausentes.": não substituir "robustez" nem "outliers" por sinônimo genérico; no máximo, fluidez ao redor.
+
+Segundo par, travado na forma com teto e condição:
+
+- **Antes:** "É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação."
+- **Depois:** "Segundo o relatório, até 15% dos usuários podem testar o recurso antes em https://app.exemplo.com/beta."
+- **Ganho:** anúncio vazio e cauda elogiosa sem referente saíram; atribuição, "até 15%", "podem" e a URL literal ficaram.
 
 | fonte | troca | decisão | por quê |
 |---|---|---|---|
@@ -81,17 +76,16 @@ Par contrastivo completo, antes e depois com o ganho nomeado:
 | "o relatório foi publicado ontem" | "publicaram o relatório ontem" | reprova sem ator na fonte | voz ativa inventaria ator; passiva com ator desconhecido está certa |
 | "além disso, o custo caiu" | "o custo também caiu" | aprova | a soma é relação travada; a palavra troca, a relação fica |
 
-## 6. Regras duras
+## 6. Limites da camada
 
 1. Troca que muda item travado se desfaz, mesmo com frase mais bonita.
 2. Precisão sem fonte é fato novo. Palavra mais específica só entra se a fonte sustenta a especificidade.
 3. Mesmo conceito, mesmo termo, quando o referente precisa ser nomeado. Pronome e retomada natural com antecedente claro não são rodízio. Troca local que cria inconsistência no documento reprova.
 4. Sinônimo raro por raridade, gíria forçada, erro plantado e variação para parecer humano são proibidos: pioram o texto e não removem sinal.
-5. Esta peça não promete texto indetectável nem aprovação em detector. Ela remove característica de IA da palavra; o resto é das peças seguintes.
 
 ## 7. Conferência final
 
-- [ ] toda troca tem ganho nomeável e passou nas cinco perguntas do teste
+- [ ] toda troca tem ganho nomeável e passou no gate
 - [ ] inventário conferido item a item: sentido, grau, avaliação e relação iguais
 - [ ] nenhum fato novo entrou pela palavra mais específica
 - [ ] mesmo conceito com o mesmo termo no documento inteiro

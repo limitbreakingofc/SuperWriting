@@ -1,6 +1,6 @@
 # Visual: depois do ritmo, só no livre
 
-Contrato: organizar o texto na página só quando a organização clareia a leitura, sem mudar item travado, ordem das ideias, relação, ênfase nem voz. Sem ganho nomeável, não mexe.
+Critério: organizar o texto na página só quando a organização clareia a leitura, sem mudar item travado, ordem das ideias, relação, ênfase nem voz. Sem ganho nomeável, não mexe.
 
 ```text
 mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ ordem igual
@@ -19,7 +19,6 @@ Palavra e frase são das peças anteriores; sentido do texto inteiro, da seguint
 - **Molde visual** é a forma repetida sem função: todo bloco com o mesmo tamanho, toda ideia virando lista, todo parágrafo com destaque.
 - **Ganho** é o que a mudança melhora, dito em uma frase curta: o que a varredura passou a mostrar ou onde o olho parou de tropeçar.
 
-Use só estes nomes para estes conceitos, do começo ao fim. Os nomes travado, travado na forma, livre e fato novo são do inventário e valem aqui iguais.
 
 ## 2. Ordem de trabalho
 
@@ -28,26 +27,18 @@ Use só estes nomes para estes conceitos, do começo ao fim. Os nomes travado, t
 3. Marque onde o olho tropeça: parede de texto, bloco que esconde o próprio ponto, lista que não é lista, destaque que não destaca.
 4. Para cada marca, nomeie o problema em uma frase curta.
 5. Proponha a menor mudança que resolve: quebrar ou juntar bloco, titular, listar ou desfazer lista, destacar ou tirar destaque.
-6. Passe a mudança pelo teste da seção 3.
+6. Passe a mudança pelo gate da seção 3.
 7. Aplique só a mudança aprovada e confira o documento inteiro pela seção 7, incluindo a primeira tela no celular quando o destino for tela. Fora do escopo pedido, confira sem corrigir.
 
 Texto já bem organizado volta igual. Parede de texto — ideias independentes no mesmo bloco, sem respiro, a ponto de esconder onde uma acaba e outra começa — dispara sozinha. Molde visual só dispara em conjunto: forma repetida **e** mesmo peso visual para ideias de pesos diferentes **e** nenhum bloco se distinguindo na varredura. Dois blocos parecidos não são molde. Edição mínima eficaz é o padrão: reorganizar o documento inteiro só com molde em conjunto nele ou pedido explícito. O ganho nomeado é interno: não entra na entrega, salvo pedido.
 
-## 3. O teste da mudança
+## 3. Gate nesta camada
 
-A mudança só entra se passar nas cinco perguntas:
-
-1. **Sentido igual?** Compare com o inventário e o pedido: dado, atribuição, negação, quantificador, certeza, obrigação, condição, exceção, grau, avaliação e restrição do pedido — formato, tamanho e trecho intocável — iguais. Título novo afirma só o que o bloco afirma. Mudou um, reprova.
-2. **Ordem igual?** A sequência das ideias, a ordem de revelação e a progressão continuam as do autor. Quebrar bloco não separa condição, exceção, ressalva nem atribuição do que elas limitam. Lista numerada só entra se a fonte afirma ordem ou prioridade; número inventa ranking que a fonte não fez.
-3. **Ênfase igual?** Destaque marca o que a fonte já marca como decisivo — não promove fato secundário nem rebaixa o decisivo para caber no desenho. Tirar destaque não apaga ênfase do autor; pôr destaque não inventa urgência.
-4. **Destino claro?** Link nomeia o destino ou a ação, nunca só "aqui", cor, forma ou posição. Título diz do que o bloco trata, sem prometer mais que o bloco entrega. Item de lista se sustenta fora do bloco vizinho quando a varredura o lê sozinho.
-5. **Ganho nomeável?** Diga o que a varredura passou a mostrar ou onde o olho parou de tropeçar. "Ficou mais bonito" não é ganho. Sem ganho, mantenha a forma atual.
-
-Na dúvida em qualquer pergunta, mantenha a forma atual. Organização que funciona não se muda para variar.
+Vale o gate global do `SKILL.md`. Delta do visual: título novo afirma só o que o bloco afirma; lista numerada só com ordem ou prioridade afirmada na fonte, porque número inventa ranking; quebrar bloco não separa condição, exceção, ressalva nem atribuição do que elas limitam; destaque marca o decisivo que a fonte já marca, sem promover secundário nem inventar urgência; link nomeia destino ou ação, nunca só "aqui", cor ou posição, e o endereço não muda. Na dúvida, mantenha a forma atual.
 
 ## 4. Problemas visuais e a correção
 
-Categoria não decide a mudança. Cada linha abaixo só vale se a mudança passar no teste da seção 3. Antes da tabela, a guarda: forma que é voz do autor, registro do gênero ou forma travada não é sinal. Parágrafo longo em ensaio, crônica ou cena pode ser a respiração do texto. Lista em instrução, especificação e cardápio é a forma do gênero. Verso, diálogo, citação, código, tabela de dados, formulário, texto de interface e formato estrito não são bloco para redesenhar. Emoji e caixa alta que são a voz de quem escreve ficam; o alvo é o molde, não a pessoa.
+Categoria não decide a mudança. Cada linha abaixo só vale se a mudança passar no gate. Antes da tabela, a guarda: forma que é voz do autor, registro do gênero ou forma travada não é sinal. Parágrafo longo em ensaio, crônica ou cena pode ser a respiração do texto. Lista em instrução, especificação e cardápio é a forma do gênero. Verso, diálogo, citação, código, tabela de dados, formulário, texto de interface e formato estrito não são bloco para redesenhar. Emoji e caixa alta que são a voz de quem escreve ficam; o alvo é o molde, não a pessoa.
 
 | problema no livre | correção | limite |
 |---|---|---|
@@ -80,17 +71,15 @@ Par contrastivo completo, antes e depois com o ganho nomeado:
 | "Para o formulário, clique aqui." | "Abra o formulário de inscrição." com o mesmo endereço | aprova | o rótulo nomeia o destino; o endereço, travado na forma, não muda |
 | crônica que guarda a revelação para o fim | subir a revelação para a abertura por causa da primeira tela | reprova | ordem de revelação do autor é travada; primeira tela não desfaz suspense |
 
-## 6. Regras duras
+## 6. Limites da camada
 
 1. Mudança que altera item travado se desfaz, mesmo com página mais bonita.
 2. Organizar não reordena ideia, não inventa título com fato novo, não cria ranking, coluna ou total que a fonte não afirma.
 3. Destaque por cota, lista por rotina, emoji decorativo e bloco de tamanho igual por meta são proibidos: trocam um molde por outro.
-4. Sem amostra do autor, não invente identidade visual assinatura. Com amostra autorizada, a forma dela vence o padrão desta peça.
-5. Esta peça não promete texto indetectável nem aprovação em detector. Ela remove o molde visual; o resto é da peça do sentido.
 
 ## 7. Conferência final
 
-- [ ] toda mudança tem ganho nomeável e passou nas cinco perguntas do teste
+- [ ] toda mudança tem ganho nomeável e passou no gate
 - [ ] inventário conferido item a item: sentido, ordem das ideias e ênfase iguais
 - [ ] nenhuma condição, exceção, ressalva ou atribuição ficou separada do que limita
 - [ ] nenhum título, ranking, coluna ou total afirma o que a fonte não afirma
@@ -101,6 +90,4 @@ Par contrastivo completo, antes e depois com o ganho nomeado:
 
 Falhou um item: desfaça a mudança e confira de novo. Não entregue mudança reprovada no teste.
 
-## Limites honestos
-
-Visual é julgamento com critério, não medição: bloco longo, lista e destaque iguais podem ser defeito num trecho e voz ou gênero em outro, e a instrução resolve a dúvida mantendo a forma atual. Medida de linha, tamanho de fonte e espaçamento dependem do destino e de quem lê; esta peça organiza o bloco, não promete conforto para toda pessoa em toda tela. Esta peça não prova que o texto ficou humano; ela remove o molde visual da página, com o inventário intacto.
+Limite: julgamento com critério, não medição; na dúvida, a forma atual fica. Esta peça não prova que o texto ficou humano.

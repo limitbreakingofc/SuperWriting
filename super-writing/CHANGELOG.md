@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.21**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte construída do zero pedacinho por pedacinho cujas cinco peças aprovadas são o inventário do texto, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.22**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte construída do zero pedacinho por pedacinho cujas cinco peças aprovadas são o inventário do texto, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,18 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.22
+
+Diagnóstico externo da `human-writing` executado: menos atrito operacional, mesma trava de sentido. A prosa de contrato repetida sai; o que decide fica uma vez, no roteador.
+
+- `human-writing/SKILL.md` vira roteador enxuto: ordem das cinco etapas, três modos de inventário (curto para texto curto e diagnóstico, padrão para reescrita comum, auditoria com JSON para texto longo, denso ou com item travado na forma), formato de saída de cada modo e gate global de cinco perguntas centralizado. Schema fechado vale só no modo auditoria; nos outros, os campos guiam o julgamento sem formulário.
+- Referências enxugadas: glossário repetido, teste de cinco perguntas duplicado, regra de detector repetida e limites honestos longos saem; cada peça guarda gatilho, delta do gate na camada, tabela, exceção e exemplo contrastivo.
+- Sentido sem loop: quebra de palavra, ritmo ou visual se corrige localmente, no trecho mínimo, em uma passada, sem reabrir etapa. Se a correção arrisca item travado, o conflito vira anotação fora do texto.
+- Voz sem amostra com fallback explícito: preservar registro do gênero e formalidade da fonte, cortando enchimento corporativo e simetria mecânica, sem inventar voz. Critério positivo de naturalidade no núcleo: ator nomeado, verbo da ação, palavra comum ou termo técnico exato, frase curta na virada e longa na explicação, sem gíria forçada.
+- Cinco casos do diagnóstico entram como exemplo: corporativo simétrico no ritmo, travado na forma com teto e condição na palavra, jurídico que não se suaviza e contradição não resolvida em silêncio no inventário e no sentido, vocabulário técnico que não é falso positivo na palavra. Abertura do README da `human-writing` reescrita na forma sugerida.
+- Pacote técnico fechado: `SKILL.md` e `scripts/verificar_travados.py` versionados junto das referências; script ausente rebaixa a verificação a opcional, sem bloquear a entrega.
+- Limite honesto: enxugar instrução reduz custo de contexto e omissão provável, mas ganho de resultado segue sem medição comparativa nova nesta versão; julgamento semântico continua da IA e nenhuma peça promete texto indetectável nem aprovação em detector.
 
 ## 4.21
 
