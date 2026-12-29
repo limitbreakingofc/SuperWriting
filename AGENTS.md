@@ -2,7 +2,7 @@
 
 SuperWriting is one writing infrastructure with specialized parts inside it, not separate projects. Route each task to the part that owns it.
 
-For building the inventory of a text, then choosing human words and sentence rhythm only in what is free, follow `human-writing/SKILL.md`. That part is under construction piece by piece; the inventory, word choice, and sentence rhythm are its approved pieces so far, so do not treat it as complete humanization.
+For humanizing text and removing AI traits, follow `human-writing/SKILL.md`: inventory first, then word choice, sentence rhythm, and visual organization only in what is free, and a final whole-text meaning check against the source. That part was built from zero piece by piece; its five approved pieces are the inventory, word choice, sentence rhythm, visual organization, and meaning check.
 
 For general writing, rewriting, copy, journalism, or review tasks in this repository, follow `super-writing/SKILL.md`.
 

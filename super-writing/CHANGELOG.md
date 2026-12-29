@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.18**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte em construção do zero cujas peças aprovadas hoje são o inventário do texto, a escolha da palavra e o ritmo da frase; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.19**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte construída do zero pedacinho por pedacinho cujas cinco peças aprovadas são o inventário do texto, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,15 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.19
+
+Organização visual e conferência do sentido entram na `human-writing` como quarta e quinta peças aprovadas, fechando o desenho das cinco peças: inventário, palavra, ritmo, visual e sentido.
+
+- Novo módulo `human-writing/references/visual.md`, ligado do núcleo: bloco, título, lista, destaque, tabela e link só no livre, com ganho nomeável e sem mudar sentido, ordem das ideias nem ênfase. Molde visual só dispara em conjunto, forma repetida, mesmo peso visual para ideias de pesos diferentes e nenhum bloco se distinguindo na varredura. Lista numerada só com ordem ou prioridade afirmada na fonte; título afirma só o que o bloco afirma; link nomeia o destino e o endereço, travado na forma, não muda.
+- Novo módulo `human-writing/references/sentido.md`, ligado do núcleo: reler o texto inteiro contra o inventário depois das peças anteriores e corrigir só onde o sentido quebra, referência sem dono, ligação que falta, salto, contradição interna, condição separada e grau trocado, sem fato novo e sem resolver contradição ou ambiguidade da fonte em silêncio. Problema de palavra, ritmo ou visual volta à peça dona dele.
+- A revisão que gerou as duas peças simulou a instrução em textos variados e corrigiu o que viciava a execução: tudo virando lista e destaque em tudo como molde novo, número inventando ranking, título prometendo além do bloco, primeira tela desfazendo suspense do autor, vizinhança de frases virando causa afirmada, referência ambígua resolvida pelo candidato mais provável e promessa da abertura paga com fato inventado.
+- Limite honesto: as cinco peças removem característica de IA de palavra, ritmo, página e sentido quebrado, e não prometem texto indetectável nem aprovação em detector. Disparo real, vantagem de resultado e conforto com leitor real seguem sem medição completa.
 
 ## 4.18
 

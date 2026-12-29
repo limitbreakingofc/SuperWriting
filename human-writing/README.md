@@ -2,7 +2,7 @@
 
 Parte da SuperWriting que, no desenho final, humaniza texto e remove característica de IA. Ela está sendo construída do zero, pedacinho por pedacinho, com cada peça revisada e aprovada antes de entrar.
 
-Hoje as peças aprovadas são o inventário, a escolha da palavra e o ritmo da frase: antes de trocar uma palavra, o inventário separa o que está travado, o que está travado na forma e o que está livre; depois, só no livre, a palavra troca com ganho nomeável e sem mudar sentido, registro nem referente; por último, o desenho das frases perde a regularidade artificial sem mudar sentido, relação nem ênfase. Fonte oficial única: [`SKILL.md`](SKILL.md), com os procedimentos em [`references/inventario.md`](references/inventario.md), [`references/palavra.md`](references/palavra.md) e [`references/ritmo.md`](references/ritmo.md).
+As cinco peças aprovadas, nesta ordem, são o inventário, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido: antes de trocar uma palavra, o inventário separa o que está travado, o que está travado na forma e o que está livre; depois, só no livre, a palavra troca com ganho nomeável, o desenho das frases perde a regularidade artificial e a página perde o molde visual, sem mudar sentido, relação, ordem nem ênfase; por último, o texto inteiro é relido contra o inventário, corrigindo só onde o sentido quebra e sem fato novo. Fonte oficial única: [`SKILL.md`](SKILL.md), com os procedimentos em [`references/inventario.md`](references/inventario.md), [`references/palavra.md`](references/palavra.md), [`references/ritmo.md`](references/ritmo.md), [`references/visual.md`](references/visual.md) e [`references/sentido.md`](references/sentido.md).
 
 ## Instalação
 

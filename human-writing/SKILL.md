@@ -1,15 +1,15 @@
 ---
 name: human-writing
-description: "Humanizes word choice and sentence rhythm after building the text inventory: it marks each item as locked in meaning, locked in form, or free, then changes only free words and sentence design that carry AI traits, preserving meaning, register, referent, relation, and emphasis. This part of SuperWriting is under construction piece by piece, and the inventory, word choice, and sentence rhythm are its approved pieces so far. It does not cover general writing (super-writing), video scripts or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code."
+description: "Humanizes text and removes AI traits in five approved pieces: it builds the text inventory, marking each item as locked in meaning, locked in form, or free, then changes only free word choice, sentence rhythm, and visual organization, and finally rereads the whole text checking meaning against the source, preserving meaning, register, referent, relation, order, and emphasis. This part of SuperWriting was built from zero piece by piece, each piece reviewed and approved before entering. It does not cover general writing (super-writing), video scripts or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code."
 license: "MIT"
 compatibility: "Any Agent Skills host; no script required."
 metadata:
-  version: "4.18"
+  version: "4.19"
 ---
 
 # Human Writing
 
-Parte da infraestrutura SuperWriting responsável, no desenho final, por humanizar texto e remover característica de IA. Ela está sendo construída do zero, pedacinho por pedacinho: cada peça entra só depois de revisão e aprovação. Hoje as peças aprovadas são o inventário, a escolha da palavra e o ritmo da frase. Não trate esta parte como humanização completa e não prometa texto "indetectável" nem aprovação em detector.
+Parte da infraestrutura SuperWriting responsável, no desenho final, por humanizar texto e remover característica de IA. Ela está sendo construída do zero, pedacinho por pedacinho: cada peça entra só depois de revisão e aprovação. As cinco peças aprovadas são o inventário, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido, nesta ordem. Não prometa texto "indetectável" nem aprovação em detector.
 
 ## Inventário: primeiro, o que não pode mudar
 
@@ -23,4 +23,12 @@ Com o inventário pronto, escolha a palavra por [references/palavra.md](referenc
 
 ## Ritmo: depois da palavra, só no livre
 
-Com a palavra escolhida, acerte o ritmo por [references/ritmo.md](references/ritmo.md): frase e sequência de frases dentro do parágrafo, quebrando, fundindo ou reordenando oração só com ganho nomeável e sem mudar sentido, relação, ênfase nem referência. Regularidade artificial só dispara em conjunto; comprimento é alarme, não meta. Na dúvida, mantenha o desenho atual. Esta peça não quebra nem funde parágrafo nem cria título ou lista: a organização visual ainda não entrou.
+Com a palavra escolhida, acerte o ritmo por [references/ritmo.md](references/ritmo.md): frase e sequência de frases dentro do parágrafo, quebrando, fundindo ou reordenando oração só com ganho nomeável e sem mudar sentido, relação, ênfase nem referência. Regularidade artificial só dispara em conjunto; comprimento é alarme, não meta. Na dúvida, mantenha o desenho atual. Esta peça não quebra nem funde parágrafo nem cria título ou lista: isso é a organização visual, a peça seguinte.
+
+## Visual: depois do ritmo, só no livre
+
+Com o ritmo acertado, organize a página por [references/visual.md](references/visual.md): bloco, título, lista, destaque, tabela e link só com ganho nomeável e sem mudar sentido, ordem das ideias nem ênfase. Visual antes da palavra é maquiagem; molde visual só dispara em conjunto. Na dúvida, mantenha a forma atual. Esta peça não reordena ideia para caber no layout.
+
+## Sentido: por último, reler o texto inteiro
+
+Com o visual organizado, confira o sentido por [references/sentido.md](references/sentido.md): releia o texto inteiro contra o inventário e corrija só onde o sentido quebra, sem fato novo e sem resolver contradição ou ambiguidade da fonte em silêncio. Problema de palavra, ritmo ou visual volta à peça dona dele. Texto que já faz sentido volta igual.

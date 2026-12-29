@@ -1,4 +1,4 @@
-"""Contrato da human-writing em construção do zero: inventário, palavra e ritmo aprovados."""
+"""Contrato da human-writing construída do zero: cinco peças aprovadas."""
 import json, pathlib, re, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -17,10 +17,10 @@ class TestDescricao(unittest.TestCase):
         self.assertEqual(re.search(r"^name: (.+)$", fm, re.M).group(1), ROOT.name)
         desc = re.search(r'^description: "(.*)"$', fm, re.M).group(1)
         self.assertLessEqual(len(desc), 1024)
-        self.assertTrue(desc.startswith("Humanizes word choice and sentence rhythm"))
+        self.assertTrue(desc.startswith("Humanizes text and removes AI traits in five approved pieces"))
         self.assertNotIn("Use this skill", desc)
-        self.assertIn("under construction piece by piece", desc)
-        self.assertIn("approved pieces so far", desc)
+        self.assertIn("built from zero piece by piece", desc)
+        self.assertIn("each piece reviewed and approved", desc)
 
     def test_fronteira_nomeia_irmas(self):
         desc = re.search(r'^description: "(.*)"$', _frontmatter(), re.M).group(1)
@@ -38,17 +38,16 @@ class TestDescricao(unittest.TestCase):
 class TestSoAprovado(unittest.TestCase):
     def test_so_aprovado_nas_referencias(self):
         refs = sorted(p.name for p in (ROOT / "references").glob("*.md"))
-        self.assertEqual(refs, ["inventario.md", "palavra.md", "ritmo.md"])
+        self.assertEqual(refs, ["inventario.md", "palavra.md", "ritmo.md", "sentido.md", "visual.md"])
         self.assertFalse((ROOT / "scripts").exists())
         self.assertFalse((ROOT / "sync-manifest.json").exists())
 
     def test_nucleo_minimo_e_honesto(self):
         self.assertLess(len(SKILL.splitlines()), 60)
         self.assertIn("construída do zero, pedacinho por pedacinho", SKILL)
-        self.assertIn("peças aprovadas são o inventário, a escolha da palavra e o ritmo da frase", SKILL)
-        self.assertIn("Não trate esta parte como humanização completa", SKILL)
-        self.assertIn('não prometa texto "indetectável"', SKILL)
-        for antigo in ("references/humanization.md", "references/visual.md",
+        self.assertIn("cinco peças aprovadas são o inventário, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido", SKILL)
+        self.assertIn('Não prometa texto "indetectável"', SKILL)
+        for antigo in ("references/humanization.md",
                        "references/detectores.md", "references/voice.md",
                        "sync_from_base"):
             self.assertNotIn(antigo, SKILL)
@@ -87,6 +86,26 @@ class TestSoAprovado(unittest.TestCase):
                       "não promete texto indetectável"):
             self.assertIn(marca, txt)
         self.assertIn("references/ritmo.md", SKILL)
+
+    def test_visual_integrado_sem_cabecalho_de_proposta(self):
+        txt = (ROOT / "references" / "visual.md").read_text(encoding="utf-8")
+        self.assertTrue(txt.startswith("# Visual: depois do ritmo, só no livre"))
+        for proibido in ("Proposta", "Texto para análise", "Ainda não entrou na skill"):
+            self.assertNotIn(proibido, txt)
+        for marca in ("mudança válida ⇔ ganho nomeável", "Molde visual só dispara em conjunto",
+                      "número inventa ranking", "não promete texto indetectável"):
+            self.assertIn(marca, txt)
+        self.assertIn("references/visual.md", SKILL)
+
+    def test_sentido_integrado_sem_cabecalho_de_proposta(self):
+        txt = (ROOT / "references" / "sentido.md").read_text(encoding="utf-8")
+        self.assertTrue(txt.startswith("# Sentido: por último, reler o texto inteiro"))
+        for proibido in ("Proposta", "Texto para análise", "Ainda não entrou na skill"):
+            self.assertNotIn(proibido, txt)
+        for marca in ("correção válida ⇔ quebra nomeável", "Fato novo é proibido",
+                      "vizinhança não é causa afirmada", "não promete texto indetectável"):
+            self.assertIn(marca, txt)
+        self.assertIn("references/sentido.md", SKILL)
 
 
 class TestTriggers(unittest.TestCase):

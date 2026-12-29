@@ -5,7 +5,7 @@
 **Uma infraestrutura de escrita humana para agentes de IA, com partes especializadas dentro dela.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.18-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.19-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 
@@ -15,7 +15,7 @@ A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA 
 
 | Parte da SuperWriting | Responsabilidade |
 | :--- | :--- |
-| [`human-writing`](human-writing/SKILL.md) | Parte em construção do zero, pedacinho por pedacinho. Hoje tem três peças aprovadas, inventário, escolha da palavra e ritmo da frase: antes de trocar uma palavra, separa o que está travado, travado na forma e livre; depois troca só a palavra livre com característica de IA e acerta o desenho das frases sem mudar sentido, relação nem ênfase. A humanização completa ainda não entrou. |
+| [`human-writing`](human-writing/SKILL.md) | Parte construída do zero, pedacinho por pedacinho, com cinco peças aprovadas nesta ordem: inventário, escolha da palavra, ritmo da frase, organização visual e conferência do sentido. Antes de trocar uma palavra, separa o que está travado, travado na forma e livre; depois, só no livre, troca a palavra com característica de IA, acerta o desenho das frases e da página sem mudar sentido, relação, ordem nem ênfase; por último, relê o texto inteiro contra o inventário. |
 | [`super-writing`](super-writing/SKILL.md) | Texto em geral: mensagens, e-mails, artigos, copy, SEO e documentos, em português, inglês e outros idiomas. Preserva fato e voz de quem escreveu. |
 | [`super-writing-video`](super-writing-video/SKILL.md) | Texto para assistir e ouvir: roteiro, gancho, título, miniatura, descrição, transcrição e página do narrador. |
 
@@ -38,7 +38,7 @@ Limite honesto: vantagem sobre o modelo sem skill, disparo real das descrições
 
 ## Instalação
 
-Instale a SuperWriting inteira, com as três partes lado a lado. Só `human-writing/` funciona para fazer o inventário, escolher a palavra e acertar o ritmo das frases do texto; a humanização completa dessa parte ainda está em construção.
+Instale a SuperWriting inteira, com as três partes lado a lado. Só `human-writing/` funciona para humanizar um texto inteiro: inventário, palavra, ritmo, visual e conferência do sentido.
 
 ```bash
 # Pela CLI skills (exige Node.js)
@@ -55,13 +55,13 @@ cp -r super-writing .agents/skills/super-writing
 cp -r super-writing-video .agents/skills/super-writing-video
 ```
 
-Sem acesso a arquivos, como num GPT personalizado ou Gem, cole o corpo de [`human-writing/SKILL.md`](human-writing/SKILL.md) sem o cabeçalho YAML para o inventário, a palavra e o ritmo, o de [`super-writing/SKILL.md`](super-writing/SKILL.md) para texto em geral e o de [`super-writing-video/SKILL.md`](super-writing-video/SKILL.md) para vídeo. Os módulos e scripts ficam de fora nesse caminho.
+Sem acesso a arquivos, como num GPT personalizado ou Gem, cole o corpo de [`human-writing/SKILL.md`](human-writing/SKILL.md) sem o cabeçalho YAML para humanizar texto, o de [`super-writing/SKILL.md`](super-writing/SKILL.md) para texto em geral e o de [`super-writing-video/SKILL.md`](super-writing-video/SKILL.md) para vídeo. Os módulos e scripts ficam de fora nesse caminho.
 
 ## Módulos
 
-Os 26 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
+Os 28 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
 
-**Humanização (3):** inventário do que não pode mudar, escolha da palavra só no livre e ritmo da frase sem regularidade artificial. São as peças aprovadas da `human-writing`, que está sendo construída do zero; o conhecimento antigo ficou fora da skill até ser revisado e aprovado peça por peça.
+**Humanização (5):** inventário do que não pode mudar, escolha da palavra só no livre, ritmo da frase sem regularidade artificial, organização visual sem molde e conferência do sentido relendo o texto inteiro contra a fonte. São as cinco peças aprovadas da `human-writing`, construída do zero pedacinho por pedacinho; o conhecimento antigo ficou fora da skill e só entrou destilado, peça por peça, depois de revisão.
 
 **Escrita (13):** voz e calibração por amostra, texto falado, narrativa, psicologia e atenção, criatividade, copy, SEO, jornalismo, argumentação, revisão independente e manutenção.
 
@@ -93,9 +93,9 @@ A lista completa de comandos fica no README de cada parte: [humanização](human
 SuperWriting/
 ├── README.md                  # Esta página
 ├── AGENTS.md                  # Aponta agentes para cada parte da SuperWriting
-├── human-writing/             # Parte em construção do zero; inventário, palavra e ritmo
+├── human-writing/             # Humanização: inventário, palavra, ritmo, visual e sentido
 │   ├── SKILL.md               # Núcleo
-│   ├── references/            # 3 módulos aprovados: inventário, palavra e ritmo
+│   ├── references/            # 5 módulos aprovados, um por peça
 │   └── tests/                 # Testes
 ├── super-writing/             # Parte de escrita em geral
 │   ├── SKILL.md               # Núcleo

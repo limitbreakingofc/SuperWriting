@@ -1,5 +1,5 @@
 # Camada opcional por host (Codex/OpenAI): o núcleo portátil é o SKILL.md;
 # hosts que não conhecem este arquivo simplesmente o ignoram.
 interface:
-  short_description: "Inventories text, humanizes words and rhythm"
-  default_prompt: "Use $human-writing to inventory this text first, then humanize only the free word choices and sentence rhythm without changing meaning, register, referent, relation, or emphasis."
+  short_description: "Humanizes text in five approved pieces"
+  default_prompt: "Use $human-writing to inventory this text first, then humanize only the free word choice, sentence rhythm, and visual organization, and finally check the whole text meaning against the source, without changing meaning, register, referent, relation, order, or emphasis."
