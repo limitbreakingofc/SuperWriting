@@ -11,10 +11,10 @@ Três caminhos, do mais completo ao mais simples. A skill não tem dependência 
 ### 1. Pela CLI `skills` (npx)
 
 ```bash
-npx skills add <owner>/<repo>
+npx skills add limitbreakingofc/SuperWriting
 ```
 
-Forma genérica documentada da CLI do projeto vercel-labs/skills, que instala skills em vários agentes. Avisos antes de rodar: exige Node.js instalado; a CLI coleta telemetria anônima, desligável conforme a documentação dela, confira como desligar se isso importar para você. `<owner>/<repo>` é o repositório onde estas pastas forem publicadas. A confirmar na publicação, testando de verdade: o comando exato com o repositório real, como escolher as duas skills (`super-writing` e `super-writing-video`) e o agente de destino nas opções da CLI, e se a instalação preserva `scripts/`, `tests/` e `LICENSE`.
+A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as duas skills e o agente de destino nas opções da CLI.
 
 ### 2. Manual, pela pasta
 
@@ -30,10 +30,6 @@ Ajuste o destino ao diretório da sua ferramenta. Manter as duas lado a lado é 
 ### 3. Colar só o núcleo, para web sem arquivos
 
 Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/` e os scripts, então tarefas que pediriam um módulo específico rodam só com o núcleo. Para vídeo nesse ambiente, cole também o núcleo de `super-writing-video/SKILL.md`.
-
-### Nota sobre plugin no ecossistema GPT
-
-No ecossistema GPT, skill é o formato de autoria e plugin é o formato de distribuição: empacotar estas skills também como plugin só de skill é um passo de distribuição futuro, ainda não incluído aqui e a testar quando for feito. Até lá, os caminhos acima são os suportados.
 
 ## Licença
 
