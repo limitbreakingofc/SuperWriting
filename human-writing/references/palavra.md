@@ -7,7 +7,7 @@ troca válida ⇔ ganho nomeável ∧ sentido igual ∧ referente igual
                  ∧ registro e carga iguais ∧ compreensão igual
 ```
 
-Diagnosticar não troca: sem pedido de reescrita, aponte o sinal e pare, sem afirmar que o texto foi gerado por IA. Esta peça cuida da palavra e da expressão curta dentro da frase. Ela não reorganiza parágrafo, não muda ordem de ideias e não decide ritmo: isso é peça seguinte. Ela começa com o inventário pronto. Sem inventário, volte e faça o inventário.
+Diagnosticar não troca: sem pedido de reescrita, aponte o sinal e pare. Palavra e expressão curta dentro da frase; parágrafo, ordem e ritmo são das peças seguintes do mapa. Sem inventário, volte e faça o inventário.
 
 ## 1. As palavras desta regra
 
@@ -66,14 +66,19 @@ Lista de palavra não é ordem de corte. Palavra de lista que é termo técnico 
 
 ## 5. Exemplos no ponto de decisão
 
+Par contrastivo completo, antes e depois com o ganho nomeado:
+
+- **Antes:** "Vale ressaltar que a atualização viabiliza a redução do tempo de resposta, destacando nosso compromisso robusto com a qualidade."
+- **Depois:** "A atualização reduz o tempo de resposta."
+- **Ganho:** anúncio vazio, verbo inflado e gerúndio avaliativo saíram; o fato que a fonte afirma ficou, sem número inventado para o "compromisso".
+- **Não mexer:** "estimador robusto na presença de extremos" fica como está. "Robusto" ali é termo estatístico exato, não qualificador vago; trocar por "forte" perde precisão.
+
 | fonte | troca | decisão | por quê |
 |---|---|---|---|
 | "a solução alavanca resultados no ecossistema digital" | "a solução aumenta vendas nas lojas on-line" | só se a fonte afirma vendas e lojas | sem fonte, "vendas" e "lojas" são fato novo; corte o vazio e entregue o sustentado |
 | "a revisão viabilizou a contratação" | "a revisão permitiu contratar" | aprova | "permitiu" mantém condição; "contratamos" afirmaria fato consumado |
-| "estimador robusto na presença de extremos" | "estimador forte" | reprova | "robusto" é termo estatístico exato; termo técnico fica |
 | "foi um marco para a empresa" | "foi um passo para a empresa" | reprova | rebaixa a avaliação do autor; equivalente no mesmo grau ou manter |
 | "o relatório foi publicado ontem" | "publicaram o relatório ontem" | reprova sem ator na fonte | voz ativa inventaria ator; passiva com ator desconhecido está certa |
-| "vale ressaltar que o prazo é sexta" | "o prazo é sexta" | aprova | anúncio vazio sai; dado e obrigação ficam iguais |
 | "além disso, o custo caiu" | "o custo também caiu" | aprova | a soma é relação travada; a palavra troca, a relação fica |
 
 ## 6. Regras duras

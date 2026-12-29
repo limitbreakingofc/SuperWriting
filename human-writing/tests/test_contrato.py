@@ -17,7 +17,7 @@ class TestDescricao(unittest.TestCase):
         self.assertEqual(re.search(r"^name: (.+)$", fm, re.M).group(1), ROOT.name)
         desc = re.search(r'^description: "(.*)"$', fm, re.M).group(1)
         self.assertLessEqual(len(desc), 1024)
-        self.assertTrue(desc.startswith("Humanizes text, removes AI traits, or diagnoses AI traits without rewriting, in five approved pieces"))
+        self.assertTrue(desc.startswith("Humanizes text, removes AI traits, or diagnoses AI traits without rewriting") and "in five approved pieces" in desc)
         for fora in ("summarizing", "translating", "writing from scratch"):
             self.assertIn(fora, desc)
         self.assertNotIn("Use this skill", desc)
@@ -41,7 +41,7 @@ class TestSoAprovado(unittest.TestCase):
     def test_so_aprovado_nas_referencias(self):
         refs = sorted(p.name for p in (ROOT / "references").glob("*.md"))
         self.assertEqual(refs, ["inventario.md", "palavra.md", "ritmo.md", "sentido.md", "visual.md"])
-        self.assertFalse((ROOT / "scripts").exists())
+        self.assertTrue((ROOT / "scripts" / "verificar_travados.py").exists())
         self.assertFalse((ROOT / "sync-manifest.json").exists())
 
     def test_nucleo_minimo_e_honesto(self):
@@ -113,12 +113,19 @@ class TestSoAprovado(unittest.TestCase):
 class TestTriggers(unittest.TestCase):
     def test_casos_disparo_e_near_miss(self):
         dados = json.loads((ROOT / "tests" / "triggers.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(dados["dispara"]), 6)
-        self.assertGreaterEqual(len(dados["nao_dispara"]), 6)
-        self.assertFalse(set(dados["dispara"]) & set(dados["nao_dispara"]))
-        self.assertTrue(any("diagnostica" in x for x in dados["dispara"]))
-        self.assertTrue(any(x.startswith("resume") for x in dados["nao_dispara"]))
-        self.assertTrue(any(x.startswith("escreve uma mensagem") for x in dados["nao_dispara"]))
+        for parte in ("dev", "held_out"):
+            dispara = dados[parte]["dispara"]
+            nao = dados[parte]["nao_dispara"]
+            self.assertGreaterEqual(len(dispara), 6, parte)
+            self.assertGreaterEqual(len(nao), 6, parte)
+            self.assertFalse(set(dispara) & set(nao), parte)
+        dev = dados["dev"]
+        self.assertTrue(any("diagnostica" in x for x in dev["dispara"]))
+        self.assertTrue(any(x.startswith("resume") for x in dev["nao_dispara"]))
+        self.assertTrue(any(x.startswith("escreve uma mensagem") for x in dev["nao_dispara"]))
+        # held_out não repete consulta do dev: medição não pode treinar no teste
+        self.assertFalse(set(dev["dispara"]) & set(dados["held_out"]["dispara"]))
+        self.assertFalse(set(dev["nao_dispara"]) & set(dados["held_out"]["nao_dispara"]))
 
 
 class TestCoerenciaEntrePecas(unittest.TestCase):
@@ -128,8 +135,23 @@ class TestCoerenciaEntrePecas(unittest.TestCase):
             self.assertIn("pela seção 7", txt, nome)
             self.assertNotIn("pela seção 6", txt, nome)
 
+    def test_mapa_schema_exemplos_e_verificador(self):
+        for marca in ("## Mapa", "[1 inventário]", "[5 sentido]",
+                      "volta à peça dona", "diagnóstico: inventário curto",
+                      "verificar_travados.py", "Abra só a referência da peça"):
+            self.assertIn(marca, SKILL)
+        inv = (ROOT / "references" / "inventario.md").read_text(encoding="utf-8")
+        for marca in ("schema fechado", '"marca": "travado na forma"',
+                      "Campo fora do schema", "verificar_travados.py"):
+            self.assertIn(marca, inv)
+        for nome in ("palavra", "ritmo", "visual", "sentido"):
+            txt = (ROOT / "references" / f"{nome}.md").read_text(encoding="utf-8")
+            self.assertIn("Par contrastivo completo", txt, nome)
+            self.assertIn("**Não mexer:**", txt, nome)
+            self.assertIn("**Ganho:**", txt, nome)
+
     def test_nucleo_proporcional_e_fronteira(self):
-        for marca in ("peça sem objeto pula", "diagnóstico aponta o padrão e para",
+        for marca in ("peça sem objeto pula", "aponta o padrão -> para",
                       "nunca prova que o texto foi gerado por IA",
                       "separados e rotulados"):
             self.assertIn(marca, SKILL)

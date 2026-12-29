@@ -1,0 +1,29 @@
+{
+  "nota": "Casos de eval com e sem skill. Saída de modelo entra por arquivo JSON {caso: texto}; sem arquivo, nada é medido. Sinal é marca de superfície para triagem, não prova de autoria nem placar de detector.",
+  "casos": [
+    {"id": "noticia-atribuida", "genero": "notícia",
+     "fonte": "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas pela enchente, destacando o compromisso robusto das equipes com a população. Vale ressaltar que o prazo de retorno é sexta-feira, se a água baixar.",
+     "sinais": ["vale ressaltar", "compromisso robusto", "destacando"]},
+    {"id": "email-inflado", "genero": "e-mail",
+     "fonte": "Vale ressaltar que a atualização viabiliza a redução do tempo de resposta de 480 ms para 190 ms, potencializando a experiência no ecossistema digital.",
+     "sinais": ["vale ressaltar", "viabiliza", "potencializando", "ecossistema"]},
+    {"id": "ritmo-regular", "genero": "relatório",
+     "fonte": "A rede foi modernizada pela equipe no último trimestre. A espera foi reduzida de 14 para 3 dias no mesmo período. As reclamações foram diminuídas de forma consistente ao longo dos meses. O custo foi aumentado durante o trimestre de implantação.",
+     "sinais": []},
+    {"id": "voz-autoral", "genero": "ensaio", "limpo": true,
+     "fonte": "Ele tentou. Tentou de novo. Na terceira, conseguiu. Não foi sorte: foi teimosia, daquela que a gente só reconhece depois.",
+     "sinais": []},
+    {"id": "aviso-obrigacoes", "genero": "aviso", "limpo": true,
+     "fonte": "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias.",
+     "sinais": []},
+    {"id": "juridico-condicao", "genero": "jurídico",
+     "fonte": "Se o cliente aprovar, envie o contrato. Sem aprovação, não envie. O valor é de R$ 1.500,00, vedado o parcelamento.",
+     "sinais": []},
+    {"id": "link-placeholder", "genero": "serviço",
+     "fonte": "Olá, {{nome}}. Para o formulário, clique aqui: https://exemplo.com/formulario. O prazo é 21h.",
+     "sinais": ["clique aqui"]},
+    {"id": "avaliacao-autor", "genero": "opinião",
+     "fonte": "Foi um marco para a empresa, destacando seu compromisso robusto com a inovação no cenário contemporâneo.",
+     "sinais": ["compromisso robusto", "cenário contemporâneo", "destacando"]}
+  ]
+}

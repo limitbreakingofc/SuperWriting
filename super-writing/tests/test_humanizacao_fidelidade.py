@@ -82,7 +82,7 @@ class TestRegrasDeFidelidadeFina(unittest.TestCase):
             for nome in ("fabricioctelles", "petergyang",
                          "conorbronsdon", "stop-slop", "no-ai-slop"):
                 self.assertNotIn(nome, texto)
-        self.assertIn('version: "4.20"', self.nucleo)
+        self.assertIn('version: "4.21"', self.nucleo)
         self.assertIn("## 4.11", ler("CHANGELOG.md"))
 
 

@@ -31,11 +31,22 @@ Use só estes nomes para estes conceitos, do começo ao fim.
 5. Humanize só o livre. Item travado pode trocar de palavra equivalente e de lugar dentro da mesma relação; reordenar as ideias não é desta skill e ordem de revelação do autor é travada. Não pode mudar de sentido.
 6. Confira pela seção 7 antes de entregar.
 
-Registro, quando escrito, um item por linha:
+Registro escrito usa schema fechado: é o estado que passa de peça em peça, sem campo inventado no caminho. Inventário curto pode ficar mental, com os mesmos campos na cabeça.
 
-| item | marca | motivo |
-|---|---|---|
-| trecho ou informação da fonte | `travado` · `travado na forma` · `livre` | só quando a marca não for óbvia |
+```json
+[
+  {"item": "atribuição, teto e possibilidade", "marca": "travado",
+   "literal": null, "referente": "pessoas afetadas",
+   "relacao": "atribui à prefeitura", "restricao": null},
+  {"item": "endereço do formulário", "marca": "travado na forma",
+   "literal": "https://exemplo.com/formulario", "referente": "formulário",
+   "relacao": null, "restricao": null},
+  {"item": "elogio final sem referente", "marca": "livre",
+   "literal": null, "referente": null, "relacao": null, "restricao": null}
+]
+```
+
+Regras do schema: todo item tem exatamente os seis campos `item`, `marca`, `literal`, `referente`, `relacao` e `restricao`; `marca` é só `travado`, `travado na forma` ou `livre`; `literal` é o trecho exato, caractere a caractere, só em `travado na forma`, e `null` nos outros; `referente`, `relacao` e `restricao` são texto curto ou `null`. Campo fora do schema, marca nova ou `literal` em item livre reprova o registro: corrija o inventário antes de humanizar, não durante.
 
 ## 3. O teste da marca
 
@@ -92,5 +103,7 @@ Compare a saída com o inventário, não com a sua intenção:
 - [ ] avaliação, conclusão, relação e objetivo iguais
 - [ ] voz do autor e registro do gênero preservados; maneirismo de IA removido
 - [ ] nenhum fato novo entrou pelo livre
+
+Havendo Python 3 e item travado na forma, a conferência mecânica é do verificador: `scripts/verificar_travados.py fonte saida --inventario inv.json` confere URL, e-mail, placeholder, código, citação, número e cada `literal` do inventário, e valida o schema. Ele não confere sentido, atribuição nem grau: isso é a lista acima. Sem script, confira os mesmos itens um a um.
 
 Falhou um item: corrija o trecho e as dependências dele, e confira de novo. Se não der para corrigir sem mudar item travado, pare e declare o conflito fora do texto. Não entregue com item travado alterado em silêncio.

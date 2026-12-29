@@ -9,7 +9,7 @@ mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ ordem igual
 
 Esta peça cuida de como o texto se apresenta para quem lê: quebra e respiro de parágrafo, título e subtítulo, lista, destaque, tabela, link e a primeira tela no celular. Ela começa com o inventário pronto, a palavra escolhida e o ritmo acertado. Visual antes da palavra é maquiagem em texto artificial. Sem inventário, volte e faça o inventário.
 
-Ela não escolhe palavra nova nem redesenha frase — isso foram as peças anteriores; se organizar exigir palavra que a fonte não tem, volte à peça da palavra em vez de inventar aqui. Ela não muda a ordem das ideias para caber no layout: ordem de revelação, suspense e progressão do autor são travados. Diagnosticar não reorganiza: sem pedido de reescrita, aponte o padrão e pare. Em rascunho gerado na hora, a fonte é o conjunto de fatos dados, e a forma nasce funcional, sem desenho para corrigir. Ela não confere o sentido do texto inteiro — isso é a peça do sentido, a seguinte. Áudio puro, página do narrador e roteiro são da parte de vídeo; texto que não será lido em tela dispensa esta peça.
+Palavra e frase são das peças anteriores; sentido do texto inteiro, da seguinte; áudio e roteiro, da parte de vídeo. Ordem de revelação, suspense e progressão do autor são travados: organizar não reordena ideia para caber no layout. Diagnosticar não reorganiza.
 
 ## 1. As palavras desta regra
 
@@ -64,14 +64,19 @@ Categoria não decide a mudança. Cada linha abaixo só vale se a mudança passa
 
 ## 5. Exemplos no ponto de decisão
 
+Par contrastivo completo, antes e depois com o ganho nomeado:
+
+- **Antes:** comunicado em que todo parágrafo abre com negrito, toda ideia vira lista de três itens e o prazo decisivo está no meio do quarto bloco, sem destaque.
+- **Depois:** blocos na mesma ordem, lista só onde os itens são paralelos, negrito só no prazo e na obrigação decisiva.
+- **Ganho:** a varredura passou a mostrar o caminho: quem lê só títulos, começos e destaques acha prazo e obrigação sem ler o texto inteiro.
+- **Não mexer:** parágrafo longo de ensaio com respiração do autor fica como está. Comprimento ali é voz; parede de texto é ideia escondida, não parágrafo longo.
+
 | fonte | mudança | decisão | por quê |
 |---|---|---|---|
 | aviso com três obrigações, uma por bloco curto | juntar tudo num parágrafo só | reprova | cada bloco carrega uma obrigação; a separação é clareza do gênero, não molde |
 | "Benefícios: rápido, simples, seu." sem fato em nenhum item | manter a lista como está | reprova | item sem fato é molde; com prazo, preço e condição, a mesma forma fica |
-| parágrafo de ensaio com respiração longa do autor | quebrar em blocos curtos iguais | reprova | o comprimento é a voz; parede de texto é ideia escondida, não parágrafo longo |
 | lista numerada de motivos sem ordem afirmada na fonte | trocar número por marcador | aprova | número inventa prioridade; marcador mantém os itens sem ranking |
 | título "Conclusão" sobre bloco que decide o prazo | "Prazo final: sexta-feira" com palavra da fonte | aprova | título nomeia o assunto e o dado, sem prometer além do bloco |
-| negrito em toda frase de um comunicado | negrito só na data e na obrigação decisivas | aprova | destaque em tudo não destaca nada; o decisivo continua marcado |
 | "Para o formulário, clique aqui." | "Abra o formulário de inscrição." com o mesmo endereço | aprova | o rótulo nomeia o destino; o endereço, travado na forma, não muda |
 | crônica que guarda a revelação para o fim | subir a revelação para a abertura por causa da primeira tela | reprova | ordem de revelação do autor é travada; primeira tela não desfaz suspense |
 

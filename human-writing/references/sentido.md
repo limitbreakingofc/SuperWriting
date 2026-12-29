@@ -9,7 +9,7 @@ correção válida ⇔ quebra nomeável ∧ sentido da fonte restaurado
 
 Esta peça é a conferência final da humanização: cada frase fazendo sentido, a ligação entre as ideias explícita onde precisa ser, e nada obrigando a reler para entender. Ela começa com as peças anteriores prontas e o inventário na mão. Sem inventário, volte e faça o inventário: sem ele, não há contra o que conferir.
 
-Ela não escolhe palavra, não redesenha frase e não reorganiza a página — isso foram as peças anteriores. Achou problema de palavra, ritmo ou visual, volte à peça dona dele em vez de corrigir aqui por cima. Ela não cria ideia, argumento nem conclusão: texto que não afirma o bastante se aponta, não se completa. Diagnosticar não corrige: sem pedido de reescrita, aponte a quebra e pare. Em rascunho gerado na hora, a fonte é o conjunto de fatos dados, e a conferência compara o texto com esses fatos e com o pedido. Fato fora do texto, verdade do mundo e fonte externa são da parte de escrita em geral; aqui, o sentido conferido é o do texto contra a fonte dele.
+Problema de palavra, ritmo ou visual volta à peça dona dele, pelo mapa; aqui não se corrige por cima. Ideia, argumento e conclusão não se criam: texto que não afirma o bastante se aponta, não se completa. Diagnosticar não corrige. O sentido conferido é o do texto contra a fonte dele, não a verdade do mundo.
 
 ## 1. As palavras desta regra
 
@@ -64,14 +64,19 @@ Categoria não decide a correção. Cada linha abaixo só vale se a correção p
 
 ## 5. Exemplos no ponto de decisão
 
+Par contrastivo completo, antes e depois com o ganho nomeado:
+
+- **Antes:** "Segundo a prefeitura, as equipes seguem no local. Até 300 pessoas podem ter sido afetadas, e o prazo de retorno é sexta, se a água baixar."
+- **Depois:** "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas, e as equipes seguem no local. Se a água baixar, o prazo de retorno é sexta."
+- **Ganho:** atribuição voltou para junto do número e a condição, para antes da ação que ela limita. Nenhum fato novo; possibilidade atribuída continua possibilidade.
+- **Não mexer:** poema com "ela" sem antecedente, efeito construído, fica como está. Ambiguidade construída é o efeito, não quebra.
+
 | fonte | correção | decisão | por quê |
 |---|---|---|---|
 | "O diretor falou com o gerente e ele aprovou o orçamento." sem resolver quem aprovou | escolher o diretor por ser o sujeito da frase | reprova | a fonte não resolve a referência; declarar a dúvida ou perguntar, nunca chutar em silêncio |
 | "A espera caiu de 14 para 3 dias. As reclamações caíram." | "Como a espera caiu, as reclamações caíram." | reprova | vizinhança não é causa afirmada; a ligação explicitada inventa a relação |
-| "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas." virando "300 pessoas foram afetadas." | restaurar atribuição, teto e possibilidade | aprova | atribuição, quantificador e certeza são travados; a correção devolve a fonte |
 | ensaio que guarda a posição para o último parágrafo | antecipar a posição para a abertura por clareza | reprova | ordem de revelação do autor é voz; clareza não desfaz a construção |
 | "Todos os clientes aprovaram." com fonte dizendo "a maioria aprovou" | restaurar "a maioria" | aprova | quantificador trocado muda o que o texto afirma; grau é travado |
-| poema com "ela" sem antecedente, efeito construído | nomear quem é "ela" | reprova | ambiguidade construída é o efeito; guarda do gênero antes da tabela |
 | "Se o cliente aprovar, envie. O contrato segue anexo." com a condição perdida na revisão | devolver a condição junto da ação | aprova | condição separada enfraquece a obrigação; a correção restaura a relação da fonte |
 | abertura promete "o erro que custou o emprego dele" e o corpo não mostra erro nenhum | inventar o erro para pagar a promessa | reprova | fato novo proibido; ajusta-se a promessa ou aponta-se o desencontro |
 
@@ -94,6 +99,8 @@ Categoria não decide a correção. Cada linha abaixo só vale se a correção p
 - [ ] voz, ênfase, suspense e ambiguidade construída do autor preservados
 - [ ] problema de palavra, ritmo ou visual voltou à peça dona dele
 - [ ] texto que já fazia sentido voltou igual, sem correção para variar
+
+Antes de entregar, havendo Python 3, rode o verificador determinístico (`scripts/verificar_travados.py fonte saida`, com `--inventario` quando houver registro): ele pega número, link, citação, código e placeholder alterados, que a leitura pode deixar passar. Ele não substitui esta conferência: sentido continua julgamento.
 
 Falhou um item: desfaça a correção e confira de novo. Não entregue correção reprovada no teste.
 

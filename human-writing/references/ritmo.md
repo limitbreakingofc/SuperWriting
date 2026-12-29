@@ -9,7 +9,7 @@ mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ relação igual
 
 Esta peça cuida da frase e da sequência de frases dentro do parágrafo: onde a frase quebra, onde duas frases se fundem, a ordem das orações, a abertura da frase e a pontuação que marca a pausa. Ela começa com o inventário pronto e a palavra já escolhida. Sem inventário, volte e faça o inventário.
 
-Ela não escolhe palavra nova — isso foi a peça anterior; se a mudança de ritmo exigir palavra que a fonte não tem, além de repetir sujeito, condição ou limite já afirmados, volte à peça da palavra em vez de inventar aqui. Diagnosticar não reescreve: sem pedido de reescrita, aponte o padrão e pare. Em rascunho gerado na hora, a fonte é o conjunto de fatos dados, e o ritmo nasce funcional, sem desenho para corrigir. Ela não quebra nem funde parágrafo, não cria título nem lista — isso é a organização visual, peça seguinte. Ela não confere o sentido do texto inteiro — isso é a peça do sentido. Texto para ler em voz alta, roteiro e página do narrador são da parte de vídeo.
+Palavra nova é da peça anterior: se o ritmo exigir palavra que a fonte não tem, além de repetir sujeito, condição ou limite já afirmados, volte à palavra. Parágrafo, título e lista são do visual; sentido do texto inteiro, da peça do sentido; texto para voz alta, da parte de vídeo. Diagnosticar não reescreve.
 
 ## 1. As palavras desta regra
 
@@ -63,13 +63,18 @@ Categoria não decide a mudança. Cada linha abaixo só vale se a mudança passa
 
 ## 5. Exemplos no ponto de decisão
 
+Par contrastivo completo, antes e depois com o ganho nomeado:
+
+- **Antes:** "A rede foi modernizada pela equipe no último trimestre. A espera foi reduzida de 14 para 3 dias no mesmo período. As reclamações foram diminuídas de forma consistente ao longo dos meses. O custo foi aumentado durante o trimestre de implantação."
+- **Depois:** "A equipe modernizou a rede no último trimestre. A espera caiu de 14 para 3 dias, e as reclamações caíram junto. O custo, porém, subiu no trimestre."
+- **Ganho:** quatro frases do mesmo tamanho, mesma abertura e mesmo peso viraram desenho com hierarquia: fato, consequência ligada e ressalva curta. Números, relação e ressalva iguais aos da fonte.
+- **Não mexer:** aviso com "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." fica como está. Frases parecidas ali são uma obrigação por frase, clareza do gênero, não regularidade artificial.
+
 | fonte | mudança | decisão | por quê |
 |---|---|---|---|
-| "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." em aviso | fundir tudo numa frase só | reprova | cada frase carrega uma obrigação; a separação é clareza do gênero, não regularidade |
 | "Se o cliente aprovar, envie o contrato. Sem aprovação, não envie." | "Envie o contrato se o cliente aprovar. Não envie sem aprovação." | reprova | condição depois da ação enfraquece a obrigação nas duas frases; condição antes da ação é relação travada |
 | "Rápido. Simples. Seu." em copy, sem fato em nenhuma batida | fundir ou cortar a rajada | aprova | batida sem fato nem função é molde; com oferta, prazo e preço, a mesma forma fica |
 | "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas, e as equipes seguem no local." | quebrar em "Até 300 pessoas podem ter sido afetadas. Segundo a prefeitura, as equipes seguem no local." | reprova | a quebra separa a atribuição do número; possibilidade atribuída viraria fato |
-| "A rede cortou a espera de 14 para 3 dias, o que reduziu as reclamações, embora o custo tenha subido no trimestre." | quebrar depois de "dias", repetindo o sujeito | aprova | duas ideias independentes; a ressalva do custo continua ligada ao que limita |
 | "Ele tentou. Tentou de novo. Na terceira, conseguiu." em ensaio do autor | fundir numa frase só | reprova | a repetição é a ênfase e a voz; achatar apaga o que o autor construiu |
 | "Não todos os itens foram aprovados." | "Todos os itens não foram aprovados." | reprova | a ordem muda o alcance da negação; ritmo não troca sentido |
 

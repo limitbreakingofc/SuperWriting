@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.20**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte construída do zero pedacinho por pedacinho cujas cinco peças aprovadas são o inventário do texto, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.21**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte construída do zero pedacinho por pedacinho cujas cinco peças aprovadas são o inventário do texto, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,17 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.21
+
+Arquitetura híbrida completa na `human-writing`, cada forma no seu trabalho: mapa para estrutura, schema para estado, tabela e teste para decisão, exemplo contrastivo para julgamento, verificador determinístico para o que código decide e eval para medir em vez de prometer.
+
+- Mapa curto no núcleo: cinco nós, peça sem objeto pula, retorno do sentido à peça dona e ramo de diagnóstico que aponta e para. A fronteira repetida nas peças foi cortada; cada peça abre só quando a etapa pede.
+- Exemplos contrastivos completos por peça, antes e depois com ganho nomeado e par contrário onde não mexer, começando pelo ritmo, onde a regra sozinha é mais fraca. Exemplo é calibração de julgamento, não molde de voz.
+- Schema fechado do inventário como estado entre peças: `item`, `marca`, `literal`, `referente`, `relacao` e `restricao`, sem campo inventado; `literal` só em `travado na forma`.
+- Novo `human-writing/scripts/verificar_travados.py`, Python 3 só com biblioteca padrão: confere URL, e-mail, placeholder, código, citação, número e cada `literal` do inventário, valida o schema e reprova número novo. Não prova sentido, voz nem naturalidade.
+- Eval determinístico em `human-writing/tests/eval_human_writing.py` com casos por gênero e triggers separados em dev e held_out. Disparo medido uma vez contra modelo, lendo só as descrições das três partes: dev 16/19 e held_out 12/12; os três erros do dev eram gatilho implícito (reescrever natural, clarear sem mudar números, corrigir um trecho) e a descrição passou a nomeá-los. Uma rodada, um modelo: não é taxa estável.
+- Limite honesto: o eval com e sem skill está montado e pontua preservação e sinal restante, mas a rodada comparativa desta versão não foi concluída; vantagem de resultado e conforto com leitor real seguem sem prova. Nenhuma peça promete texto indetectável nem aprovação em detector.
 
 ## 4.20
 

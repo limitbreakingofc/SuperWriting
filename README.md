@@ -5,7 +5,7 @@
 **Uma infraestrutura de escrita humana para agentes de IA, com partes especializadas dentro dela.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.20-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.21-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 
@@ -15,7 +15,7 @@ A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA 
 
 | Parte da SuperWriting | Responsabilidade |
 | :--- | :--- |
-| [`human-writing`](human-writing/SKILL.md) | Parte construída do zero, pedacinho por pedacinho, com cinco peças aprovadas nesta ordem: inventário, escolha da palavra, ritmo da frase, organização visual e conferência do sentido. Antes de trocar uma palavra, separa o que está travado, travado na forma e livre; depois, só no livre, troca a palavra com característica de IA, acerta o desenho das frases e da página sem mudar sentido, relação, ordem nem ênfase; por último, relê o texto inteiro contra o inventário. |
+| [`human-writing`](human-writing/SKILL.md) | Parte construída do zero, pedacinho por pedacinho, com cinco peças aprovadas nesta ordem: inventário, escolha da palavra, ritmo da frase, organização visual e conferência do sentido. Antes de trocar uma palavra, separa o que está travado, travado na forma e livre; depois, só no livre, troca a palavra com característica de IA, acerta o desenho das frases e da página sem mudar sentido, relação, ordem nem ênfase; por último, relê o texto inteiro contra o inventário. Mapa curto no núcleo, schema fechado do inventário, exemplos contrastivos por peça e verificador determinístico de item travado na forma. |
 | [`super-writing`](super-writing/SKILL.md) | Texto em geral: mensagens, e-mails, artigos, copy, SEO e documentos, em português, inglês e outros idiomas. Preserva fato e voz de quem escreveu. |
 | [`super-writing-video`](super-writing-video/SKILL.md) | Texto para assistir e ouvir: roteiro, gancho, título, miniatura, descrição, transcrição e página do narrador. |
 
@@ -96,7 +96,8 @@ SuperWriting/
 ├── human-writing/             # Humanização: inventário, palavra, ritmo, visual e sentido
 │   ├── SKILL.md               # Núcleo
 │   ├── references/            # 5 módulos aprovados, um por peça
-│   └── tests/                 # Testes
+│   ├── scripts/               # Verificador de travado na forma
+│   └── tests/                 # Testes e eval
 ├── super-writing/             # Parte de escrita em geral
 │   ├── SKILL.md               # Núcleo
 │   ├── references/            # 13 módulos sob demanda
