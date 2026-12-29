@@ -2,7 +2,7 @@
 
 Parte de escrita em geral da SuperWriting, a infraestrutura de escrita humana para agentes de IA. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Humanizar texto e remover característica de IA é responsabilidade da parte `human-writing/` da mesma SuperWriting, em construção do zero: hoje só o inventário dela está aprovado. Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcrições e página do narrador, a parte é `super-writing-video/`.
+Humanizar texto e remover característica de IA é responsabilidade da parte `human-writing/` da mesma SuperWriting, em construção do zero: hoje só o inventário e a escolha da palavra dela estão aprovados. Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcrições e página do narrador, a parte é `super-writing-video/`.
 
 ## Instalação
 

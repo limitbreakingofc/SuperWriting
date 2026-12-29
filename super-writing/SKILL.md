@@ -4,14 +4,14 @@ description: "Writes, rewrites, and reviews non-video text when wording, clarity
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.16"
+  version: "4.17"
 ---
 
 # SuperWriting: escrita em geral
 
 Parte de escrita em geral da infraestrutura SuperWriting. Escrita simples e direta, no idioma do pedido: boa de ler, fiel ao que promete, sem simplismo.
 
-Humanizar texto e remover característica de IA é da parte `human-writing` da SuperWriting (fora da rota desta parte), que está sendo construída do zero: hoje só o inventário dela está aprovado, então não prometa humanização completa vinda de lá. Para roteiro de vídeo, gancho, embalagem de YouTube, transcrição e página do narrador, use `super-writing-video`.
+Humanizar texto e remover característica de IA é da parte `human-writing` da SuperWriting (fora da rota desta parte), que está sendo construída do zero: hoje só o inventário e a escolha da palavra dela estão aprovados, então não prometa humanização completa vinda de lá. Para roteiro de vídeo, gancho, embalagem de YouTube, transcrição e página do narrador, use `super-writing-video`.
 
 ## Invariantes inegociáveis
 

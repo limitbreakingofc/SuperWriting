@@ -5,7 +5,7 @@
 **Uma infraestrutura de escrita humana para agentes de IA, com partes especializadas dentro dela.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.16-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.17-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 
@@ -15,7 +15,7 @@ A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA 
 
 | Parte da SuperWriting | Responsabilidade |
 | :--- | :--- |
-| [`human-writing`](human-writing/SKILL.md) | Parte em construção do zero, pedacinho por pedacinho. Hoje só tem a peça aprovada do inventário: antes de trocar uma palavra, separa o que está travado, travado na forma e livre. A humanização completa ainda não entrou. |
+| [`human-writing`](human-writing/SKILL.md) | Parte em construção do zero, pedacinho por pedacinho. Hoje tem duas peças aprovadas, inventário e escolha da palavra: antes de trocar uma palavra, separa o que está travado, travado na forma e livre; depois troca só a palavra livre com característica de IA. A humanização completa ainda não entrou. |
 | [`super-writing`](super-writing/SKILL.md) | Texto em geral: mensagens, e-mails, artigos, copy, SEO e documentos, em português, inglês e outros idiomas. Preserva fato e voz de quem escreveu. |
 | [`super-writing-video`](super-writing-video/SKILL.md) | Texto para assistir e ouvir: roteiro, gancho, título, miniatura, descrição, transcrição e página do narrador. |
 
@@ -38,7 +38,7 @@ Limite honesto: vantagem sobre o modelo sem skill, disparo real das descrições
 
 ## Instalação
 
-Instale a SuperWriting inteira, com as três partes lado a lado. Só `human-writing/` funciona para fazer o inventário do texto; a humanização completa dessa parte ainda está em construção.
+Instale a SuperWriting inteira, com as três partes lado a lado. Só `human-writing/` funciona para fazer o inventário e escolher a palavra do texto; a humanização completa dessa parte ainda está em construção.
 
 ```bash
 # Pela CLI skills (exige Node.js)
@@ -55,13 +55,13 @@ cp -r super-writing .agents/skills/super-writing
 cp -r super-writing-video .agents/skills/super-writing-video
 ```
 
-Sem acesso a arquivos, como num GPT personalizado ou Gem, cole o corpo de [`human-writing/SKILL.md`](human-writing/SKILL.md) sem o cabeçalho YAML para o inventário, o de [`super-writing/SKILL.md`](super-writing/SKILL.md) para texto em geral e o de [`super-writing-video/SKILL.md`](super-writing-video/SKILL.md) para vídeo. Os módulos e scripts ficam de fora nesse caminho.
+Sem acesso a arquivos, como num GPT personalizado ou Gem, cole o corpo de [`human-writing/SKILL.md`](human-writing/SKILL.md) sem o cabeçalho YAML para o inventário e a palavra, o de [`super-writing/SKILL.md`](super-writing/SKILL.md) para texto em geral e o de [`super-writing-video/SKILL.md`](super-writing-video/SKILL.md) para vídeo. Os módulos e scripts ficam de fora nesse caminho.
 
 ## Módulos
 
-Os 24 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
+Os 25 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
 
-**Humanização (1):** inventário do que não pode mudar. É a única peça aprovada da `human-writing`, que está sendo construída do zero; o conhecimento antigo ficou fora da skill até ser revisado e aprovado peça por peça.
+**Humanização (2):** inventário do que não pode mudar e escolha da palavra só no livre. São as peças aprovadas da `human-writing`, que está sendo construída do zero; o conhecimento antigo ficou fora da skill até ser revisado e aprovado peça por peça.
 
 **Escrita (13):** voz e calibração por amostra, texto falado, narrativa, psicologia e atenção, criatividade, copy, SEO, jornalismo, argumentação, revisão independente e manutenção.
 
@@ -93,9 +93,9 @@ A lista completa de comandos fica no README de cada parte: [humanização](human
 SuperWriting/
 ├── README.md                  # Esta página
 ├── AGENTS.md                  # Aponta agentes para cada parte da SuperWriting
-├── human-writing/             # Parte em construção do zero; hoje, inventário
+├── human-writing/             # Parte em construção do zero; inventário e palavra
 │   ├── SKILL.md               # Núcleo
-│   ├── references/            # 1 módulo aprovado: inventário
+│   ├── references/            # 2 módulos aprovados: inventário e palavra
 │   └── tests/                 # Testes
 ├── super-writing/             # Parte de escrita em geral
 │   ├── SKILL.md               # Núcleo

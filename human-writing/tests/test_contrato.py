@@ -1,4 +1,4 @@
-"""Contrato da human-writing em construção do zero: só o inventário aprovado."""
+"""Contrato da human-writing em construção do zero: inventário e palavra aprovados."""
 import json, pathlib, re, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -17,10 +17,10 @@ class TestDescricao(unittest.TestCase):
         self.assertEqual(re.search(r"^name: (.+)$", fm, re.M).group(1), ROOT.name)
         desc = re.search(r'^description: "(.*)"$', fm, re.M).group(1)
         self.assertLessEqual(len(desc), 1024)
-        self.assertTrue(desc.startswith("Builds the inventory"))
+        self.assertTrue(desc.startswith("Humanizes word choice"))
         self.assertNotIn("Use this skill", desc)
         self.assertIn("under construction piece by piece", desc)
-        self.assertIn("only approved piece", desc)
+        self.assertIn("approved pieces so far", desc)
 
     def test_fronteira_nomeia_irmas(self):
         desc = re.search(r'^description: "(.*)"$', _frontmatter(), re.M).group(1)
@@ -36,16 +36,16 @@ class TestDescricao(unittest.TestCase):
 
 
 class TestSoAprovado(unittest.TestCase):
-    def test_so_inventario_nas_referencias(self):
+    def test_so_aprovado_nas_referencias(self):
         refs = sorted(p.name for p in (ROOT / "references").glob("*.md"))
-        self.assertEqual(refs, ["inventario.md"])
+        self.assertEqual(refs, ["inventario.md", "palavra.md"])
         self.assertFalse((ROOT / "scripts").exists())
         self.assertFalse((ROOT / "sync-manifest.json").exists())
 
     def test_nucleo_minimo_e_honesto(self):
         self.assertLess(len(SKILL.splitlines()), 60)
         self.assertIn("construída do zero, pedacinho por pedacinho", SKILL)
-        self.assertIn("única peça aprovada é o inventário", SKILL)
+        self.assertIn("peças aprovadas são o inventário e a escolha da palavra", SKILL)
         self.assertIn("Não trate esta parte como humanização completa", SKILL)
         self.assertIn('não prometa texto "indetectável"', SKILL)
         for antigo in ("references/humanization.md", "references/visual.md",
@@ -64,6 +64,16 @@ class TestSoAprovado(unittest.TestCase):
                       "sentido(travado na saída) = sentido(travado na fonte)"):
             self.assertIn(marca, txt)
         self.assertIn("references/inventario.md", SKILL)
+
+    def test_palavra_integrada_sem_cabecalho_de_proposta(self):
+        txt = (ROOT / "references" / "palavra.md").read_text(encoding="utf-8")
+        self.assertTrue(txt.startswith("# Palavra: depois do inventário, só no livre"))
+        for proibido in ("Proposta", "Texto para análise", "Ainda não entrou na skill"):
+            self.assertNotIn(proibido, txt)
+        for marca in ("troca válida ⇔ ganho nomeável", "Na dúvida em qualquer pergunta, mantenha a palavra atual",
+                      "desligamento", "não promete texto indetectável"):
+            self.assertIn(marca, txt)
+        self.assertIn("references/palavra.md", SKILL)
 
 
 class TestTriggers(unittest.TestCase):
