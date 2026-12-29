@@ -1,15 +1,15 @@
 {
-  "description": "Conjunto de avaliação de ativação (Level 1 discovery) para super-writing e super-writing-video (padrão OpenAI/Anthropic 2026). Casos negativos (expected_skill none) trazem expected_owner: de quem é a tarefa, para a falha dizer o que disparou no lugar.",
+  "description": "Conjunto de avaliação de ativação (Level 1 discovery) para super-writing, super-writing-video e human-writing. Humanizar e remover cara de IA é da human-writing. Casos negativos (expected_skill none) trazem expected_owner.",
   "cases": [
     {
       "id": "TR-01",
       "prompt": "Reescreva este e-mail para o cliente sem parecer robótico.",
-      "expected_skill": "super-writing"
+      "expected_skill": "human-writing"
     },
     {
       "id": "TR-02",
       "prompt": "Humanize este texto institucional que está com cara de IA.",
-      "expected_skill": "super-writing"
+      "expected_skill": "human-writing"
     },
     {
       "id": "TR-03",
@@ -120,7 +120,7 @@
     {
       "id": "TR-23",
       "prompt": "Isso aqui tá com cara de robô, arruma pra eu mandar pro cliente sem passar vergonha.",
-      "expected_skill": "super-writing"
+      "expected_skill": "human-writing"
     },
     {
       "id": "TR-24",

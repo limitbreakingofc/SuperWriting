@@ -66,7 +66,7 @@ SKILL_DIR = HERE.parent
 SKILLS_DIR = SKILL_DIR.parent
 TRIGGERS_PATH = HERE / "triggers.json"
 BENCHMARK_PATH = HERE / "benchmark_cases.json"
-ESCOLHAS = ("super-writing", "super-writing-video", "both", "none")
+ESCOLHAS = ("super-writing", "super-writing-video", "human-writing", "both", "none")
 
 def carregar_triggers(path=TRIGGERS_PATH):
     dados = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
@@ -133,10 +133,10 @@ def _frontmatter(pasta):
     return campos, corpo
 
 def descricoes_carregadas():
-    """Linhas nome+description das duas skills: o material carregado
+    """Linhas nome+description das três skills: o material carregado
     no prompt de trigger e a base da estimativa de tokens dele."""
     linhas = []
-    for nome in ("super-writing", "super-writing-video"):
+    for nome in ("super-writing", "super-writing-video", "human-writing"):
         pasta = SKILLS_DIR / nome
         if (pasta / "SKILL.md").exists():
             fm, _ = _frontmatter(pasta)
@@ -146,9 +146,9 @@ def descricoes_carregadas():
 def prompt_trigger(caso, raw=False):
     if raw:
         return caso["prompt"]
-    linhas = ["Você tem duas skills disponíveis. Para o pedido do usuário, "
+    linhas = ["Você tem três skills disponíveis. Para o pedido do usuário, "
               "diga qual skill deve ser ativada: super-writing, "
-              "super-writing-video, both (as duas) ou none (nenhuma).",
+              "super-writing-video, human-writing, both ou none (nenhuma).",
               'Responda só com JSON: {"skill": "<escolha>"}', ""]
     linhas += descricoes_carregadas()
     linhas += ["", f"Pedido: {caso['prompt']}"]

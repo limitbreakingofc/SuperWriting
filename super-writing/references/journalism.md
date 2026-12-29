@@ -11,11 +11,11 @@ Consultar quando o texto precisa informar com credibilidade: notícia, reportage
 - Escrita limpa sob pressão: substantivos concretos, verbos fortes e frases curtas. Cite pessoas para preservar a voz; parafraseie para transmitir informação.
 - Conferência rigorosa: confira nomes, números, datas e links contra a fonte antes de publicar. Um único fato errado custa mais confiança do que dez bons parágrafos constroem.
 
-## Números e humanização responsável
+## Números e ângulo humano responsável
 
 Ao simplificar um número, preserve quem informou, o período, a unidade medida (sessões não são pessoas; moradores não são frequentadores) e o total de referência quando necessário. Sinalize aproximações e mantenha o valor exato quando o pedido exigir.
 
-Humanizar notícia significa mostrar consequências apuradas na rotina real de alguém, nunca inventar detalhe para dar vida ao texto. Sem apuração extra, a versão responsável termina no fato confirmado. Onde alguém mora não revela, sozinho, aonde costuma ir.
+Dar ângulo humano à notícia significa mostrar consequências apuradas na rotina real de alguém, nunca inventar detalhe para dar vida ao texto. Sem apuração extra, a versão responsável termina no fato confirmado. Onde alguém mora não revela, sozinho, aonde costuma ir.
 
 ## Regra com número, verificação correspondente
 

@@ -1,0 +1,26 @@
+# Human Writing
+
+Skill responsável por humanizar texto e remover qualquer característica de IA, para ele ler como uma pessoa escreveria. Fonte oficial única: [`SKILL.md`](SKILL.md).
+
+Ela trabalha em duas etapas, nesta ordem. Primeiro escolhe as palavras de forma natural e humana, removendo característica de IA de estrutura, fluxo e superfície, sem perder fato, grau, avaliação nem voz de quem escreveu. Depois organiza visualmente o texto já humanizado para leitura: parágrafo, respiro, título, lista e destaque para quem varre antes de ler.
+
+Não promete texto indetectável nem aprovação em detector. Remover característica de IA é trabalho sobre o texto, não garantia sobre ferramenta de terceiros, e a qualidade não baixa para parecer humano.
+
+## Instalação
+
+```bash
+npx skills add limitbreakingofc/SuperWriting
+```
+
+Escolha `human-writing` e o agente de destino nas opções da CLI. Manual, copie a pasta inteira para o diretório de skills da sua ferramenta, ao lado de `super-writing/`:
+
+```bash
+cp -r human-writing ~/.claude/skills/human-writing
+cp -r super-writing ~/.claude/skills/super-writing
+```
+
+Sem acesso a arquivos, cole o corpo de `SKILL.md` sem o cabeçalho YAML. Os módulos de `references/` ficam de fora nesse caminho.
+
+## Licença
+
+MIT, no arquivo [`LICENSE`](LICENSE). Use, copie e adapte mantendo o aviso de copyright.

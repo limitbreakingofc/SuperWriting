@@ -228,7 +228,7 @@ class TestTokensPorCasoAprovado(unittest.TestCase):
         self.assertEqual(rota["tokens_carregados_est"],
                          benchmark.estimar_tokens(nucleo))
         rota2 = benchmark.tokens_carregados_rota(
-            ["humanizar"], ["texto_ptbr"])
+            ["calibrar_voz"], ["perfil_ou_generos"])
         self.assertGreater(rota2["tokens_carregados_est"],
                            rota["tokens_carregados_est"])
         self.assertLess(rota2["tokens_carregados_est"],

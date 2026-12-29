@@ -21,7 +21,7 @@ Audite de cima para baixo. Falha nas duas primeiras invalida polimento estético
 2. **Atendimento à intenção**: responde ao pedido real, respeita formato, extensão e escopo sem escapar do que foi encomendado.
 3. **Coerência estrutural**: progressão clara, promessa de abertura paga no mesmo texto e ausência de fio abandonado.
 4. **Qualidade argumentativa**: força do verbo compatível com a evidência, objeções reais tratadas sem espantalho.
-5. **Naturalidade linguística**: conjunto de padrões artificiais (frases sem âncora, nominalização excessiva, ritmo plano, gerúndio avaliativo de fechamento ou troca de um vício por outro após edição), evitando falsos positivos ([humanization.md](humanization.md) (+~3321 tokens est. fora da rota)).
+5. **Naturalidade linguística**: voz e registro preservados sem achatamento; característica de IA é da skill `human-writing`, fora desta revisão.
 6. **Fidelidade autoral**: coerência com amostra ou perfil autorizado sem caricatura nem vazamento de fatos da amostra ([voice.md](voice.md) (+~1782 tokens est. fora da rota)).
 7. **Adequação ao gênero e registro**: preserva registros fixos (documentação de API, ressalvas jurídicas/regulatórias, resumos/TL;DR, detalhe sensorial de ficção e jargão pedido pelo usuário).
 8. **Clareza e concisão**: peso morto, ambiguidade, referências relativas em texto publicado ou instruções pouco acionáveis.

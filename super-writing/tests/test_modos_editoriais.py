@@ -40,8 +40,8 @@ class TestModosEditoriais(unittest.TestCase):
         self.assertEqual(r["modulacao"]["trava_fato"], "dura")
         r = route.resolver(self.grafo, ["jornalismo"])
         self.assertEqual(r["modo_editorial"], "precisao")
-        # Gênero vence o padrão da rota: humanizar texto jurídico é precisão.
-        r = route.resolver(self.grafo, ["humanizar"], genero="juridico_regulado")
+        # Gênero vence o padrão da rota: converter texto jurídico é precisão.
+        r = route.resolver(self.grafo, ["converter"], genero="juridico_regulado")
         self.assertEqual(r["modo_editorial"], "precisao")
         self.assertIn("gênero", r["modo_origem"])
         # Explícito vence gênero e rota.

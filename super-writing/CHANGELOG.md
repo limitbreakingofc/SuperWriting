@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.12**, publicada em 2026-12-29 com aprovação do usuário. Desde a 4.0 são duas skills complementares e autocontidas, com versão sincronizada: `super-writing` para texto em geral e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As duas rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.13**, publicada em 2026-12-29 com aprovação do usuário. São três skills complementares, com versão sincronizada: `human-writing`, única responsável por humanizar texto, remover característica de IA e organizar visualmente o texto para leitura; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,15 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.13
+
+Humanização vira skill própria, com dona única.
+
+- Nova skill `human-writing`, base de escrita para ler: primeiro escolhe as palavras de forma natural e humana, removendo qualquer característica de IA de estrutura, fluxo e superfície; depois organiza visualmente o texto já humanizado para leitura. Preserva fato, grau, avaliação e voz, sem baixar a qualidade para parecer humano e sem prometer texto indetectável nem aprovação em detector.
+- Os módulos de humanização em português e inglês e o módulo de forma visual saíram da `super-writing` e moram na `human-writing`, junto do mapa de como detectores procuram sinal de IA no texto e da correção correspondente para cada mecanismo. Detector é referência de leitura, nunca meta: erro plantado, sinônimo raro e variação forçada ficam fora.
+- `super-writing` e `super-writing-video` não humanizam mais: as descrições e os núcleos nomeiam a `human-writing` na fronteira, e nenhum módulo ou rota das duas trata de remover característica de IA ou organizar visualmente o texto para leitura.
+- Limite honesto mantido: disparo real entre as três descrições, teste entre modelos e hosts e vantagem de resultado seguem sem medição completa. Nenhuma correção garante aprovação em detector algum.
 
 ## 4.12
 

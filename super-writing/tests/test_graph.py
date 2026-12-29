@@ -71,22 +71,13 @@ class TestGrafoCore(unittest.TestCase):
     def test_orcamento_rota_mede_economia(self):
         r_rapido = route.resolver(self.grafo, ["ajuste_local"])
         orc_r = route.orcamento_rota(r_rapido, self.grafo)
-        r_hum = route.resolver(self.grafo, ["humanizar"])
+        r_hum = route.resolver(self.grafo, ["efeito_psicologico"])
         orc_h = route.orcamento_rota(r_hum, self.grafo)
         self.assertGreater(orc_r["economia_pct"], 50.0)
         self.assertGreater(orc_h["tokens_carregados_est"], orc_r["tokens_carregados_est"])
         self.assertLess(orc_h["tokens_carregados_est"], orc_h["tokens_biblioteca_est"])
 
     def test_divisao_modulos_pesados_sob_demanda(self):
-        r_hum = route.resolver(self.grafo, ["humanizar"])
-        self.assertEqual(r_hum["modulos"], ["humanization"])
-        r_hum_pt = route.resolver(self.grafo, ["humanizar"], ["texto_ptbr"])
-        self.assertEqual(r_hum_pt["modulos"], ["humanization", "humanization-ptbr"])
-        self.assertLess(
-            route.orcamento_rota(r_hum, self.grafo)["tokens_carregados_est"],
-            route.orcamento_rota(r_hum_pt, self.grafo)["tokens_carregados_est"],
-        )
-
         r_voz = route.resolver(self.grafo, ["calibrar_voz"])
         self.assertEqual(r_voz["modulos"], ["voice"])
         r_voz_full = route.resolver(self.grafo, ["calibrar_voz"], ["perfil_ou_generos"])
@@ -99,7 +90,7 @@ class TestGrafoCore(unittest.TestCase):
     def test_rotas_citadas_em_leitura_direta(self):
         # Rotas que perdiam no modo seções: índice desligado, perda
         # residual só a linha de decisão.
-        for entrada in ("calibrar_voz", "humanizar", "seo"):
+        for entrada in ("calibrar_voz", "seo"):
             orc = route.orcamento_secoes(
                 route.resolver(self.grafo, [entrada]), self.grafo)
             self.assertTrue(orc["rota_toda_direta"], entrada)
@@ -110,30 +101,29 @@ class TestGrafoCore(unittest.TestCase):
             self.assertLess(detalhe["tokens_bloco_est"],
                             detalhe["tokens_indice_est"], entrada)
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-        for entrada in ("calibrar_voz", "humanizar", "seo"):
+        for entrada in ("calibrar_voz", "seo"):
             linha = next(l for l in skill.splitlines()
                          if l.startswith(f"- `{entrada}`:"))
             self.assertIn("(leitura direta)", linha, entrada)
 
     def test_teto_de_rota_aviso_e_classes(self):
         simples = route.orcamento_rota(
-            route.resolver(self.grafo, ["humanizar"]), self.grafo)
+            route.resolver(self.grafo, ["manutencao"]), self.grafo)
         self.assertEqual(simples["classe_rota"], "simples")
         self.assertFalse(simples["acima_do_teto"])
         self.assertIsNone(simples["aviso_teto"])
         completa = route.orcamento_rota(
-            route.resolver(self.grafo, ["humanizar"], ["texto_ptbr"]),
+            route.resolver(self.grafo, ["texto_falado"],
+                           ["calibrar_com_amostra", "perfil_ou_generos"]),
             self.grafo)
         self.assertEqual(completa["classe_rota"], "completa")
         self.assertTrue(completa["acima_do_teto_simples"])
         self.assertFalse(completa["acima_do_teto"])
         self.assertIn("teto de rota simples", completa["aviso_teto"])
-        # Todas as condições realizáveis juntas (texto_en é exclusivo
-        # com texto_ptbr e fica fora).
+        # Todas as condições realizáveis juntas.
         gigante = route.orcamento_rota(
             route.resolver(self.grafo, list(self.grafo["entradas"]),
-                           [c for c in self.grafo["condicoes"]
-                            if c != "texto_en"]), self.grafo)
+                           list(self.grafo["condicoes"])), self.grafo)
         self.assertEqual(gigante["classe_rota"], "combinada")
         self.assertTrue(gigante["acima_do_teto"])
         self.assertIn("AVISO", gigante["aviso_teto"])
@@ -162,18 +152,18 @@ class TestGrafoCore(unittest.TestCase):
         self.assertGreater(fora["storytelling"]["tokens_est"], 0)
         self.assertEqual(fora["storytelling"]["origens"], ["copywriting"])
         orc = route.orcamento_rota(
-            route.resolver(self.grafo, ["humanizar"]), self.grafo)
+            route.resolver(self.grafo, ["ajuste_local"]), self.grafo)
         self.assertEqual(orc["fora_da_rota"], [])
 
     def test_cli_compact_com_budget_e_validate_flag_invalida(self):
         import subprocess
         r = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "route.py"),
-             "humanizar", "--compact", "--budget"],
+             "calibrar_voz", "--compact", "--budget"],
             capture_output=True, text=True,
         )
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("references/humanization.md", r.stdout)
+        self.assertIn("references/voice.md", r.stdout)
         self.assertIn("modo editorial:", r.stdout)
         self.assertIn("bloqueios:", r.stdout)
         self.assertIn("orçamento:", r.stdout)

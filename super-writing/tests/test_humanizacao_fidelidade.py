@@ -53,61 +53,36 @@ class TestRegrasDeFidelidadeFina(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.nucleo = ler("SKILL.md")
-        cls.hum = ler("references/humanization.md")
-        cls.ptbr = ler("references/humanization-ptbr.md")
-        cls.en = ler("references/humanization-en.md")
         cls.copy = ler("references/copywriting.md")
 
-    def test_edicao_minima_eficaz_e_o_padrao(self):
-        self.assertIn("edição mínima eficaz", self.nucleo)
-        self.assertIn("reconstrução forte só com sinal em conjunto",
-                      self.nucleo)
-        self.assertIn("edição mínima eficaz", self.hum)
-        self.assertIn("manter literal o que funciona", self.hum)
-        self.assertIn("edição mínima eficaz como padrão", self.en)
+    def test_humanizacao_fora_da_mae(self):
+        self.assertIn("human-writing", self.nucleo)
+        self.assertNotIn("references/humanization.md", self.nucleo)
 
     def test_subtracao_nao_apaga_avaliacao(self):
         self.assertIn("Subtração apaga encenação, não avaliação",
                       self.nucleo)
-        self.assertIn("Avaliação do autor é fato, encenação não",
-                      self.hum)
-        self.assertIn("equivalente no mesmo grau", self.hum)
-        self.assertIn("sem apagá-la", self.ptbr)
-        self.assertIn("significant milestone", self.en)
-        self.assertIn("nunca rebaixada", self.en)
 
     def test_polaridade_da_posicao_preservada(self):
         self.assertIn("não é apenas X, é Y", self.nucleo)
-        self.assertIn("Polaridade e relação da posição", self.hum)
-        self.assertIn("adição", self.hum)
-        self.assertIn("insuficiência", self.hum)
-        self.assertIn("não *X não basta*", self.ptbr)
-        self.assertIn("not just X, it's Y", self.en)
 
     def test_registro_manda_na_pessoa_gramatical(self):
         self.assertIn("aviso formal ou institucional", self.nucleo)
         self.assertIn("a fonte já se dirige a ele", self.nucleo)
-        self.assertIn("Registro e ritmo não são sinal", self.hum)
-        self.assertIn("o registro manda na pessoa gramatical",
-                      self.ptbr)
 
     def test_ritmo_de_copy_preservado(self):
         self.assertIn("batida curta de copy", self.nucleo)
-        self.assertIn("batida curta intencional", self.hum)
-        self.assertIn("ritmo intencional contra ficha de fragmentos",
-                      self.en)
         self.assertIn("Ritmo de copy se preserva", self.copy)
         self.assertIn("rajada vazia", self.copy)
 
     def test_sem_nome_de_concorrente_nem_versao_nova(self):
         # Princípios generalizados, sem copiar texto nem citar quem
         # inspirou; versão continua 4.10 até aprovação de publicação.
-        for texto in (self.nucleo, self.hum, self.ptbr, self.en,
-                      self.copy):
+        for texto in (self.nucleo, self.copy):
             for nome in ("fabricioctelles", "petergyang",
                          "conorbronsdon", "stop-slop", "no-ai-slop"):
                 self.assertNotIn(nome, texto)
-        self.assertIn('version: "4.12"', self.nucleo)
+        self.assertIn('version: "4.13"', self.nucleo)
         self.assertIn("## 4.11", ler("CHANGELOG.md"))
 
 

@@ -1,17 +1,17 @@
 ---
 name: super-writing-video
-description: "Writes and revises video scripts and spoken hooks for text watched or heard aloud. It does not cover non-video writing (super-writing), generating video (narrated-video-clips), or code. It applies even when weak clicks or drop-off are reported. It covers YouTube titles, thumbnails, descriptions, director/narration and teleprompter pages, and never invents facts."
+description: "Writes and revises video scripts and spoken hooks for text watched or heard aloud. It does not cover non-video writing (super-writing), humanizing text or removing AI traits (human-writing), generating video (narrated-video-clips), or code. It applies even when weak clicks or drop-off are reported. It covers YouTube titles, thumbnails, descriptions, director/narration and teleprompter pages, and never invents facts."
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.12"
+  version: "4.13"
 ---
 
 # SuperWriting Video
 
 Roteiros de vídeo e áudio, ganchos, embalagem de YouTube, seleção fiel de falas, par diretor/narração e página de leitura por blocos.
 
-Complementa a skill `super-writing` (voz, clareza, humanização, copy, storytelling e criatividade; fora da rota desta skill, abrir a outra custa o núcleo dela mais o módulo), mas funciona de forma autônoma com todas as invariantes de fidelidade abaixo.
+Complementa `super-writing` e `human-writing` (humanização; fora da rota), mas funciona de forma autônoma com todas as invariantes de fidelidade abaixo.
 
 ## Invariantes inegociáveis
 
@@ -32,7 +32,7 @@ Ajuste o esforço ao risco da peça:
 
 ## 2. Regras transversais de vídeo e fala
 
-- **Voz e forma falada**: escreva uma ideia por respiração, repita nomes e números decisivos para quem só ouve uma vez, fale com uma pessoa ("você" no singular) e leia em voz alta antes de entregar. Conforto de quem ouve: forma previsível e conteúdo que pode surpreender; pausa e ênfase agrupam a sintaxe onde a ideia vira, velocidade cai em material novo ou complexo e nunca se corre para caber no tempo, corta-se texto. Tropeço na leitura é reescrita. Para calibração por amostra ou regras detalhadas de texto falado, use a skill complementar `super-writing`, módulos `spoken`, `voice` ou `humanization` (fora da rota: núcleo dela mais o módulo).
+- **Voz e forma falada**: escreva uma ideia por respiração, repita nomes e números decisivos para quem só ouve uma vez, fale com uma pessoa ("você" no singular) e leia em voz alta antes de entregar. Conforto de quem ouve: forma previsível e conteúdo que pode surpreender; pausa e ênfase agrupam a sintaxe onde a ideia vira, velocidade cai em material novo ou complexo e nunca se corre para caber no tempo, corta-se texto. Tropeço na leitura é reescrita. Para calibração por amostra ou regras detalhadas de texto falado, use `super-writing` (fora da rota), módulos `spoken` ou `voice`; humanizar é da `human-writing`.
 - **Arquitetura de roteiro**: roteiro que disputa atenção segue a arquitetura padrão do módulo `roteiro` (ideia e lente, gancho de contexto e conflito, fixação com prova, ciclos aposta/pergunta/pagamento/*rehook* ligados por "mas" ou "portanto", travas de permanência e fechamento que paga a promessa), abrindo ganchos e ciclo nas condições da rota. Peça direta ou crônica sem aposta real declara a dispensa no esqueleto, sem forçar conflito.
 - **Sem moldes visíveis de IA**: evite aberturas mecânicas ("Neste vídeo, mergulhamos...", "Você acha que X. Mas na verdade Y."), travessões em excesso, dois-pontos de revelação e rótulos de arquétipos no texto final.
 - **Forma na tela e no celular**: promessa visível sem rolar, palavra importante na frente em títulos e descrições, links com destino nomeado e hashtags capitalizadas por palavra (`#CinemaEmCasa`) na última linha.

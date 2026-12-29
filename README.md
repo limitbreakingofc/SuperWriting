@@ -2,19 +2,20 @@
 
 # SuperWriting
 
-**Escrita humana para agentes de IA, em duas skills que se completam.**
+**Escrita humana para agentes de IA, em três skills que se completam.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.12-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.13-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 
 </div>
 
-A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA e sem inventar fato. São duas skills no formato aberto Agent Skills. Cada uma carrega só o que a tarefa pede: o núcleo fica sempre, os módulos entram sob demanda.
+A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA e sem inventar fato. São três skills no formato aberto Agent Skills, cada uma com uma responsabilidade. Cada uma carrega só o que a tarefa pede: o núcleo fica sempre, os módulos entram sob demanda.
 
 | Skill | O que faz |
 | :--- | :--- |
+| [`human-writing`](human-writing/SKILL.md) | Humanizar texto e remover qualquer característica de IA. Primeiro escolhe as palavras de forma natural e humana; depois organiza visualmente o texto para leitura. É a única responsável por isso. |
 | [`super-writing`](super-writing/SKILL.md) | Texto em geral: mensagens, e-mails, artigos, copy, SEO e documentos, em português, inglês e outros idiomas. Preserva fato e voz de quem escreveu. |
 | [`super-writing-video`](super-writing-video/SKILL.md) | Texto para assistir e ouvir: roteiro, gancho, título, miniatura, descrição, transcrição e página do narrador. |
 
@@ -37,28 +38,32 @@ Limite honesto: vantagem sobre o modelo sem skill, disparo real das descrições
 
 ## Instalação
 
-Instale as duas pastas lado a lado para escrita e vídeo, ou só `super-writing/` para texto em geral.
+Instale as três pastas lado a lado, ou só `human-writing/` para humanizar texto.
 
 ```bash
 # Pela CLI skills (exige Node.js)
 npx skills add limitbreakingofc/SuperWriting
 
 # Manual, exemplo Claude Code
+cp -r human-writing ~/.claude/skills/human-writing
 cp -r super-writing ~/.claude/skills/super-writing
 cp -r super-writing-video ~/.claude/skills/super-writing-video
 
 # No projeto atual
+cp -r human-writing .agents/skills/human-writing
 cp -r super-writing .agents/skills/super-writing
 cp -r super-writing-video .agents/skills/super-writing-video
 ```
 
-Sem acesso a arquivos, como num GPT personalizado ou Gem, cole o corpo de [`super-writing/SKILL.md`](super-writing/SKILL.md) sem o cabeçalho YAML. Para vídeo, cole também o de [`super-writing-video/SKILL.md`](super-writing-video/SKILL.md). Os módulos e scripts ficam de fora nesse caminho.
+Sem acesso a arquivos, como num GPT personalizado ou Gem, cole o corpo de [`human-writing/SKILL.md`](human-writing/SKILL.md) sem o cabeçalho YAML para humanizar, o de [`super-writing/SKILL.md`](super-writing/SKILL.md) para texto em geral e o de [`super-writing-video/SKILL.md`](super-writing-video/SKILL.md) para vídeo. Os módulos e scripts ficam de fora nesse caminho.
 
 ## Módulos
 
-Os 27 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
+Os 31 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
 
-**Escrita (17):** voz e calibração por amostra, humanização em português e inglês, forma visual, texto falado, narrativa, psicologia e atenção, criatividade, copy, SEO, jornalismo, argumentação, revisão independente e manutenção.
+**Humanização (8):** humanização em português e inglês, como detectores procuram sinal de IA, forma visual, voz e calibração por amostra.
+
+**Escrita (13):** voz e calibração por amostra, texto falado, narrativa, psicologia e atenção, criatividade, copy, SEO, jornalismo, argumentação, revisão independente e manutenção.
 
 **Vídeo (10):** ganchos e ciclo de retenção, diagnóstico de abertura, formatos, dados, transcrição, roteiro e entrega em par diretor/narração, YouTube e página do narrador.
 
@@ -68,7 +73,7 @@ A página do narrador ([`assets/narracao.html`](super-writing-video/assets/narra
 
 ```bash
 # Qual módulo abrir para esta tarefa, e quanto custa em tokens
-python3 super-writing/scripts/route.py humanizar --condicao texto_ptbr --compact --budget
+python3 super-writing/scripts/route.py argumento --genero ensaio --compact --budget
 
 # O rascunho perdeu fato da fonte?
 python3 super-writing/scripts/analyze.py --diff fonte.txt rascunho.txt --json
@@ -76,21 +81,25 @@ python3 super-writing/scripts/analyze.py --diff fonte.txt rascunho.txt --json
 # Diretor e narração dizem a mesma fala?
 python3 super-writing-video/scripts/check_sync.py assunto-diretor.md assunto-narracao.md
 
-# Testes das duas skills
+# Testes das skills
 python3 super-writing/scripts/ci_check.py --with-sibling
 ```
 
-A lista completa de comandos fica no README de cada skill: [escrita](super-writing/README.md) e [vídeo](super-writing-video/README.md).
+A lista completa de comandos fica no README de cada skill: [humanização](human-writing/README.md), [escrita](super-writing/README.md) e [vídeo](super-writing-video/README.md).
 
 ## Estrutura
 
 ```text
 SuperWriting/
 ├── README.md                  # Esta página
-├── AGENTS.md                  # Aponta agentes para as duas skills
+├── AGENTS.md                  # Aponta agentes para as três skills
+├── human-writing/             # Humanizar e organizar visualmente
+│   ├── SKILL.md               # Núcleo
+│   ├── references/            # 8 módulos sob demanda
+│   └── tests/                 # Testes
 ├── super-writing/             # Escrita em geral
 │   ├── SKILL.md               # Núcleo
-│   ├── references/            # 17 módulos sob demanda
+│   ├── references/            # 13 módulos sob demanda
 │   ├── scripts/               # Rota, análise, voz, validação
 │   ├── tests/                 # Testes e benchmark
 │   ├── research/              # Fontes, auditoria e medições

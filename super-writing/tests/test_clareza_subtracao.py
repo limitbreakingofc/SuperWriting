@@ -1,8 +1,8 @@
 """Correções de clareza por subtração (diagnóstico do teste 4.6).
 
-Cobre rota EN, condição com_amostra, exclusividade PT-BR x EN,
-grau/alcance no inventário e no diff, contagem de frases/parágrafos
-contra a fonte e presença das regras no núcleo e nos módulos.
+Cobre grau/alcance no inventário e no diff, contagem de frases/parágrafos
+contra a fonte e presença das regras no núcleo. Humanização e seus
+módulos saíram para a skill human-writing em 2026-12-29.
 """
 import copy, pathlib, sys, unittest
 
@@ -13,48 +13,6 @@ import analyze, route, validate_graph
 
 def ler(rel):
     return (ROOT / rel).read_text(encoding="utf-8")
-
-
-class TestRotaEnEAmostra(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.grafo = route.carregar()
-
-    def test_humanizar_en_sem_ptbr_abre_modulo_en(self):
-        r = route.resolver(self.grafo, ["humanizar"], ["texto_en"])
-        self.assertEqual(r["modulos"], ["humanization", "humanization-en"])
-
-    def test_humanizar_ptbr_nao_abre_modulo_en(self):
-        r = route.resolver(self.grafo, ["humanizar"], ["texto_ptbr"])
-        self.assertEqual(r["modulos"], ["humanization", "humanization-ptbr"])
-
-    def test_com_amostra_abre_voice_na_rota_humanizar(self):
-        r = route.resolver(self.grafo, ["humanizar"], ["com_amostra"])
-        self.assertEqual(r["modulos"], ["humanization", "voice"])
-        r_en = route.resolver(self.grafo, ["humanizar"],
-                              ["texto_en", "com_amostra"])
-        self.assertEqual(r_en["modulos"],
-                         ["humanization", "humanization-en", "voice"])
-
-    def test_ptbr_e_en_juntos_reprovam(self):
-        with self.assertRaises(ValueError):
-            route.resolver(self.grafo, ["humanizar"],
-                           ["texto_ptbr", "texto_en"])
-
-    def test_exclusiva_desconhecida_reprova_no_validador(self):
-        g = copy.deepcopy(self.grafo)
-        g["condicoes_exclusivas"] = [["texto_ptbr", "inventada"]]
-        erros = validate_graph.validar(g)
-        self.assertTrue(any("exclusiva desconhecida" in e for e in erros),
-                        erros)
-
-    def test_equivalentes_en_fora_do_modulo_ptbr(self):
-        ptbr = ler("references/humanization-ptbr.md")
-        for termo in ("delve", "tapestry", "not just X"):
-            self.assertNotIn(termo, ptbr)
-        en = ler("references/humanization-en.md")
-        for termo in ("delve", "tapestry", "not just X"):
-            self.assertIn(termo, en)
 
 
 class TestGrauAlcanceEContagem(unittest.TestCase):
@@ -88,15 +46,12 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.nucleo = ler("SKILL.md")
-        cls.hum = ler("references/humanization.md")
-        cls.en = ler("references/humanization-en.md")
-        cls.ptbr = ler("references/humanization-ptbr.md")
         cls.voice = ler("references/voice.md")
         cls.copy = ler("references/copywriting.md")
 
     def test_nucleo_dentro_do_teto_e_versao_nao_publicada(self):
         self.assertLessEqual(round(len(self.nucleo) / 3.8), 5000)
-        self.assertIn('version: "4.12"', self.nucleo)
+        self.assertIn('version: "4.13"', self.nucleo)
         changelog = ler("CHANGELOG.md")
         self.assertIn("## 4.8", changelog)
         self.assertIn("## 4.10", changelog)
@@ -113,7 +68,6 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
                       self.nucleo)
         self.assertIn("Força e escopo inalterados", self.nucleo)
         self.assertIn("disclaimer causal explícito só entra", self.nucleo)
-        self.assertIn("uma ideia por vez com condição", self.ptbr)
 
     def test_precisao_pt_segunda_pessoa_e_quebra_ancorada(self):
         # Ajuste do diagnóstico: clareza/voz em precisao PT sem afrouxar
@@ -129,10 +83,6 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
                       self.nucleo)
         self.assertIn("quebra ancorada de exceção ou 2ª pessoa direta",
                       self.nucleo)
-        self.assertIn("2ª pessoa direta valem quando o escopo não muda",
-                      self.hum)
-        self.assertIn("você pode remarcar", self.ptbr)
-        self.assertIn("quebra só ancorada, sem mudar escopo", self.ptbr)
 
     def test_primeira_frase_e_grau_no_inventario(self):
         self.assertIn("primeira frase nomeia a decisão, o risco, a data "
@@ -152,13 +102,8 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
         self.assertIn("Amostra sobrepõe o padrão", self.voice)
         self.assertIn("Delta do leitor", self.copy)
         self.assertIn("ficha de fragmentos", self.copy)
-        self.assertIn("colapsam numa só", self.hum)
-        self.assertIn("Restaure o que a simplificação derrubou", self.hum)
         # Não importar: lista banida como regra, proibição absoluta de
         # travessão, acrescentar fato ausente.
-        self.assertIn("nenhuma lista aqui é regra de palavra banida", self.en)
-        self.assertIn("proibição absoluta não existe", self.en)
-        self.assertIn("palavra isolada da lista não reprova", self.ptbr)
 
     def test_voz_clareza_reconstrucao_sem_comprar_voz(self):
         # Reteste 2: fato ganhava, voz/clareza perdiam porque a subtração
@@ -176,21 +121,6 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
                       self.nucleo)
         self.assertIn("sujeito humano e verbo cedo", self.nucleo)
         self.assertIn("sem inventar ator", self.nucleo)
-        self.assertIn("Reconstrua, não só subtraia", self.hum)
-        self.assertIn("Voz não se compra com benefício", self.hum)
-        self.assertIn("Ator, verbo e ritmo em PT", self.ptbr)
-        self.assertIn("sem transformar aviso jurídico em tom de venda",
-                      self.ptbr)
-        self.assertIn("Esqueleto burocrático preservado", self.en)
-        self.assertIn("benefício só da fonte", self.en)
-
-    def test_cartoes_en_operacionais(self):
-        for marca in ("Sinal:", "Teste:", "Transformação:", "Manter:"):
-            self.assertGreaterEqual(self.en.count(marca), 5, marca)
-        self.assertIn("subject to approval", self.en)
-        self.assertIn("speaks Spanish fluently", self.en)
-        self.assertIn("ficha de fragmentos", self.en)
-        self.assertIn("we plan to ship", self.en)
 
 
 if __name__ == "__main__":

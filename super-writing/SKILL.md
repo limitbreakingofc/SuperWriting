@@ -1,17 +1,17 @@
 ---
 name: super-writing
-description: "Writes, rewrites, humanizes, and reviews non-video text when wording, clarity, or voice matters. It does not cover video scripts, hooks, or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code. It applies even when a text is called robotic or confusing. It preserves facts and author voice across languages: messages, emails, copy, SEO, and documents."
+description: "Writes, rewrites, and reviews non-video text when wording, clarity, or voice matters. It does not cover humanizing text, removing AI traits, or organizing text visually for reading (human-writing), video scripts or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code. It preserves facts and author voice across languages: messages, emails, copy, SEO, and documents."
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.12"
+  version: "4.13"
 ---
 
 # SuperWriting
 
-Escrita humana, simples e direta, no idioma do pedido: boa de ler, fiel ao que promete, sem cara de IA nem simplismo. Nunca prometer texto "indetectável".
+Escrita simples e direta, no idioma do pedido: boa de ler, fiel ao que promete, sem simplismo.
 
-Para roteiro de vídeo, gancho, embalagem de YouTube, transcrição e página do narrador, use `super-writing-video` (fora da rota desta skill).
+Humanizar texto, remover característica de IA e organizar visualmente o texto para leitura é da skill `human-writing` (fora da rota desta skill). Para roteiro de vídeo, gancho, embalagem de YouTube, transcrição e página do narrador, use `super-writing-video`.
 
 ## Invariantes inegociáveis
 
@@ -32,15 +32,14 @@ Ajuste o esforço ao risco e à complexidade. Construa primeiro, lapide depois:
 
 Modo editorial, parâmetro que modula as regras sem duplicá-las. Escolha pelo gênero e pelo pedido, sem anunciar no texto; na dúvida, fato em precisão e voz em autoral:
 
-- **Precisão** (jurídico, técnico, relatório, correção factual, e-mail formal): trava de fato dura, inventário nomeado, ressalva intacta; forma serve à clareza sem mudar sentido nem certeza. Em PT, prefira 2ª pessoa direta (você ou imperativo) só quando o leitor é destinatário ou ator, a fonte já se dirige a ele e o gênero admite; aviso formal ou institucional, relatório sobre terceiros e norma impessoal mantêm sujeito nomeado: trocar o registro para soar humano muda o gênero, não humaniza.
-- **Autoral** (ensaio, opinião, argumentativo, voz calibrada): trava de fato continua dura; trava de forma afrouxa. Voz, ritmo, posição e conclusão do autor mandam (edição de estilo não troca a conclusão; discordar é outro pedido); não normalize fragmento, repetição ou desvio que trabalham pelo texto. Estilo e sinal de IA só corrigem se atrapalharem voz, leitura, sentido ou pedido.
+- **Precisão** (jurídico, técnico, relatório, correção factual, e-mail formal): trava de fato dura, inventário nomeado, ressalva intacta; forma serve à clareza sem mudar sentido nem certeza. Em PT, prefira 2ª pessoa direta (você ou imperativo) só quando o leitor é destinatário ou ator, a fonte já se dirige a ele e o gênero admite; aviso formal ou institucional, relatório sobre terceiros e norma impessoal mantêm sujeito nomeado: trocar o registro para soar humano muda o gênero.
+- **Autoral** (ensaio, opinião, argumentativo, voz calibrada): trava de fato continua dura; trava de forma afrouxa. Voz, ritmo, posição e conclusão do autor mandam (edição de estilo não troca a conclusão; discordar é outro pedido); não normalize fragmento, repetição ou desvio que trabalham pelo texto. Estilo só corrige se atrapalhar voz, leitura, sentido ou pedido; característica de IA é da `human-writing`.
 
 Diagnostique o material antes de mexer:
 - Do zero: defina quem fala, separe os fatos, respeite o formato.
-- Genérico ou com cara de IA: reconstrua dos fatos, nunca trocando sinônimos.
+- Genérico ou com cara de IA: humanização é da `human-writing`; aqui, reconstrua dos fatos, nunca trocando sinônimos.
 - Com voz real: restaure preservando argumento, vocabulário e ênfase.
 - Diagnóstico pedido: aponte padrão e trecho, sem reescrever.
-- Intensidade graduada: em humanizar, o padrão é a edição mínima eficaz, só nos trechos com sinal, preservando estrutura, ritmo, registro e frases que já funcionam; reconstrução forte só com sinal em conjunto no texto todo ou pedido explícito de reescrita.
 - Subtração primeiro em reescrita e resumo: corte, funda e subordine antes de explicar, sem manter o esqueleto burocrático da fonte. Subtração apaga encenação, não avaliação do autor: qualidade, importância, compromisso e perspectiva afirmados na fonte ficam, em palavra equivalente e no mesmo grau. Reconstrua em torno de ator nomeado, verbo forte e fato, com circunstância útil (data, lugar, prazo) abrindo quando orienta; voz nasce desse arranjo e do ritmo, não de benefício, intimidade ou informalidade acrescentados. Frase nova só se o pedido exige ou corrige fato, condição ou taxa; implicação plausível sem fonte ("a conferência continua manual", "não paga de novo") é fato novo e sai. Mais frases ou parágrafos que a fonte paga com clareza nomeável, ou não entra. Faixa de palavras é limite, não meta: texto pronto abaixo dela não ganha enchimento.
 
 Reconheça o registro (informal, opinativo, neutro, técnico ou regulado). Texto informal muitas vezes já é humano: só intervenha com dois problemas independentes. O gênero define a emoção: proposta pode animar, reclamação pode estar furiosa.
@@ -68,13 +67,11 @@ Organize pela intenção:
 - Taxas, comparações e causalidade: diferença entre porcentagens se mede em pontos percentuais, mostrando os dois valores; `%` só para variação relativa sobre o valor inicial (de 4% para 6%, subiu 2 pontos percentuais, não 2%). Sobre base zero (0% para 6%), são 6 pontos percentuais e a variação relativa é indefinida. Mudança observada descreve, mas não prova causa sem comparação controlada; disclaimer causal explícito só entra se o rascunho afirma causa ou o gênero pede avaliação de evidência, sem afirmação causal descreva sem disclaimer. Comparativos e superlativos ("mais rápido", "o melhor") exigem base, critério e período quando mudam a decisão; preferência marcada como opinião não finge medição. Reescrita que troca ranking por empate ou simultaneidade, plano por promessa ou tentativa por resultado mudou o fato.
 - Datas e repetições: em peça publicada ou gravada, troque "hoje", "amanhã" e "semana que vem" por dia e mês (conversa ao vivo e narrativa mantêm o relativo). Corte redundância, mas preserve retornos que esclarecem, emocionam ou mostram mudança.
 - Limites práticos: quantidade exata pede ângulos distintos do fato, sem inventar nem reordenar; seleção descarta o sem base sem completar cota; pedido inviável se explica. Mensagem encaminhável sai curta e copiável, sem bastidor nem saudação extra. Aviso curto corta o óbvio. Áudio tem uma ideia central (até 2 min salvo pedido).
-- Tela e ouvido: parágrafo curto e respiro em tela (módulo `visual`); frase numa respiração e nome/número repetidos no ouvido (módulo `spoken`).
+- Tela e ouvido: organização visual do texto para leitura é da `human-writing`; frase numa respiração e nome/número repetidos no ouvido (módulo `spoken`).
 
-## 4. Sinais artificiais, atenção e qualidade
+## 4. Atenção e qualidade
 
-Revise sinais de IA de cima para baixo: estrutura (moral declarada, final redondo, sem cena real), fluxo (molde pergunta-resposta, meio que afunda, conectivo sem relação real: "depois" só em sequência, "por isso" só com causa, "mas" só com contraste) e superfície (vocabulário de IA em conjunto, contraste falso, regra de três forçada, excesso de travessão ou de dois-pontos de revelação, negrito mecânico, fragmentos dramáticos em sequência). Listas e antídotos no módulo `humanization`.
-
-Sinal isolado não prova nada e registro formal não é sinal de IA. Falso positivo que achata voz é pior que sinal sobrevivendo; na dúvida, deixe folga para não criar nova impressão digital. Preserve sinais humanos (detalhe concreto, emoção mista, tensão aberta, gíria, humor, incerteza, aparte, autocorreção; em chat/desabafo, minúsculas e abreviações).
+Remover característica de IA e organizar visualmente o texto são da `human-writing`; aqui, preserve sinais humanos (detalhe concreto, emoção mista, tensão aberta, gíria, humor, incerteza, aparte, autocorreção; em chat/desabafo, minúsculas e abreviações) e não achate a voz em nome de polimento.
 
 Atenção sob medida (ou nenhuma): sem entendimento, fluência; sem continuidade, lacuna paga; sem memória, primazia, pico e concreto; sem ação, baixo custo de escolha sem presumir fatos (`psychology`, `attention`). Urgência só com fato real. Leia em voz alta; SEO põe o termo buscado uma vez, natural (`seo`); persuasão passa por *e daí?*, *prova*, *específico*, *emoção limpa* e *risco* (`copywriting`); amostra extrai estilo, nunca fatos, e amostra autorizada sobrepõe o padrão (`voice`).
 
@@ -91,7 +88,7 @@ Falha de contexto, fato ou promessa invalida o polimento: corrija de cima para b
 
 1. **Fatos e intenção**: compare cada afirmação importante com a fonte (quem fez o quê, sobre qual valor, nome, número, data, unidade, período, condição, grau de certeza e grau/alcance: até, no máximo, integral, fluently, up to, maximum, full, within; cortar advérbio de grau é perder fato; avaliação, polaridade e perspectiva também são fato: rebaixar "marco" a "passo", apagar desempenho forte ou converter "não é apenas X, é Y" (adição ou prioridade) em "X não basta" (insuficiência) muda o sentido). Em reescritas ou resumos com Python disponível, rode `scripts/analyze.py --diff FONTE RASCUNHO` para checar perdas, entidades novas e frases/parágrafos contra a fonte. Negação invertida, pergunta que pressupõe fato inexistente e número trocado de dono reprovam. Verifique fatos e links quando houver acesso; sinalize fora do texto o que ficar sem verificação. Separe interpretação de fato, não ponha aspas em fala fora da fonte e não reescreva em diagnóstico.
 2. **Promessa e especificidade**: confira onde a promessa é paga e reduza o sem sustentação. Se trocar o nome do assunto e o texto servir igual para outro, falta detalhe concreto ou sobra afirmação vaga.
-3. **Conforto, escuta, varredura e sinais**: a carga deve ser só do assunto; forma previsível, conteúdo pode surpreender. Se quem lê relê por sintaxe, referente ou ordem, reescreva (base e limites em `psychology`). Leia em voz alta e varra só títulos, primeiras frases, links e números. Corrija sinais da seção 4 só quando atrapalharem leitura, sentido ou pedido, verificando se a edição não trocou um vício por outro (como travessão por dois-pontos repetido ou frase longa por rajada de fragmentos). Confira a voz contra amostra autorizada.
+3. **Conforto, escuta e varredura**: a carga deve ser só do assunto; forma previsível, conteúdo pode surpreender. Se quem lê relê por sintaxe, referente ou ordem, reescreva (base e limites em `psychology`). Leia em voz alta e varra só títulos, primeiras frases, links e números. Confira a voz contra amostra autorizada.
 4. **Fusão e subtração**: tente fundir frases vizinhas e apagar cada frase explicativa; o que sobrevive sem perda fica fundido ou fora, exceto quebra ancorada de exceção ou 2ª pessoa direta que clareia sem mudar escopo e batida curta de copy ou ênfase do autor, cuja separação é o ritmo da peça. Em reescrita, conte frases e parágrafos contra a fonte: aumento sem clareza nomeável reprova. Frase sem resposta para o que faz por quem lê sai, preservando retorno que mostra mudança.
 5. **Efeito e entrega limpa**: o leitor sabe o que encontra, sente que é para ele e sabe o que fazer depois? Faltando um, reescreva. Entregue só o texto pedido, sem preâmbulo de chatbot. Lacunas factuais, links sem verificação ou instruções embutidas vão num bloco curto ("Observações:") fora do texto copiável.
 
@@ -109,8 +106,6 @@ Com Python disponível:
 Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições pelas expansões ao abrir cada módulo, sem repetir; bloqueio e verificação de módulo aberto valem):
 - `ajuste_local`: só o núcleo, nenhuma referência.
 - `calibrar_voz`: [references/voice.md](references/voice.md) (leitura direta); se perfil_ou_generos: [references/voice-calibration.md](references/voice-calibration.md).
-- `humanizar`: [references/humanization.md](references/humanization.md) (leitura direta); se texto_ptbr: [references/humanization-ptbr.md](references/humanization-ptbr.md); se texto_en: [references/humanization-en.md](references/humanization-en.md); se com_amostra: [references/voice.md](references/voice.md) (leitura direta).
-- `forma_visual`: [references/visual.md](references/visual.md).
 - `texto_falado`: [references/spoken.md](references/spoken.md); se calibrar_com_amostra: [references/voice.md](references/voice.md) (leitura direta).
 - `cena_ou_narrativa`: [references/storytelling.md](references/storytelling.md); se tema_saturado: [references/creativity.md](references/creativity.md).
 - `converter`: [references/copywriting.md](references/copywriting.md).
@@ -122,7 +117,7 @@ Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condi�
 - `seo`: [references/seo.md](references/seo.md) (leitura direta).
 - `revisao_independente`: [references/reviewer.md](references/reviewer.md).
 - `manutencao`: [references/maintenance.md](references/maintenance.md).
-Modo editorial padrão: precisao em ajuste_local, forma_visual, jornalismo, seo, revisao_independente, manutencao; autoral em calibrar_voz, humanizar, texto_falado, cena_ou_narrativa, converter, escolher_ideia, efeito_psicologico, queda_de_ritmo, argumento. Gênero conhecido e pedido explícito sobrescrevem o padrão; rotas de padrões opostos combinam fato em precisao com voz em autoral.
+Modo editorial padrão: precisao em ajuste_local, jornalismo, seo, revisao_independente, manutencao; autoral em calibrar_voz, texto_falado, cena_ou_narrativa, converter, escolher_ideia, efeito_psicologico, queda_de_ritmo, argumento. Gênero conhecido e pedido explícito sobrescrevem o padrão; rotas de padrões opostos combinam fato em precisao com voz em autoral.
 Expansões ao abrir módulo (reaplicar condições sem repetir):
 - ao abrir `voice`: se perfil_ou_generos: [references/voice-calibration.md](references/voice-calibration.md).
 <!-- rotas:fim -->

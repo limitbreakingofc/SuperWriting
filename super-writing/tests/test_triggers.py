@@ -31,7 +31,7 @@ class TestTriggersAndSpec(unittest.TestCase):
         data = json.loads(TRIGGERS.read_text(encoding="utf-8"))
         casos = data["cases"]
         esperados = {c["expected_skill"] for c in casos}
-        self.assertEqual(esperados, {"super-writing", "super-writing-video", "both", "none"})
+        self.assertEqual(esperados, {"super-writing", "super-writing-video", "human-writing", "both", "none"})
         ids = [c["id"] for c in casos]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertGreaterEqual(sum(1 for c in casos if c["expected_skill"] == "none"), 5)

@@ -2,19 +2,13 @@
  "versao": 1,
  "orcamento": {
   "teto_rota_simples_tokens_est": 8240,
-  "teto_rota_completa_tokens_est": 13420,
-  "justificativa": "Medido em 2026-12-28 (chars/3.8, núcleo mais módulos): maior rota simples manutencao ~7845 (segunda, humanizar ~7739); maior rota completa realizável humanizar com texto_ptbr, com_amostra e perfil_ou_generos ~12784 (humanization, humanization-ptbr, voice e voice-calibration; texto_en é mutuamente exclusivo com texto_ptbr e nunca soma). Tetos são o máximo medido de cada classe mais cerca de 5% para edição pequena; validate_graph reprova rota canônica acima do teto e teto mais de 15% acima do máximo medido, então recalibrar exige nova medição."
+  "teto_rota_completa_tokens_est": 9760,
+  "justificativa": "Medido em 2026-12-29 (chars/3.8, núcleo mais módulos), após humanização e organização visual saírem para a skill human-writing: maior rota simples manutencao ~7847; maior rota completa realizável texto_falado com calibrar_com_amostra e perfil_ou_generos ~9311. Tetos são o máximo medido de cada classe mais cerca de 5% para edição pequena; validate_graph reprova rota canônica acima do teto e teto mais de 15% acima do máximo medido, então recalibrar exige nova medição."
  },
  "entradas": {
   "ajuste_local": [],
   "calibrar_voz": [
    "voice"
-  ],
-  "humanizar": [
-   "humanization"
-  ],
-  "forma_visual": [
-   "visual"
   ],
   "texto_falado": [
    "spoken"
@@ -61,27 +55,6 @@
    "caminho": "references/voice-calibration.md",
    "finalidade": "entrevista, perfil persistente e preservação por gênero",
    "quando": "montar perfil do zero ou adaptar entre gêneros"
-  },
-  "humanization": {
-   "caminho": "references/humanization.md",
-   "finalidade": "sinais estruturais de IA e camadas",
-   "quando": "texto genérico ou artificial",
-   "leitura_integral": true
-  },
-  "humanization-ptbr": {
-   "caminho": "references/humanization-ptbr.md",
-   "finalidade": "padrões nativos PT-BR e listas de conferência",
-   "quando": "humanizar texto em português brasileiro"
-  },
-  "humanization-en": {
-   "caminho": "references/humanization-en.md",
-   "finalidade": "cartões operacionais de humanização em inglês",
-   "quando": "humanizar texto em inglês, sem texto_ptbr"
-  },
-  "visual": {
-   "caminho": "references/visual.md",
-   "finalidade": "forma visual e legibilidade",
-   "quando": "leitura em tela pesa"
   },
   "spoken": {
    "caminho": "references/spoken.md",
@@ -145,18 +118,10 @@
  },
  "condicoes": [
   "calibrar_com_amostra",
-  "com_amostra",
   "perfil_ou_generos",
-  "tema_saturado",
-  "texto_en",
-  "texto_ptbr"
+  "tema_saturado"
  ],
- "condicoes_exclusivas": [
-  [
-   "texto_ptbr",
-   "texto_en"
-  ]
- ],
+ "condicoes_exclusivas": [],
  "acoes": [],
  "verificacoes": [],
  "ligacoes": [
@@ -171,24 +136,6 @@
    "tipo": "ativa_se",
    "destino": "voice-calibration",
    "condicao": "perfil_ou_generos"
-  },
-  {
-   "origem": "humanization",
-   "tipo": "ativa_se",
-   "destino": "humanization-ptbr",
-   "condicao": "texto_ptbr"
-  },
-  {
-   "origem": "humanization",
-   "tipo": "ativa_se",
-   "destino": "humanization-en",
-   "condicao": "texto_en"
-  },
-  {
-   "origem": "humanization",
-   "tipo": "ativa_se",
-   "destino": "voice",
-   "condicao": "com_amostra"
   },
   {
    "origem": "storytelling",
@@ -210,11 +157,6 @@
    "origem": "creativity",
    "tipo": "ver_tambem",
    "destino": "copywriting"
-  },
-  {
-   "origem": "reviewer",
-   "tipo": "ver_tambem",
-   "destino": "humanization"
   },
   {
    "origem": "reviewer",
@@ -243,8 +185,6 @@
  "modo_por_entrada": {
   "ajuste_local": "precisao",
   "calibrar_voz": "autoral",
-  "humanizar": "autoral",
-  "forma_visual": "precisao",
   "texto_falado": "autoral",
   "cena_ou_narrativa": "autoral",
   "converter": "autoral",

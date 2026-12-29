@@ -2,7 +2,7 @@
 
 Skill especializada em roteiros de vídeo e áudio, ganchos de retenção, YouTube, transcrições, entrega em par sincronizado (diretor e narração) e página do narrador. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Funciona de forma autônoma e se integra naturalmente com a skill complementar `super-writing` (voz, clareza, humanização, copy, storytelling e criatividade).
+Funciona de forma autônoma e se integra com as skills complementares `super-writing` (voz, clareza, copy, storytelling e criatividade) e `human-writing`, única responsável por humanizar texto, remover característica de IA e organizar visualmente o texto para leitura.
 
 ## Instalação
 
@@ -14,22 +14,23 @@ Três caminhos, do mais completo ao mais simples. A skill não tem dependência 
 npx skills add limitbreakingofc/SuperWriting
 ```
 
-A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as duas skills e o agente de destino nas opções da CLI.
+A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as três skills e o agente de destino nas opções da CLI.
 
 ### 2. Manual, pela pasta
 
-Copie a pasta `super-writing-video/` inteira para o diretório de skills da sua ferramenta (Claude Code, Codex, Gemini CLI, Antigravity e outros que leem o formato Agent Skills), ao lado de `super-writing/`:
+Copie a pasta `super-writing-video/` inteira para o diretório de skills da sua ferramenta (Claude Code, Codex, Gemini CLI, Antigravity e outros que leem o formato Agent Skills), ao lado de `super-writing/` e `human-writing/`:
 
 ```bash
 cp -r super-writing-video ~/.claude/skills/super-writing-video
 cp -r super-writing ~/.claude/skills/super-writing
+cp -r human-writing ~/.claude/skills/human-writing
 ```
 
-Ajuste o destino ao diretório da sua ferramenta. Manter as duas lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão entre elas.
+Ajuste o destino ao diretório da sua ferramenta. Manter as skills lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão entre elas.
 
 ### 3. Colar só o núcleo, para web sem arquivos
 
-Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML, junto com o núcleo de `super-writing/SKILL.md` se quiser voz e humanização. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/`, os scripts e a página do narrador em `assets/`, então roteiro e embalagem rodam só com o núcleo e a página de leitura não vai junto.
+Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML, junto com o núcleo de `super-writing/SKILL.md` se quiser voz e com o de `human-writing/SKILL.md` se quiser humanização. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/`, os scripts e a página do narrador em `assets/`, então roteiro e embalagem rodam só com o núcleo e a página de leitura não vai junto.
 
 ## Licença
 
