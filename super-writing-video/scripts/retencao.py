@@ -345,7 +345,7 @@ def ler_notas(caminho, ultimas=3):
 def main():
     ap = argparse.ArgumentParser(description="Lê CSV de retenção do YouTube Studio com janelas honestas.")
     ap.add_argument("csv", nargs="?", help="CSV exportado do Studio")
-    ap.add_argument("--duracao", type=float, help="duração do vídeo em segundos (converte eixo em %)")
+    ap.add_argument("--duracao", type=float, help="duração do vídeo em segundos (converte eixo em %%)")
     ap.add_argument("--marcos", help="arquivo de marcos 'mm:ss texto' para ligar queda a fala ou quadro")
     ap.add_argument("--quedas", type=int, default=5, help="quantas maiores quedas reportar (padrão 5)")
     ap.add_argument("--notas", help="arquivo .md ou .json de notas do canal (append datado)")
@@ -353,8 +353,8 @@ def main():
     ap.add_argument("--video", help="título ou id do vídeo, para a nota")
     ap.add_argument("--data", default=datetime.date.today().isoformat(), help="data da nota (AAAA-MM-DD)")
     ap.add_argument("--ler-notas", help="mostra as últimas notas do arquivo e sai")
-    ap.add_argument("--ultimas", type=int, default=3)
-    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--ultimas", type=int, default=3, help="quantas notas mostrar com --ler-notas (padrão 3)")
+    ap.add_argument("--json", action="store_true", help="emite o relatório como JSON no stdout")
     a = ap.parse_args()
     try:
         if a.ler_notas:

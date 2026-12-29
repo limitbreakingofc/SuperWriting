@@ -135,3 +135,14 @@ def adicionar_argumentos_contrato(ap, max_chars=MAX_CHARS_PADRAO,
     ap.add_argument("--hash-anterior", metavar="HASH",
                     help="hash da chamada anterior; igual devolve só 'sem mudança <hash>'")
     return ap
+
+if __name__ == "__main__":
+    import sys as _sys
+    if any(a not in ("-h", "--help") for a in _sys.argv[1:]):
+        print("erro: contrato_saida.py é biblioteca, sem CLI; "
+              "importe formatar_violacoes/violacao/hash_curto",
+              file=_sys.stderr)
+        raise SystemExit(2)
+    print("contrato_saida.py é biblioteca importada pelos outros "
+          "scripts; não tem CLI. Importe formatar_violacoes, "
+          "violacao e hash_curto.")

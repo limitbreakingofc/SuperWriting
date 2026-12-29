@@ -556,7 +556,14 @@ def main(argv=None):
         arg = argv[i]
         if arg in ("-h", "--help"):
             print("Uso: validate_graph.py [--write-index] [--budget] [--ci] "
-                  "[--check-external-links] [--timeout SEGUNDOS]")
+                  "[--check-external-links] [--timeout SEGUNDOS]\n"
+                  "Valida grafo, rotas, tetos e índice da skill. "
+                  "--write-index regenera o índice no SKILL.md; "
+                  "--budget imprime o orçamento de tokens; --ci emite "
+                  "anotações do GitHub Actions. Sem rede, exceto com "
+                  "--check-external-links. Códigos de saída: 0 válido; "
+                  "1 grafo reprovado; 2 argumento inválido. "
+                  "Exemplo: python3 scripts/validate_graph.py --budget")
             return 0
         if arg == "--timeout":
             if i + 1 >= len(argv):

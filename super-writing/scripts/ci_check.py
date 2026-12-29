@@ -168,8 +168,25 @@ def etapas_de(pasta, ci, check_external_links):
           "-s", str(pasta / "tests"), "-p", "test_*.py"]),
     ]
 
+USO = """Uso: ci_check.py [--ci] [--check-external-links] [--with-sibling]
+                 [--strict-version]
+Valida o grafo, roda a bateria de testes e confere higiene do prefixo.
+Sem rede por padrão; link externo só com --check-external-links.
+Códigos de saída: 0 tudo passou; 1 alguma etapa reprovou;
+2 argumento desconhecido. Exemplo: python3 scripts/ci_check.py"""
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if any(a in ("-h", "--help") for a in argv):
+        print(USO)
+        return 0
+    validas = {"--ci", "--check-external-links", "--with-sibling",
+               "--strict-version"}
+    desconhecidas = [a for a in argv if a not in validas]
+    if desconhecidas:
+        print(f"erro: argumento desconhecido: {desconhecidas[0]}; "
+              "rode com --help para ver as opções", file=sys.stderr)
+        return 2
     ci = "--ci" in argv
     pastas = [ROOT]
     irma = ROOT.parent / IRMAS.get(ROOT.name, "")

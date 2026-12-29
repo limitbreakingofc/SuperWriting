@@ -428,6 +428,8 @@ def _parser():
     comum(p)
     p = sub.add_parser("apagar", help="apaga o JSONL de registros")
     comum(p)
+    p.add_argument("--dry-run", action="store_true",
+                   help="só mostra o que seria apagado, sem apagar")
     return ap
 
 
@@ -487,7 +489,9 @@ def main(argv=None, environ=None):
         elif args.cmd == "apagar":
             destino = pathlib.Path(args.arquivo).expanduser() \
                 if args.arquivo else caminho_padrao(environ)
-            if destino.is_file():
+            if destino.is_file() and args.dry_run:
+                print(f"dry-run: apagaria {destino}")
+            elif destino.is_file():
                 destino.unlink()
                 print("apagado")
             else:
