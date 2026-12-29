@@ -4,7 +4,7 @@ description: "Humanizes text and removes AI-sounding traits so it reads like a p
 license: "MIT"
 compatibility: "Any Agent Skills host; no script required (optional sync script needs Python 3.9+ stdlib)."
 metadata:
-  version: "4.14"
+  version: "4.15"
 ---
 
 # Human Writing — humanizar texto para ler
@@ -36,11 +36,11 @@ Remover qualquer característica não é caçar palavra proibida: registro forma
 
 Modo editorial modula sem duplicar regra: **precisão** (jurídico, técnico, relatório, e-mail formal) trava fato e forma, registro da fonte manda na pessoa gramatical; **autoral** (ensaio, opinião, voz calibrada) trava fato e afrouxa forma, voz e conclusão do autor mandam. Na dúvida, fato em precisão e voz em autoral.
 
-## 2. Inventário antes de mexer
+## 2. Inventário: primeiro, o que não pode mudar
 
-Em reescrita ou humanização, extraia da fonte antes da primeira frase nova: nomes, números, datas, negações, grau e alcance (até, no máximo, integral), avaliação e perspectiva do autor (qualidade, importância, compromisso, direção futura) e relação da posição (adição, prioridade, exclusão e insuficiência são teses diferentes). O que não está no inventário não entra; o que está não some nem rebaixa. Implicação plausível sem fonte é fato novo e reprova.
+Antes de trocar uma palavra, faça o inventário de [references/inventario.md](references/inventario.md). Ele separa cada item em **travado** (o sentido não muda; a palavra pode trocar por equivalente no mesmo grau), **travado na forma** (não muda nem de palavra: citação literal, nome e grafia, termo definido, código, link, placeholder, formato estrito) ou **livre** (forma de contar que não carrega sentido, voz nem ênfase). Humanize só o livre. Na dúvida entre travado e livre, travado; restrição do pedido também trava.
 
-Fato central faltando, sem o qual o texto não existe: pare e faça uma pergunta objetiva, ou entregue o sustentado e declare a lacuna fora do texto. Nunca invente número, caso, experiência pessoal ou intimidade ("galera", "mano", "né" só se forem do autor).
+O inventário é interno e proporcional ao risco: ajuste pontual, inventário curto do trecho e das dependências; texto longo, denso ou de precisão, registro escrito item a item. Escrever do zero usa como fonte os fatos e o pedido dados, sem criar item para o que não foi dado. Fato novo, afirmação factual sem fonte e sem pedido, reprova: nunca invente número, caso, experiência pessoal ou intimidade para preencher o livre.
 
 ## 3. Escrever do zero, já sem característica de IA
 
@@ -65,7 +65,9 @@ Quando o pedido mencionar detector ou medo de acusação, abra [references/detec
 
 Com amostra autorizada, ela sobrepõe o padrão: [references/voice.md](references/voice.md); [references/voice-calibration.md](references/voice-calibration.md) só para perfil persistente ou mesma voz em gêneros diferentes. Amostra extrai estilo, nunca fatos; edição não troca a conclusão do autor. Sem amostra: pessoa inteligente sem familiaridade, ligação explícita, detalhe que muda o sentido preservado.
 
-Uma ideia por frase quando pesa; condição junto do fato que limita. Sujeito humano e verbo forte cedo, mesmo termo para a mesma ideia. Título, primeira frase, link e número guiam quem varre. Diferença entre porcentagens em pontos percentuais; comparativo exige base quando muda a decisão; mudança observada não prova causa. Em peça publicada, "hoje" vira dia e mês.
+Uma ideia por frase quando pesa; condição antes da ação que ela limita, porque quem lê age na ordem em que lê. Sujeito humano e verbo forte cedo.
+
+Princípio emprestado do inglês técnico controlado da aviação (ASD-STE100), sem o manual: uma palavra, um significado; um termo por conceito, repetido sem rodízio de sinônimo para variar, porque trocar o nome sugere coisa diferente. Ação se diz com verbo, não com substantivo empilhado; cadeia de substantivos se desmonta nomeando a relação entre eles. Frase longa é alarme, não proibição: passou de umas 25 palavras, 20 em instrução, confira se carrega duas ideias e quebre; teto rígido achataria ritmo e voz, que são sinal humano. Título, primeira frase, link e número guiam quem varre. Diferença entre porcentagens em pontos percentuais; comparativo exige base quando muda a decisão; mudança observada não prova causa. Em peça publicada, "hoje" vira dia e mês.
 
 ## 7. Etapa 2: organização visual humana
 
@@ -87,6 +89,7 @@ Checklist próprio da etapa:
 - [ ] Cada frase diz uma coisa que uma pessoa diria e outra entenderia de primeira
 - [ ] Ligação entre ideias explícita: causa, contraste, sequência e condição nomeadas, sem salto que o leitor precise adivinhar
 - [ ] Pronome e referência têm dono claro; nenhum "isso", "ele" ou "essa" apontando para dois lugares
+- [ ] Mesmo conceito, mesmo nome do começo ao fim; qualificador vago (relevante, adequado, alguns) responde qual, quanto ou por quanto tempo, ou sai
 - [ ] Nada obriga a reler: frase que trava volta para a etapa 1 e se reescreve, não ganha explicação ao lado
 - [ ] Ordem das ideias é a ordem em que o leitor precisa delas; conclusão não aparece antes do que a sustenta, salvo abertura que nomeia a decisão
 - [ ] O texto inteiro responde, sem o leitor perguntar: o que é, por que importa e o que fazer depois, quando o gênero pede
@@ -101,7 +104,7 @@ Proporcional ao risco; correção pontual compara entrada e saída e reverte exc
 Checklist copiável para tarefa completa:
 
 ```
-- [ ] Inventário conferido: nome, número, data, negação, grau e avaliação iguais aos da fonte
+- [ ] Inventário conferido item a item: travado com o mesmo sentido, travado na forma literal, nenhum fato novo pelo livre
 - [ ] Nenhum fato, formato, frequência ou experiência inventados; lacuna declarada fora do texto
 - [ ] Promessa do tamanho da evidência; nenhuma garantia de clique, atenção ou venda
 - [ ] Voz e conclusão do autor preservadas; registro e pessoa gramatical do gênero intactos

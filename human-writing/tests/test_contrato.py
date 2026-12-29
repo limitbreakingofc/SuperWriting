@@ -151,6 +151,38 @@ class TestTresEtapasPalavraVisualSentido(unittest.TestCase):
         self.assertIn("Checklist próprio da etapa", SKILL)
 
 
+class TestInventario(unittest.TestCase):
+    def test_inventario_integrado_sem_cabecalho_de_proposta(self):
+        txt = (ROOT / "references" / "inventario.md").read_text(encoding="utf-8")
+        self.assertTrue(txt.startswith("# Inventário: primeiro, o que não pode mudar"))
+        for proibido in ("Proposta", "Texto para análise", "Ainda não entrou na skill"):
+            self.assertNotIn(proibido, txt)
+        for marca in ("**Travado**", "**Travado na forma**", "**Livre**",
+                      "Não saber responder marca **travado**",
+                      "Categoria não decide a marca",
+                      "sentido(travado na saída) = sentido(travado na fonte)"):
+            self.assertIn(marca, txt)
+        self.assertIn("references/inventario.md", SKILL)
+        self.assertLess(SKILL.index("## 2. Inventário"),
+                        SKILL.index("## 4. Responsabilidade central"))
+        manifesto = json.loads((ROOT / "sync-manifest.json").read_text(
+            encoding="utf-8"))["arquivos"]
+        self.assertNotIn("references/inventario.md", manifesto)
+
+
+class TestPrincipioSte(unittest.TestCase):
+    def test_principio_sem_manual(self):
+        # Destilado do ASD-STE100: entra o princípio, fora dicionário e teto rígido.
+        self.assertIn("uma palavra, um significado", SKILL)
+        self.assertIn("um termo por conceito", SKILL)
+        self.assertIn("sem rodízio de sinônimo", SKILL)
+        self.assertIn("condição antes da ação", SKILL)
+        self.assertIn("Frase longa é alarme, não proibição", SKILL)
+        self.assertIn("Mesmo conceito, mesmo nome", SKILL)
+        self.assertNotIn("900 palavras", SKILL)
+        self.assertNotIn("dicionário aprovado", SKILL.lower())
+
+
 class TestTriggers(unittest.TestCase):
     def test_casos_disparo_e_near_miss(self):
         dados = json.loads((ROOT / "tests" / "triggers.json").read_text(encoding="utf-8"))

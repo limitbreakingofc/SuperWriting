@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.14**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, única responsável por humanizar texto, remover característica de IA e organizar visualmente o texto para leitura; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.15**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, única responsável por humanizar texto, remover característica de IA e organizar visualmente o texto para leitura; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,15 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.15
+
+Inventário da `human-writing` integrado como módulo próprio, revisado contra alucinação antes de entrar.
+
+- Novo módulo `human-writing/references/inventario.md`, ligado da seção 2 do núcleo: antes de trocar uma palavra, cada item é marcado `travado` (o sentido não muda, a palavra pode trocar por equivalente no mesmo grau), `travado na forma` (citação literal, nome e grafia, termo definido, código, link, placeholder e formato estrito, caractere a caractere) ou `livre` (forma de contar sem sentido, voz nem ênfase). Humaniza-se só o livre; na dúvida, travado; restrição do pedido também trava. O inventário é interno e proporcional ao risco, com teste de marca por perguntas operacionais, exemplos em contraste no ponto de decisão, ramos para falta, contradição e ambiguidade, regras duras e conferência item a item contra o inventário.
+- A revisão que gerou o módulo simulou a instrução em textos variados e corrigiu o que viciava a execução: marca binária que congelava a palavra, lista de tipos que escondia atribuição, condição e modalidade, categoria declarada livre movendo condição e relação, e exemplo de um lado só ensinando a apagar gerúndio factual.
+- Princípio do inglês técnico controlado da aviação (ASD-STE100) destilado na etapa da palavra, sem o manual: uma palavra, um significado; um termo por conceito, sem rodízio de sinônimo; condição antes da ação; frase longa como alarme, não proibição. Dicionário aprovado e teto rígido ficaram fora, porque achatariam ritmo e voz.
+- Limite honesto mantido: o teste da marca continua julgamento semântico da IA; a instrução reduz alucinação e declara o critério de dúvida, mas não elimina erro de marcação nem prova que o texto ficou humano. Disparo real, teste entre modelos e hosts e vantagem de resultado seguem sem medição completa.
 
 ## 4.14
 

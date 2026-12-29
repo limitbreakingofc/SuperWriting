@@ -5,7 +5,7 @@
 **Uma infraestrutura de escrita humana para agentes de IA, com partes especializadas dentro dela.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.14-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.15-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 
@@ -59,9 +59,9 @@ Sem acesso a arquivos, como num GPT personalizado ou Gem, cole o corpo de [`huma
 
 ## Módulos
 
-Os 31 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
+Os 32 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
 
-**Humanização (8):** humanização em português e inglês, como detectores procuram sinal de IA, forma visual, voz e calibração por amostra.
+**Humanização (9):** inventário do que não pode mudar, humanização em português e inglês, como detectores procuram sinal de IA, forma visual, voz e calibração por amostra.
 
 **Escrita (13):** voz e calibração por amostra, texto falado, narrativa, psicologia e atenção, criatividade, copy, SEO, jornalismo, argumentação, revisão independente e manutenção.
 

@@ -4,7 +4,7 @@ description: "Writes and revises video scripts and spoken hooks for text watched
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.14"
+  version: "4.15"
 ---
 
 # SuperWriting: vídeo e áudio
