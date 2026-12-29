@@ -104,12 +104,12 @@ class TestDetectores(unittest.TestCase):
         self.assertIn("references/detectores.md", SKILL)
 
 
-class TestDuasEtapasPalavraVisual(unittest.TestCase):
+class TestTresEtapasPalavraVisualSentido(unittest.TestCase):
     def test_ordem_palavra_depois_visual_declarada(self):
         desc = re.search(r'^description: "(.*)"$', _frontmatter(), re.M).group(1)
         self.assertLess(desc.index("removes AI-sounding traits"),
                         desc.index("organizes the text visually"))
-        self.assertIn("Duas etapas, sempre nesta ordem: palavra, depois visual", SKILL)
+        self.assertIn("Três etapas, sempre nesta ordem: palavra, visual, sentido", SKILL)
         self.assertIn("Visual antes da palavra é maquiagem", SKILL)
         self.assertIn("references/visual.md", SKILL)
         self.assertLess(SKILL.index("## 4. Responsabilidade central"),
@@ -139,6 +139,16 @@ class TestDuasEtapasPalavraVisual(unittest.TestCase):
                          (mae / "SKILL.md").read_text(encoding="utf-8"),
                          re.M).group(1)
         self.assertIn("organizing text visually for reading (human-writing)", desc)
+
+
+    def test_tres_etapas_palavra_visual_sentido(self):
+        self.assertIn("Três etapas, sempre nesta ordem: palavra, visual, sentido", SKILL)
+        self.assertLess(SKILL.index("## 7. Etapa 2: organização visual humana"),
+                        SKILL.index("## 8. Etapa 3: sentido"))
+        self.assertIn("reler o texto inteiro", SKILL)
+        self.assertIn("ligação entre as ideias explícita", SKILL)
+        self.assertIn("nada obriga a reler", SKILL)
+        self.assertIn("Checklist próprio da etapa", SKILL)
 
 
 class TestTriggers(unittest.TestCase):

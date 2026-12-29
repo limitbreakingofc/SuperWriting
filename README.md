@@ -15,7 +15,7 @@ A SuperWriting faz o agente escrever, reescrever e revisar texto sem cara de IA 
 
 | Skill | O que faz |
 | :--- | :--- |
-| [`human-writing`](human-writing/SKILL.md) | Humanizar texto e remover qualquer característica de IA. Primeiro escolhe as palavras de forma natural e humana; depois organiza visualmente o texto para leitura. É a única responsável por isso. |
+| [`human-writing`](human-writing/SKILL.md) | Humanizar texto e remover qualquer característica de IA. Primeiro escolhe as palavras de forma natural e humana; depois organiza visualmente o texto para leitura; por último relê tudo conferindo se cada frase faz sentido humano. É a única responsável por isso. |
 | [`super-writing`](super-writing/SKILL.md) | Texto em geral: mensagens, e-mails, artigos, copy, SEO e documentos, em português, inglês e outros idiomas. Preserva fato e voz de quem escreveu. |
 | [`super-writing-video`](super-writing-video/SKILL.md) | Texto para assistir e ouvir: roteiro, gancho, título, miniatura, descrição, transcrição e página do narrador. |
 
