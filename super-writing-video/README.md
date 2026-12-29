@@ -2,7 +2,7 @@
 
 Parte da SuperWriting especializada em roteiros de vídeo e áudio, ganchos de retenção, YouTube, transcrições, entrega em par sincronizado (diretor e narração) e página do narrador. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Funciona de forma autônoma e se integra com as outras partes da SuperWriting: `super-writing` (voz, clareza, copy, storytelling e criatividade) e `human-writing`, parte em construção do zero cujas peças aprovadas hoje são o inventário do texto e a escolha da palavra.
+Funciona de forma autônoma e se integra com as outras partes da SuperWriting: `super-writing` (voz, clareza, copy, storytelling e criatividade) e `human-writing`, parte em construção do zero cujas peças aprovadas hoje são o inventário do texto, a escolha da palavra e o ritmo da frase.
 
 ## Instalação
 

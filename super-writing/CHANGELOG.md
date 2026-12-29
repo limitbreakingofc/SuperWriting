@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.17**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte em construção do zero cujas peças aprovadas hoje são o inventário do texto e a escolha da palavra; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.18**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte em construção do zero cujas peças aprovadas hoje são o inventário do texto, a escolha da palavra e o ritmo da frase; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,14 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.18
+
+Ritmo da frase entra na `human-writing` como terceira peça aprovada, depois do inventário e da escolha da palavra.
+
+- Novo módulo `human-writing/references/ritmo.md`, ligado do núcleo: frase e sequência de frases dentro do parágrafo, quebrando, fundindo ou reordenando oração só no livre, com ganho nomeável e sem mudar sentido, relação, ênfase nem referência. Regularidade artificial só dispara em conjunto, tamanho parecido, abertura ou estrutura repetida e mesmo peso para ideias de pesos diferentes; frase sobrecarregada sem hierarquia clara dispara sozinha. Comprimento é alarme, não meta: rodízio regular longa-curta, fragmento por cota e batida por parágrafo ficam fora.
+- A revisão que gerou a peça simulou a instrução em textos variados e corrigiu o que viciava a execução: regularidade por tamanho sozinho redesenhando aviso e instrução, quebra separando condição, exceção e atribuição do que elas limitam, fusão inventando relação, batida inventando ênfase e repetição intencional tratada como defeito.
+- Limite honesto: a peça remove regularidade artificial do desenho das frases e não promete texto indetectável nem aprovação em detector. Organização visual e conferência do sentido do texto inteiro ainda não entraram; disparo real e vantagem de resultado seguem sem medição completa.
 
 ## 4.17
 

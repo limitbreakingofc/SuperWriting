@@ -1,4 +1,4 @@
-"""Contrato da human-writing em construção do zero: inventário e palavra aprovados."""
+"""Contrato da human-writing em construção do zero: inventário, palavra e ritmo aprovados."""
 import json, pathlib, re, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -17,7 +17,7 @@ class TestDescricao(unittest.TestCase):
         self.assertEqual(re.search(r"^name: (.+)$", fm, re.M).group(1), ROOT.name)
         desc = re.search(r'^description: "(.*)"$', fm, re.M).group(1)
         self.assertLessEqual(len(desc), 1024)
-        self.assertTrue(desc.startswith("Humanizes word choice"))
+        self.assertTrue(desc.startswith("Humanizes word choice and sentence rhythm"))
         self.assertNotIn("Use this skill", desc)
         self.assertIn("under construction piece by piece", desc)
         self.assertIn("approved pieces so far", desc)
@@ -38,14 +38,14 @@ class TestDescricao(unittest.TestCase):
 class TestSoAprovado(unittest.TestCase):
     def test_so_aprovado_nas_referencias(self):
         refs = sorted(p.name for p in (ROOT / "references").glob("*.md"))
-        self.assertEqual(refs, ["inventario.md", "palavra.md"])
+        self.assertEqual(refs, ["inventario.md", "palavra.md", "ritmo.md"])
         self.assertFalse((ROOT / "scripts").exists())
         self.assertFalse((ROOT / "sync-manifest.json").exists())
 
     def test_nucleo_minimo_e_honesto(self):
         self.assertLess(len(SKILL.splitlines()), 60)
         self.assertIn("construída do zero, pedacinho por pedacinho", SKILL)
-        self.assertIn("peças aprovadas são o inventário e a escolha da palavra", SKILL)
+        self.assertIn("peças aprovadas são o inventário, a escolha da palavra e o ritmo da frase", SKILL)
         self.assertIn("Não trate esta parte como humanização completa", SKILL)
         self.assertIn('não prometa texto "indetectável"', SKILL)
         for antigo in ("references/humanization.md", "references/visual.md",
@@ -74,6 +74,19 @@ class TestSoAprovado(unittest.TestCase):
                       "desligamento", "não promete texto indetectável"):
             self.assertIn(marca, txt)
         self.assertIn("references/palavra.md", SKILL)
+
+
+    def test_ritmo_integrado_sem_cabecalho_de_proposta(self):
+        txt = (ROOT / "references" / "ritmo.md").read_text(encoding="utf-8")
+        self.assertTrue(txt.startswith("# Ritmo: depois da palavra, só no livre"))
+        for proibido in ("Proposta", "Texto para análise", "Ainda não entrou na skill"):
+            self.assertNotIn(proibido, txt)
+        for marca in ("mudança válida ⇔ ganho nomeável",
+                      "Regularidade artificial só dispara em conjunto",
+                      "Comprimento de frase é alarme, não meta",
+                      "não promete texto indetectável"):
+            self.assertIn(marca, txt)
+        self.assertIn("references/ritmo.md", SKILL)
 
 
 class TestTriggers(unittest.TestCase):
