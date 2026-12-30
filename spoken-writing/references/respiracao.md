@@ -24,7 +24,7 @@ Não se cria ênfase nova. Tom segue a valência do trecho: prosódia alegre sob
 **6. Duração corta palavra, nunca acelera a voz.** Estourou o tempo, corta-se o livre — detalhe que não muda o ponto, repetição que não orienta — e nunca fato travado nem a pausa que pousa. Estimativa de duração é faixa calibrada por voz, nunca promessa de segundos exatos. Velocidade segue a densidade, não só palavras por minuto: informação nova, nome e número empilhados, ouvinte mais velho ou em segunda língua pedem ritmo mais folgado e mais pausa depois de número, nome e virada; não há palavras-por-minuto universal, e faixa de literatura em outra língua não vira regra em português.
 
 **7. Previsão guiada, surpresa pousada.** Palavra nova, nome difícil e virada decisiva chegam com contexto que prepara — quadro, papel, categoria — e ganham respiro depois, para a atualização acontecer. Duas surpresas coladas competem: separa-se a segunda ou prepara-se melhor a primeira.
-Não dispara para fabricar suspense: preparar não é esconder o que o autor já entregou.
+Fala decisiva segue o mesmo desenho: expectativa que a fonte traz antes dela, respiro depois para pousar, sem colar a explicação em cima da linha. Não dispara para fabricar suspense: preparar não é esconder o que o autor já entregou, nem pausar antes de cada fala.
 
 ## Exemplos no ponto de decisão
 

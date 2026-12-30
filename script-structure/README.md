@@ -4,7 +4,7 @@
 
 **Parte da SuperWriting.**
 
-[![Versão](https://img.shields.io/badge/versão-4.29-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.30-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
 </div>

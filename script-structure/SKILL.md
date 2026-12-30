@@ -4,7 +4,7 @@ description: "Structures a script that must hold attention: it fixes the core id
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.29"
+  version: "4.30"
 ---
 
 # Script Structure

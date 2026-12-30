@@ -10,6 +10,10 @@ Cada bloco: aposta com consequência real, pergunta concreta com base para preve
 
 Entre blocos, "mas" complica e "portanto" consequencia. Só "e então" é cronologia: corte, funda ou ache a consequência que o material já tem. Resistência se nomeia pelo efeito concreto, sem vilão inventado. Picos e liberações distribuídos; guardar tudo para um clímax único cansa, e liberação dá respiro para o próximo pico valer.
 
+Aposta se audita pelos dois lados com fato da fonte: objetivo, perda concreta se falhar, ganho concreto se der certo e prazo só se real; aposta social (vergonha, julgamento, parecer incompetente) conta quando a fonte a sustenta. Campo sem fato fica vazio: risco, catástrofe e prazo inventados reprovam, e dois lados bem usados bastam, sem checklist completo.
+
+Peça de desafio, processo ou investigação pode usar arquitetura de missão: missão declarada cedo, plano ou regras verificáveis antes de executar (o plano abre a pergunta "vai funcionar?"), progresso e revés alternando com reveses crescendo, clímax respondendo à missão e uma só reflexão. Forçar essa arquitetura em resenha, ensaio ou comentário deforma a peça; plano sem consequência posterior sai. Resolução só entra quando o modo de sair do problema interessa ou surpreende; etapa fraca se omite em vez de completar molde. Falso cume só com obstáculo real e cronologicamente verdadeiro antes do desfecho; reordenar fato para fingir complicação reprova.
+
 Travas com freio: nomeie o conceito central depois de mostrá-lo funcionando; dúvida provável só com resposta logo em seguida; perda só a real. Trava não cria fato.
 
 ## Par contrário
