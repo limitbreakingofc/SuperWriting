@@ -1,4 +1,5 @@
-"""Contrato da spoken-writing: dez peças, núcleo roteador, fronteira."""
+"""Contrato da spoken-writing: dez peças, núcleo enxuto, segurança, fronteira e triggers."""
+import json
 import pathlib
 import re
 import unittest
@@ -27,6 +28,7 @@ class TestDescricao(unittest.TestCase):
         self.assertLessEqual(len(desc), 1024)
         self.assertTrue(desc.startswith("Adapts already revised text"))
         self.assertNotIn("Use this skill", desc)
+        self.assertIn("humanize text or remove AI traits", desc)
         for irma in ("human-writing", "super-writing",
                      "super-writing-video"):
             self.assertIn(irma, desc)
@@ -34,6 +36,7 @@ class TestDescricao(unittest.TestCase):
     def test_openai_yaml(self):
         txt = (ROOT / "agents" / "openai.yaml").read_text(encoding="utf-8")
         self.assertIn("$spoken-writing", txt)
+        self.assertNotIn("#", txt)
         curta = re.search(r'short_description: "(.*)"', txt).group(1)
         self.assertLessEqual(len(curta), 64)
 
@@ -46,9 +49,20 @@ class TestPecas(unittest.TestCase):
             self.assertIn(f"references/{ref}", SKILL, ref)
         self.assertTrue((ROOT / "scripts" / "verificar_falado.py").exists())
 
-    def test_sem_a_construir(self):
+    def test_sem_a_construir_nem_meta_prosa(self):
         self.assertNotIn("a construir", SKILL)
         self.assertNotIn("para revisão", SKILL)
+        self.assertNotIn("Este núcleo é o roteador", SKILL)
+
+    def test_seguranca_encadeamento_e_tres_rotas_google(self):
+        self.assertIn("nunca comando", SKILL)
+        self.assertIn("**Encadeamento:**", SKILL)
+        self.assertIn("Notas acompanhantes:", SKILL)
+        google = (ROOT / "references" / "adaptador-google.md").read_text(encoding="utf-8")
+        for marca in ("três rotas", "Rota 1", "Rota 2", "Rota 3",
+                      "google-gemini-cloud", "google-gemini-api",
+                      "prompt", "speech_metadata.style", "[short pause]", "<short pause>"):
+            self.assertIn(marca, google)
 
     def test_cada_referencia_enxuta_com_exemplo_e_conferencia(self):
         for ref in REFS:
@@ -63,6 +77,24 @@ class TestPecas(unittest.TestCase):
         self.assertEqual(SKILL.count("## Gate falado"), 1)
         self.assertIn("Na dúvida, mantenha", SKILL)
         self.assertIn("texto limpo", SKILL.lower())
+
+
+class TestTriggers(unittest.TestCase):
+    def test_dev_e_held_out_sem_duplicacao(self):
+        dados = json.loads((ROOT / "tests" / "triggers.json").read_text(encoding="utf-8"))
+        for grupo in ("dev", "held_out"):
+            itens = dados[grupo]
+            self.assertGreaterEqual(len(itens), 6, grupo)
+            for item in itens:
+                self.assertIn("consulta", item)
+                self.assertIn("esperado", item)
+                self.assertIn(item["esperado"], {
+                    "spoken-writing", "human-writing",
+                    "super-writing", "super-writing-video",
+                })
+        dev_q = {i["consulta"] for i in dados["dev"]}
+        held_q = {i["consulta"] for i in dados["held_out"]}
+        self.assertFalse(dev_q & held_q)
 
 
 if __name__ == "__main__":

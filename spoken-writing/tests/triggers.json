@@ -1,1 +1,71 @@
-{"descricao":"Consultas de disparo: spoken-writing adapta texto revisado para ouvir; human-writing humaniza para a página; super-writing-video faz roteiro e embalagem; super-writing cria, resume e traduz.","dev":[{"consulta":"Adapta esse texto para eu narrar no podcast","esperado":"spoken-writing"},{"consulta":"Prepara esse roteiro para o ElevenLabs ler","esperado":"spoken-writing"},{"consulta":"Esse texto está com cara de IA, humaniza para postar","esperado":"human-writing"},{"consulta":"Cria o roteiro do vídeo com gancho e CTA","esperado":"super-writing-video"},{"consulta":"Resume esse artigo em um parágrafo","esperado":"super-writing"},{"consulta":"Onde o ouvido tropeça nesse texto de narração? Só aponta","esperado":"spoken-writing"},{"consulta":"Formata esse texto com as tags do Gemini TTS","esperado":"spoken-writing"},{"consulta":"Traduz esse texto para inglês","esperado":"super-writing"}],"held_out":[{"consulta":"Vou gravar esse aviso em áudio, deixa ele fácil de falar","esperado":"spoken-writing"},{"consulta":"Organiza esse texto com títulos e listas para leitura","esperado":"human-writing"},{"consulta":"Escreve a descrição desse vídeo do YouTube","esperado":"super-writing-video"},{"consulta":"Esse parágrafo soa lido demais quando falo em voz alta","esperado":"spoken-writing"}]}
+{
+  "descricao": "Consultas de disparo: spoken-writing adapta texto revisado para ouvir; human-writing humaniza texto; super-writing-video faz roteiro e embalagem; super-writing cria, resume e traduz.",
+  "dev": [
+    {
+      "consulta": "Adapta esse texto para eu narrar no podcast",
+      "esperado": "spoken-writing"
+    },
+    {
+      "consulta": "Prepara esse roteiro para o ElevenLabs ler",
+      "esperado": "spoken-writing"
+    },
+    {
+      "consulta": "Esse texto está com cara de IA, humaniza para postar",
+      "esperado": "human-writing"
+    },
+    {
+      "consulta": "Cria o roteiro do vídeo com gancho e CTA",
+      "esperado": "super-writing-video"
+    },
+    {
+      "consulta": "Resume esse artigo em um parágrafo",
+      "esperado": "super-writing"
+    },
+    {
+      "consulta": "Onde o ouvido tropeça nesse texto de narração? Só aponta",
+      "esperado": "spoken-writing"
+    },
+    {
+      "consulta": "Formata esse texto com as tags do Gemini TTS",
+      "esperado": "spoken-writing"
+    },
+    {
+      "consulta": "Traduz esse texto para inglês",
+      "esperado": "super-writing"
+    }
+  ],
+  "held_out": [
+    {
+      "consulta": "Vou gravar esse aviso em áudio, deixa ele fácil de falar",
+      "esperado": "spoken-writing"
+    },
+    {
+      "consulta": "Organiza esse texto com títulos e listas para leitura",
+      "esperado": "human-writing"
+    },
+    {
+      "consulta": "Escreve a descrição desse vídeo do YouTube",
+      "esperado": "super-writing-video"
+    },
+    {
+      "consulta": "Esse parágrafo soa lido demais quando falo em voz alta",
+      "esperado": "spoken-writing"
+    },
+    {
+      "consulta": "Aplica as tags do Chirp 3 HD nesse texto revisado",
+      "esperado": "spoken-writing"
+    },
+    {
+      "consulta": "Deixa esse comunicado em texto puro para o Muse narrar",
+      "esperado": "spoken-writing"
+    },
+    {
+      "consulta": "Tira os tiques de IA desse e-mail mantendo os números",
+      "esperado": "human-writing"
+    },
+    {
+      "consulta": "Escreve um artigo do zero sobre segurança em nuvem",
+      "esperado": "super-writing"
+    }
+  ]
+}

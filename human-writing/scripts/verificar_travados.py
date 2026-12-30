@@ -1,21 +1,17 @@
 #!/usr/bin/env python3
 """Verificador determinístico de itens travados na forma.
 
-Compara fonte e saída só no que código decide sem julgamento:
-URL, e-mail, placeholder, trecho em código, citação entre aspas e número
-(com data, moeda, percentual e unidade colada). Com --inventario, valida o
-schema fechado do inventário e exige cada `literal` de item
-`travado na forma` presente na saída, na mesma contagem.
-
-Não prova sentido, voz nem naturalidade. Isso continua julgamento da skill.
+Compara fonte e saída em URL, e-mail, placeholder, código (fenced e inline),
+citação entre aspas e número (com sinal negativo, data, hora, moeda, percentual
+e unidade). Com --inventario, valida o schema fechado e exige cada `literal`
+de item `travado na forma` na mesma contagem.
 
 Uso:
   python3 verificar_travados.py fonte.txt saida.txt
   python3 verificar_travados.py fonte.txt saida.txt --inventario inv.json --json
   cat saida.txt | python3 verificar_travados.py fonte.txt -
 
-Saída: 0 = nada travado na forma sumiu nem número novo entrou;
-1 = divergência; 2 = erro de uso, leitura ou schema.
+Saída: 0 = ok; 1 = divergência; 2 = erro de uso, leitura ou schema.
 """
 import argparse
 import json
@@ -27,34 +23,55 @@ from pathlib import Path
 MARCAS = ("travado", "travado na forma", "livre")
 CAMPOS = {"item", "marca", "literal", "referente", "relacao", "restricao"}
 
+NEG = r"(?<![\w])[-−]"
+MOEDA = r"(?:R\$|US\$|€|£)"
+UNIDADE = (
+    r"(?:%|°[CF]|km/h|horas?|minutos?|segundos?|ms|min|kg|km|cm|mm|"
+    r"GB|MB|KB|TB|dias?|meses|mês|anos?|h|s|g|m)"
+)
+NUM = r"\d+(?:[.,]\d+)*"
+
 PADROES = {
     "url": re.compile(r"https?://[^\s<>()\[\]\"']+|www\.[^\s<>()\[\]\"']+"),
     "email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"),
     "placeholder": re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][\w.-]*\}|\$\{[^{}]+\}"),
-    "codigo": re.compile(r"`[^`\n]+`"),
-    "citacao": re.compile(r'"[^"\n]{3,}"|“[^”\n]{3,}”'),
-    # número com separador, decimal, data, moeda, percentual ou unidade colada
+    "codigo": re.compile(r"```[\s\S]*?```|`[^`\n]+`"),
+    "citacao": re.compile(r'"[^"\n]{2,}"|“[^”\n]{2,}”'),
     "numero": re.compile(
-        r"(?<![\w])R\$\s?\d[\d.,]*|(?<![\w])\d{1,2}/\d{1,2}/\d{2,4}(?![\w])"
-        r"|(?<![\w])\d[\d.,]*\s?(?:%|ms|s|min|h|kg|g|km|m|cm|mm|dias?|meses|anos?)?(?![\w])"
+        rf"(?:{NEG}(?={MOEDA}|\d)|(?<![\w]))"
+        rf"(?:{MOEDA}\s?{NUM}|\d{{1,2}}/\d{{1,2}}/\d{{2,4}}(?![\w])"
+        rf"|\d{{1,2}}:\d{{2}}(?![\w])|\d{{1,2}}h\d{{2}}(?![\w])"
+        rf"|{NUM}(?:\s?{UNIDADE}(?![\w]))?)"
     ),
 }
+
+_NORM_UNIDADE_RE = re.compile(rf"\s+(?={UNIDADE}$)")
+_NORM_MOEDA_RE = re.compile(rf"^((?:[-−])?{MOEDA})\s*")
+
+
+def _normalizar_numero(bruto):
+    val = re.sub(r"\s+", " ", bruto).strip().replace("−", "-")
+    val = _NORM_MOEDA_RE.sub(r"\1 ", val)
+    val = _NORM_UNIDADE_RE.sub("", val)
+    return val
 
 
 def extrair(texto):
     achados = {}
-    # marcador de lista numerada é organização visual, não dado da fonte
-    resto = re.sub(r"(?m)^\s*\d+[.)]\s+", " ", texto)
-    # ordem importa: URL/e-mail/placeholder/código/citação antes de número,
-    # para o número dentro deles não contar duas vezes.
+    resto = re.sub(r"(?m)^\s*\d{1,2}[.)]\s+", " ", texto)
+    # Extrai e mascara estruturas literais antes de número para evitar dupla contagem.
     for nome in ("url", "email", "placeholder", "codigo", "citacao"):
-        valores = [m.group(0).rstrip(".,;:") if nome == "url" else m.group(0)
-                   for m in PADROES[nome].finditer(resto)]
+        valores = []
+        for m in PADROES[nome].finditer(resto):
+            v = m.group(0)
+            if nome == "url":
+                v = v.rstrip(".,;:!?")
+            elif nome == "citacao":
+                v = v.replace("“", '"').replace("”", '"')
+            valores.append(v)
         achados[nome] = Counter(valores)
         resto = PADROES[nome].sub(" ", resto)
-    numeros = [re.sub(r"\s+(?=%|ms|s|min|h|kg|g|km|m|cm|mm|dias?|meses|anos?)", "",
-                      re.sub(r"\s+", " ", m.group(0)).strip())
-               for m in PADROES["numero"].finditer(resto)]
+    numeros = [_normalizar_numero(m.group(0)) for m in PADROES["numero"].finditer(resto)]
     achados["numero"] = Counter(numeros)
     return achados
 
@@ -97,8 +114,6 @@ def comparar(fonte, saida, inventario=None):
         for valor, qtd in (a[nome] - b[nome]).items():
             divergencias.append({"tipo": nome, "problema": "sumiu ou mudou",
                                  "valor": valor, "quantidade": qtd})
-        # número novo na saída é fato novo candidato; os demais tipos novos
-        # podem ser organização legítima (link rotulado etc.), só o sumiço reprova.
         if nome == "numero":
             for valor, qtd in (b[nome] - a[nome]).items():
                 divergencias.append({"tipo": nome, "problema": "número novo na saída",

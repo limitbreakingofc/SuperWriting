@@ -4,15 +4,11 @@
 Não chama modelo nem gera áudio. Recebe saídas já geradas em JSON
 {caso: texto} e pontua só o que código decide: travado na forma
 preservado, sinal restante, achados do verificador e texto já falável
-devolvido igual. Compreensão após uma escuta, lembrança, tropeço,
-transcrição e preferência cega continuam julgamento humano.
+devolvido igual.
 
 Uso:
   python3 eval_spoken_writing.py --sem-skill base.json --com-skill skill.json
   python3 eval_spoken_writing.py --disparo respostas.json
-
---disparo recebe {consulta: skill_escolhida} e pontua contra
-triggers.json, separando dev e held_out. Sem saída, nada é medido.
 """
 import argparse
 import json
@@ -36,7 +32,7 @@ def pontuar_casos(saidas):
         faltando = [t for t in caso["travados_forma"]
                     if t.lower() not in texto.lower()]
         sinais = [s for s in caso["sinais"] if s.lower() in texto.lower()]
-        erros = [a["tipo"] for a in verificar(texto, sem_tela=True)
+        erros = [a["tipo"] for a in verificar(texto, sem_tela=caso.get("sem_tela", True))
                  if a["severidade"] == "erro"]
         linhas.append({
             "caso": caso["id"], "medido": True,
@@ -61,6 +57,8 @@ def resumo(linhas):
             sum(not l["sinais_restantes"] for l in medidos),
         "sem_erro_verificador":
             sum(not l["erros_verificador"] for l in medidos),
+        "limpos_iguais": sum(1 for l in medidos if l["limpo_igual"]),
+        "limpos_total": sum(1 for l in medidos if l["limpo_igual"] is not None),
     }
 
 
@@ -69,10 +67,23 @@ def pontuar_disparo(respostas):
         (AQUI / "triggers.json").read_text(encoding="utf-8"))
     resultado = {}
     for grupo in ("dev", "held_out"):
-        itens = dados[grupo]
-        acertos = sum(1 for i in itens
-                      if respostas.get(i["consulta"]) == i["esperado"])
-        resultado[grupo] = {"acertos": acertos, "total": len(itens)}
+        acertos = total = 0
+        erros = []
+        for item in dados[grupo]:
+            consulta = item["consulta"]
+            if consulta not in respostas:
+                continue
+            total += 1
+            escolha = respostas[consulta]
+            if escolha == item["esperado"]:
+                acertos += 1
+            else:
+                erros.append({
+                    "consulta": consulta,
+                    "esperado": item["esperado"],
+                    "escolha": escolha,
+                })
+        resultado[grupo] = {"acertos": acertos, "total": total, "erros": erros}
     return resultado
 
 

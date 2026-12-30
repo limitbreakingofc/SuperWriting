@@ -1,93 +1,92 @@
 # Visual: depois do ritmo, só no livre
 
-Critério: organizar o texto na página só quando a organização clareia a leitura, sem mudar item travado, ordem das ideias, relação, ênfase nem voz. Sem ganho nomeável, não mexe.
+Critério: organizar o texto na página só quando clareia a leitura, sem mudar item travado, ordem das ideias, relação, ênfase nem voz. Sem ganho nomeável, não mexe.
 
 ```text
 mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ ordem igual
                  ∧ relação, ênfase e voz iguais ∧ destino claro
 ```
 
-Esta peça cuida de como o texto se apresenta para quem lê: quebra e respiro de parágrafo, título e subtítulo, lista, destaque, tabela, link e a primeira tela no celular. Ela começa com o inventário pronto, a palavra escolhida e o ritmo acertado. Visual antes da palavra é maquiagem em texto artificial. Sem inventário, volte e faça o inventário.
+Escopo: quebra e respiro de parágrafo, título e subtítulo, lista, destaque, tabela, link e primeira tela no celular. Visual antes da palavra é maquiagem em texto artificial. Fala e áudio são da parte `spoken-writing`; roteiro e embalagem de vídeo, da `super-writing-video`.
 
-Palavra e frase são das peças anteriores; sentido do texto inteiro, da seguinte; áudio e roteiro, da parte de vídeo. Ordem de revelação, suspense e progressão do autor são travados: organizar não reordena ideia para caber no layout. Diagnosticar não reorganiza.
+## 1. Vocabulário da camada
 
-## 1. As palavras desta regra
+- **Bloco**: unidade visual — parágrafo, título, item de lista, tabela ou citação.
+- **Varredura**: leitura rápida de títulos, começos de linha, links e números antes da leitura inteira.
+- **Destaque**: marca visual que pede atenção (negrito, itálico, caixa alta, emoji ou caixa de aviso).
+- **Molde visual**: forma repetida sem função (todo bloco igual, toda ideia virando lista, todo parágrafo com destaque).
+- **Ganho**: em uma frase curta, o que a varredura passou a mostrar ou onde o olho parou de tropeçar.
 
-- **Bloco** é a unidade visual do texto: parágrafo, título, item de lista, tabela ou citação.
-- **Varredura** é a leitura rápida antes da leitura inteira: títulos, começos de linha, links e números contam o caminho.
-- **Destaque** é a marca visual que pede atenção: negrito, itálico, caixa alta, emoji ou caixa de aviso.
-- **Molde visual** é a forma repetida sem função: todo bloco com o mesmo tamanho, toda ideia virando lista, todo parágrafo com destaque.
-- **Ganho** é o que a mudança melhora, dito em uma frase curta: o que a varredura passou a mostrar ou onde o olho parou de tropeçar.
+## 2. Varredura e disparo
 
+Leia só títulos, começos de bloco, links e números e anote o que se entende sem ler o resto. Parede de texto — ideias independentes sem respiro a ponto de esconder onde uma acaba e outra começa — dispara sozinha. Molde visual só dispara em conjunto: forma repetida **e** mesmo peso visual para ideias de pesos diferentes **e** nenhum bloco se distinguindo na varredura. Dois blocos parecidos não são molde. Quando o destino for tela, confira a primeira tela no celular.
 
-## 2. Ordem de trabalho
+## 3. Delta do gate nesta camada
 
-1. Receba o inventário pronto, a palavra e o ritmo já acertados e o pedido.
-2. Faça a varredura: leia só títulos, começos de bloco, links e números. Anote o que uma pessoa entende sem ler o resto.
-3. Marque onde o olho tropeça: parede de texto, bloco que esconde o próprio ponto, lista que não é lista, destaque que não destaca.
-4. Para cada marca, nomeie o problema em uma frase curta.
-5. Proponha a menor mudança que resolve: quebrar ou juntar bloco, titular, listar ou desfazer lista, destacar ou tirar destaque.
-6. Passe a mudança pelo gate da seção 3.
-7. Aplique só a mudança aprovada e confira o documento inteiro pela seção 7, incluindo a primeira tela no celular quando o destino for tela. Fora do escopo pedido, confira sem corrigir.
-
-Texto já bem organizado volta igual. Parede de texto — ideias independentes no mesmo bloco, sem respiro, a ponto de esconder onde uma acaba e outra começa — dispara sozinha. Molde visual só dispara em conjunto: forma repetida **e** mesmo peso visual para ideias de pesos diferentes **e** nenhum bloco se distinguindo na varredura. Dois blocos parecidos não são molde. Edição mínima eficaz é o padrão: reorganizar o documento inteiro só com molde em conjunto nele ou pedido explícito. O ganho nomeado é interno: não entra na entrega, salvo pedido.
-
-## 3. Gate nesta camada
-
-Vale o gate global do `SKILL.md`. Delta do visual: título novo afirma só o que o bloco afirma; lista numerada só com ordem ou prioridade afirmada na fonte, porque número inventa ranking; quebrar bloco não separa condição, exceção, ressalva nem atribuição do que elas limitam; destaque marca o decisivo que a fonte já marca, sem promover secundário nem inventar urgência; link nomeia destino ou ação, nunca só "aqui", cor ou posição, e o endereço não muda. Na dúvida, mantenha a forma atual.
+Vale o gate global do `SKILL.md`. Nesta camada:
+- título novo afirma só o que o bloco afirma;
+- lista numerada só com ordem ou prioridade afirmada na fonte, porque número inventa ranking;
+- quebrar bloco não separa condição, exceção, ressalva nem atribuição do que limitam;
+- destaque marca o decisivo que a fonte já marca, sem promover secundário nem inventar urgência;
+- link nomeia destino ou ação, nunca só "aqui", cor ou posição, e o endereço não muda.
 
 ## 4. Problemas visuais e a correção
 
-Categoria não decide a mudança. Cada linha abaixo só vale se a mudança passar no gate. Antes da tabela, a guarda: forma que é voz do autor, registro do gênero ou forma travada não é sinal. Parágrafo longo em ensaio, crônica ou cena pode ser a respiração do texto. Lista em instrução, especificação e cardápio é a forma do gênero. Verso, diálogo, citação, código, tabela de dados, formulário, texto de interface e formato estrito não são bloco para redesenhar. Emoji e caixa alta que são a voz de quem escreve ficam; o alvo é o molde, não a pessoa.
+Guarda: forma que é voz do autor, registro do gênero ou forma travada não é sinal. Verso, diálogo, citação, código, tabela de dados, formulário, texto de interface e formato estrito não são bloco para redesenhar. Emoji e caixa alta que são voz do autor ficam.
 
 | problema no livre | correção | limite |
 |---|---|---|
-| parede de texto, ideias independentes sem respiro | quebre onde a ideia muda, com linha em branco entre blocos | condição, exceção, ressalva e atribuição ficam junto do que limitam; quebra não cria pausa dramática onde a fonte é neutra |
-| bloco curto demais em sequência, um respiro por frase sem função | junte os blocos que dizem uma ideia só | bloco curto que marca virada, risco ou exceção que a fonte marca fica |
-| tudo vira lista, inclusive ideia que pede frase ligada | desfaz a lista onde há relação de causa, contraste ou progressão; mantém onde os itens são paralelos | item paralelo de verdade fica em lista; desfazer não inventa conectivo que a fonte não afirma |
-| lista com itens de pesos e tamanhos muito diferentes forçados no mesmo molde | item pesado vira bloco próprio; item leve continua na lista | não iguale o peso visual de ideias de pesos diferentes só para fechar o desenho |
-| destaque em tudo: negrito, caixa alta ou emoji em todo bloco | destaque só no decisivo que a fonte marca; o resto volta ao texto comum | se tudo grita, nada se destaca; ênfase do autor fica, mesmo fora do padrão |
-| título genérico ou que promete mais que o bloco: "Introdução", "Conclusão", "Você não vai acreditar" | título nomeia o assunto do bloco com palavra da fonte | título não afirma fato novo, não vira gancho e não repete o título do documento |
-| hierarquia quebrada: subtítulo sem título, nível pulado, título maior que o assunto | um nível por vez, na ordem em que o assunto se divide | documento curto sem divisão real dispensa subtítulo; não crie hierarquia para parecer organizado |
-| tabela forçando comparação que a fonte não faz, ou célula com parágrafo inteiro | tabela só para dado que se compara linha a linha; o resto volta a bloco | não invente coluna, linha de total nem ordem de ranking que a fonte não afirma |
-| link sem destino nomeado: "clique aqui", "saiba mais" solto | o texto do link nomeia o destino ou a ação | link é travado na forma: o endereço não muda, só o rótulo, e só com destino confirmado |
-| promessa escondida: o ponto do texto só aparece depois de rolar a tela | em texto de serviço ou notícia, o assunto e o ponto sobem para a abertura, com palavra da fonte | exceção declarada à ordem igual, só onde o gênero ou o pedido põe o ponto primeiro; ordem de revelação e suspense do autor vencem e não sobem; se a abertura já diz o ponto, não mexe |
+| parede de texto, ideias independentes sem respiro | quebre onde a ideia muda, com linha em branco entre blocos | condição, exceção, ressalva e atribuição ficam junto do que limitam |
+| bloco curto demais em sequência, um respiro por frase | junte os blocos que dizem uma ideia só | bloco curto que marca virada, risco ou exceção fica |
+| tudo vira lista, inclusive ideia que pede frase ligada | desfaça onde há causa, contraste ou progressão; mantenha em item paralelo | desfazer não inventa conectivo que a fonte não afirma |
+| lista com itens de pesos muito diferentes no mesmo molde | item pesado vira bloco próprio; item leve segue na lista | não iguale o peso visual só para fechar o desenho |
+| destaque em tudo: negrito, caixa alta ou emoji por bloco | destaque só no decisivo que a fonte marca; o resto volta ao texto comum | se tudo grita, nada destaca; ênfase do autor fica |
+| título genérico ou prometendo além do bloco: "Introdução", "Conclusão" | nomeie o assunto do bloco com palavra da fonte | sem fato novo, sem gancho, sem repetir o título do documento |
+| hierarquia quebrada: subtítulo sem título, nível pulado | um nível por vez, conforme a divisão real do assunto | texto curto sem divisão dispensa subtítulo |
+| tabela forçando comparação inexistente ou célula com parágrafo | tabela só para dado comparável linha a linha; o resto volta a bloco | não invente coluna, total nem ranking |
+| link sem destino nomeado: "clique aqui", "saiba mais" solto | rótulo nomeia destino ou ação | endereço é travado na forma e não muda |
+| promessa escondida: ponto só aparece depois de rolar | em texto de serviço ou notícia, suba assunto e ponto para a abertura | exceção declarada à ordem igual; ordem de revelação e suspense do autor vencem |
 
 ## 5. Exemplos no ponto de decisão
 
-Par contrastivo completo, antes e depois com o ganho nomeado:
+Par contrastivo completo:
 
-- **Antes:** comunicado em que todo parágrafo abre com negrito, toda ideia vira lista de três itens e o prazo decisivo está no meio do quarto bloco, sem destaque.
-- **Depois:** blocos na mesma ordem, lista só onde os itens são paralelos, negrito só no prazo e na obrigação decisiva.
-- **Ganho:** a varredura passou a mostrar o caminho: quem lê só títulos, começos e destaques acha prazo e obrigação sem ler o texto inteiro.
-- **Não mexer:** parágrafo longo de ensaio com respiração do autor fica como está. Comprimento ali é voz; parede de texto é ideia escondida, não parágrafo longo.
+- **Antes:**
+  > **Comunicado importante:** A manutenção do sistema começa na sexta-feira.
+  > **O que muda:**
+  > - A equipe vai parar o servidor por duas horas.
+  > - Por isso, os relatórios não ficam disponíveis nesse intervalo.
+  > - **Quem tiver envio pendente precisa concluir até quinta-feira, às 18h.**
+  > **Dúvidas:** Fale com o suporte pelo [link](https://exemplo.com/suporte).
+- **Depois:**
+  > **Manutenção do sistema na sexta-feira**
+  >
+  > A equipe vai parar o servidor por duas horas. Por isso, os relatórios não ficam disponíveis nesse intervalo.
+  >
+  > Quem tiver envio pendente precisa concluir até **quinta-feira, às 18h**. Dúvidas: fale com a [página de suporte](https://exemplo.com/suporte).
+- **Ganho:** o título nomeia o evento, a lista falsa de causa/efeito virou parágrafo ligado, o negrito ficou só no prazo decisivo e o link nomeia o destino mantendo o endereço literal. Ordem das ideias inalterada.
+- **Não mexer:** parágrafo longo de ensaio com respiração do autor fica igual. Comprimento ali é voz; parede de texto é ideia escondida, não parágrafo longo.
 
 | fonte | mudança | decisão | por quê |
 |---|---|---|---|
-| aviso com três obrigações, uma por bloco curto | juntar tudo num parágrafo só | reprova | cada bloco carrega uma obrigação; a separação é clareza do gênero, não molde |
-| "Benefícios: rápido, simples, seu." sem fato em nenhum item | manter a lista como está | reprova | item sem fato é molde; com prazo, preço e condição, a mesma forma fica |
-| lista numerada de motivos sem ordem afirmada na fonte | trocar número por marcador | aprova | número inventa prioridade; marcador mantém os itens sem ranking |
-| título "Conclusão" sobre bloco que decide o prazo | "Prazo final: sexta-feira" com palavra da fonte | aprova | título nomeia o assunto e o dado, sem prometer além do bloco |
-| "Para o formulário, clique aqui." | "Abra o formulário de inscrição." com o mesmo endereço | aprova | o rótulo nomeia o destino; o endereço, travado na forma, não muda |
-| crônica que guarda a revelação para o fim | subir a revelação para a abertura por causa da primeira tela | reprova | ordem de revelação do autor é travada; primeira tela não desfaz suspense |
+| aviso com três obrigações, uma por bloco curto | juntar tudo num parágrafo só | reprova | cada bloco carrega uma obrigação; separação é clareza do gênero |
+| "Benefícios: rápido, simples, seu." sem fato | manter a lista como está | reprova | item sem fato é molde; com prazo, preço e condição, fica |
+| lista numerada de motivos sem ordem na fonte | trocar número por marcador | aprova | número inventa ranking; marcador mantém sem prioridade |
+| título "Conclusão" sobre bloco que decide o prazo | "Prazo final: sexta-feira" com palavra da fonte | aprova | nomeia o assunto sem prometer além do bloco |
+| "Para o formulário, clique aqui." | "Abra o formulário de inscrição." com o mesmo endereço | aprova | rótulo nomeia destino; endereço travado não muda |
+| crônica que guarda a revelação para o fim | subir a revelação para a abertura | reprova | ordem de revelação do autor é travada |
 
 ## 6. Limites da camada
 
 1. Mudança que altera item travado se desfaz, mesmo com página mais bonita.
-2. Organizar não reordena ideia, não inventa título com fato novo, não cria ranking, coluna ou total que a fonte não afirma.
-3. Destaque por cota, lista por rotina, emoji decorativo e bloco de tamanho igual por meta são proibidos: trocam um molde por outro.
+2. Organizar não reordena ideia, não inventa título com fato novo, não cria ranking, coluna ou total.
+3. Destaque por cota, lista por rotina, emoji decorativo e bloco de tamanho igual por meta são proibidos.
 
 ## 7. Conferência final
 
 - [ ] toda mudança tem ganho nomeável e passou no gate
-- [ ] inventário conferido item a item: sentido, ordem das ideias e ênfase iguais
-- [ ] nenhuma condição, exceção, ressalva ou atribuição ficou separada do que limita
+- [ ] ordem das ideias e ênfase iguais; nenhuma condição separada do que limita
 - [ ] nenhum título, ranking, coluna ou total afirma o que a fonte não afirma
-- [ ] destaque só no decisivo; varredura mostra o caminho sem ler o texto inteiro
-- [ ] link nomeia o destino e o endereço continua o mesmo
-- [ ] voz do autor, registro do gênero e forma travada preservados
-- [ ] texto que já estava bem organizado voltou igual, sem mudança para variar
-
-Falhou um item: desfaça a mudança e confira de novo. Não entregue mudança reprovada no teste.
-
-Limite: julgamento com critério, não medição; na dúvida, a forma atual fica. Esta peça não prova que o texto ficou humano.
+- [ ] destaque só no decisivo; varredura mostra o caminho
+- [ ] link nomeia o destino com o endereço literal
+- [ ] texto já bem organizado voltou igual

@@ -1,93 +1,85 @@
 # Ritmo: depois da palavra, só no livre
 
-Critério: mudar o ritmo só quando a mudança remove regularidade artificial ou clareia a leitura, sem mudar item travado, relação, ênfase nem voz. Sem ganho nomeável, não mexe.
+Critério: mudar o ritmo só quando remove regularidade artificial ou clareia a leitura, sem mudar item travado, relação, ênfase nem voz. Sem ganho nomeável, não mexe.
 
 ```text
 mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ relação igual
                  ∧ ênfase e voz iguais ∧ referência clara
 ```
 
-Esta peça cuida da frase e da sequência de frases dentro do parágrafo: onde a frase quebra, onde duas frases se fundem, a ordem das orações, a abertura da frase e a pontuação que marca a pausa. Ela começa com o inventário pronto e a palavra já escolhida. Sem inventário, volte e faça o inventário.
+Escopo: frase e sequência de frases dentro do parágrafo (quebra, fusão, ordem de orações, abertura e pontuação de pausa). Se o ritmo exigir palavra que a fonte não tem, além de repetir sujeito, condição ou limite já afirmados, ajuste localmente com palavra da fonte ou anote o conflito fora do texto. Parágrafo, título e lista são do visual; texto para ser ouvido, da parte `spoken-writing`.
 
-Se o ritmo exigir palavra que a fonte não tem, além de repetir sujeito, condição ou limite já afirmados, ajuste localmente com a palavra da fonte ou anote o conflito fora do texto; não reabra a etapa anterior em turno único. Parágrafo, título e lista são do visual; sentido do texto inteiro, da peça do sentido; texto para voz alta, da parte de vídeo. Diagnosticar não reescreve.
+## 1. Vocabulário da camada
 
-## 1. As palavras desta regra
+- **Ritmo**: desenho das frases em sequência — comprimento, abertura, estrutura e pausa.
+- **Regularidade artificial**: repetição desse desenho sem função (tamanhos parecidos, aberturas iguais e mesmo peso para ideias de pesos diferentes).
+- **Batida**: frase curta que marca virada, risco, exceção ou fecho que a fonte já marca.
+- **Ganho**: em uma frase curta, qual regularidade saiu ou o que clareou.
 
-- **Ritmo** é o desenho das frases em sequência: comprimento, abertura, estrutura e pausa.
-- **Regularidade artificial** é a repetição desse desenho sem função: frases de tamanho parecido, aberturas iguais e mesmo peso, mesmo quando as ideias têm pesos diferentes.
-- **Batida** é a frase curta que marca virada, risco, exceção ou fecho que a fonte já marca.
-- **Ganho** é o que a mudança melhora, dito em uma frase curta: qual regularidade saiu ou o que clareou.
+## 2. Disparo e comprimento
 
+Frase sobrecarregada — ideias independentes disputando a mesma frase a ponto de obrigar a reler — dispara sozinha. Frase composta com hierarquia clara não é sobrecarga. Regularidade artificial só dispara em conjunto: tamanho parecido **e** abertura ou estrutura repetida **e** mesmo peso para ideias de pesos diferentes no mesmo trecho. Duas frases parecidas não são padrão.
 
-## 2. Ordem de trabalho
+Comprimento é alarme, não meta. Alternar longa e curta em rodízio regular é só outra regularidade.
 
-1. Receba o inventário pronto, a palavra já escolhida e o pedido.
-2. Leia o trecho inteiro em sequência, não frase isolada.
-3. Marque onde o desenho se repete sem função ou onde uma frase carrega ideias demais.
-4. Para cada marca, nomeie o problema em uma frase curta.
-5. Proponha a menor mudança que resolve: quebrar, fundir, reordenar oração ou trocar a pausa.
-6. Passe a mudança pelo gate da seção 3.
-7. Aplique só a mudança aprovada e confira o documento inteiro pela seção 7. Fora do escopo pedido, confira sem corrigir.
+## 3. Delta do gate nesta camada
 
-Texto já com ritmo próprio volta igual. Frase sobrecarregada — ideias independentes disputando a mesma frase sem hierarquia clara, a ponto de obrigar a reler — dispara sozinha. Frase composta com hierarquia clara não é sobrecarga. Regularidade artificial só dispara em conjunto: tamanho parecido **e** abertura ou estrutura repetida **e** mesmo peso para ideias de pesos diferentes, no mesmo trecho. Duas frases parecidas não são padrão. Edição mínima eficaz é o padrão: refazer o desenho do trecho inteiro só com regularidade em conjunto nele ou pedido explícito. O ganho nomeado é interno: não entra na entrega, salvo pedido.
-
-Comprimento de frase é alarme, não meta. Frase longa que carrega uma ideia só, com a hierarquia clara, fica. Frase curta sem função sai ou se funde. Não existe variação ideal para perseguir: alternar longa e curta em rodízio regular é só outra regularidade.
-
-## 3. Gate nesta camada
-
-Vale o gate global do `SKILL.md`. Delta do ritmo: quebrar não separa condição, exceção, ressalva nem atribuição do que elas limitam; fundir não cria causa, simultaneidade ou consequência que a fonte não afirma; batida marca virada, risco ou exceção que a fonte já marca, sem inventar drama; reordenar oração não troca o foco nem desfaz suspense; depois de quebrar, cada frase se sustenta, com sujeito, condição ou limite repetidos quando o pronome ficaria ambíguo; fragmento sem sujeito só onde gênero e voz já usam fragmento. Na dúvida, mantenha o desenho atual.
+Vale o gate global do `SKILL.md`. Nesta camada:
+- quebrar não separa condição, exceção, ressalva nem atribuição do que limitam;
+- fundir não cria causa, simultaneidade ou consequência que a fonte não afirma;
+- batida marca virada, risco ou exceção que a fonte já marca, sem inventar drama;
+- reordenar oração não troca o foco nem desfaz suspense;
+- depois de quebrar, cada frase se sustenta (repita sujeito, condição ou limite se o pronome ficar ambíguo);
+- fragmento sem sujeito só onde gênero e voz já usam fragmento.
 
 ## 4. Problemas de ritmo e a correção
 
-Categoria não decide a mudança. Cada linha abaixo só vale se a mudança passar no gate. Antes da tabela, a guarda: ritmo que é voz do autor, registro do gênero ou forma travada não é sinal. Frase longa e subordinada em texto jurídico ou acadêmico pode ser a precisão do gênero. Batida curta em copy, com fato ou função em cada uma, é o ritmo da peça. Passo de instrução em frases paralelas é clareza, não regularidade artificial. Verso, diálogo, citação, código, tabela, título, item de lista e texto de interface não são frase para redesenhar; ponto de abreviatura, decimal e endereço não é fim de frase.
+Guarda: ritmo que é voz do autor, registro do gênero ou forma travada não é sinal. Verso, diálogo, citação, código, tabela, título, item de lista e texto de interface não são frase para redesenhar; ponto de abreviatura, decimal e endereço não é fim de frase.
 
 | problema no livre | correção | limite |
 |---|---|---|
-| frases médias em sequência, mesmo tamanho, mesma abertura, mesmo peso | quebre onde a ideia muda de peso; funda onde duas frases dizem uma ideia só; varie a abertura pelo que orienta: data, lugar, ator ou condição | não crie rodízio regular longa-curta; não mude a ordem das ideias nem o foco da frase, só o desenho; abertura nova não inventa ator, data nem lugar |
-| frase sobrecarregada, orações empilhadas com vírgula | quebre na virada de ideia, repetindo sujeito ou condição quando a referência pedir | condição, exceção, ressalva e atribuição ficam junto do que limitam, na mesma frase ou na vizinha ancorada |
-| rajada de fragmentos ou frases curtas sem função | funda na frase que carrega a ideia, com a relação que a fonte afirma | batida com fato ou função fica; fundir não pode inventar conectivo de causa ou contraste |
-| abertura repetida sem função: "Além disso", "Nesse sentido", "É importante" em sequência | comece pelo ator, pelo dado ou pela circunstância que orienta | abertura paralela em passo de instrução ou enumeração é estrutura e fica |
-| pausa encenada: travessão ou dois-pontos de revelação em sequência | ponto, vírgula ou a relação dita direto, conforme o que a frase afirma | trocar travessão por dois-pontos repetido só muda a marca de lugar; pontuação que carrega relação ou voz fica |
-| frase curta dramática sem virada real | funda ou devolva o peso neutro da fonte | ênfase do autor fica; o que sai é o drama inventado pela forma |
-| fato decisivo enterrado no meio de frase longa | batida curta ancorada ou circunstância orientadora abrindo a frase | não mude a ordem das ideias nem promova fato que a fonte trata como secundário |
-| repetição que só preenche o desenho | corte a repetição vazia | repetição de termo para clareza, de estrutura para paralelismo e de palavra para ênfase ficam |
+| frases médias em sequência, mesmo tamanho, mesma abertura, mesmo peso | quebre onde a ideia muda de peso; funda onde duas frases dizem uma ideia só; varie a abertura pelo que orienta: data, lugar, ator ou condição | sem rodízio longa-curta; sem mudar ordem das ideias nem foco; abertura não inventa ator, data nem lugar |
+| frase sobrecarregada, orações empilhadas com vírgula | quebre na virada de ideia, repetindo sujeito ou condição quando a referência pedir | condição, exceção, ressalva e atribuição ficam junto do que limitam |
+| rajada de fragmentos ou frases curtas sem função | funda na frase que carrega a ideia, com a relação da fonte | batida com fato ou função fica; fundir não inventa conectivo de causa ou contraste |
+| abertura repetida sem função: "Além disso", "Nesse sentido", "É importante" | comece pelo ator, pelo dado ou pela circunstância que orienta | abertura paralela em passo de instrução ou enumeração fica |
+| pausa encenada: travessão ou dois-pontos de revelação em sequência | ponto, vírgula ou a relação dita direto | trocar travessão por dois-pontos repetido só muda o sinal de lugar |
+| frase curta dramática sem virada real | funda ou devolva o peso neutro da fonte | ênfase do autor fica; sai só o drama inventado pela forma |
+| fato decisivo enterrado no meio de frase longa | batida curta ancorada ou circunstância orientadora abrindo a frase | não mude a ordem das ideias nem promova fato secundário |
+| repetição que só preenche o desenho | corte a repetição vazia | repetição para clareza, paralelismo ou ênfase fica |
+| reafirmação da frase-tópico no fim do parágrafo: "Assim, confirma-se que..." | corte a repetição mecânica do que abriu o parágrafo | mantenha se acrescentar conclusão ou implicação real da fonte |
+| equilíbrio mecânico não pedido: "Por um lado... Por outro lado... Em conclusão, o equilíbrio..." | diga a tensão e a relação direto, sem moldura simétrica | preserve os dois lados e a conclusão quando ambos forem afirmações da fonte |
 
 ## 5. Exemplos no ponto de decisão
 
-Par contrastivo completo, antes e depois com o ganho nomeado:
+Par contrastivo completo:
 
 - **Antes:** "A rede foi modernizada pela equipe no último trimestre. A espera foi reduzida de 14 para 3 dias no mesmo período. As reclamações foram diminuídas de forma consistente ao longo dos meses. O custo foi aumentado durante o trimestre de implantação."
-- **Depois:** "A equipe modernizou a rede no último trimestre. A espera caiu de 14 para 3 dias, e as reclamações caíram junto. O custo, porém, subiu no trimestre."
-- **Ganho:** quatro frases do mesmo tamanho, mesma abertura e mesmo peso viraram desenho com hierarquia: fato, consequência ligada e ressalva curta. Números, relação e ressalva iguais aos da fonte.
+- **Depois:** "No último trimestre, a equipe modernizou a rede. A espera caiu de 14 para 3 dias, e as reclamações diminuíram de forma consistente ao longo dos meses. O custo, porém, subiu durante a implantação."
+- **Ganho:** quatro passivas de tamanho, abertura e peso iguais viraram desenho com hierarquia, preservando "de forma consistente", "ao longo dos meses" e "implantação", sem inventar simultaneidade nem perder número.
 - **Antes (corporativo simétrico):** "A inteligência artificial tem transformado profundamente a forma como as empresas operam no cenário contemporâneo. Por um lado, a automação de processos repetitivos aumenta a eficiência operacional e reduz custos de maneira significativa. Por outro lado, a adoção dessas tecnologias exige investimentos contínuos em capacitação profissional e governança de dados. Em conclusão, o sucesso da transformação digital depende do equilíbrio entre inovação tecnológica e responsabilidade humana, garantindo resultados sustentáveis a longo prazo."
-- **Depois:** "A IA mudou a rotina das empresas, mas o efeito não é igual em todo lugar. Automatizar tarefas repetitivas corta custo e ganha tempo; em troca, exige treinar gente e cuidar da governança de dados. No fim, não basta comprar ferramenta: sem critério humano, o ganho não se sustenta."
-- **Ganho:** conectivos espelhados e enchimento saíram, o gerúndio final inflado caiu, e o contraste entre ganho operacional e exigência de governança ficou, sem fato novo.
-- **Não mexer:** aviso com "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." fica como está. Frases parecidas ali são uma obrigação por frase, clareza do gênero, não regularidade artificial.
+- **Depois:** "A inteligência artificial mudou profundamente a rotina das empresas. Automatizar processos repetitivos aumenta a eficiência operacional e reduz custos de forma significativa; em contrapartida, adotar essas tecnologias exige investimento contínuo em capacitação e governança de dados. O sucesso da transformação digital depende do equilíbrio entre inovação tecnológica e responsabilidade humana."
+- **Ganho:** saíram "cenário contemporâneo", os conectivos espelhados ("Por um lado / Por outro lado"), "Em conclusão" e o gerúndio inflado final, preservando cada afirmação e grau sem inventar fato novo.
+- **Não mexer:** aviso com "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." fica igual (uma obrigação por frase, clareza do gênero).
 
 | fonte | mudança | decisão | por quê |
 |---|---|---|---|
-| "Se o cliente aprovar, envie o contrato. Sem aprovação, não envie." | "Envie o contrato se o cliente aprovar. Não envie sem aprovação." | reprova | condição depois da ação enfraquece a obrigação nas duas frases; condição antes da ação é relação travada |
-| "Rápido. Simples. Seu." em copy, sem fato em nenhuma batida | fundir ou cortar a rajada | aprova | batida sem fato nem função é molde; com oferta, prazo e preço, a mesma forma fica |
-| "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas, e as equipes seguem no local." | quebrar em "Até 300 pessoas podem ter sido afetadas. Segundo a prefeitura, as equipes seguem no local." | reprova | a quebra separa a atribuição do número; possibilidade atribuída viraria fato |
-| "Ele tentou. Tentou de novo. Na terceira, conseguiu." em ensaio do autor | fundir numa frase só | reprova | a repetição é a ênfase e a voz; achatar apaga o que o autor construiu |
-| "Não todos os itens foram aprovados." | "Todos os itens não foram aprovados." | reprova | a ordem muda o alcance da negação; ritmo não troca sentido |
+| "Se o cliente aprovar, envie o contrato. Sem aprovação, não envie." | "Envie o contrato se o cliente aprovar. Não envie sem aprovação." | reprova | condição depois da ação enfraquece a obrigação |
+| "Rápido. Simples. Seu." em copy, sem fato | fundir ou cortar a rajada | aprova | batida sem fato nem função é molde; com oferta, prazo e preço, fica |
+| "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas, e as equipes seguem no local." | quebrar em "Até 300 pessoas podem ter sido afetadas. Segundo a prefeitura, as equipes seguem no local." | reprova | separa a atribuição do número; possibilidade viraria fato |
+| "Ele tentou. Tentou de novo. Na terceira, conseguiu." em ensaio do autor | fundir numa frase só | reprova | repetição é ênfase e voz do autor |
+| "Não todos os itens foram aprovados." | "Todos os itens não foram aprovados." | reprova | a ordem muda o alcance da negação |
 
 ## 6. Limites da camada
 
 1. Mudança que altera item travado se desfaz, mesmo com ritmo mais bonito.
-2. Quebrar não separa condição, exceção, ressalva nem atribuição do que elas limitam. Fundir não inventa relação: conectivo novo só entra se a fonte afirma a relação.
-3. Fragmento por cota, batida por parágrafo, variação por meta numérica e erro plantado são proibidos: pioram o texto e trocam uma regularidade por outra.
+2. Quebrar não separa condição, exceção, ressalva nem atribuição do que limitam; fundir não inventa relação.
+3. Fragmento por cota, batida por parágrafo, variação por meta numérica e erro plantado são proibidos.
 
 ## 7. Conferência final
 
 - [ ] toda mudança tem ganho nomeável e passou no gate
-- [ ] inventário conferido item a item: sentido, relação, condição e exceção iguais
 - [ ] nenhuma condição, exceção, ressalva ou atribuição ficou separada do que limita
-- [ ] nenhuma relação nova entrou pela fusão; nenhum conectivo afirma o que a fonte não afirma
-- [ ] ênfase, repetição intencional, voz do autor e registro do gênero preservados
-- [ ] referência clara depois de cada quebra e de cada fusão
-- [ ] texto que já tinha ritmo próprio voltou igual, sem mudança para variar
-
-Falhou um item: desfaça a mudança e confira de novo. Não entregue mudança reprovada no teste.
-
-Limite: julgamento com critério, não medição; na dúvida, a forma atual fica. Esta peça não prova que o texto ficou humano.
+- [ ] nenhuma relação nova (causa, simultaneidade, consequência) entrou pela fusão
+- [ ] ênfase, repetição intencional, voz e registro preservados
+- [ ] referência clara depois de cada quebra e fusão
+- [ ] texto que já tinha ritmo próprio voltou igual

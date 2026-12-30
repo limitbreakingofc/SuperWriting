@@ -1,6 +1,6 @@
 # Escuta: a primeira passagem inteira
 
-Peça por peça acerta o trecho; só a passagem inteira mostra ambiguidade, cansaço e duração real. Escuta é reler em voz alta — ou simular a primeira escuta sem voltar — contra o inventário, e corrigir o mínimo onde o ouvido tropeçou. Sem reabrir etapa: tropeço local, correção local, uma passada.
+Peça por peça acerta o trecho; só a passagem inteira mostra ambiguidade, cansaço e duração real. Escuta é reler em voz alta — ou simular a primeira escuta sem voltar — contra o inventário, e corrigir o mínimo onde o ouvido tropeçou. Uma passada, sem reabrir etapa.
 
 ## Teste de saída
 
@@ -12,58 +12,53 @@ Por frase e pelo todo, quem ouve uma vez, sem ver e sem voltar:
 - ouve número, negação e condição certos, com espaço para pousar;
 - percebe a virada quando ela acontece, e o fecho quando pousa;
 - não cansa: ritmo variado, sem metralhadora nem frase que não acaba;
-- em texto longo ou denso, depois de trecho pesado há pouso e reancoragem curta do ponto decisivo — segmentar ajuda a integrar, repetir tudo vira eco;
-- **teste do distraído**: quem vagou por alguns segundos reentra no início do bloco seguinte sem precisar voltar — bloco que só se entende com o anterior inteiro pede reancoragem curta na abertura, não repetição do bloco.
+- em texto longo ou denso, há pouso e reancoragem curta depois de trecho pesado;
+- **teste do distraído**: quem vagou por alguns segundos reentra no início do bloco seguinte sem precisar voltar.
 
-Pulou o teste se houver: frase com duas ideias sem relação, nome sem papel, atribuição depois da afirmação, virada sem sinal, número colado em número, ou leitura em sequência de frases iguais. Achou, corrige no trecho mínimo e relê só o entorno.
+Pulou o teste: frase com duas ideias sem relação, nome sem papel, atribuição depois da afirmação, virada sem sinal, número colado em número ou sequência de frases iguais. Achou, corrige no trecho mínimo e relê só o entorno.
 
 ## Verificador determinístico
 
-Código caça o mecânico; ouvido julga o resto. `scripts/verificar_falado.py` lê o texto limpo e devolve achados nomeados com severidade e trecho — erro bloqueia, aviso pede justificativa dita:
+`scripts/verificar_falado.py` confere o que código decide — erro bloqueia, aviso pede justificativa dita:
 
-- dígito, símbolo, moeda e porcentagem não expandidos;
-- sigla crua para conferir leitura;
-- parêntese, markdown e artefato visual;
-- referência a tela ("abaixo", "clique aqui") quando o contrato é só áudio;
-- frase acima do alarme de comprimento, sequência uniforme de frases e bloco longo sem quebra nem reancoragem;
-- vírgula em excesso, reticências e exclamação por cota;
-- marcação de motor vazada no texto limpo, caixa alta por cota e lista de página.
+- **Texto limpo** (`--sem-tela --inventario inv.json`): marcação de motor vazada (SSML, `<tags>`, `[tags]`, IPA), artefato visual (markdown, link, e-mail, código, colchete), parêntese, referência a tela, moeda/porcentagem/hora/data/ordinal não expandidos, dígito, caixa alta em sequência, sigla crua, símbolo, frase longa, ritmo uniforme, bloco longo, cotas de vírgula/reticências/exclamação e schema/literais do inventário de 7 campos.
+- **Versão marcada** (`--motor MOTOR --limpo limpo.txt --inventario inv.json`): compatibilidade de sintaxe por motor (3 rotas Google, ElevenLabs `v4`/`v3`/`v2`, Muse), orçamento de tags, linha de clareza limpa, limite de bytes e divergência de palavra contra o texto limpo.
 
-Não decide naturalidade, ênfase, voz nem pronúncia dependente de contexto. Nota-resumo, se aparecer, resume achados mecânicos: prontidão mecânica não é qualidade da leitura, e verificador verde não prova leitura humana.
+Verificador verde não prova naturalidade, ênfase nem voz: isso é do ouvido.
 
 ## Correção mínima
 
-1. Marque onde o ouvido tropeçou e nomeie o tropeço: dono perdido, fôlego estourado, número não pousou, virada invisível, palavra que a boca embaralhou.
-2. Corrija só o trecho e suas dependências, na peça dona do problema — orientação, respiração ou palavra — sem redesenhar o todo.
-3. Risco em item travado não se corrige em silêncio: anota-se o conflito fora do texto.
-4. Relê o entorno uma vez. Tropeço que volta depois da correção mínima é problema de estrutura: declara-se fora do texto em vez de remendar em loop.
+1. Marque onde o ouvido tropeçou e nomeie o problema (dono perdido, fôlego estourado, número não pousou, virada invisível, tropeço de boca).
+2. Corrija só o trecho e dependências, na peça dona — orientação, respiração ou palavra — sem redesenhar o todo.
+3. Risco em item travado não se corrige em silêncio: anota-se fora do texto.
+4. Relê o entorno uma vez. Se o tropeço voltar, é problema estrutural: declare fora do texto em vez de remendar em loop.
 
 Diagnóstico para aqui: contrato curto, tropeço apontado e nomeado, sem reescrever.
 
 ## Duração
 
-Estimativa é faixa, calibrada pela voz que vai ler — narrador, motor e registro mudam o ritmo. Duração fechada se confere lendo no ritmo real ou gerando prévia; estourou, corta palavra livre na peça de respiração, nunca acelera a voz nem corta travado. Prometer segundos exatos sem ouvir a voz reprova.
+Estimativa é faixa calibrada pela voz que vai ler. Duração fechada confere-se lendo no ritmo real ou gerando prévia; estourou, corta palavra livre em respiração, nunca acelera a voz nem corta travado. Prometer segundos exatos sem ouvir a voz reprova.
 
 ## Exemplos no ponto de decisão
 
-| achado na escuta | correção mínima | por quê |
+| antes (achado na escuta) | depois (correção mínima) | por quê |
 |---|---|---|
-| "ele disse que ela aprovou" — dono perdido no meio | substantivo repetido só nesse trecho | orientação local, sem reabrir o texto |
-| três frases iguais seguidas soando metralhadora | juntar duas ou variar a abertura de uma | ritmo se corrige no entorno |
-| número decisivo engolido entre dois outros | frase própria ou pausa antes dele | número precisa pousar |
-| verificador acusa dígito em código de voo | fica, com justificativa: forma é o dado | aviso pede justificativa, não obediência cega |
+| "O diretor falou com o gerente e ele aprovou o orçamento." (fonte confirma o diretor) | "O diretor falou com o gerente e o diretor aprovou o orçamento." | dono perdido no meio: substantivo repetido só nesse trecho |
+| "Ela abriu a porta. Ela acendeu a luz. Ela pegou a chave." | "Ela abriu a porta e acendeu a luz. Depois, pegou a chave." | metralhadora curta juntada no entorno (se a ordem for temporal confirmada) |
+| "O lote tinha 42 caixas, 3 foram devolvidas e o prejuízo foi R$ 1.800,00 no mês." | "O lote tinha quarenta e duas caixas e três foram devolvidas. O prejuízo no mês foi de mil e oitocentos reais." | número decisivo ganha frase própria para pousar |
+| "O voo LA 3412 sai às nove da noite." | `LA 3412` fica em dígito, com justificativa | aviso pede justificativa, não obediência cega: código de voo é a forma do dado |
 
-Par contrário: escuta que vira segunda revisão completa desfaz o trabalho das peças e reintroduz frase de página. E corrigir o que o ouvido não tropeçou — "melhorar" por gosto — reprova no gate: sem tropeço nomeável, mantém.
+Par contrário: escuta que vira segunda revisão completa desfaz o trabalho das peças e reintroduz frase de página. "Melhorar" onde o ouvido não tropeçou reprova no gate.
 
 ## Delta do gate nesta camada
 
-As cinco perguntas uma vez, sobre o todo: sentido igual ao revisado, referente claro numa escuta, fôlego cabendo, pronúncia sem ambiguidade, ganho ouvido nomeável em cada troca que ficou. Troca sem ganho nomeável volta atrás.
+Cinco perguntas sobre o todo: sentido igual ao revisado, referente claro numa escuta, fôlego cabendo, pronúncia sem ambiguidade, ganho ouvido nomeável em cada troca. Troca sem ganho volta atrás.
 
 ## Conferência
 
 - [ ] primeira passagem inteira feita, sem voltar, contra o inventário
-- [ ] verificador rodado ou conferência mecânica feita item a item
+- [ ] verificador rodado (texto limpo e, com motor, linter + diff) ou conferência mecânica item a item
 - [ ] cada tropeço corrigido no trecho mínimo, uma passada, entorno relido
-- [ ] conflito em travado anotado fora do texto, nunca corrigido em silêncio
+- [ ] conflito em travado anotado fora do texto
 - [ ] duração como faixa calibrada; nenhum segundo exato prometido sem ouvir
 - [ ] texto já falável confirmado igual, sem correção por gosto

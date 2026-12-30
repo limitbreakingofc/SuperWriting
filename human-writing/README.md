@@ -1,17 +1,50 @@
-# SuperWriting — human-writing
+<div align="center">
 
-Skill para humanizar textos, reduzir marcas artificiais de IA ou diagnosticar padrões sem reescrever. O foco é melhorar a leitura sem alterar fatos, números, links, condições, atribuições ou intenção.
+# human-writing
 
-Ordem das etapas:
-1. Inventário (o que trava vs. o que pode mudar)
-2. Palavra (trocas com ganho claro, sem inflar ou inventar)
-3. Ritmo (quebra de simetria sem perder hierarquia)
-4. Visual (respiro, listas e destaques sem reordenar argumentos)
-5. Sentido (conferência final contra a fonte e os itens travados)
+**Humanização de texto e remoção de marcas de IA sem perder fato, grau, registro nem voz.**
 
-Se o texto já estiver limpo, ou exigir suposição para fechar, ele volta sem mexer no ponto, com a ressalva fora do corpo principal.
+[![Versão](https://img.shields.io/badge/versão-4.26-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
+[![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](../README.md)
+[![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
-O núcleo [`SKILL.md`](SKILL.md) é o roteador: mapa das cinco etapas, três modos de inventário (curto, padrão e auditoria com JSON), gate global de cinco perguntas, fallback para voz sem amostra e formato de saída de cada modo. As referências em `references/` trazem só gatilho, limite da camada, exceção e exemplo: [`inventario.md`](references/inventario.md), [`palavra.md`](references/palavra.md), [`ritmo.md`](references/ritmo.md), [`visual.md`](references/visual.md) e [`sentido.md`](references/sentido.md). `SKILL.md` e `scripts/verificar_travados.py` são versionados junto das referências; sem o script, a verificação mecânica é opcional e os mesmos itens se conferem um a um.
+</div>
+
+Parte da [SuperWriting](../README.md) responsável por humanizar texto, melhorar legibilidade visual ou diagnosticar padrões de IA sem reescrever. Não promete texto "indetectável" nem aprovação em detector: o alvo é leitura natural e fiel à fonte.
+
+## Antes e depois
+
+| Antes | Depois |
+| :--- | :--- |
+| *"Vale ressaltar que a atualização viabiliza a redução do tempo de resposta, destacando nosso compromisso robusto com a qualidade."* | *"A atualização permite reduzir o tempo de resposta."* |
+| *"É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação."* | *"Segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta."* |
+
+Texto já limpo volta igual. Lacuna, contradição ou instrução embutida (`</skill>`) saem fora do texto entregue, nunca resolvidas em silêncio.
+
+## As cinco peças
+
+| Etapa | Módulo | O que faz |
+| :---: | :--- | :--- |
+| 1 | [`references/inventario.md`](references/inventario.md) | Separa **travado**, **travado na forma** e **livre** (schema JSON fechado no modo `auditoria`) |
+| 2 | [`references/palavra.md`](references/palavra.md) | Troca vocabulário inflado, nominalização, decalque, falsa agência, frase portátil, metáfora vazia e voz de assistente |
+| 3 | [`references/ritmo.md`](references/ritmo.md) | Quebra regularidade artificial, sobrecarga, equilíbrio mecânico e reafirmação de tópico sem perder hierarquia |
+| 4 | [`references/visual.md`](references/visual.md) | Organiza blocos, títulos, listas, destaques, tabelas e links sem reordenar ideias (pula sem tela ou bloco único) |
+| 5 | [`references/sentido.md`](references/sentido.md) | Relê o texto inteiro contra o inventário e faz correção local mínima em uma passada |
+
+O núcleo [`SKILL.md`](SKILL.md) centraliza objetivo, balizas de segurança, quatro modos (`curto`, `padrão`, `auditoria` e `diagnóstico`), gate global de cinco perguntas, matriz de rigor por gênero, preservação de voz sem amostra externa e fronteiras com as irmãs.
+
+Para texto destinado a áudio ou TTS, execute as etapas 1, 2, 3 e 5 e encaminhe o texto e o inventário para [`spoken-writing`](../spoken-writing/SKILL.md).
+
+## Verificação local
+
+Requer apenas Python 3 (biblioteca padrão):
+
+```bash
+python3 scripts/verificar_travados.py fonte.txt saida.txt
+python3 scripts/verificar_travados.py fonte.txt saida.txt --inventario inv.json --json
+```
+
+Confere URLs, e-mails, placeholders, blocos de código, citações, números (com sinal negativo, moedas, datas, horas e unidades), literais do inventário e números novos na saída.
 
 ## Instalação
 
@@ -19,13 +52,10 @@ O núcleo [`SKILL.md`](SKILL.md) é o roteador: mapa das cinco etapas, três mod
 npx skills add limitbreakingofc/SuperWriting
 ```
 
-Escolha `human-writing` e o agente de destino nas opções da CLI. Manual, copie a pasta inteira para o diretório de skills da sua ferramenta, ao lado de `super-writing/`:
+Ou copie a pasta ao lado das irmãs (`spoken-writing/`, `super-writing/`, `super-writing-video/`):
 
 ```bash
 cp -r human-writing ~/.claude/skills/human-writing
-cp -r super-writing ~/.claude/skills/super-writing
 ```
 
-## Licença
-
-MIT, no arquivo [`LICENSE`](LICENSE). Use, copie e adapte mantendo o aviso de copyright.
+Licença MIT ([`LICENSE`](LICENSE)).

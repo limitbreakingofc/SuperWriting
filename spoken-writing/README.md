@@ -1,16 +1,64 @@
-# SuperWriting — spoken-writing
+<div align="center">
 
-Skill que prepara texto já revisado para ser ouvido: narrador humano, podcast, apresentação ou motor de voz. Recebe o texto da escrita em geral — humanizado para a página quando o destino pede — e trabalha em cima dele, sem refazer o trabalho das irmãs.
+# spoken-writing
 
-Ordem das peças:
-1. Contrato de escuta + inventário falado (para quem soa, o que não muda, risco sonoro)
-2. Orientação (o mapa que o ouvido recebe no lugar da página)
-3. Respiração (fôlego, ritmo variado, pontuação-direção)
-4. Palavra falável (número por extenso, sigla normal, respelling como hipótese)
-5. Escuta + verificador (primeira passagem inteira; código caça o mecânico)
-6. Adaptadores Google, ElevenLabs e Muse (tags só com motor nomeado)
-7. Prova (só ao gerar: aprovação exata, prévia/A-B, transcrição)
+**Texto revisado adaptado para ser ouvido: narrador humano, podcast, apresentação ou TTS.**
 
-Saída padrão é texto limpo pronto para ler. Versão marcada deriva dele, mesmas palavras, só quando um motor é nomeado. Texto já falável volta igual. Não promete que motor obedeça pausa, ênfase ou pronúncia.
+[![Versão](https://img.shields.io/badge/versão-4.26-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
+[![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](../README.md)
+[![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
-O núcleo [`SKILL.md`](SKILL.md) é o roteador: mapa e grafo, modos, gate falado de cinco perguntas e fronteira com `human-writing`, `super-writing` e `super-writing-video`. As referências em `references/` trazem só gatilho, limite da camada, exceção e exemplo. `scripts/verificar_falado.py` é opcional, só biblioteca padrão do Python; sem ele, os mesmos itens se conferem um a um.
+</div>
+
+Parte da [SuperWriting](../README.md) que prepara texto já revisado para escuta de primeira passagem. Se o material chegar com características de IA, encadeia [`human-writing`](../human-writing/SKILL.md) antes (etapas 1, 2, 3 e 5, pulando visual) e reaproveita o inventário migrando números, horas, moedas e porcentagens para `travado` + `risco_sonoro`.
+
+## Antes e depois
+
+| Antes | Depois (texto limpo) |
+| :--- | :--- |
+| *"Foram 1.250 inscritos, segundo a organização, um recorde para o evento que acontece desde 2019 na cidade."* | *"O evento, que acontece desde dois mil e dezenove na cidade, bateu recorde de inscrições. Segundo a organização, foram mil duzentos e cinquenta inscritos."* |
+| *"A equipe pediu mais prazo, mas não entregou o relatório."* | *"A equipe pediu prazo maior, mas não entregou o relatório."* |
+
+A saída padrão é **texto limpo** pronto para ler (com `Notas acompanhantes:` opcional fora da fala para links e tabelas descartados). Versão marcada deriva dele, com as mesmas palavras, só quando um motor é nomeado.
+
+## Peças e adaptadores
+
+| Etapa | Módulo | O que faz |
+| :---: | :--- | :--- |
+| 0–1 | [`references/contrato-inventario.md`](references/contrato-inventario.md) | Contrato de escuta (incluindo `participantes`), travas e `risco_sonoro` (JSON de 7 campos em `auditoria`) |
+| 2 | [`references/orientacao.md`](references/orientacao.md) | Quadro antes do detalhe, papel, atribuição, viradas, fronteira de cena, um nome por coisa e fecho |
+| 3 | [`references/respiracao.md`](references/respiracao.md) | Uma ideia por fôlego, ritmo variado, pontuação-direção e ênfase como intenção |
+| 4 | [`references/palavra-falavel.md`](references/palavra-falavel.md) | Números por extenso, sigla normal, respelling como hipótese e remoção de choque sonoro |
+| 5 | [`references/escuta.md`](references/escuta.md) | Primeira passagem inteira, teste do distraído e checagem mecânica |
+| 6 | [`adaptador-google.md`](references/adaptador-google.md) · [`adaptador-elevenlabs.md`](references/adaptador-elevenlabs.md) · [`adaptador-muse.md`](references/adaptador-muse.md) | Tradução de intenção para **Google** (três rotas incompatíveis: Cloud TTS clássico, Gemini-TTS Cloud API e Gemini 3.8 API), **ElevenLabs** (`v4`/`v3`/`v2`) ou **Muse** (texto puro) |
+| 7 | [`references/prova.md`](references/prova.md) | Só ao gerar: aprovação exata, consentimento de voz clonada, prévia/A-B com calibração de custo e transcrição |
+
+O núcleo [`SKILL.md`](SKILL.md) centraliza objetivo, sete balizas, quatro modos (`curto`, `padrão`, `auditoria` e `diagnóstico`), gate falado de cinco perguntas e regras comuns de marcação.
+
+## Verificação e linter local
+
+Requer apenas Python 3 (biblioteca padrão):
+
+```bash
+# Texto limpo + validação do inventário de 7 campos
+python3 scripts/verificar_falado.py --sem-tela --inventario inv.json texto.txt
+
+# Versão marcada: compatibilidade do motor, orçamento de tags, linha de clareza, bytes e diff de palavras
+python3 scripts/verificar_falado.py --motor elevenlabs-v4 --limpo limpo.txt --inventario inv.json marcado.txt
+```
+
+Motores aceitos: `google-cloud`, `google-cloud-chirp`, `google-gemini-cloud`, `google-gemini-api`, `elevenlabs-v4`, `elevenlabs-v3`, `elevenlabs-v2`, `muse`.
+
+## Instalação
+
+```bash
+npx skills add limitbreakingofc/SuperWriting
+```
+
+Ou copie a pasta ao lado das irmãs (`human-writing/`, `super-writing/`, `super-writing-video/`):
+
+```bash
+cp -r spoken-writing ~/.claude/skills/spoken-writing
+```
+
+Licença MIT ([`LICENSE`](LICENSE)).

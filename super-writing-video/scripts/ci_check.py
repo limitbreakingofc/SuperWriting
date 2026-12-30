@@ -34,6 +34,8 @@ import importlib.util, json, pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 IRMAS = {"super-writing": "super-writing-video",
          "super-writing-video": "super-writing"}
+TODAS_IRMAS = ("super-writing", "super-writing-video",
+               "human-writing", "spoken-writing")
 EXTENSOES_HIGIENE = {".md", ".py", ".json"}
 PASTAS_FORA_DO_PREFIXO = {"__pycache__", "research"}
 
@@ -51,16 +53,23 @@ def versao_de(pasta):
 def aviso_versao(raiz=ROOT):
     """(nivel, mensagem): nivel ok, aviso ou pulado, sem forçar igualdade."""
     raiz = pathlib.Path(raiz)
-    irma_nome = IRMAS.get(raiz.name)
-    if not irma_nome or not (raiz.parent / irma_nome / "SKILL.md").exists():
+    presentes = [nome for nome in TODAS_IRMAS
+                 if nome != raiz.name and (raiz.parent / nome / "SKILL.md").exists()]
+    if not presentes:
         return "pulado", "skill irmã não está ao lado; sincronia de versão não conferida"
-    minha, dela = versao_de(raiz), versao_de(raiz.parent / irma_nome)
-    if minha is None or dela is None:
-        return "aviso", f"versão ausente no frontmatter ({raiz.name}={minha}, {irma_nome}={dela})"
-    if minha != dela:
-        return "aviso", (f"versões divergem: {raiz.name} {minha} e {irma_nome} {dela}; "
+    versoes = {raiz.name: versao_de(raiz)}
+    for nome in presentes:
+        versoes[nome] = versao_de(raiz.parent / nome)
+    ausentes = [k for k, v in versoes.items() if v is None]
+    if ausentes:
+        detalhe = ", ".join(f"{k}={v}" for k, v in versoes.items())
+        return "aviso", f"versão ausente no frontmatter ({detalhe})"
+    unicas = set(versoes.values())
+    if len(unicas) > 1:
+        detalhe = ", ".join(f"{k} {v}" for k, v in versoes.items())
+        return "aviso", (f"versões divergem: {detalhe}; "
                          "patch pode avançar sozinho, lançamento conjunto pede alinhar")
-    return "ok", f"versões alinhadas em {minha}"
+    return "ok", f"versões alinhadas em {next(iter(unicas))}"
 
 def higiene_prefixo(pasta):
     """Erros de LF, BOM e espaço final nos .md/.py/.json da skill.
@@ -113,6 +122,8 @@ def verificar_prefixo(pasta):
     """
     pasta = pathlib.Path(pasta)
     erros = higiene_prefixo(pasta)
+    if not (pasta / "graph.json").exists():
+        return erros
     try:
         route = _importar_route(pasta)
         grafo = json.loads((pasta / "graph.json").read_text(encoding="utf-8"))
@@ -156,21 +167,23 @@ def _rodar(rotulo, comando, ci):
 def etapas_de(pasta, ci, check_external_links):
     """Comandos de validação e testes de uma pasta de skill."""
     pasta = pathlib.Path(pasta)
-    validar = [sys.executable, str(pasta / "scripts" / "validate_graph.py")]
-    if ci:
-        validar.append("--ci")
-    if check_external_links:
-        validar.append("--check-external-links")
-    return [
-        (f"validate_graph {pasta.name}", validar),
-        (f"testes {pasta.name}",
-         [sys.executable, "-m", "unittest", "discover",
-          "-s", str(pasta / "tests"), "-p", "test_*.py"]),
-    ]
+    etapas = []
+    script_grafo = pasta / "scripts" / "validate_graph.py"
+    if script_grafo.exists():
+        validar = [sys.executable, str(script_grafo)]
+        if ci:
+            validar.append("--ci")
+        if check_external_links:
+            validar.append("--check-external-links")
+        etapas.append((f"validate_graph {pasta.name}", validar))
+    etapas.append((f"testes {pasta.name}",
+                   [sys.executable, "-m", "unittest", "discover",
+                    "-s", str(pasta / "tests"), "-p", "test_*.py"]))
+    return etapas
 
 USO = """Uso: ci_check.py [--ci] [--check-external-links] [--with-sibling]
                  [--strict-version]
-Valida o grafo, roda a bateria de testes e confere higiene do prefixo.
+Valida o grafo (quando existir), roda a bateria de testes e confere higiene do prefixo.
 Sem rede por padrão; link externo só com --check-external-links.
 Códigos de saída: 0 tudo passou; 1 alguma etapa reprovou;
 2 argumento desconhecido. Exemplo: python3 scripts/ci_check.py"""
@@ -189,12 +202,13 @@ def main(argv=None):
         return 2
     ci = "--ci" in argv
     pastas = [ROOT]
-    irma = ROOT.parent / IRMAS.get(ROOT.name, "")
     if "--with-sibling" in argv:
-        if (irma / "SKILL.md").exists():
-            pastas.append(irma)
+        irmas_presentes = [ROOT.parent / nome for nome in TODAS_IRMAS
+                           if nome != ROOT.name and (ROOT.parent / nome / "SKILL.md").exists()]
+        if irmas_presentes:
+            pastas.extend(irmas_presentes)
         else:
-            print("aviso: --with-sibling pedido, mas a skill irmã não está ao lado")
+            print("aviso: --with-sibling pedido, mas nenhuma skill irmã está ao lado")
     ok = True
     for pasta in pastas:
         for rotulo, comando in etapas_de(pasta, ci, "--check-external-links" in argv):

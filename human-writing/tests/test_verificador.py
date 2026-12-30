@@ -1,4 +1,4 @@
-"""Verificador determinístico e eval: o que código decide, código confere."""
+"""Verificador determinístico e eval da human-writing."""
 import json, pathlib, subprocess, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -29,6 +29,40 @@ class TestVerificador(unittest.TestCase):
     def test_numero_novo_reprova(self):
         div = comparar("A espera caiu.", "A espera caiu 40%.")
         self.assertEqual(div[0]["problema"], "número novo na saída")
+
+    def test_pontuacao_apos_numero_e_moeda_nao_reprova(self):
+        fonte = "O valor é de R$ 1.500,00, vedado o parcelamento."
+        saida = "Vedado o parcelamento: o valor é de R$ 1.500,00."
+        self.assertEqual(comparar(fonte, saida), [])
+
+    def test_sinal_negativo_alterado_reprova(self):
+        div = comparar("O saldo caiu -5% no mês.", "O saldo caiu 5% no mês.")
+        self.assertTrue(any(d["tipo"] == "numero" and "-5%" in d["valor"] for d in div))
+        self.assertEqual(comparar("Temperatura de −5 °C.", "Temperatura de -5°C."), [])
+
+    def test_url_com_exclamacao_ou_interrogacao(self):
+        fonte = "Acesse https://exemplo.com/a! Confira?"
+        saida = "Acesse https://exemplo.com/a e confira?"
+        self.assertEqual(comparar(fonte, saida), [])
+        self.assertEqual(comparar("Veja https://exemplo.com/b?", "Veja https://exemplo.com/b."), [])
+
+    def test_unidades_e_moedas_expandidas(self):
+        fonte = "Custou US$ 200, pesou 5 GB, caiu 2 °C e vence em 1 mês."
+        saida = "Vence em 1mês, custou US$ 200, pesou 5GB e caiu 2°C."
+        self.assertEqual(comparar(fonte, saida), [])
+        div = comparar("Custou € 50.", "Custou € 60.")
+        self.assertTrue(any(d["tipo"] == "numero" for d in div))
+
+    def test_bloco_codigo_fenced(self):
+        fonte = "Exemplo:\n```python\nx = 10\n```\nFim."
+        saida = "Exemplo:\n```python\nx = 20\n```\nFim."
+        div = comparar(fonte, saida)
+        self.assertTrue(any(d["tipo"] == "codigo" for d in div))
+        self.assertFalse(any(d["tipo"] == "numero" for d in div))
+
+    def test_citacao_curta_e_aspas_tipograficas(self):
+        self.assertTrue(any(d["tipo"] == "citacao" for d in comparar('Digite "OK".', 'Digite "sim".')))
+        self.assertEqual(comparar('Ela disse "sim".', "Ela disse “sim”."), [])
 
     def test_schema_fechado(self):
         bom = [{"item": "prazo", "marca": "travado na forma", "literal": "21h",
