@@ -21,7 +21,7 @@ Sem markdown, símbolo ou marca de página no texto falado: o que não se ouve, 
 **5. Ênfase é intenção, uma por grupo.** A proeminência principal mora na palavra que a fonte já marca — contraste, número, negação. No texto limpo ela se faz com posição e pausa: palavra forte no fim, respiro antes dela. Caixa alta e tag são tradução do adaptador, nunca do núcleo. Ênfase em tudo é ênfase em nada.
 Não se cria ênfase nova: destacar o que o autor não destacou muda o sentido.
 
-**6. Duração corta palavra, nunca acelera a voz.** Estourou o tempo, corta-se o livre — detalhe que não muda o ponto, repetição que não orienta — e nunca fato travado nem a pausa que pousa. Estimativa de duração é faixa calibrada por voz, nunca promessa de segundos exatos.
+**6. Duração corta palavra, nunca acelera a voz.** Estourou o tempo, corta-se o livre — detalhe que não muda o ponto, repetição que não orienta — e nunca fato travado nem a pausa que pousa. Estimativa de duração é faixa calibrada por voz, nunca promessa de segundos exatos. Velocidade segue a densidade: informação nova, ouvinte mais velho ou em segunda língua pedem mais pausa depois de número, nome e virada; não há palavras-por-minuto universal, e faixa de literatura em outra língua não vira regra em português.
 
 ## Exemplos no ponto de decisão
 

@@ -2,7 +2,7 @@
 
 Consultar ao entregar roteiro para narração em tela, montar teleprompter ou página de leitura por blocos. Dispensar em roteiro só em texto ou leitura silenciosa comum.
 
-Módulos relacionados: montagem de roteiro em [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota), entrega em dois arquivos em [roteiro-entrega.md](roteiro-entrega.md) (+~1451 tokens est. fora da rota), forma falada em `spoken` (`super-writing`, fora da rota: +~6679 tokens est.) e leitura comum em tela em `visual` (`human-writing`, fora da rota). Modelo pronto para adaptar: [../assets/narracao.html](../assets/narracao.html).
+Módulos relacionados: montagem de roteiro em [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota), entrega em dois arquivos em [roteiro-entrega.md](roteiro-entrega.md) (+~1451 tokens est. fora da rota), forma falada na parte `spoken-writing` e leitura comum em tela em `visual` (`human-writing`, fora da rota). Modelo pronto para adaptar: [../assets/narracao.html](../assets/narracao.html).
 
 ## A página é ferramenta, não documento
 

@@ -40,7 +40,6 @@ Antes de propor melhoria, leia este registro: proposta rejeitada só volta com e
 
 `data | proposta | evidência ou motivo da rejeição | condição para reabrir`
 
-- `2026-12-28 | score de detector de IA como meta de reescrita | número sem validação contra resultado real achata voz e fato; triagem serve, alvo não | estudo pareado mostrando ganho editorial sem perda de fidelidade`
 - `2026-12-28 | dependência pesada dentro da skill (parser externo, modelo embutido, plataforma de eval) | quebra o zero dependências em stdlib, que é parte do produto; ferramenta externa opcional documentada é outra coisa | versão stdlib do mecanismo ou custo medido que pague a dependência`
 - `2026-12-28 | descrição de todas as skills pagando contexto em toda conversa, bootstrap sempre ligado | oposto da economia do grafo com orçamento por rota | medição de que o custo fixo cai sem perder descoberta`
 - `2026-12-28 | placar de benchmark sem incerteza como prova de melhoria | 11 a 9 em 20 casos tem IC95% incluindo zero; apuração sai com bootstrap e teste de sinal em tests/benchmark.py | nunca: placar sempre com incerteza`

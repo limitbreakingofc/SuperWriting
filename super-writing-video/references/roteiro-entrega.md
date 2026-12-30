@@ -2,7 +2,7 @@
 
 Consultar quando o roteiro de vídeo narrado tem cenas ou edição planejadas, narrador e editor são pessoas diferentes, a gravação é em teleprompter ou o roteiro é longo e passa por aprovação. Dispensar em áudio sem cena, vídeo sem fala fixa ou peça curta gravada e editada pela mesma pessoa (salvo pedido dos dois arquivos).
 
-A estrutura do roteiro fica em [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota), a forma falada em `spoken` (`super-writing`, fora da rota: +~6679 tokens est.), a embalagem de YouTube em [youtube.md](youtube.md) (+~2235 tokens est. fora da rota) e a página de leitura por blocos em [narracao.md](narracao.md) (+~1629 tokens est. fora da rota).
+A estrutura do roteiro fica em [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota), a forma falada na parte `spoken-writing`, a embalagem de YouTube em [youtube.md](youtube.md) (+~2235 tokens est. fora da rota) e a página de leitura por blocos em [narracao.md](narracao.md) (+~1629 tokens est. fora da rota).
 
 ## Quando entregar dois arquivos, só narração ou só diretor
 
@@ -23,9 +23,9 @@ O arquivo do diretor é a fonte única; o de narração é extraído dele, nunca
 
 ## Formato do arquivo de narração
 
-Página de leitura limpa, não documento de produção: cabeçalho curto (título, duração estimada, versão) e apenas o texto falado, uma respiração por linha (`spoken` (`super-writing`, fora da rota: +~6679 tokens est.)), linha em branco nas viradas, espaçamento generoso, sem parede de parágrafo e número de cena discreto entre blocos.
+Página de leitura limpa, não documento de produção: cabeçalho curto (título, duração estimada, versão) e apenas o texto falado já preparado pela parte `spoken-writing`, uma respiração por linha, linha em branco nas viradas, espaçamento generoso, sem parede de parágrafo e número de cena discreto entre blocos.
 
-Não inclua título de cena, imagem, link, fonte nem instrução de edição. Marcação mínima e constante: **negrito** na palavra de ênfase só nas viradas; `[pausa]` e `[pronúncia: ...]` raros, nunca lidos em voz alta. Escreva números ou nomes ambíguos como se pronunciam. Para leitura em tela por blocos sem rolagem, siga [narracao.md](narracao.md) (+~1629 tokens est. fora da rota).
+Não inclua título de cena, imagem, link, fonte nem instrução de edição. Marcação mínima e constante: **negrito** na palavra de ênfase só nas viradas; `[pausa]` e `[pronúncia: ...]` raros, nunca lidos em voz alta. Para leitura em tela por blocos sem rolagem, siga [narracao.md](narracao.md) (+~1629 tokens est. fora da rota).
 
 ## Formato do arquivo do diretor
 

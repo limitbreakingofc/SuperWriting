@@ -2,7 +2,7 @@
 
 Parte de escrita em geral da SuperWriting, a infraestrutura de escrita humana para agentes de IA. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Humanizar texto e remover característica de IA é responsabilidade da parte `human-writing/` da mesma SuperWriting, construída do zero pedacinho por pedacinho: as cinco peças dela, inventário, palavra, ritmo, visual e sentido, estão aprovadas. Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcrições e página do narrador, a parte é `super-writing-video/`.
+Humanizar texto e remover característica de IA é responsabilidade da parte `human-writing/` da mesma SuperWriting, construída do zero pedacinho por pedacinho: as cinco peças dela, inventário, palavra, ritmo, visual e sentido, estão aprovadas. Preparar texto revisado para ser ouvido é da parte `spoken-writing/`. Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcrições e página do narrador, a parte é `super-writing-video/`.
 
 ## Instalação
 
@@ -18,11 +18,12 @@ A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documen
 
 ### 2. Manual, pela pasta
 
-Copie a pasta `super-writing/` inteira para o diretório de skills da sua ferramenta (Claude Code, Codex, Gemini CLI, Antigravity e outros que leem o formato Agent Skills), com `human-writing/` ao lado dela e `super-writing-video/` se produzir vídeo ou áudio:
+Copie a pasta `super-writing/` inteira para o diretório de skills da sua ferramenta (Claude Code, Codex, Gemini CLI, Antigravity e outros que leem o formato Agent Skills), com `human-writing/` e `spoken-writing/` ao lado dela e `super-writing-video/` se produzir vídeo:
 
 ```bash
 cp -r super-writing ~/.claude/skills/super-writing
 cp -r human-writing ~/.claude/skills/human-writing
+cp -r spoken-writing ~/.claude/skills/spoken-writing
 cp -r super-writing-video ~/.claude/skills/super-writing-video
 ```
 
@@ -30,7 +31,7 @@ Ajuste o destino ao diretório da sua ferramenta. Manter as partes lado a lado �
 
 ### 3. Colar só o núcleo, para web sem arquivos
 
-Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/` e os scripts, então tarefas que pediriam um módulo específico rodam só com o núcleo. Para humanizar nesse ambiente, cole também o núcleo de `human-writing/SKILL.md`; para vídeo, o de `super-writing-video/SKILL.md`.
+Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/` e os scripts, então tarefas que pediriam um módulo específico rodam só com o núcleo. Para humanizar nesse ambiente, cole também o núcleo de `human-writing/SKILL.md`; para texto ouvido, o de `spoken-writing/SKILL.md`; para vídeo, o de `super-writing-video/SKILL.md`.
 
 ## Licença
 
@@ -52,8 +53,8 @@ python3 scripts/validate_graph.py --ci --check-external-links
 # CI mínimo: validate_graph + bateria de testes + higiene de prefixo + sincronia de versão entre as partes
 python3 scripts/ci_check.py --ci --with-sibling
 
-# Analisar ritmo, MATTR-50, MTLD, ancoragem, aberturas, conectivos, flesch_pt, triagem, --por-frase, --genero e lint PT-BR
-python3 scripts/analyze.py arquivo.md --triagem --lint --publicado --por-frase --genero noticia --json
+# Analisar ritmo, MATTR-50, MTLD, ancoragem, aberturas, conectivos, flesch_pt, --por-frase, --genero e lint PT-BR
+python3 scripts/analyze.py arquivo.md --lint --publicado --por-frase --genero noticia --json
 python3 scripts/analyze.py --diff fonte.txt rascunho.txt --json
 python3 scripts/analyze.py --against rascunho.txt amostra1.txt amostra2.txt
 python3 scripts/analyze.py arquivo.srt --transcricao --json

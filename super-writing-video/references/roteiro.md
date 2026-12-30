@@ -5,7 +5,7 @@ Consultar ao montar ou revisar roteiro de vídeo ou áudio. Dispensar em texto s
 Use só os elementos que o formato pede:
 - Abertura: [ganchos.md](ganchos.md) (se trabalhar_abertura; senão +~1127 tokens est. fora da rota)
 - Ciclos por trecho: [ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota)
-- Forma falada: `spoken` (`super-writing`, fora da rota: +~6679 tokens est.)
+- Forma falada: parte `spoken-writing` (fora desta parte)
 - Entrega em dois arquivos sincronizados (diretor e narração): [roteiro-entrega.md](roteiro-entrega.md) (se entregar_dois_arquivos; senão +~1451 tokens est. fora da rota)
 - Embalagem de plataforma e CTA de abertura animado: [youtube.md](youtube.md) (se entregar_titulo_ou_capa ou cta_abertura_animado; senão +~2235 tokens est. fora da rota)
 - Página de leitura por blocos: [narracao.md](narracao.md) (se entregar_pagina_narrador; senão +~1629 tokens est. fora da rota)
@@ -56,7 +56,7 @@ Na abertura, alinhe o gancho triplo (texto na tela, imagem e fala na mesma apost
 Canal divergente, só repetindo o vizinho ou só funcionando apoiado no outro se realinha antes de gravar. Sem acesso a áudio ou imagem final, declare que a conferência é análise do plano.
 
 ### 5. Forma falada
-Escreva uma ideia por respiração, repita nomes e números decisivos e marque pausa e ênfase só nas viradas; roteiro inteiro marcado vira partitura que ninguém segue. Quem ouve agrupa as palavras pela prosódia: fronteira de pausa onde a sintaxe vira, um acento principal por bloco, variação melódica média e velocidade pela densidade, com pausa depois de número e nome; correr para caber no tempo cobra compreensão, então corte texto. Palavra e imagem que se correspondem chegam juntas; na tela vai palavra-chave ou número, não a frase inteira narrada em ritmo rápido, e virada de tópico ganha pausa, reinício melódico e sinal visual no mesmo instante. Base e limites em `psychology` e `spoken` da skill complementar (`spoken` (`super-writing`, fora da rota: +~6679 tokens est.)).
+Preparar a fala para o ouvido é da parte `spoken-writing`: orientação, respiração, palavra falável e tags de motor moram lá, não aqui. O que é do roteiro é o alinhamento de canais: palavra e imagem que se correspondem chegam juntas; na tela vai palavra-chave ou número, não a frase inteira narrada; virada de tópico ganha sinal visual no mesmo instante da virada falada.
 
 ## Esqueleto opcional de peça curta explicativa
 
@@ -82,7 +82,7 @@ O mesmo arquivo declara o contrato da peça. No cabeçalho, `Promessa [P1]: o qu
 
 1. Núcleo e promessa: o núcleo é nomeável numa frase e a peça curta segue uma linha só? O gancho promete o que o meio entrega, a primeira fala paga título e miniatura, a abertura passa nos testes sem som e de olhos fechados, a fixação confirma a promessa com prova ou exemplo cedo e a última frase cumpre o destino (preparando o *loop* em vídeo curto)?
 2. Arquitetura, ciclos e imagem: o esqueleto mostra núcleo, promessa, aposta, prova, blocos e destino, ou a dispensa declarada de peça direta ou crônica? Cada bloco tem previsão formulável, aposta com consequência e prazo só se real, reviravolta com pista e *rehook* sem reter resposta ([ganchos-ciclo.md](ganchos-ciclo.md) (se progressao_em_ciclos; senão +~799 tokens est. fora da rota))? Entre blocos cabe "mas" ou "portanto", ou só "e então"? Bloco que não muda aposta, conhecimento nem percepção corta, funde ou ganha a consequência que falta. Conceito central nomeado uma vez, dúvida provável verbalizada só com resposta no material e perda só real? Picos e liberações estão distribuídos e a entrega final paga acima da previsão, sem prometer retorno? Ideias abstratas têm quadro mostrável ou exemplo concreto, com marcações só nas viradas?
-3. Passadas separadas: faça uma passada em voz alta (cortando redundância e tropeço na primeira escuta, `spoken` (`super-writing`, fora da rota: +~6679 tokens est.)) e outra em silêncio (fato a fato contra a fonte). Ao mexer num trecho, releia o trecho e a emenda; nunca aprove de memória. Se a peça sair em dois arquivos, aplique a conferência de sincronia de [roteiro-entrega.md](roteiro-entrega.md) (se entregar_dois_arquivos; senão +~1451 tokens est. fora da rota) (e `scripts/check_sync.py` com Python disponível).
+3. Passadas separadas: faça a passada de escuta pela parte `spoken-writing` e outra em silêncio (fato a fato contra a fonte). Ao mexer num trecho, releia o trecho e a emenda; nunca aprove de memória. Se a peça sair em dois arquivos, aplique a conferência de sincronia de [roteiro-entrega.md](roteiro-entrega.md) (se entregar_dois_arquivos; senão +~1451 tokens est. fora da rota) (e `scripts/check_sync.py` com Python disponível).
 
 ### Revisar só a primeira frase
 

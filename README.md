@@ -5,7 +5,7 @@
 **Uma infraestrutura de escrita humana para agentes de IA, com partes especializadas dentro dela.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.23-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.24-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 
@@ -62,11 +62,11 @@ Sem acesso a arquivos, como num GPT personalizado ou Gem, cole o corpo de [`huma
 
 ## Módulos
 
-Os 37 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
+Os 36 módulos vivem em `references/`, um nível fundo, e só abrem quando a tarefa pede.
 
 **Humanização (5):** inventário do que não pode mudar, escolha da palavra só no livre, ritmo da frase sem regularidade artificial, organização visual sem molde e conferência do sentido relendo o texto inteiro contra a fonte. São as cinco peças aprovadas da `human-writing`, construída do zero pedacinho por pedacinho; o conhecimento antigo ficou fora da skill e só entrou destilado, peça por peça, depois de revisão.
 
-**Escrita (13):** voz e calibração por amostra, texto falado, narrativa, psicologia e atenção, criatividade, copy, SEO, jornalismo, argumentação, revisão independente e manutenção.
+**Escrita (12):** voz e calibração por amostra, narrativa, psicologia e atenção, criatividade, copy, SEO, jornalismo, argumentação, revisão independente e manutenção.
 
 **Vídeo (10):** ganchos e ciclo de retenção, diagnóstico de abertura, formatos, dados, transcrição, roteiro e entrega em par diretor/narração, YouTube e página do narrador.
 

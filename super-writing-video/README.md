@@ -2,7 +2,7 @@
 
 Parte da SuperWriting especializada em roteiros de vídeo e áudio, ganchos de retenção, YouTube, transcrições, entrega em par sincronizado (diretor e narração) e página do narrador. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Funciona de forma autônoma e se integra com as outras partes da SuperWriting: `super-writing` (voz, clareza, copy, storytelling e criatividade) e `human-writing`, parte construída do zero pedacinho por pedacinho, com as cinco peças aprovadas: inventário, palavra, ritmo, visual e sentido.
+Funciona de forma autônoma e se integra com as outras partes da SuperWriting: `super-writing` (voz, clareza, copy, storytelling e criatividade), `human-writing` (humanizar o texto) e `spoken-writing` (preparar a fala para ser ouvida).
 
 ## Instalação
 
@@ -18,19 +18,20 @@ A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documen
 
 ### 2. Manual, pela pasta
 
-Copie a pasta `super-writing-video/` inteira para o diretório de skills da sua ferramenta (Claude Code, Codex, Gemini CLI, Antigravity e outros que leem o formato Agent Skills), ao lado de `super-writing/` e `human-writing/`:
+Copie a pasta `super-writing-video/` inteira para o diretório de skills da sua ferramenta (Claude Code, Codex, Gemini CLI, Antigravity e outros que leem o formato Agent Skills), ao lado de `super-writing/`, `human-writing/` e `spoken-writing/`:
 
 ```bash
 cp -r super-writing-video ~/.claude/skills/super-writing-video
 cp -r super-writing ~/.claude/skills/super-writing
 cp -r human-writing ~/.claude/skills/human-writing
+cp -r spoken-writing ~/.claude/skills/spoken-writing
 ```
 
 Ajuste o destino ao diretório da sua ferramenta. Manter as partes lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão da SuperWriting.
 
 ### 3. Colar só o núcleo, para web sem arquivos
 
-Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML, junto com o núcleo de `super-writing/SKILL.md` se quiser voz e com o de `human-writing/SKILL.md` se quiser humanização. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/`, os scripts e a página do narrador em `assets/`, então roteiro e embalagem rodam só com o núcleo e a página de leitura não vai junto.
+Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML, junto com o núcleo de `super-writing/SKILL.md` se quiser voz e com o de `human-writing/SKILL.md` se quiser humanização e com o de `spoken-writing/SKILL.md` se quiser forma falada. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/`, os scripts e a página do narrador em `assets/`, então roteiro e embalagem rodam só com o núcleo e a página de leitura não vai junto.
 
 ## Licença
 

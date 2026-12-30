@@ -187,15 +187,12 @@ class TestLint40(unittest.TestCase):
         r = run(texto, args=("--json", "--lint", "--publicado"))
         self.assertEqual(r.returncode, 0, r.stderr)
         regras = {a["regra"] for a in json.loads(r.stdout)["lint"]}
-        self.assertTrue({
-            "travessao_em_excesso",
-            "vocabulario_ia_em_conjunto",
-            "contraste_falso",
-            "artefato_chatbot",
+        # Só alerta objetivo: sinal de IA é da human-writing.
+        self.assertEqual(regras, {
             "hashtag_sem_capitalizacao",
             "ponto_percentual",
             "data_relativa_publicada",
-        }.issubset(regras), regras)
+        })
 
     def test_lint_texto_limpo_sem_falso_positivo(self):
         texto = (
@@ -308,12 +305,7 @@ class TestEstilometriaDiffLint41(unittest.TestCase):
             "O prédio ergue-se como símbolo da região. Diante do exposto, o futuro é promissor."
         )
         regras = {a["regra"] for a in analyze.lint_texto(texto)}
-        self.assertTrue({
-            "titulo_title_case_ptbr",
-            "gerundio_avaliativo_final",
-            "evitacao_copula",
-            "fechamento_cliche",
-        }.issubset(regras), regras)
+        self.assertEqual(regras, {"titulo_title_case_ptbr"})
 
     def test_lint_ptbr_nao_dispara_em_titulo_correto_nem_ingles(self):
         texto = (
@@ -334,7 +326,6 @@ class TestEstilometriaDiffLint41(unittest.TestCase):
         self.assertEqual(len(achados), 2)
         sinais_f1 = set(achados[0]["sinais"])
         self.assertIn("nominalizacao_alta", sinais_f1)
-        self.assertIn("gerundio_avaliativo", sinais_f1)
         self.assertIn("sem_ancora", sinais_f1)
         self.assertTrue(any(s.startswith("frase_longa(") for s in sinais_f1))
         self.assertIn("conectivos_acumulados", achados[1]["sinais"])
@@ -356,43 +347,7 @@ class TestEstilometriaDiffLint41(unittest.TestCase):
 
 
 
-class TestTriagemInventarioDelta(unittest.TestCase):
-    def test_triagem_limpo_nao_reescreve_e_sujo_reconstroi(self):
-        limpo = ("A oficina de sábado mudou das 14h para as 10h. "
-                 "Quem já se inscreveu mantém a vaga. "
-                 "O material fica na sala 3, ao lado da biblioteca.")
-        t = analyze.triagem(limpo)
-        self.assertEqual(t["faixa"], "limpo")
-        self.assertIn("não reescrever", t["acao"])
-        self.assertIn("não é score de detector", t["aviso"])
-
-        sujo = ("Claro! Aqui está o resumo. No cenário atual, mergulhamos numa "
-                "jornada fascinante, destacando nosso compromisso robusto. "
-                "Não é sobre velocidade, é sobre clareza. "
-                "Diante do exposto, o futuro é promissor.")
-        t2 = analyze.triagem(sujo)
-        self.assertEqual(t2["faixa"], "reconstruir")
-        self.assertIn("artefato_chatbot", t2["sinais_fortes"])
-        # Fix first: custo baixo e impacto alto antes de custo médio.
-        self.assertEqual(t2["fix_first"][0], "artefato_chatbot")
-
-        pontual = "A fila caiu para 3 dias, destacando a importância do processo para todos."
-        self.assertEqual(analyze.triagem(pontual)["faixa"], "revisar_pontual")
-
-    def test_sinal_fraco_so_com_vizinho_forte(self):
-        fraco_so = "Ele chegou — cansado — e dormiu cedo naquela noite de sexta."
-        self.assertEqual(analyze.lint_texto(fraco_so), [])
-        self.assertEqual(analyze.triagem(fraco_so)["faixa"], "limpo")
-        com_vizinho = ("Não é sobre pressa, é sobre cuidado — ele chegou — "
-                       "cansado — e dormiu cedo.")
-        regras = {a["regra"] for a in analyze.lint_texto(com_vizinho)}
-        self.assertIn("travessao_em_excesso", regras)
-        self.assertIn("contraste_falso", regras)
-        for a in analyze.lint_texto(com_vizinho):
-            self.assertIn(a["forca"], ("forte", "fraco", "objetivo"))
-            self.assertIn("severidade", a)
-            self.assertIn("fix_first", a)
-
+class TestInventarioDelta(unittest.TestCase):
     def test_mascaramento_codigo_citacao_url_e_bloco_marcado(self):
         texto = (
             "Texto limpo aqui, com fato: a reunião é às 10h na sala 3.\n\n"
@@ -403,7 +358,6 @@ class TestTriagemInventarioDelta(unittest.TestCase):
             "Ela disse \"vale ressaltar que mergulhamos nisso\" e saiu."
         )
         self.assertEqual(analyze.lint_texto(texto), [])
-        self.assertEqual(analyze.triagem(texto)["faixa"], "limpo")
         # Mascaramento preserva comprimento: span continua válido no original.
         self.assertEqual(len(analyze.mascarar_para_lint(texto)), len(texto))
 
@@ -540,10 +494,7 @@ class TestTetoConcisoAnalyze(unittest.TestCase):
         self.conferir_teto(
             ("--lint", "--por-frase", "--max-linhas", "1"), 1500, 1)
 
-    def test_teto_com_triagem_e_genero(self):
-        r = self.conferir_teto(("--lint", "--por-frase", "--triagem"),
-                               1500, 30)
-        self.assertIn("triagem=reconstruir", r.stdout)
+    def test_teto_com_genero(self):
         r = self.conferir_teto(
             ("--lint", "--por-frase", "--genero", "noticia",
              "--max-chars", "300"), 300, 30)

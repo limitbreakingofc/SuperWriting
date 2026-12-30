@@ -1,6 +1,6 @@
-# Psicologia e neurociência da leitura e da fala
+# Psicologia e neurociência da leitura
 
-Consultar quando o texto precisa ser confortável de ler ou ouvir, prender, ser lembrado ou levar a agir. Dispensar em recado simples ou correção pontual. Escolha só o efeito que o problema pede, podendo ser nenhum. Cota de técnicas cria fórmula previsível.
+Consultar quando o texto precisa ser confortável de ler, prender, ser lembrado ou levar a agir. Forma falada é da parte `spoken-writing`. Dispensar em recado simples ou correção pontual. Escolha só o efeito que o problema pede, podendo ser nenhum. Cota de técnicas cria fórmula previsível.
 
 ## Conforto neurocognitivo: a forma some, o assunto fica
 
@@ -11,7 +11,7 @@ Conforto não é texto mole nem efeito garantido: é gastar a capacidade limitad
 - **Sintaxe incremental (evidência forte)**: a frase é montada palavra a palavra. Sujeito e verbo perto, dependência curta, constituinte pesado no fim, sem encaixe no meio de outro encaixe nem primeira leitura que depois desmente (*garden path*). Relação entre ideias explícita quando ela decide: conectivo de contraste e de causa ajuda sobretudo em texto difícil; conectivo só aditivo em excesso pode piorar (Kleijn et al., 2019). Referente repetido pelo nome vence sinônimo elegante quando há risco de perder de quem se fala.
 - **Sinalização e estrutura (evidência moderada, condicional)**: título, prévia, resumo e destaque ajudam quem é novo no material ou quando ele é complexo, guiando a atenção ao decisivo; sinal no lugar errado desvia, e sinal redundante pode atrapalhar quem já domina. Destaque um elemento por vez; estrutura que não espelha o conteúdo é decoração.
 - **Fluência e confiança (evidência moderada, com armadilha)**: forma fácil de processar tende a ser julgada melhor e o autor, mais competente; fluência não é verdade e não pode emprestar certeza ao que a evidência não sustenta. Confiança confortável vem de coerência, certeza calibrada, promessa paga e limite declarado. Em texto de aprender ou argumentar, algum esforço é produtivo: não remova a dificuldade que é o próprio pensamento, remova a que é só atrito.
-- **Fala e prosódia (evidência forte de mecanismo)**: quem ouve usa pausa, alongamento e melodia para agrupar palavras e decidir a sintaxe; fronteira prosódica no lugar errado ativamente induz a leitura errada. Agrupe por ideia respirável, fronteira onde a sintaxe vira, ênfase na palavra decisiva e ritmo variado sem monotonia nem rajada. Velocidade não tem número universal: material novo, complexo, ouvinte mais velho ou em segunda língua pedem mais devagar e mais pausa; faixas de palavras por minuto da literatura são em geral de inglês e de laboratório, referência fraca para português. O teste é a primeira escuta: quem ouve uma vez repete quem fez o quê e o que muda.
+- **Fala e prosódia**: quem ouve usa pausa, alongamento e melodia para agrupar palavras e decidir a sintaxe; fronteira no lugar errado induz a leitura errada. A aplicação disso ao texto é da parte `spoken-writing`, única responsável pela forma falada; aqui fica só o mecanismo.
 
 ## Escolha pelo problema
 

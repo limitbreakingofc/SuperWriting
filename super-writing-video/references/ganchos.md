@@ -20,11 +20,11 @@ Quem parou decide ficar com duas respostas rápidas: do que isto trata e o que g
 
 - Pilha de prioridade: abra pelo que está em jogo e por que importa. Só depois traga quem e como. Quando e onde ficam por último, a menos que sejam a própria aposta ou o fato da notícia. Começar por data, lugar ou bastidor cronológico atrasa o motivo de ficar.
 - Três movimentos (opcional, nunca molde fixo): primeiro, contexto que faz o público certo se reconhecer (desejo ou dor já sentidos, nas palavras dele, antes do mecanismo ou nome técnico); depois, frase curta de interrupção e contraste (dispense se o contexto já trouxer a aposta, pois interrupção encenada soa genérica); por fim, reversão contrária à expectativa dentro do mesmo tema, abrindo a pergunta que o resto paga. Reversão que troca de assunto é isca enganosa.
-- Evite o clichê de fórmula: não transforme esses movimentos num bordão repetido ("Você acha que X. Mas na verdade Y."). Quando o molde fica visível, a abertura perde força e ganha cara de IA.
+- Evite o clichê de fórmula: não transforme esses movimentos num bordão repetido ("Você acha que X. Mas na verdade Y."). Quando o molde fica visível, a abertura perde força.
 - Segunda pessoa na medida: use "você" quando erro, escolha ou resultado pertencerem a quem assiste, sem presumir fatos sobre a vida dela (`psychology` (`super-writing`, fora da rota: +~7300 tokens est.)). Em história de personagem ou notícia, mantenha o sujeito real.
 - Contraste declarado ou implícito: declare os dois polos quando o público não conhecer a base; use contraste implícito só quando a expectativa compartilhada fornecer o outro polo. Quando a reversão depender de quebrar uma crença, ancore primeiro a crença atual nas palavras dele e só então mostre a realidade oposta, completando a oscilação de um polo ao outro. Polo novo solto pode soar afirmação solta, e crença que o público não tem não se inventa para derrubar.
 - Primeira dose de valor cedo: entregue um fato, imagem ou insight que já serve sozinho dentro da própria abertura, e faça a promessa do resto nascer dele, sem adiantar a resposta maior nem resumir a peça. Abertura que só anuncia o que virá cobra espera sem pagar nada.
-- Ritmo falado: frases curtas em *staccato* funcionam só quando cada frase traz informação nova. Fragmento dramático vazio é vício de forma; se o ouvinte precisar adivinhar a ligação entre ideias, recoloque o elo (`spoken` (`super-writing`, fora da rota: +~6679 tokens est.)).
+- Ritmo do gancho: frases curtas em *staccato* funcionam só quando cada frase traz informação nova. Fragmento dramático vazio é vício de forma; preparar a fala para o ouvido é da parte `spoken-writing`.
 
 ## Contraste
 

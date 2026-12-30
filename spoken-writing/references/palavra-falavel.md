@@ -5,7 +5,7 @@ Palavra falada tem ritmo e frequência próprios, diferentes da leitura: na pág
 ## Regras
 
 **1. Conversão segura por extenso.** Número, moeda, porcentagem, data, hora e unidade saem na forma falada, sem mudar valor, precisão nem unidade: "1.250" vira "mil duzentos e cinquenta"; "R$ 49,90" vira "quarenta e nove reais e noventa centavos"; "21h" vira "nove da noite" só se o registro e a precisão permitirem — em aviso oficial, "vinte e uma horas". Número decisivo nunca arredonda nem some por economia: fato travado vence a regra. Número que a história não precisa pode sair, se for livre; o que fica ganha espaço para pousar, sem outro número colado.
-Fração, intervalo e ordem se dizem como se ouvem: "metade", "de dez a doze", "terceiro". Código, placa e telefone são dígito a dígito quando a forma é o dado.
+Fração, intervalo e ordem se dizem como se ouvem: "metade", "de dez a doze", "terceiro" (ordinal concorda: "segunda"). Negativo e unidade se ouvem inteiros: "cinco graus negativos", "cinco quilômetros", "dois quilos". Hora segue um registro só por texto: "sete e meia da noite" no coloquial, "dezenove e trinta" no formal. Código, placa e telefone são dígito a dígito, agrupados como a pessoa dita, quando a forma é o dado.
 
 **2. Sigla e marca normais primeiro.** Em motor multilíngue moderno e para narrador humano, sigla conhecida e marca se escrevem normais: expandir "NASA" ou respellar marca costuma piorar. Sigla que quem ouve não conhece expande na primeira vez com o nome que importa, e depois segue curta. Sigla que se lê letra a letra e a que virou palavra são decisões do uso real, não da grafia.
 Não dispara em sigla travada na forma com leitura combinada no pedido: manda o combinado.
@@ -17,7 +17,7 @@ Nome difícil sem pronúncia confirmada não ganha grafia inventada. Na dúvida 
 
 **5. Cacofonia e tropeço de boca.** Sequência que a boca embaralha — sibilantes empilhadas, rima involuntária que distrai, eco de terminação — sai quando há equivalente no mesmo grau e registro. Sem equivalente honesto, fica: tropeço pequeno vence palavra errada.
 
-**6. Registro oral do autor.** Contração, ordem direta e palavra do dia a dia entram onde o registro permite; forma cheia fica onde carrega peso ou gravidade — aviso, luto, sentença. Sem gíria, hesitação, intimidade ou saudação inventadas: tom se diz, não se encena. Sem amostra do autor, mandam o gênero e a formalidade do texto revisado.
+**6. Registro oral do autor.** Contração, ordem direta e palavra do dia a dia entram onde o registro permite; forma cheia fica onde carrega peso ou gravidade — aviso, luto, sentença. Sem gíria, hesitação, intimidade ou saudação inventadas: tom se diz, não se encena. Firmeza do tamanho da evidência: fato sustentado se afirma sem "acho que" ou "meio que" por hábito de fala; incerteza real fica, dizendo o que falta saber. Sem amostra do autor, mandam o gênero e a formalidade do texto revisado.
 
 **7. Referência visual e artefato de página.** "Abaixo", "clique aqui", link, tabela e parêntese não se ouvem. Com tela no contrato, ficam; só áudio, viram instrução ouvível ("o link está na descrição") ou saem declarados fora do texto. Parêntese vira frase ou travessão curto; o que é nota de página não vira fala.
 

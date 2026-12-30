@@ -7,7 +7,7 @@ Cada regra nomeia a restrição de onde nasceu e quando não dispara. Fato trava
 ## Regras
 
 **1. Quadro antes do detalhe.** Coisa nova precisa de âncora antes: assunto e aposta primeiro, detalhe depois. Quem ouve o detalhe sem quadro guarda número solto e perde o porquê.
-Não dispara dentro de fio já estabelecido: repetir o quadro a cada frase vira anúncio.
+Não dispara dentro de fio já estabelecido: repetir o quadro a cada frase vira anúncio. Com imagem no contrato, a fala aponta onde olhar e dá tempo de ver, sem descrever o que já se vê; só áudio, identifica pessoa, gesto e o que mudou sem depender de "aqui" ou "isso".
 
 **2. Pessoa entra com papel.** Nome decisivo chega com a função que ancora — "a prefeita, Ana Souza, anunciou" — e só fica se voltar depois. Nome que nunca volta ocupa memória curta à toa; sai ou vira só o papel, se o nome não for travado.
 Não dispara quando a lista de nomes é o próprio assunto; aí cada nome ganha um gancho curto que o diferencie.

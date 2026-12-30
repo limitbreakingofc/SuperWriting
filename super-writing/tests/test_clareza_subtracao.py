@@ -51,7 +51,7 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
 
     def test_nucleo_dentro_do_teto_e_versao_nao_publicada(self):
         self.assertLessEqual(round(len(self.nucleo) / 3.8), 5000)
-        self.assertIn('version: "4.23"', self.nucleo)
+        self.assertIn('version: "4.24"', self.nucleo)
         changelog = ler("CHANGELOG.md")
         self.assertIn("## 4.8", changelog)
         self.assertIn("## 4.10", changelog)
@@ -97,7 +97,7 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
         self.assertIn("plano por promessa ou tentativa por resultado",
                       self.nucleo)
         self.assertIn("conclusão do autor mandam", self.nucleo)
-        self.assertIn("dois problemas independentes", self.nucleo)
+        self.assertIn("humanização é da `human-writing`", self.nucleo)
         self.assertIn("amostra autorizada sobrepõe o padrão", self.nucleo)
         self.assertIn("Amostra sobrepõe o padrão", self.voice)
         self.assertIn("Delta do leitor", self.copy)

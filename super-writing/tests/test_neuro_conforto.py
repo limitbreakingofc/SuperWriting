@@ -3,6 +3,7 @@ import pathlib, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 VIDEO = ROOT.parent / "super-writing-video"
+SPOKEN = ROOT.parent / "spoken-writing"
 
 
 def ler(base, rel):
@@ -14,7 +15,7 @@ class TestNeuroConforto(unittest.TestCase):
     def setUpClass(cls):
         cls.nucleo = ler(ROOT, "SKILL.md")
         cls.psy = ler(ROOT, "references/psychology.md")
-        cls.spoken = ler(ROOT, "references/spoken.md")
+        cls.spoken = ler(SPOKEN, "references/respiracao.md") + ler(SPOKEN, "references/palavra-falavel.md")
         cls.video = ler(VIDEO, "SKILL.md")
         cls.roteiro = ler(VIDEO, "references/roteiro.md")
 
@@ -43,20 +44,17 @@ class TestNeuroConforto(unittest.TestCase):
 
     def test_fala_prosodia_e_velocidade_sem_numero_universal(self):
         self.assertIn("fronteira no lugar errado induz a leitura errada",
-                      self.spoken)
+                      self.psy)
         self.assertIn("não há palavras-por-minuto universal", self.spoken)
-        self.assertIn("corte texto antes de correr", self.spoken)
-        self.assertIn("primeira escuta", self.psy)
+        self.assertIn("nunca acelera a voz", self.spoken)
 
     def test_nucleo_e_video_aplicam_conforto(self):
         self.assertIn("a carga deve ser só do assunto", self.nucleo)
         self.assertIn("forma previsível, conteúdo pode surpreender",
                       self.nucleo)
         self.assertLessEqual(round(len(self.nucleo) / 3.8), 5000)
-        self.assertIn("Conforto de quem ouve", self.video)
-        self.assertIn("nunca se corre para caber no tempo", self.video)
-        self.assertIn("fronteira de pausa onde a sintaxe vira",
-                      self.roteiro)
+        self.assertIn("spoken-writing", self.video)
+        self.assertIn("palavra-chave ou número", self.roteiro)
 
 
 if __name__ == "__main__":
@@ -67,7 +65,7 @@ class TestNeuroAprofundado(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.psy = ler(ROOT, "references/psychology.md")
-        cls.spoken = ler(ROOT, "references/spoken.md")
+        cls.spoken = ler(SPOKEN, "references/respiracao.md") + ler(SPOKEN, "references/palavra-falavel.md")
         cls.roteiro = ler(VIDEO, "references/roteiro.md")
 
     def test_leitura_aprofundada(self):
@@ -80,11 +78,10 @@ class TestNeuroAprofundado(unittest.TestCase):
             self.assertIn(marca, self.psy)
 
     def test_fala_aprofundada(self):
-        for marca in ("fronteira é pacote, não silêncio isolado",
-                      "Um acento principal por bloco",
-                      "Variação melódica média", "Proteja o meio",
-                      "Velocidade pela densidade",
-                      "Clareza é articulação antes de lentidão"):
+        for marca in ("uma ideia por fôlego",
+                      "uma ênfase principal por grupo",
+                      "Velocidade segue a densidade",
+                      "Firmeza do tamanho da evidência"):
             self.assertIn(marca, self.spoken)
         self.assertIn("palavra-chave ou número", self.roteiro)
 

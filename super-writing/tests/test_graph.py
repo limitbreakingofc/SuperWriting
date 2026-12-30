@@ -16,9 +16,10 @@ class TestGrafoCore(unittest.TestCase):
         r = route.resolver(self.grafo, ["ajuste_local"])
         self.assertEqual(r["modulos"], [])
 
-    def test_texto_falado_com_amostra_carrega_voice(self):
-        r = route.resolver(self.grafo, ["texto_falado"], ["calibrar_com_amostra"])
-        self.assertEqual(r["modulos"], ["spoken", "voice"])
+    def test_sem_rota_falada_na_geral(self):
+        # Forma falada é da spoken-writing, não desta parte.
+        self.assertNotIn("texto_falado", self.grafo["entradas"])
+        self.assertNotIn("spoken", self.grafo["modulos"])
 
     def test_narrativa_tema_saturado_carrega_creativity(self):
         r = route.resolver(self.grafo, ["cena_ou_narrativa"], ["tema_saturado"])
@@ -26,13 +27,13 @@ class TestGrafoCore(unittest.TestCase):
 
     def test_ciclo_requer_reprova(self):
         g = copy.deepcopy(self.grafo)
-        g["ligacoes"].append({"origem": "voice", "tipo": "requer", "destino": "spoken"})
-        g["ligacoes"].append({"origem": "spoken", "tipo": "requer", "destino": "voice"})
+        g["ligacoes"].append({"origem": "voice", "tipo": "requer", "destino": "storytelling"})
+        g["ligacoes"].append({"origem": "storytelling", "tipo": "requer", "destino": "voice"})
         self.assertTrue(any("ciclo" in e for e in validate_graph.validar(g)))
 
     def test_condicao_e_entrada_desconhecidas(self):
         with self.assertRaises(ValueError):
-            route.resolver(self.grafo, ["texto_falado"], ["inventada"])
+            route.resolver(self.grafo, ["calibrar_voz"], ["inventada"])
         with self.assertRaises(ValueError):
             route.resolver(self.grafo, ["inventada"])
 
@@ -41,7 +42,7 @@ class TestGrafoCore(unittest.TestCase):
         self.assertIn(route.indice_texto(self.grafo), skill)
 
     def test_compacto_coincide_com_resolvedor(self):
-        combos = [(["ajuste_local"], []), (["texto_falado"], ["calibrar_com_amostra"])]
+        combos = [(["ajuste_local"], []), (["calibrar_voz"], ["perfil_ou_generos"])]
         for entradas, conds in combos:
             r = route.resolver(self.grafo, entradas, conds)
             linhas = route.compacto(r).splitlines()
@@ -113,13 +114,11 @@ class TestGrafoCore(unittest.TestCase):
         self.assertFalse(simples["acima_do_teto"])
         self.assertIsNone(simples["aviso_teto"])
         completa = route.orcamento_rota(
-            route.resolver(self.grafo, ["texto_falado"],
-                           ["calibrar_com_amostra", "perfil_ou_generos"]),
+            route.resolver(self.grafo, ["calibrar_voz"],
+                           ["perfil_ou_generos"]),
             self.grafo)
         self.assertEqual(completa["classe_rota"], "completa")
-        self.assertTrue(completa["acima_do_teto_simples"])
         self.assertFalse(completa["acima_do_teto"])
-        self.assertIn("teto de rota simples", completa["aviso_teto"])
         # Todas as condições realizáveis juntas.
         gigante = route.orcamento_rota(
             route.resolver(self.grafo, list(self.grafo["entradas"]),

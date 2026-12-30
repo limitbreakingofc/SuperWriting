@@ -495,7 +495,7 @@ def validar(grafo=None, check_external_links=False, timeout=10):
     for arquivo in [ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md")):
         texto = arquivo.read_text(encoding="utf-8")
         if "—" in texto:
-            erros.append(f"{arquivo.name}: contém travessão (—), evitando priming de sinal de IA")
+            erros.append(f"{arquivo.name}: contém travessão (—); a prosa da skill não usa travessão")
         texto_sem_codigo = re.sub(
             r"```.*?```",
             lambda m: "\n" * m.group(0).count("\n"),

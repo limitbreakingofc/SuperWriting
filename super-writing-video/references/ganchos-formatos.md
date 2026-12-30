@@ -5,7 +5,7 @@ Consultar quando o tema ou o pedido justificam comparar abordagens de abertura o
 ## Formatos diretos
 
 - Indicativo: diz de saída o assunto e para quem é, filtrando quem fica; útil quando o público certo vale mais que o clique de qualquer um. Indicar não é resumir: nomeie o assunto e deixe o desfecho aberto.
-- Visual: a primeira imagem mostra conflito, resultado ou objeto fora do lugar antes da explicação. Quem assiste sem som entende o que está em jogo, e a fala nomeia o que a imagem abriu sem descrever o que já se vê (`spoken` (`super-writing`, fora da rota: +~6679 tokens est.)). Padrão visual próprio ajuda a reconhecer a peça de relance, desde que ligado ao assunto e à voz; copiado por todo mundo, satura e vira ruído. Quando saturar, troque a forma mantendo a promessa reconhecível. Quadros visuais ao longo do vídeo moram em [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota).
+- Visual: a primeira imagem mostra conflito, resultado ou objeto fora do lugar antes da explicação. Quem assiste sem som entende o que está em jogo, e a fala nomeia o que a imagem abriu sem descrever o que já se vê. Padrão visual próprio ajuda a reconhecer a peça de relance, desde que ligado ao assunto e à voz; copiado por todo mundo, satura e vira ruído. Quando saturar, troque a forma mantendo a promessa reconhecível. Quadros visuais ao longo do vídeo moram em [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota).
 
 ## Arquétipos opcionais
 

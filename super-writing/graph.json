@@ -1,17 +1,14 @@
 {
  "versao": 1,
  "orcamento": {
-  "teto_rota_simples_tokens_est": 8240,
-  "teto_rota_completa_tokens_est": 9760,
-  "justificativa": "Medido em 2026-12-29 (chars/3.8, núcleo mais módulos), após humanização e organização visual saírem para a skill human-writing: maior rota simples manutencao ~7847; maior rota completa realizável texto_falado com calibrar_com_amostra e perfil_ou_generos ~9311. Tetos são o máximo medido de cada classe mais cerca de 5% para edição pequena; validate_graph reprova rota canônica acima do teto e teto mais de 15% acima do máximo medido, então recalibrar exige nova medição."
+  "teto_rota_simples_tokens_est": 8100,
+  "teto_rota_completa_tokens_est": 8100,
+  "justificativa": "Medido em 2026-12-30 (chars/3.8, núcleo mais módulos), após humanização sair para human-writing e forma falada para spoken-writing: maior rota simples e completa manutencao ~7713; segunda completa calibrar_voz com perfil_ou_generos ~7553. Tetos são o máximo medido de cada classe mais cerca de 5% para edição pequena; validate_graph reprova rota canônica acima do teto e teto mais de 15% acima do máximo medido, então recalibrar exige nova medição."
  },
  "entradas": {
   "ajuste_local": [],
   "calibrar_voz": [
    "voice"
-  ],
-  "texto_falado": [
-   "spoken"
   ],
   "cena_ou_narrativa": [
    "storytelling"
@@ -55,11 +52,6 @@
    "caminho": "references/voice-calibration.md",
    "finalidade": "entrevista, perfil persistente e preservação por gênero",
    "quando": "montar perfil do zero ou adaptar entre gêneros"
-  },
-  "spoken": {
-   "caminho": "references/spoken.md",
-   "finalidade": "forma falada",
-   "quando": "texto será ouvido"
   },
   "storytelling": {
    "caminho": "references/storytelling.md",
@@ -117,7 +109,6 @@
   }
  },
  "condicoes": [
-  "calibrar_com_amostra",
   "perfil_ou_generos",
   "tema_saturado"
  ],
@@ -125,12 +116,6 @@
  "acoes": [],
  "verificacoes": [],
  "ligacoes": [
-  {
-   "origem": "spoken",
-   "tipo": "ativa_se",
-   "destino": "voice",
-   "condicao": "calibrar_com_amostra"
-  },
   {
    "origem": "voice",
    "tipo": "ativa_se",
@@ -185,7 +170,6 @@
  "modo_por_entrada": {
   "ajuste_local": "precisao",
   "calibrar_voz": "autoral",
-  "texto_falado": "autoral",
   "cena_ou_narrativa": "autoral",
   "converter": "autoral",
   "escolher_ideia": "autoral",

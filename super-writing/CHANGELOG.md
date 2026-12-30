@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.23**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com quatro partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As quatro partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.24**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com quatro partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As quatro partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,15 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.24
+
+Auditoria de fronteira: humanizar tem uma dona por superfície e nenhuma outra. `human-writing` é a única responsável por humanizar texto e remover característica de IA; `spoken-writing`, a única por preparar texto revisado para ser ouvido. O que sobrava nas outras partes saiu, para a IA não receber duas regras para o mesmo trabalho.
+
+- Parte de escrita em geral: módulo falado antigo apagado com sua rota e ligações no grafo; analisador sem sinais de característica de IA e sem triagem, restando só lint objetivo conferível; prosa de humanização virou ponteiro curto para a dona.
+- Parte de vídeo: forma falada enxugada a ponteiro para `spoken-writing`, mantendo só alinhamento palavra/imagem e sinal visual na virada; característica de IA apontada para `human-writing`. Página do narrador e par diretor/narração ficam, são entrega de vídeo.
+- Quatro detalhes únicos do módulo apagado migraram enxutos para a `spoken-writing`: velocidade pela densidade, ordinal/negativo/unidade/hora por registro, firmeza do tamanho da evidência e fala apontando imagem sem descrever o que já se vê.
+- Limite honesto: remover duplicação reduz confusão de rota e custo de contexto; ganho de resultado segue sem medição comparativa nova nesta versão.
 
 ## 4.23
 
