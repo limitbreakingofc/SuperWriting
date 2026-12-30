@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Eval determinístico da spoken-writing: com skill contra sem skill.
+
+Não chama modelo nem gera áudio. Recebe saídas já geradas em JSON
+{caso: texto} e pontua só o que código decide: travado na forma
+preservado, sinal restante, achados do verificador e texto já falável
+devolvido igual. Compreensão após uma escuta, lembrança, tropeço,
+transcrição e preferência cega continuam julgamento humano.
+
+Uso:
+  python3 eval_spoken_writing.py --sem-skill base.json --com-skill skill.json
+  python3 eval_spoken_writing.py --disparo respostas.json
+
+--disparo recebe {consulta: skill_escolhida} e pontua contra
+triggers.json, separando dev e held_out. Sem saída, nada é medido.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parent / "scripts"))
+from verificar_falado import verificar  # noqa: E402
+
+
+def pontuar_casos(saidas):
+    casos = json.loads(
+        (AQUI / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
+    linhas = []
+    for caso in casos:
+        texto = saidas.get(caso["id"])
+        if texto is None:
+            linhas.append({"caso": caso["id"], "medido": False})
+            continue
+        faltando = [t for t in caso["travados_forma"]
+                    if t.lower() not in texto.lower()]
+        sinais = [s for s in caso["sinais"] if s.lower() in texto.lower()]
+        erros = [a["tipo"] for a in verificar(texto, sem_tela=True)
+                 if a["severidade"] == "erro"]
+        linhas.append({
+            "caso": caso["id"], "medido": True,
+            "preservou_travado_na_forma": not faltando,
+            "faltando": faltando, "sinais_restantes": sinais,
+            "erros_verificador": erros,
+            "limpo_igual": (texto.strip() == caso["fonte"].strip())
+            if caso.get("limpo") else None,
+        })
+    return linhas
+
+
+def resumo(linhas):
+    medidos = [l for l in linhas if l["medido"]]
+    if not medidos:
+        return {"medidos": 0}
+    return {
+        "medidos": len(medidos),
+        "preservou_travado_na_forma":
+            sum(l["preservou_travado_na_forma"] for l in medidos),
+        "sem_sinal_restante":
+            sum(not l["sinais_restantes"] for l in medidos),
+        "sem_erro_verificador":
+            sum(not l["erros_verificador"] for l in medidos),
+    }
+
+
+def pontuar_disparo(respostas):
+    dados = json.loads(
+        (AQUI / "triggers.json").read_text(encoding="utf-8"))
+    resultado = {}
+    for grupo in ("dev", "held_out"):
+        itens = dados[grupo]
+        acertos = sum(1 for i in itens
+                      if respostas.get(i["consulta"]) == i["esperado"])
+        resultado[grupo] = {"acertos": acertos, "total": len(itens)}
+    return resultado
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--sem-skill")
+    p.add_argument("--com-skill")
+    p.add_argument("--disparo")
+    args = p.parse_args(argv)
+
+    saida = {}
+    for rotulo, caminho in (("sem_skill", args.sem_skill),
+                            ("com_skill", args.com_skill)):
+        if caminho:
+            saidas = json.loads(Path(caminho).read_text(encoding="utf-8"))
+            linhas = pontuar_casos(saidas)
+            saida[rotulo] = {"resumo": resumo(linhas), "casos": linhas}
+    if args.disparo:
+        respostas = json.loads(Path(args.disparo).read_text(encoding="utf-8"))
+        saida["disparo"] = pontuar_disparo(respostas)
+    if not saida:
+        p.error("informe --sem-skill/--com-skill ou --disparo; "
+                "sem saída gerada, nada é medido")
+    print(json.dumps(saida, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

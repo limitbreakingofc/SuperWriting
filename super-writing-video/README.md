@@ -14,7 +14,7 @@ Três caminhos, do mais completo ao mais simples. A skill não tem dependência 
 npx skills add limitbreakingofc/SuperWriting
 ```
 
-A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as três partes da SuperWriting e o agente de destino nas opções da CLI.
+A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as quatro partes da SuperWriting e o agente de destino nas opções da CLI.
 
 ### 2. Manual, pela pasta
 

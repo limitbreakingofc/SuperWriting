@@ -1,10 +1,10 @@
 ---
 name: super-writing
-description: "Writes, rewrites, and reviews non-video text when wording, clarity, or voice matters. It does not cover humanizing text, removing AI traits, or organizing text visually for reading (human-writing), video scripts or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code. It preserves facts and author voice across languages: messages, emails, copy, SEO, and documents."
+description: "Writes, rewrites, and reviews non-video text when wording, clarity, or voice matters. It does not cover humanizing text, removing AI traits, or organizing text visually for reading (human-writing), video scripts or YouTube packaging (super-writing-video), adapting revised text to be heard or TTS tags (spoken-writing), narrated-video generation (narrated-video-clips), or code. It preserves facts and author voice across languages: messages, emails, copy, SEO, and documents."
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.22"
+  version: "4.23"
 ---
 
 # SuperWriting: escrita em geral

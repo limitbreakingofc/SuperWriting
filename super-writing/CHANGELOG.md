@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.22**, publicada em 2026-12-29 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com três partes especializadas dentro dela e versão sincronizada: `human-writing`, parte construída do zero pedacinho por pedacinho cujas cinco peças aprovadas são o inventário do texto, a escolha da palavra, o ritmo da frase, a organização visual e a conferência do sentido; `super-writing` para texto em geral; e `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador. As três partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.23**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com quatro partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para roteiro, gancho, YouTube, transcrição e página do narrador; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As quatro partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,18 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.23
+
+A parte falada entra na SuperWriting. `spoken-writing` é a segunda base construída pedacinho por pedacinho: recebe o texto já revisado pela escrita em geral, humanizado para a página quando o destino pede, e trabalha em cima dele sem refazer o trabalho das irmãs.
+
+- Núcleo roteador com mapa e grafo, quatro modos (curto, padrão, auditoria e diagnóstico) e gate falado de cinco perguntas uma vez só: sentido igual, referente claro numa escuta, cabe no fôlego, pronúncia sem ambiguidade e ganho ouvido nomeável.
+- Cinco peças do núcleo falado: contrato de escuta e inventário falado com a coluna risco sonoro, orientação para quem ouve uma vez, respiração e ritmo variado, palavra falável e escuta final contra o inventário. Cada regra nomeia a restrição de escuta de onde nasceu e quando não dispara.
+- Saída padrão é texto limpo pronto para ler. Tag só entra com motor nomeado, em três adaptadores que traduzem intenção declarada sem mudar palavra: Google em duas rotas separadas, Cloud com SSML por família de voz e Gemini sem SSML com estilo curto e evento inline; ElevenLabs com tag de atuação nos modelos novos; Muse em texto puro, com a intenção inteira em pontuação, quebra e palavra. Orçamento de tags e linha de clareza limpa valem nos três.
+- Prova só ao gerar: aprovação do texto exato antes de gastar crédito, prévia ou A/B por risco na voz real e conferência por transcrição contra o inventário.
+- Verificador determinístico `spoken-writing/scripts/verificar_falado.py`, só biblioteca padrão: caça marcação vazada no texto limpo, artefato visual, referência a tela sem tela, número não expandido e sigla crua. Não decide naturalidade nem ênfase.
+- Fronteiras nomeadas nas descrições das quatro partes, para a falada não disparar em humanização de página, escrita do zero nem embalagem de vídeo.
+- Limite honesto: nenhum motor garante obedecer pausa, ênfase ou pronúncia, e a vantagem da parte falada sobre texto sem skill ainda não tem medição comparativa. O eval está montado com pergunta de compreensão após uma escuta; detector não é alvo.
 
 ## 4.22
 

@@ -1,10 +1,10 @@
 ---
 name: human-writing
-description: "Humanizes text, removes AI traits, or diagnoses AI traits without rewriting, rewrites stiff or robotic text naturally, clarifies confusing text without changing its numbers, or fixes a single passage, in five approved pieces: it builds the text inventory, marking each item as locked in meaning, locked in form, or free, then changes only free word choice, sentence rhythm, and visual organization, and finally rereads the whole text checking meaning against the source, preserving meaning, register, referent, relation, order, and emphasis. This part of SuperWriting was built from zero piece by piece, each piece reviewed and approved before entering. It does not cover general writing, summarizing, translating, or writing from scratch (super-writing), video scripts or YouTube packaging (super-writing-video), narrated-video generation (narrated-video-clips), or code."
+description: "Humanizes text, removes AI traits, or diagnoses AI traits without rewriting, rewrites stiff or robotic text naturally, clarifies confusing text without changing its numbers, or fixes a single passage, in five approved pieces: it builds the text inventory, marking each item as locked in meaning, locked in form, or free, then changes only free word choice, sentence rhythm, and visual organization, and finally rereads the whole text checking meaning against the source, preserving meaning, register, referent, relation, order, and emphasis. This part of SuperWriting was built from zero piece by piece, each piece reviewed and approved before entering. It does not cover general writing, summarizing, translating, or writing from scratch (super-writing), video scripts or YouTube packaging (super-writing-video), adapting revised text to be heard or TTS tags (spoken-writing), narrated-video generation (narrated-video-clips), or code."
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.22"
+  version: "4.23"
 ---
 
 # Human Writing

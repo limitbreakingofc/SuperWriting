@@ -1,0 +1,5 @@
+# Camada opcional por host (Codex/OpenAI): o núcleo portátil é o SKILL.md;
+# hosts que não conhecem este arquivo simplesmente o ignoram.
+interface:
+  short_description: "Adapts revised text to be heard aloud"
+  default_prompt: "Use $spoken-writing to adapt this already revised text to be heard: set the listening contract and spoken inventory first, then work on orientation, breathing, and speakable word choice, check the whole by a first listening, and only translate intention into engine tags when an engine is named, without changing meaning, register, or emphasis."

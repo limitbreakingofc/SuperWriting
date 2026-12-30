@@ -1,10 +1,10 @@
 ---
 name: super-writing-video
-description: "Writes and revises video scripts and spoken hooks for text watched or heard aloud. It does not cover non-video writing (super-writing), humanizing text or removing AI traits (human-writing), generating video (narrated-video-clips), or code. It applies even when weak clicks or drop-off are reported. It covers YouTube titles, thumbnails, descriptions, director/narration and teleprompter pages, and never invents facts."
+description: "Writes and revises video scripts and spoken hooks for text watched or heard aloud. It does not cover non-video writing (super-writing), humanizing text or removing AI traits (human-writing), TTS tags (spoken-writing), generating video (narrated-video-clips), or code. It applies even when weak clicks or drop-off are reported. It covers YouTube titles, thumbnails, descriptions, director/narration and teleprompter pages, and never invents facts."
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.22"
+  version: "4.23"
 ---
 
 # SuperWriting: vídeo e áudio
