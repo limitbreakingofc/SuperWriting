@@ -15,7 +15,9 @@ Contrato curto antes da estrutura: formato e duração, público e onde assiste,
 - **Escavação de repertório real.** Sem momento na fonte, pergunte ao autor por primeiro, último, melhor e pior de um tema (trabalho, viagem, problema) ou pelo momento do dia que se destacou; memória recuperada é fonte, história inventada para dar calor não é. História se escolhe também pela função: origem de uma convicção, prova de um valor abstrato ou transformação de outra pessoa, sempre com momento vivido que a sustente. Quando o autor trava no tema óbvio, escave por domínios da vida dele — relações e gostos, identidade e origem, corpo e saúde, trabalho e dinheiro — porque momento pequeno fora do nicho costuma carregar a lente. Domínio é prompt de memória, não obrigação de expor vida pessoal.
 - **Três porquês até o sentido.** Momento escolhido, pergunte por quê em camadas com o autor: razão óbvia, sentimento por baixo e, só se ele declarar, a parte que ele não diria em voz alta. É essa camada que costuma virar lente identificável ("levo meu filho à escola" → "escolhi estar presente em vez de só trabalhar"). Freio: camada profunda não se deduz nem se inventa pelo autor, nem toda peça pede confissão, e expor terceiro ou intimidade sem consentimento reprova. Sem declaração, a peça fica na camada que a fonte sustenta.
 
-Exemplo: núcleo "o mod mais baixado da semana resolve problema em vez de criar outro" sustenta ordem por importância; lista de seis mods com peso igual não tem núcleo, tem inventário.
+## Exemplo de recorte
+
+Em um teste fictício, uma lanterna ficou acesa por três horas no modo econômico. O modo forte não foi testado. Se a abertura promete escolher o melhor modo, falta a segunda medição. Restrinja a pergunta à duração no modo testado. Mostre o ajuste, o tempo medido e o limite da conclusão. O preço só entra se fizer parte da decisão solicitada.
 
 ## Par contrário
 

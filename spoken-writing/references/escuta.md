@@ -23,9 +23,9 @@ Pulou o teste: frase com duas ideias sem relação, nome sem papel, atribuição
 `scripts/verificar_falado.py` confere o que código decide — erro bloqueia, aviso pede justificativa dita:
 
 - **Texto limpo** (`--sem-tela --inventario inv.json`): marcação de motor vazada (SSML, `<tags>`, `[tags]`, IPA), artefato visual (markdown, link, e-mail, código, colchete), parêntese, referência a tela, moeda/porcentagem/hora/data/ordinal não expandidos, dígito, caixa alta em sequência, sigla crua, símbolo, frase longa, ritmo uniforme, bloco longo, cotas de vírgula/reticências/exclamação e schema/literais do inventário de 7 campos.
-- **Versão marcada** (`--motor MOTOR --limpo limpo.txt --inventario inv.json`): compatibilidade de sintaxe por motor (3 rotas Google, ElevenLabs `v4`/`v3`/`v2`, Muse), orçamento de tags, linha de clareza limpa, limite de bytes e divergência de palavra contra o texto limpo.
+- **Versão marcada** (`--motor MOTOR --limpo limpo.txt --inventario inv.json`): estrutura XML de trechos SSML e compatibilidade básica de sintaxe por motor (3 rotas Google, ElevenLabs `v4`/`v3`/`v2`, Muse), orçamento de tags, linha de clareza limpa, limite de bytes e divergência de palavra contra o texto limpo.
 
-Verificador verde não prova naturalidade, ênfase nem voz: isso é do ouvido.
+Antes de consultar a fonte, responda a partir da fala: quem afirmou, o que aconteceu, quanto e sob qual condição? Compare as respostas com o inventário, inclusive sinal, unidade e grau de certeza. O verificador não confirma números por extenso. Sem áudio, declare apenas revisão textual se houver pedido de avaliação. Uma simulação não comprova o resultado do motor.
 
 ## Correção mínima
 

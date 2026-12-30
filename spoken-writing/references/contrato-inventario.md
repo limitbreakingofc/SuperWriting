@@ -27,7 +27,9 @@ Preencha só o que o pedido dá ou o destino implica. Faltou algo que muda o cen
 
 ## 2. Reuso do inventário e schema
 
-Se o texto veio da `human-writing`, **reaproveite** o inventário sem refazê-lo do zero e apenas acrescente a coluna `risco_sonoro`. Na transição da página para o áudio, número, hora, moeda e porcentagem passam de `travado na forma` para `travado` + `risco_sonoro` (saem por extenso mantendo o valor exato); código, placa, telefone e sigla/marca literal seguem `travado na forma`.
+Se o texto veio da `human-writing`, **reaproveite** o inventário sem refazê-lo do zero e acrescente `risco_sonoro` a cada item. Guarde o inventário original para a comparação final. Na transição da página para o áudio, número, hora, moeda e porcentagem passam de `travado na forma` para `travado` + `risco_sonoro` (saem por extenso mantendo o valor exato); código, placa, telefone e sigla/marca literal seguem `travado na forma`.
+
+Para uma quantidade, guarde o valor **com unidade e sinal** em `item`, coloque `literal: null` e registre a leitura em `risco_sonoro`. Para um código como LA 3412, preserve o literal mesmo com dígitos. Separe do inventário da fala os itens transferidos para notas e confira cada um contra a fonte. Passe ao verificador apenas o inventário correspondente ao texto narrado.
 
 Se rodar sem inventário prévio, classifique cada item (menor informação capaz de mudar sentido) como **travado** (sentido fixo; forma pode variar no mesmo grau), **travado na forma** (literal caractere a caractere) ou **livre** (forma sem sentido, voz nem ênfase), perguntando se mudar afeta: quem afirma/atribui; o quê/quanto/quando/onde; condição/exceção/ordem; certeza ou obrigação (`pode`, `deve`, `é vedado`, `talvez`, `até`, `nunca`); negação/quantificador e alcance; avaliação/conclusão do autor; relação entre ideias; objetivo da pergunta; voz/registro. Qualquer "sim" ou dúvida marca **travado**; nenhum "sim" marca **livre**.
 
@@ -37,9 +39,9 @@ Só `auditoria` escreve JSON em schema fechado (sete campos exatos; `marca` só 
 
 ```json
 [
-  {"item": "horário de fechamento", "marca": "travado", "literal": null,
+  {"item": "fechamento às 21h", "marca": "travado", "literal": null,
    "referente": "a clínica", "relacao": null, "restricao": null,
-   "risco_sonoro": "hora em dígito: forma falada sem mudar precisão"},
+   "risco_sonoro": "ler às vinte e uma horas"},
   {"item": "instrução do link", "marca": "livre", "literal": null,
    "referente": "o formulário", "relacao": null, "restricao": "só áudio, sem tela",
    "risco_sonoro": "referência visual: 'abaixo' não se ouve"},
@@ -55,7 +57,7 @@ Só `auditoria` escreve JSON em schema fechado (sete campos exatos; `marca` só 
 |---|---|---|---|
 | "a clínica passou a fechar às 21h" | horário | travado + risco | valor igual; "nove da noite" só se registro e precisão permitirem |
 | "clique no link abaixo" (só áudio) | referência visual | livre + risco | vira instrução ouvível ou sai para `Notas acompanhantes:`; com tela, fica |
-| "a NASA confirmou" | sigla conhecida | travado na forma, sem risco | escreve normal; expandir piora em motor multilíngue moderno |
+| "a NASA confirmou" | sigla conhecida | travado na forma, sem risco | teste a grafia original antes de considerar uma expansão |
 | "foram 1.250 inscritos" | número | travado + risco | por extenso, mesmo valor: "mil duzentos e cinquenta inscritos" |
 | "segundo a prefeitura, até 300 pessoas podem ter sido afetadas" | atribuição, `até`, `podem` | travado | possibilidade atribuída não pode virar fato |
 | texto já falável, ritmo bom | tudo | — | volta igual; mexer sem ganho ouvido reprova |

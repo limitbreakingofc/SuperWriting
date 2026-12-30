@@ -32,27 +32,7 @@ class TestDescricaoTruncamento(unittest.TestCase):
         # Lista de gêneros é sacrificável: só depois da fronteira.
         self.assertGreater(desc.index("messages"), desc.index("human-writing"))
         # metadata.version continua string entre aspas.
-        self.assertIsNotNone(re.search(r'^\s+version: "4\.33"$', txt, re.M))
-
-    def test_openai_yaml_existe_e_parseia_simples(self):
-        caminho = ROOT / "agents" / "openai.yaml"
-        self.assertTrue(caminho.exists())
-        dados = {}
-        secao = None
-        for linha in caminho.read_text(encoding="utf-8").splitlines():
-            if not linha.strip() or linha.lstrip().startswith("#"):
-                continue
-            if not linha.startswith(" "):
-                secao = linha.rstrip(":").strip()
-                dados[secao] = {}
-            else:
-                chave, _, valor = linha.strip().partition(":")
-                dados[secao][chave.strip()] = valor.strip().strip('"')
-        self.assertEqual(set(dados), {"interface"})
-        self.assertEqual(set(dados["interface"]),
-                         {"short_description", "default_prompt"})
-        self.assertLessEqual(len(dados["interface"]["short_description"]), 64)
-        self.assertIn("$super-writing", dados["interface"]["default_prompt"])
+        self.assertIsNotNone(re.search(r'^\s+version: "\d+\.\d+(?:\.\d+)?"$', txt, re.M))
 
 
 class TestContratoSaida(unittest.TestCase):

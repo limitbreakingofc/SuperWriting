@@ -1,12 +1,12 @@
 # Prova: só quando vai gerar áudio
 
-Regra nenhuma garante o que o motor faz: todo motor ignora ou erra alguma marcação, e alguns ignoram em silêncio. Prova é conferir o áudio gerado contra o inventário antes de gastar a rodada completa. Sem geração, esta peça não entra — texto limpo conferido na escuta é a entrega.
+Uma marcação aceita pelo motor ainda pode ter efeito diferente do esperado. Prova é conferir o áudio gerado contra o inventário antes de gastar a rodada completa. Sem geração, esta peça não entra — texto limpo conferido na escuta é a entrega.
 
 ## Ordem
 
 1. **Aprovação do texto exato e consentimento.** A pessoa aprova o texto exato na versão do motor escolhido antes de geração que custa crédito ou cota. Qualquer edição depois pede aprovação nova; escolher uma prévia não aprova o todo. Voz clonada ou replicada exige voz própria ou consentimento documentado.
 2. **Prévia e A/B por risco com calibração de custo.** Teste primeiro as linhas arriscadas nesta ordem: abertura; primeira ocorrência de cada marcação; leitura não confirmada de nome, número ou sigla; retorno depois de trecho baixo; fechamento. Rascunhos iniciais de ritmo e pronúncia podem usar modelo econômico da mesma família (ex.: `Flash v2.5` no ElevenLabs) quando compatível, mas aprove sempre a amostra crítica no modelo e na voz finais. Custo e o que não foi testado são declarados antes.
-3. **Mesma base nas variantes.** Mesma voz, mesmo modelo e, quando o motor permite, mesma semente — para a diferença ouvida ser do texto, não do sorteio. Modelo e voz ficam registrados por trecho; troca silenciosa de modelo no meio reprova.
+3. **Mesma base nas variantes.** Altere uma variável por comparação. Mantenha a voz, o modelo e, quando possível, a semente. Alterne a ordem de reprodução, oculte a identificação e aceite empate. Primeiro confira se quem ouviu recorda os dados e as condições. Só compare naturalidade entre versões fiéis. Modelo e voz ficam registrados por trecho; troca silenciosa de modelo no meio reprova.
 4. **Geração e transcrição.** Gere e transcreva de volta contra o inventário: palavra comida ou trocada, tag lida em voz alta, número ouvido errado, idioma ou sotaque errados bloqueiam a entrega. Transcrição não julga emoção, ênfase nem naturalidade: ouvido humano decide.
 5. **Correção mínima no trecho.** Falhou um trecho, regenere só ele, com contexto anterior e seguinte quando o motor aceita. Texto mudou, aprovação nova no trecho; não regere o aprovado.
 
@@ -37,7 +37,7 @@ Par contrário: gerar a rodada completa para "ver como fica" gasta crédito e en
 
 - [ ] texto exato aprovado antes de custo; consentimento confirmado para voz clonada
 - [ ] prévia/A/B nas linhas arriscadas; custo, modelo e não-testado declarados
-- [ ] voz, modelo e semente iguais nas variantes; registrados por trecho
+- [ ] voz, modelo e semente quando disponível registrados por trecho. Dados e condições corretos antes de avaliar preferência
 - [ ] transcrição conferida contra o inventário; ouvido decidiu o resto
 - [ ] correção só no trecho que falhou, com contexto
 - [ ] diagnóstico na ordem: respelling, marcação, ajuste, roteiro, quebra

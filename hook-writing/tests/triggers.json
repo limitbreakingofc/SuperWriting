@@ -1,18 +1,14 @@
 {
- "dev": [
-  {
-   "texto": "estrutura esse roteiro",
-   "dispara": true
-  },
-  {
-   "texto": "humaniza esse texto",
-   "dispara": false
-  }
- ],
- "held_out": [
-  {
-   "texto": "ordena os blocos desse vídeo",
-   "dispara": true
-  }
- ]
+  "dev": [
+    {"texto": "Crie duas aberturas para esta reportagem.", "dispara": true},
+    {"texto": "Onde o meu gancho perde o ouvinte? Só diagnostique.", "dispara": true},
+    {"texto": "Estruture o roteiro inteiro sem escrever o gancho.", "dispara": false},
+    {"texto": "Corrija só o acento da palavra no gancho.", "dispara": false}
+  ],
+  "held_out": [
+    {"texto": "Escolha qual destas primeiras falas sustenta melhor a promessa.", "dispara": true},
+    {"texto": "Qual fala literal desta entrevista pode abrir o vídeo?", "dispara": true},
+    {"texto": "Crie a miniatura para combinar com a abertura aprovada.", "dispara": false},
+    {"texto": "Humanize a narração sem mexer na primeira frase.", "dispara": false}
+  ]
 }

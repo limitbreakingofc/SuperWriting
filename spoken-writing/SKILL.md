@@ -1,10 +1,10 @@
 ---
 name: spoken-writing
-description: "Adapts already revised text to be heard by a human narrator or a text-to-speech engine, preserving meaning, register, and emphasis: it sets the listening contract and spoken inventory, works on orientation, breathing, and speakable word choice, checks the whole by a first listening, and only when an engine is named translates declared intention into that engine's tags (Google, ElevenLabs, or Muse). It does not humanize text or remove AI traits (human-writing), write from scratch, summarize, or translate (super-writing), create video scripts, hooks, or YouTube packaging (super-writing-video), clone voices, or promise that an engine will obey pause, emphasis, or pronunciation."
+description: "Adapts already revised text for listening, narration or TTS. Checks clarity, breathing, pronunciation and meaning, then applies tags only for a named engine. It does not humanize text or remove AI traits (human-writing), write prose from scratch (super-writing), structure scripts (script-structure), create hooks (hook-writing), package video (super-writing-video), or clone voices."
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.33"
+  version: "4.34"
 ---
 
 # Spoken Writing
@@ -69,7 +69,7 @@ Abra só a referência da peça em execução; peça sem objeto pula. Ajuste pon
 | auditoria | número/nome decisivo, duração fechada, TTS, pedido de conferência | JSON de 7 campos ([references/contrato-inventario.md](references/contrato-inventario.md)) | texto limpo; inventário, risco e conflito depois, rotulados, salvo pedido |
 | diagnóstico | apontar onde o ouvido tropeça | contrato e inventário curtos | padrão apontado, sem reescrever |
 
-Saída padrão: texto limpo, sem marcação. Versão marcada deriva dele, mesmas palavras (só caixa alta de ênfase permitida onde o adaptador admite), só com motor nomeado; divergência de palavra bloqueia a entrega. Lacunas, riscos e `Notas acompanhantes:` vão fora do texto falado, rotulados. Texto já falável volta igual.
+Diagnóstico tem prioridade sobre os outros modos. Por padrão, entregue texto limpo. Se o pedido for “só a fala”, mantenha o inventário interno. Versão marcada deriva dele, mesmas palavras (só caixa alta de ênfase permitida onde o adaptador admite), só com motor nomeado; divergência de palavra bloqueia a entrega. Lacunas, riscos e `Notas acompanhantes:` vão fora do texto falado, rotulados. Texto já falável volta igual.
 
 ## Gate falado: cinco perguntas
 
@@ -89,10 +89,12 @@ Na dúvida, mantenha a forma atual. Cada referência lista só o delta do gate n
 |---|---|
 | humanizar texto, remover característica de IA, organizar visual para leitura | `human-writing` |
 | adaptar texto revisado para ouvir: áudio, narração, podcast, apresentação, TTS | `spoken-writing` |
-| roteiro de vídeo, gancho, retenção, CTA, embalagem, par diretor/narração | `super-writing-video` |
+| estrutura e sequência de roteiro | `script-structure` |
+| criar, comparar ou avaliar gancho | `hook-writing` |
+| embalagem de YouTube, CTA, par diretor/narração e teleprompter | `super-writing-video` |
 | criar do zero, resumir, traduzir | `super-writing` |
 
-Característica de IA residual volta para `human-writing` (etapas `1 -> 2 -> 3 -> 5`, sem visual); gancho que falta é da `super-writing-video`. Rascunho gerado na hora não tem autor nem voz a preservar: só os fatos travam, e molde de bloco genérico se refaz em vez de ganhar pausa e ênfase por cima. Sem amostra do autor, não invente voz, gíria, hesitação nem intimidade: mandam o registro do gênero e a formalidade do texto revisado.
+Característica de IA residual volta para `human-writing` (etapas `1 -> 2 -> 3 -> 5`, sem visual); gancho que falta é da `hook-writing`. Em rascunho gerado aqui, preserve voz pedida, fatos e restrições. Refaça o trecho genérico antes de marcar pausas. Sem amostra do autor, não invente voz, gíria, hesitação nem intimidade: mandam o registro do gênero e a formalidade do texto revisado.
 
 ## Intenção e adaptador
 
@@ -100,4 +102,4 @@ O núcleo declara intenção — pausa, ênfase, pronúncia, forma do número, r
 
 Marcação comum aos adaptadores: orçamento — tag só onde o texto sozinho não carrega, uma ou duas por ponto, nunca três, colada nas palavras que colore; energia de base não é tag, contraste espaçado vence intensidade constante e trecho baixo pede retorno. Linha de clareza limpa: número, data, preço, nome decisivo e item `travado na forma` sem tag dentro ou colada. Reação rara e espaçada, nunca sobre número, oferta ou tema sensível, sem encenação ou música. Respelling cirúrgico é hipótese até o ouvido confirmar; marca e sigla normais primeiro.
 
-Havendo Python 3, rode `scripts/verificar_falado.py --sem-tela --inventario inv.json texto.txt` no texto limpo e, com motor nomeado, `scripts/verificar_falado.py --motor MOTOR --limpo limpo.txt --inventario inv.json marcado.txt`. Motores aceitos: `google-cloud`, `google-cloud-chirp`, `google-gemini-cloud`, `google-gemini-api`, `elevenlabs-v4`, `elevenlabs-v3`, `elevenlabs-v2`, `muse`.
+Rode `python3 scripts/verificar_falado.py limpo.txt` e, com motor nomeado, `python3 scripts/verificar_falado.py --motor MOTOR --limpo limpo.txt marcado.txt`. Acrescente `--sem-tela` na primeira chamada apenas para áudio sem tela. Com inventário falado em JSON, use `--inventario inv.json` nas duas. Sem Python, confira manualmente. Motores aceitos: `google-cloud`, `google-cloud-chirp`, `google-gemini-cloud`, `google-gemini-api`, `elevenlabs-v4`, `elevenlabs-v3`, `elevenlabs-v2`, `muse`.

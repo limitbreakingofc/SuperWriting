@@ -90,7 +90,7 @@ class TestTriggers(unittest.TestCase):
                 self.assertIn("esperado", item)
                 self.assertIn(item["esperado"], {
                     "spoken-writing", "human-writing",
-                    "super-writing", "super-writing-video",
+                    "super-writing", "super-writing-video", "script-structure", "hook-writing",
                 })
         dev_q = {i["consulta"] for i in dados["dev"]}
         held_q = {i["consulta"] for i in dados["held_out"]}

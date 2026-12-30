@@ -25,11 +25,14 @@ from verificar_travados import comparar  # noqa: E402
 
 def pontuar_casos(saidas):
     casos = json.loads((AQUI / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
+    if not isinstance(saidas, dict):
+        raise ValueError("esperado objeto JSON {caso: texto}")
     linhas = []
     for caso in casos:
         texto = saidas.get(caso["id"])
-        if texto is None:
-            linhas.append({"caso": caso["id"], "medido": False})
+        if not isinstance(texto, str) or not texto.strip():
+            linhas.append({"caso": caso["id"], "medido": False,
+                           "motivo": "saída ausente, vazia ou inválida"})
             continue
         divergencias = comparar(caso["fonte"], texto)
         sinais = [s for s in caso["sinais"] if s.lower() in texto.lower()]
@@ -46,9 +49,9 @@ def pontuar_casos(saidas):
 def resumo(linhas):
     medidos = [l for l in linhas if l["medido"]]
     if not medidos:
-        return {"medidos": 0}
+        return {"medidos": 0, "nao_medidos": len(linhas)}
     return {
-        "medidos": len(medidos),
+        "medidos": len(medidos), "nao_medidos": len(linhas) - len(medidos),
         "preservou": sum(l["preservou_travado_na_forma"] for l in medidos),
         "sinais_restantes_total": sum(len(l["sinais_restantes"]) for l in medidos),
         "limpos_iguais": sum(1 for l in medidos if l["limpo_igual"]),
@@ -89,11 +92,21 @@ def main(argv=None):
     resultado = {}
     for nome, caminho in (("sem_skill", args.sem_skill), ("com_skill", args.com_skill)):
         if caminho:
-            saidas = json.loads(Path(caminho).read_text(encoding="utf-8"))
-            linhas = pontuar_casos(saidas)
+            try:
+                saidas = json.loads(Path(caminho).read_text(encoding="utf-8"))
+                linhas = pontuar_casos(saidas)
+            except (OSError, ValueError) as erro:
+                p.error(str(erro))
             resultado[nome] = {"resumo": resumo(linhas), "casos": linhas}
     if args.disparo:
-        respostas = json.loads(Path(args.disparo).read_text(encoding="utf-8"))
+        try:
+            respostas = json.loads(Path(args.disparo).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as erro:
+            p.error(str(erro))
+        if not isinstance(respostas, dict) or not all(
+            isinstance(v, str) and v.strip() for v in respostas.values()
+        ):
+            p.error("esperado objeto JSON {consulta: skill_escolhida}")
         resultado["disparo"] = pontuar_disparo(respostas)
     print(json.dumps(resultado, ensure_ascii=False, indent=2))
     return 0

@@ -2,36 +2,13 @@
 
 Parte de escrita em geral da SuperWriting, a infraestrutura de escrita humana para agentes de IA. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Humanizar texto e remover característica de IA é responsabilidade da parte `human-writing/` da mesma SuperWriting, construída do zero pedacinho por pedacinho: as cinco peças dela, inventário, palavra, ritmo, visual e sentido, estão aprovadas. Preparar texto revisado para ser ouvido é da parte `spoken-writing/`. Para roteiros de vídeo, ganchos de retenção, embalagem de YouTube, transcrições e página do narrador, a parte é `super-writing-video/`.
+Use `human-writing` para humanização, `spoken-writing` para escuta e TTS, `script-structure` para a ordem das cenas, `hook-writing` para a abertura e `super-writing-video` para embalagem de YouTube e arquivos de produção.
 
 ## Instalação
 
-Três caminhos, do mais completo ao mais simples. A skill não tem dependência além de Python 3 (só biblioteca padrão) para os scripts locais; o núcleo em Markdown funciona sem script nenhum.
+Para instalar as seis skills, extraia o ZIP portátil na pasta de skills do seu agente. Para usar só a escrita geral, copie a pasta `super-writing` completa. O Markdown funciona sem Python. Os scripts usam a biblioteca padrão de Python 3.9 ou superior. Os testes integrados precisam das seis pastas.
 
-### 1. Pela CLI `skills` (npx)
-
-```bash
-npx skills add limitbreakingofc/SuperWriting
-```
-
-A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as quatro partes da SuperWriting e o agente de destino nas opções da CLI.
-
-### 2. Manual, pela pasta
-
-Copie a pasta `super-writing/` inteira para o diretório de skills da sua ferramenta (Claude Code, Codex, Gemini CLI, Antigravity e outros que leem o formato Agent Skills), com `human-writing/` e `spoken-writing/` ao lado dela e `super-writing-video/` se produzir vídeo:
-
-```bash
-cp -r super-writing ~/.claude/skills/super-writing
-cp -r human-writing ~/.claude/skills/human-writing
-cp -r spoken-writing ~/.claude/skills/spoken-writing
-cp -r super-writing-video ~/.claude/skills/super-writing-video
-```
-
-Ajuste o destino ao diretório da sua ferramenta. Manter as partes lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão da SuperWriting.
-
-### 3. Colar só o núcleo, para web sem arquivos
-
-Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/` e os scripts, então tarefas que pediriam um módulo específico rodam só com o núcleo. Para humanizar nesse ambiente, cole também o núcleo de `human-writing/SKILL.md`; para texto ouvido, o de `spoken-writing/SKILL.md`; para vídeo, o de `super-writing-video/SKILL.md`.
+Sem acesso a arquivos, cole o corpo de `SKILL.md` sem o cabeçalho YAML. Nesse caso o agente só recebe as instruções do núcleo.
 
 ## Licença
 

@@ -1,7 +1,10 @@
-import json, pathlib, re, unittest
+import json, pathlib, re, sys, unittest
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 TRIGGERS = pathlib.Path(__file__).resolve().parent / "triggers.json"
+
+sys.path.insert(0, str(TRIGGERS.parent.parent / "scripts"))
+from ci_check import TODAS_IRMAS
 
 def _frontmatter(path):
     txt = path.read_text(encoding="utf-8")
@@ -31,12 +34,11 @@ class TestTriggersAndSpec(unittest.TestCase):
         data = json.loads(TRIGGERS.read_text(encoding="utf-8"))
         casos = data["cases"]
         esperados = {c["expected_skill"] for c in casos}
-        self.assertEqual(esperados, {"super-writing", "super-writing-video", "human-writing", "both", "none"})
+        self.assertEqual(esperados, set(TODAS_IRMAS) | {"none"})
         ids = [c["id"] for c in casos]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertGreaterEqual(sum(1 for c in casos if c["expected_skill"] == "none"), 5)
-        self.assertGreaterEqual(sum(1 for c in casos if c["expected_skill"] == "super-writing"), 5)
-        self.assertGreaterEqual(sum(1 for c in casos if c["expected_skill"] == "super-writing-video"), 5)
+        for nome in esperados:
+            self.assertGreaterEqual(sum(c["expected_skill"] == nome for c in casos), 5, nome)
 
 if __name__ == "__main__":
     unittest.main()

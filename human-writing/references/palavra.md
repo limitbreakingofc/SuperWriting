@@ -58,11 +58,11 @@ Guarda: termo técnico do domínio, termo definido, nome de marca e palavra que 
 Par contrastivo completo:
 
 - **Antes:** "Vale ressaltar que a atualização viabiliza a redução do tempo de resposta, destacando nosso compromisso robusto com a qualidade."
-- **Depois:** "A atualização permite reduzir o tempo de resposta."
-- **Ganho:** anúncio vazio, verbo inflado e gerúndio avaliativo saíram; a modalidade de "viabiliza" ficou em "permite reduzir", sem afirmar fato consumado nem inventar número para o compromisso.
+- **Depois:** "Com a atualização, é possível reduzir o tempo de resposta."
+- **Ganho:** anúncio vazio, verbo inflado e gerúndio avaliativo saíram; “é possível” preserva a possibilidade, sem afirmar fato consumado nem inventar número para o compromisso.
 - **Não mexer:** "estimador robusto na presença de extremos" fica igual ("robusto" é termo estatístico exato). Em "O modelo mostrou robustez diante de outliers, mantendo a precisão mesmo com dados ausentes.", não troque "robustez" nem "outliers" por sinônimo genérico; ajuste no máximo a fluidez ao redor.
 
-Segundo par, travado na forma com teto e condição:
+Segundo par, travado na forma com teto e possibilidade:
 
 - **Antes:** "É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação."
 - **Depois:** "Segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta."

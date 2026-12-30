@@ -1,6 +1,6 @@
 # Testes de regressão
 
-Conjunto de testes executáveis, casos editoriais fixos e avaliação de ativação (Level 1 discovery) para as duas skills (`super-writing` e `super-writing-video`).
+Conjunto de testes executáveis, casos editoriais fixos e avaliação de ativação (Level 1 discovery) para as seis skills.
 
 ## Como rodar
 
@@ -17,7 +17,7 @@ python3 super-writing/scripts/validate_graph.py --budget
 python3 super-writing-video/scripts/validate_graph.py --budget
 python3 super-writing/scripts/validate_graph.py --ci --check-external-links
 
-# CI mínimo das duas: validate_graph + baterias + sincronia de versão
+# CI das seis skills: validate_graph + baterias + sincronia de versão
 python3 super-writing/scripts/ci_check.py --ci --with-sibling
 
 # Verificar um caso editorial automatizado/parcial em uma saída salva
@@ -64,8 +64,8 @@ python3 super-writing/tests/benchmark.py prepare --outputs saidas \
 Limitações, sem maquiagem:
 
 - **Sem modelo configurado, nada é executado.** Sem `--model-cmd` (ou `SUPERWRITING_MODEL_CMD`) e sem `--dry-run`, o harness sai com código 2 e nenhum resultado. Resultado de eval só existe com modelo de verdade do outro lado.
-- **Trigger por description é um proxy.** Por padrão o prompt apresenta nome e `description` das duas skills e pede a escolha: mede a description (discovery), não o roteador interno de uma plataforma específica. Com `--raw-triggers`, o pedido vai puro, para comando de agente que já carrega as skills e reporta a escolha em JSON.
-- **Pareada usa o split selado do benchmark** (`dev`/`held_out` de `benchmark_cases.json`), não um novo sorteio 60/40: conjunto reservado não se re-sorteia. A divisão 60/40 com semente vale para os triggers.
+- **Trigger por description é um proxy.** Por padrão o prompt apresenta nome e `description` das seis skills e pede a escolha da principal. Quando o comando devolve uma lista, a primeira é a principal. O teste mede a descoberta por descrição. O roteador de cada plataforma pode escolher outra skill. Com `--raw-triggers`, o pedido vai puro, para comando de agente que já carrega as skills e reporta a escolha em JSON.
+- **A comparação pareada usa o campo `skills` de cada caso e o split selado do benchmark** (`dev`/`held_out` de `benchmark_cases.json`), não um novo sorteio 60/40: conjunto reservado não se re-sorteia. A divisão 60/40 com semente vale para os 41 casos de ativação. Use uma pasta nova por execução. Se o modelo falhar ou entregar texto vazio, a avaliação sai com erro e preserva os arquivos anteriores. Não pontue uma pasta de uma execução incompleta.
 - **Custo é seu.** `--dry-run` mostra quantas chamadas a execução faria antes de gastar qualquer token.
 
 ## O que é verificado

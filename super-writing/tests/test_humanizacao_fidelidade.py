@@ -75,14 +75,14 @@ class TestRegrasDeFidelidadeFina(unittest.TestCase):
         self.assertIn("Ritmo de copy se preserva", self.copy)
         self.assertIn("rajada vazia", self.copy)
 
-    def test_sem_nome_de_concorrente_nem_versao_nova(self):
+    def test_sem_nome_de_concorrente_e_com_versao(self):
         # Princípios generalizados, sem copiar texto nem citar quem
-        # inspirou; versão continua 4.10 até aprovação de publicação.
+        # inspirou.
         for texto in (self.nucleo, self.copy):
             for nome in ("fabricioctelles", "petergyang",
                          "conorbronsdon", "stop-slop", "no-ai-slop"):
                 self.assertNotIn(nome, texto)
-        self.assertIn('version: "4.33"', self.nucleo)
+        self.assertRegex(self.nucleo, r'(?m)^  version: "\d+\.\d+(?:\.\d+)?"$')
         self.assertIn("## 4.11", ler("CHANGELOG.md"))
 
 

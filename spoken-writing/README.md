@@ -4,7 +4,7 @@
 
 **Texto revisado adaptado para ser ouvido: narrador humano, podcast, apresentação ou TTS.**
 
-[![Versão](https://img.shields.io/badge/versão-4.33-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
 [![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](../README.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
@@ -16,8 +16,10 @@ Parte da [SuperWriting](../README.md) que prepara texto já revisado para escuta
 
 | Antes | Depois (texto limpo) |
 | :--- | :--- |
-| *"Foram 1.250 inscritos, segundo a organização, um recorde para o evento que acontece desde 2019 na cidade."* | *"O evento, que acontece desde dois mil e dezenove na cidade, bateu recorde de inscrições. Segundo a organização, foram mil duzentos e cinquenta inscritos."* |
-| *"A equipe pediu mais prazo, mas não entregou o relatório."* | *"A equipe pediu prazo maior, mas não entregou o relatório."* |
+| A taxa subiu para 4,75% em março, segundo o banco central, após duas quedas seguidas. | Segundo o banco central, depois de duas quedas seguidas, a taxa subiu para quatro vírgula setenta e cinco por cento em março. |
+| Segundo a prefeitura, até 300 pessoas podem ter sido afetadas. | Segundo a prefeitura, até trezentas pessoas podem ter sido afetadas. |
+
+Na primeira linha, “subiu **para**” identifica o valor final. Dizer “subiu quatro vírgula setenta e cinco por cento” mudaria o dado. Na segunda, “até” e “podem” impedem que a estimativa pareça uma contagem confirmada.
 
 A saída padrão é **texto limpo** pronto para ler (com `Notas acompanhantes:` opcional fora da fala para links e tabelas descartados). Versão marcada deriva dele, com as mesmas palavras, só quando um motor é nomeado.
 
@@ -52,10 +54,11 @@ Motores aceitos: `google-cloud`, `google-cloud-chirp`, `google-gemini-cloud`, `g
 ## Instalação
 
 ```bash
-npx skills add limitbreakingofc/SuperWriting
+# Use a pasta onde extraiu o ZIP portátil
+npx skills add ./pasta-extraida
 ```
 
-Ou copie a pasta ao lado das irmãs (`human-writing/`, `super-writing/`, `super-writing-video/`):
+Para instalar apenas a adaptação de fala, copie a pasta completa.
 
 ```bash
 cp -r spoken-writing ~/.claude/skills/spoken-writing

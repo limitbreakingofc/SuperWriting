@@ -1,37 +1,17 @@
 # SuperWriting — super-writing-video
 
-Parte da SuperWriting especializada em roteiros de vídeo e áudio, ganchos de retenção, YouTube, transcrições, entrega em par sincronizado (diretor e narração) e página do narrador. Fonte oficial única: [`SKILL.md`](SKILL.md).
-
-Funciona de forma autônoma e se integra com as outras partes da SuperWriting: `super-writing` (voz, clareza, copy, storytelling e criatividade), `human-writing` (humanizar o texto) e `spoken-writing` (preparar a fala para ser ouvida).
+Prepara títulos, miniaturas e descrições de YouTube, o par sincronizado de diretor e narração e a página do narrador. O método está no [núcleo](SKILL.md). Para definir os blocos do roteiro use `script-structure`. Para criar ou diagnosticar a abertura use `hook-writing`.
 
 ## Instalação
 
-Três caminhos, do mais completo ao mais simples. A skill não tem dependência além de Python 3 (só biblioteca padrão) para os scripts locais; o núcleo em Markdown funciona sem script nenhum.
-
-### 1. Pela CLI `skills` (npx)
+Para o projeto completo, escolha as seis skills no instalador.
 
 ```bash
-npx skills add limitbreakingofc/SuperWriting
+# Use a pasta onde extraiu o ZIP portátil
+npx skills add ./pasta-extraida
 ```
 
-A CLI exige Node.js e coleta telemetria anônima, desligável conforme a documentação dela. Escolha as quatro partes da SuperWriting e o agente de destino nas opções da CLI.
-
-### 2. Manual, pela pasta
-
-Copie a pasta `super-writing-video/` inteira para o diretório de skills da sua ferramenta (Claude Code, Codex, Gemini CLI, Antigravity e outros que leem o formato Agent Skills), ao lado de `super-writing/`, `human-writing/` e `spoken-writing/`:
-
-```bash
-cp -r super-writing-video ~/.claude/skills/super-writing-video
-cp -r super-writing ~/.claude/skills/super-writing
-cp -r human-writing ~/.claude/skills/human-writing
-cp -r spoken-writing ~/.claude/skills/spoken-writing
-```
-
-Ajuste o destino ao diretório da sua ferramenta. Manter as partes lado a lado é o que permite ao `ci_check.py` conferir a sincronia de versão da SuperWriting.
-
-### 3. Colar só o núcleo, para web sem arquivos
-
-Em ambiente sem acesso a arquivos (GPT personalizado, Gem, instruções de projeto e similares), cole o corpo de `SKILL.md` sem o frontmatter YAML, junto com o núcleo de `super-writing/SKILL.md` se quiser voz e com o de `human-writing/SKILL.md` se quiser humanização e com o de `spoken-writing/SKILL.md` se quiser forma falada. O núcleo carrega as invariantes e o método; o que fica de fora são os módulos de `references/`, os scripts e a página do narrador em `assets/`, então roteiro e embalagem rodam só com o núcleo e a página de leitura não vai junto.
+Para usar só esta parte com Python 3.9 ou superior, copie a pasta a partir da raiz do repositório com `cp -RL super-writing-video ~/.claude/skills/`. Ajuste o diretório ao seu agente. A opção `-L` inclui os scripts compartilhados na cópia. O Markdown funciona sem Python. Uma instalação só com o texto do núcleo dispensa os scripts, as referências e a página HTML.
 
 ## Licença
 
@@ -49,8 +29,9 @@ python3 scripts/check_sync.py assunto-diretor.md assunto-narracao.md
 
 # Analisar retenção real, pontuar gancho pelo elo mais fraco e validar embalagem YouTube
 python3 scripts/retencao.py dados-retencao.csv
+# A linha a seguir requer a skill hook-writing ao lado da pasta de vídeo
 python3 ../hook-writing/scripts/pontuar_gancho.py "O backup estava ligado há 6 meses e voltou vazio."
-python3 scripts/validar_embalagem.py embalagem.md
+python3 scripts/validar_embalagem.py --titulo "Multa depois da devolução" --miniatura "Livro entregue" --descricao descricao.md
 
 # Validar manifesto, spec Agent Skills, orçamento (--budget), duplicatas, links e índice
 # (--ci anota no formato do GitHub Actions; --check-external-links usa rede, o padrão não)

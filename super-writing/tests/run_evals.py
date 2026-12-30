@@ -18,7 +18,7 @@ medida aqui vai sempre em wall_s.
 
 Modos:
   triggers  cada caso de triggers.json, com repetições. Por padrão o
-            prompt apresenta nome e description das duas skills e pede
+            prompt apresenta nome e description das seis skills e pede
             a escolha em JSON: mede a description (discovery), não o
             roteador interno de uma plataforma específica. Com
             --raw-triggers o pedido vai puro, para comando de agente
@@ -66,7 +66,10 @@ SKILL_DIR = HERE.parent
 SKILLS_DIR = SKILL_DIR.parent
 TRIGGERS_PATH = HERE / "triggers.json"
 BENCHMARK_PATH = HERE / "benchmark_cases.json"
-ESCOLHAS = ("super-writing", "super-writing-video", "human-writing", "both", "none")
+sys.path.insert(0, str(SKILL_DIR / "scripts"))
+from ci_check import TODAS_IRMAS
+
+ESCOLHAS = (*TODAS_IRMAS, "none")
 
 def carregar_triggers(path=TRIGGERS_PATH):
     dados = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
@@ -84,7 +87,12 @@ def carregar_triggers(path=TRIGGERS_PATH):
     return casos
 
 def carregar_benchmark(path=BENCHMARK_PATH):
-    return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))["cases"]
+    casos = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))["cases"]
+    for caso in casos:
+        rota = caso.get("skills")
+        if not isinstance(rota, list) or not rota or any(n not in TODAS_IRMAS for n in rota):
+            raise ValueError(f"{caso['id']}: rota inválida")
+    return casos
 
 def dividir_dev_heldout(casos, seed=42, fracao_dev=0.6):
     """Divisão 60/40 estratificada por expected_skill, com semente fixa.
@@ -96,7 +104,7 @@ def dividir_dev_heldout(casos, seed=42, fracao_dev=0.6):
     for c in casos:
         grupos[c["expected_skill"]].append(c)
     # Cota de dev por grupo pelo maior resto, mirando fracao_dev do
-    # total (29 casos: 17 dev, 12 held_out) sem esvaziar grupo com 2+.
+    # total sem esvaziar grupo com 2+.
     alvo = round(len(casos) * fracao_dev)
     cotas, restos = {}, []
     for esperado, grupo in grupos.items():
@@ -133,10 +141,10 @@ def _frontmatter(pasta):
     return campos, corpo
 
 def descricoes_carregadas():
-    """Linhas nome+description das três skills: o material carregado
+    """Linhas nome+description das seis skills: o material carregado
     no prompt de trigger e a base da estimativa de tokens dele."""
     linhas = []
-    for nome in ("super-writing", "super-writing-video", "human-writing"):
+    for nome in TODAS_IRMAS:
         pasta = SKILLS_DIR / nome
         if (pasta / "SKILL.md").exists():
             fm, _ = _frontmatter(pasta)
@@ -146,9 +154,9 @@ def descricoes_carregadas():
 def prompt_trigger(caso, raw=False):
     if raw:
         return caso["prompt"]
-    linhas = ["Você tem três skills disponíveis. Para o pedido do usuário, "
-              "diga qual skill deve ser ativada: super-writing, "
-              "super-writing-video, human-writing, both ou none (nenhuma).",
+    linhas = ["Para o pedido do usuário, diga qual skill deve ser ativada "
+              "como principal responsável pela entrega final. Responda "
+              "com um nome da lista ou none se nenhuma se aplicar.",
               'Responda só com JSON: {"skill": "<escolha>"}', ""]
     linhas += descricoes_carregadas()
     linhas += ["", f"Pedido: {caso['prompt']}"]
@@ -196,8 +204,8 @@ def interpretar_saida(stdout):
         resposta = texto
     escolha = dados.get("skill")
     if escolha is None and isinstance(dados.get("skills"), list):
-        nomes = [s for s in dados["skills"] if s in ESCOLHAS[:2]]
-        escolha = "both" if len(nomes) == 2 else nomes[0] if nomes else "none"
+        # No modo raw, a primeira skill declarada é a principal.
+        escolha = dados["skills"][0] if dados["skills"] else "none"
     if isinstance(escolha, str):
         escolha = escolha.strip().lower()
         if escolha not in ESCOLHAS:
@@ -294,7 +302,7 @@ def executar_triggers(args):
                 "rep": rep, "expected_skill": caso["expected_skill"],
                 "expected_owner": caso.get("expected_owner"),
                 "got_skill": r["skill"],
-                "correct": r["skill"] == caso["expected_skill"],
+                "correct": r["returncode"] == 0 and r["skill"] == caso["expected_skill"],
                 "rota": "triggers:raw" if args.raw_triggers else "triggers:descriptions",
                 "tokens_carregados_est": carregados,
                 "tokens": r["tokens"], "duration_s": r["duration_s"],
@@ -307,11 +315,13 @@ def executar_triggers(args):
 def executar_pareado(args):
     casos = [c for c in carregar_benchmark()
              if args.split == "all" or c["split"] == args.split]
-    _, nucleo = _frontmatter(SKILL_DIR)
-    tokens_nucleo = estimar_tokens(nucleo.strip())
+    nucleos = {nome: _frontmatter(SKILLS_DIR / nome)[1].strip()
+               for nome in {n for c in casos for n in c["skills"]}}
     out_dir = pathlib.Path(args.out_dir)
     registros = []
     for caso in casos:
+        nucleo = "\n\n".join(nucleos[n] for n in caso["skills"])
+        tokens_nucleo = estimar_tokens(nucleo)
         for condicao, com_skill in (("com-skill", True), ("sem-skill", False)):
             for rep in range(1, args.reps + 1):
                 r = chamar_modelo(args.model_cmd,
@@ -321,14 +331,16 @@ def executar_pareado(args):
                 pasta.mkdir(parents=True, exist_ok=True)
                 nome = f"{caso['id']}.txt" if rep == 1 else f"{caso['id']}.rep{rep}.txt"
                 destino = pasta / nome
-                if r["returncode"] == 0 and r["response"].strip():
+                salva = r["returncode"] == 0 and bool(r["response"].strip())
+                if salva:
                     destino.write_text(r["response"].strip() + "\n", encoding="utf-8")
                 registros.append({
                     "case_id": caso["id"], "split": caso["split"],
                     "condition": condicao, "rep": rep,
                     "rota": f"paired:{condicao}",
                     "tokens_carregados_est": tokens_nucleo if com_skill else 0,
-                    "output_file": str(destino) if destino.exists() else None,
+                    "output_file": str(destino) if salva else None,
+                    "skills": caso["skills"] if com_skill else [],
                     "tokens": r["tokens"], "duration_s": r["duration_s"],
                     "wall_s": r["wall_s"], "returncode": r["returncode"],
                     "stderr": r["stderr"],
@@ -361,7 +373,7 @@ def resumir(registros_triggers, registros_pareado):
         resumo["paired"] = {
             "chamadas": len(registros_pareado),
             "saidas_salvas": sum(1 for r in registros_pareado if r["output_file"]),
-            "falhas": sum(1 for r in registros_pareado if r["returncode"] != 0),
+            "falhas": sum(1 for r in registros_pareado if not r["output_file"]),
         }
     todos = registros_triggers + registros_pareado
     com_tokens = [r for r in todos if r["tokens"]]
@@ -455,6 +467,10 @@ def main(argv=None):
             json.dumps(resultado, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8")
     print(json.dumps(resumo, ensure_ascii=False, indent=2))
+    if any(r["returncode"] != 0 or r["got_skill"] is None for r in reg_triggers) or any(
+            not r["output_file"] for r in reg_pareado):
+        print("erro: avaliação incompleta, confira os registros antes de comparar", file=sys.stderr)
+        return 1
     if (args.min_accuracy is not None and "triggers" in resumo
             and resumo["triggers"]["accuracy"] < args.min_accuracy):
         print(f"erro: accuracy {resumo['triggers']['accuracy']} abaixo de "

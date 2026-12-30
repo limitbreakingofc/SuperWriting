@@ -1,12 +1,12 @@
 # Copywriting e persuasão ética
 
-Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Retenção sem ação segue `ganchos` (`super-writing-video`, fora da rota: +~2468 tokens est.); narrativa como sequência, [storytelling.md](storytelling.md) (+~1004 tokens est. fora da rota).
+Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Para uma abertura de vídeo, use `hook-writing`. Para uma sequência narrativa, consulte [storytelling.md](storytelling.md) (+~865 tokens est. fora da rota).
 
 ## Diagnóstico antes de escrever
 
 Antes da primeira linha, responda com o material disponível: quem lê, o que já sabe do problema e da oferta, qual objeção trava a decisão, que prova existe de verdade e qual é a ação única. A resposta define abertura, promessa e prova; sem ela, o texto nasce genérico. Não vire entrevista longa: o que o material já responde não se pergunta, e lacuna que não muda abertura, prova nem ação não trava a escrita, marca-se e segue.
 
-Contexto que se repete entre peças (oferta, público, voz, provas, condições) mora num registro persistente do projeto, fora desta skill, e é relido antes de escrever. Nesse registro entram também os aprendizados rejeitados: ângulo, promessa ou formato já testados e descartados, com o motivo e a data. Rejeitado não volta como novidade: só reabre com evidência nova nomeada que responda ao motivo do descarte.
+Se houver um registro autorizado do projeto, consulte a oferta, o público e as provas disponíveis. Reabra um ângulo descartado só se uma evidência nova responder ao motivo da rejeição. Não crie um perfil persistente sem autorização.
 
 ## Fundamentos
 
@@ -31,9 +31,11 @@ Prova forte de um tipo não cobre a ausência do tipo que a objeção pede. Ante
 
 Proibido fabricar prova, depoimento, estatística, preço, escassez, urgência ou autoridade. Estatística sem fonte não vira prova, e opinião sustentada por cena continua opinião.
 
-Portão de três perguntas, aplicado a cada linha ou afirmação que pede crença ou ação: (1) isto é verdade provada pelo material? (2) importa para a decisão deste leitor, neste ponto do texto? (3) diz algo específico que só esta oferta pode dizer, ou qualquer concorrente assinaria igual? Linha que falha em qualquer uma sai, ganha prova ou vira marcador, nunca fica por soar bem.
+Para cada promessa, identifique a fonte, o limite e a decisão que ela muda. Em falta de prova, procure a formulação mais específica sustentada pelo material. Registre fora da peça qual evidência permitiria a versão mais forte. Se a lacuna impedir a oferta, faça uma pergunta. Nunca publique marcadores de rascunho.
 
-Afirmação sem prova vira marcador de necessidade nomeando a evidência que a liberaria: `[precisa: número de clientes atendidos no período, vindo do registro interno]` em vez de "milhares de clientes". Marcador não se publica nem se preenche com exemplo genérico. Se faltar fato central sem o qual a oferta não existe (como preço e data num anúncio pedido), pare e faça uma única pergunta; se o restante já funcionar, entregue com o marcador visível.
+**Exemplo fictício**. A página promete “Economize três horas por semana”. A ficha confirma só a exportação de relatórios em lote para PDF. A versão publicável é “Exporte vários relatórios de uma vez em PDF”. Para sustentar a economia de tempo, seria preciso comparar a mesma tarefa antes e depois, com volume semanal e público definidos. Uma fala de cliente isolada sustentaria apenas o relato atribuído.
+
+Confira também o destino do botão. Se o clique abre uma simulação, use “Simular parcelas”. Reserve “Contratar” para o passo que inicia a contratação.
 
 ## Storytelling para conversão
 

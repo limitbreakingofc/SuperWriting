@@ -44,9 +44,10 @@ seções na ordem do arquivo, desempate alfabético onde couber), para o
 prefixo SKILL.md + arquivos da rota ser reutilizável em cache.
 hash_prefixo resume esse prefixo em SHA-256 curto.
 """
+from collections import defaultdict, deque
 import argparse, hashlib, json, pathlib, re, sys, unicodedata
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).absolute().parents[1]
 TIPOS = {"requer", "ativa_se", "ver_tambem", "impede", "valida"}
 MODOS_EDITORIAIS = ("precisao", "autoral")
 CHARS_POR_TOKEN = 3.8
@@ -105,7 +106,10 @@ def escolher_modo(grafo, entradas, modo=None, genero=None):
             "modulacao": modulacao}
 
 def resolver(grafo, entradas, condicoes=(), modo=None, genero=None):
+    entradas = list(entradas)
     condicoes = set(condicoes)
+    if "modos_editoriais" not in grafo and (modo is not None or genero is not None):
+        raise ValueError("este grafo não oferece modos editoriais")
     desconhecidas = condicoes - set(grafo.get("condicoes", []))
     if desconhecidas:
         raise ValueError(f"condição desconhecida: {sorted(desconhecidas)}")
@@ -117,24 +121,24 @@ def resolver(grafo, entradas, condicoes=(), modo=None, genero=None):
             raise ValueError(
                 f"condições mutuamente exclusivas juntas: {presentes}")
     modulos, motivos, bloqueios, verificacoes = [], {}, [], []
-    fila = []
+    fila = deque()
     for entrada in entradas:
         if entrada not in grafo["entradas"]:
             raise ValueError(f"entrada desconhecida: {entrada}")
         for m in grafo["entradas"][entrada]:
             fila.append((m, f"entrada {entrada}"))
-    ligacoes = grafo.get("ligacoes", [])
+    por_origem = defaultdict(list)
+    for lig in grafo.get("ligacoes", []):
+        por_origem[lig["origem"]].append(lig)
     while fila:
-        modulo, motivo = fila.pop(0)
+        modulo, motivo = fila.popleft()
         if modulo in motivos:
             continue
         if modulo not in grafo["modulos"]:
             raise ValueError(f"módulo desconhecido: {modulo}")
         motivos[modulo] = motivo
         modulos.append(modulo)
-        for lig in ligacoes:
-            if lig["origem"] != modulo:
-                continue
+        for lig in por_origem[modulo]:
             tipo, destino = lig["tipo"], lig["destino"]
             cond = lig.get("condicao")
             if tipo == "requer":
@@ -151,7 +155,8 @@ def resolver(grafo, entradas, condicoes=(), modo=None, genero=None):
     excluidos = {m: "sem condição ativa nem dependência obrigatória"
                  for m in grafo["modulos"] if m not in motivos}
     return {"entradas": list(entradas), "condicoes": sorted(condicoes),
-            **escolher_modo(grafo, entradas, modo=modo, genero=genero),
+            **(escolher_modo(grafo, entradas, modo=modo, genero=genero)
+               if "modos_editoriais" in grafo else {}),
             "modulos": modulos,
             "arquivos": [grafo["modulos"][m]["caminho"] for m in modulos],
             "motivos": motivos, "excluidos": excluidos,
@@ -695,9 +700,9 @@ def main():
     ap.add_argument("entradas", nargs="+")
     ap.add_argument("--condicao", action="append", default=[])
     ap.add_argument("--modo", choices=MODOS_EDITORIAIS,
-                    help="modo editorial explícito; vence gênero e rota")
+                    help="só na escrita geral, modo explícito prevalece sobre gênero e rota")
     ap.add_argument("--genero",
-                    help="gênero do texto; escolhe o modo pelo graph.json")
+                    help="só na escrita geral, gênero para escolher o modo pelo graph.json")
     ap.add_argument("--explain", action="store_true")
     ap.add_argument("--compact", action="store_true",
                     help="arquivos, bloqueios e verificações, sem motivos nem excluídos")
@@ -734,10 +739,12 @@ def main():
     if a.compact:
         print(compacto(resultado))
     elif a.explain:
-        print("tarefa:", ", ".join(resultado["entradas"]),
-              "| condições:", ", ".join(resultado["condicoes"]) or "nenhuma",
-              "| modo editorial:", resultado["modo_editorial"],
-              f"({resultado['modo_origem']})")
+        detalhes = ["tarefa: " + ", ".join(resultado["entradas"]),
+                    "condições: " + (", ".join(resultado["condicoes"]) or "nenhuma")]
+        if "modo_editorial" in resultado:
+            detalhes.append(f"modo editorial: {resultado['modo_editorial']} "
+                            f"({resultado['modo_origem']})")
+        print(" | ".join(detalhes))
         for m in resultado["modulos"]:
             print(f"  ler {m}: {resultado['motivos'][m]}")
         for m, motivo in resultado["excluidos"].items():

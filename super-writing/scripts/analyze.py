@@ -39,7 +39,7 @@ Métricas estilométricas adicionais (v4.1):
 - --diff inclui o inventário factual nomeado (nomes próprios, números, datas,
   negações, grau/alcance) da fonte e reprova a candidata (código de saída 2) quando a trava
   é violada: entidade perdida ou inventada, número/data trocado, negação
-  acrescentada ou removida, citação/código ou URL perdida. É um alarme
+  acrescentada ou removida, citação/código ou URL perdida ou acrescentada. É um alarme
   determinístico de fidelidade, não aprovação de qualidade ou de sentido:
   diferença só de forma (separador PT/EN, "%" corrigido para "pontos
   percentuais", número da base repetido, data em outro formato) sai em
@@ -407,8 +407,8 @@ def analisar(texto, wpm_leitura=200, wpm_narracao=150, transcricao=False):
 
 # --- Preservação determinística (--diff) ---
 
-URL_TOKEN = re.compile(r"https?://[^\s)>\]\"']+")
-CITACAO_OU_CODIGO = re.compile(r'`([^`]+)`|"([^"\n]{3,})"|“([^”\n]{3,})”')
+URL_TOKEN = re.compile(r"https?://[^“”‘’\s)>\]\"']+")
+CITACAO_OU_CODIGO = re.compile(r'`([^`]+)`|"([^"\n]+)"|“([^”\n]+)”')
 NEGACOES = re.compile(
     r"\b(?:não|nunca|jamais|nenhum|nenhuma|ninguém|nada|nem|sem|"
     r"not|never|no|none|neither|nor|without)\b|\b[a-z]+n't\b",
@@ -879,28 +879,35 @@ def conferir_inventario(fonte, candidata):
 
     Violação factual: entidade perdida ou inventada, número/data perdido
     ou novo sem base, negação acrescentada ou removida (inversão de
-    polaridade) e citação, código ou URL perdida. Diferença só de forma
+    polaridade) e citação, código ou URL perdida ou acrescentada. Diferença só de forma
     (separador, percentual corrigido para pontos percentuais, repetição
     de número/data da base, data reformatada) sai separada em
     `diferencas_forma` e não reprova. Sem alarme NÃO é aprovação de
     qualidade nem de sentido: sinônimo, ênfase e verdade são leitura.
     `aprovado`/`veredito` são os nomes legados de `sem_alarme`.
     """
+    return _comparacao_factual(fonte, candidata)[0]
+
+
+def _comparacao_factual(fonte, candidata):
+    """Uma só extração para o inventário público e o diff detalhado."""
     inv_src = inventario_factual(fonte)
     inv_dst = inventario_factual(candidata)
     violacoes = []
 
-    palavras_dst = {p.lower() for p in PALAVRA.findall(candidata)}
-    texto_dst = candidata.lower()
-    for nome in inv_src["nomes_proprios"]:
-        presente = (nome.lower() in texto_dst if " " in nome
-                    else nome.lower() in palavras_dst)
-        if not presente:
-            violacoes.append({"tipo": "entidade_perdida", "detalhe": nome})
-    palavras_src = {p.lower() for p in PALAVRA.findall(fonte)}
-    for nome in inv_dst["nomes_proprios"]:
-        if nome.lower() not in palavras_src and nome.lower() not in fonte.lower():
-            violacoes.append({"tipo": "entidade_inventada", "detalhe": nome})
+    if fonte.strip() and not candidata.strip():
+        violacoes.append({"tipo": "saida_vazia", "detalhe": "nenhum texto para comparar"})
+
+    for nomes, texto, tipo in (
+        (inv_src["nomes_proprios"], candidata, "entidade_perdida"),
+        (inv_dst["nomes_proprios"], fonte, "entidade_inventada"),
+    ):
+        palavras = {p.casefold() for p in PALAVRA.findall(texto)}
+        for nome in nomes:
+            presente = (re.search(r"(?<!\w)" + re.escape(nome) + r"(?!\w)", texto, re.I)
+                        if " " in nome else nome.casefold() in palavras)
+            if not presente:
+                violacoes.append({"tipo": tipo, "detalhe": nome})
 
     num_perdidos, num_novos, dif_numeros = _comparar_numeros(fonte, candidata)
     for item in num_perdidos:
@@ -918,12 +925,17 @@ def conferir_inventario(fonte, candidata):
         violacoes.append({"tipo": "negacao_alterada",
                           "detalhe": f"{neg_src} -> {neg_dst}"})
 
-    for item in sorted(_extrair_citacoes(fonte) - _extrair_citacoes(candidata)):
+    cit_src, cit_dst = _extrair_citacoes(fonte), _extrair_citacoes(candidata)
+    for item in sorted(cit_src - cit_dst):
         violacoes.append({"tipo": "citacao_ou_codigo_perdido", "detalhe": item})
+    for item in sorted(cit_dst - cit_src):
+        violacoes.append({"tipo": "citacao_ou_codigo_novo", "detalhe": item})
     url_src = {u.rstrip(".,;:!?") for u in URL_TOKEN.findall(fonte)}
     url_dst = {u.rstrip(".,;:!?") for u in URL_TOKEN.findall(candidata)}
     for item in sorted(url_src - url_dst):
         violacoes.append({"tipo": "url_perdida", "detalhe": item})
+    for item in sorted(url_dst - url_src):
+        violacoes.append({"tipo": "url_nova", "detalhe": item})
 
     return {
         "fonte": inv_src,
@@ -935,7 +947,7 @@ def conferir_inventario(fonte, candidata):
                   "diferenças de forma pedem conferência humana"),
         "aprovado": not violacoes,
         "veredito": "aprovada" if not violacoes else "descartada",
-    }
+    }, inv_dst
 
 def diff_preservacao(fonte, rascunho):
     """Alarme determinístico de preservação: fato separado de forma.
@@ -945,44 +957,29 @@ def diff_preservacao(fonte, rascunho):
     material-base vão para `diferencas_forma`. `proxy.sem_alarme` é o
     resumo do alarme, nunca aprovação de qualidade.
     """
-    num_perdidos, num_novos, dif_numeros = _comparar_numeros(fonte, rascunho)
-    data_perdidas, data_novas, dif_datas = _comparar_datas(fonte, rascunho)
-
-    neg_src = sum(_negacoes(fonte).values())
-    neg_dst = sum(_negacoes(rascunho).values())
+    inventario, destino = _comparacao_factual(fonte, rascunho)
+    origem = inventario["fonte"]
+    itens = collections.defaultdict(list)
+    for alerta in inventario["violacoes"]:
+        itens[alerta["tipo"]].append(alerta["detalhe"])
+    neg_src = origem["negacoes"]["total"]
+    neg_dst = destino["negacoes"]["total"]
 
     esc_src = collections.Counter(m.group(0).lower() for m in ESCOPO_CERTEZA.finditer(fonte))
     esc_dst = collections.Counter(m.group(0).lower() for m in ESCOPO_CERTEZA.finditer(rascunho))
     esc_perdidos = {k: [esc_src[k], esc_dst.get(k, 0)] for k in sorted(esc_src) if esc_dst.get(k, 0) < esc_src[k]}
 
-    grau_src, grau_dst = _grau_alcance(fonte), _grau_alcance(rascunho)
+    grau_src, grau_dst = origem["grau_alcance"], destino["grau_alcance"]
     grau_perdidos = {k: [grau_src[k], grau_dst.get(k, 0)]
                      for k in sorted(grau_src)
                      if grau_dst.get(k, 0) < grau_src[k]}
-    aval_src, aval_dst = _avaliacao(fonte), _avaliacao(rascunho)
+    aval_src, aval_dst = origem["avaliacao"], destino["avaliacao"]
     aval_perdidos = {k: [aval_src[k], aval_dst.get(k, 0)]
                      for k in sorted(aval_src)
                      if aval_dst.get(k, 0) < aval_src[k]}
 
-    cit_src = _extrair_citacoes(fonte)
-    cit_dst = _extrair_citacoes(rascunho)
-    cit_perdidas = sorted(cit_src - cit_dst)
-
-    url_src = {u.rstrip(".,;:!?") for u in URL_TOKEN.findall(fonte)}
-    url_dst = {u.rstrip(".,;:!?") for u in URL_TOKEN.findall(rascunho)}
-    url_perdidas = sorted(url_src - url_dst)
-
-    palavras_fonte = set(PALAVRA.findall(fonte))
-    palavras_fonte_lower = {p.lower() for p in palavras_fonte}
-    nomes_novos = sorted(
-        n for n in _extrair_nomes_inventario(rascunho)
-        if n not in palavras_fonte and n.lower() not in palavras_fonte_lower
-        and n.lower() not in fonte.lower()
-    )
-
     m_src = analisar(fonte)
     m_dst = analisar(rascunho)
-    inventario = conferir_inventario(fonte, rascunho)
     return {
         "palavras": [m_src["palavras"], m_dst["palavras"]],
         # Contagem contra a fonte: reescrita com mais frases ou
@@ -991,22 +988,24 @@ def diff_preservacao(fonte, rascunho):
         "paragrafos": [len(_frases_brutas_por_paragrafo(fonte)),
                        len(_frases_brutas_por_paragrafo(rascunho))],
         "perdidos": {
-            "numeros": num_perdidos,
-            "datas": data_perdidas,
+            "numeros": itens["numero_perdido"],
+            "datas": itens["data_perdida"],
             "negacoes": [neg_src, neg_dst],
             "escopo_certeza": esc_perdidos,
             "grau_alcance": grau_perdidos,
             "avaliacao": aval_perdidos,
-            "citacoes_e_codigo": cit_perdidas,
-            "urls": url_perdidas,
+            "citacoes_e_codigo": itens["citacao_ou_codigo_perdido"],
+            "urls": itens["url_perdida"],
         },
         "acrescentados": {
-            "numeros": num_novos,
-            "datas": data_novas,
-            "nomes_proprios": nomes_novos,
+            "urls": itens["url_nova"],
+            "citacoes_e_codigo": itens["citacao_ou_codigo_novo"],
+            "numeros": itens["numero_novo"],
+            "datas": itens["data_nova"],
+            "nomes_proprios": itens["entidade_inventada"],
         },
         "violacoes_fatuais": inventario["violacoes"],
-        "diferencas_forma": dif_numeros + dif_datas,
+        "diferencas_forma": inventario["diferencas_forma"],
         "proxy": {
             "rotulo": "alarme_deterministico_de_fidelidade",
             "sem_alarme": inventario["sem_alarme"],

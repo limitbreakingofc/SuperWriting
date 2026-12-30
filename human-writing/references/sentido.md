@@ -21,7 +21,7 @@ Quebra de palavra, ritmo ou visual corrige-se aqui, em correção local mínima,
 
 Releia o texto inteiro uma vez, na ordem, sem corrigir, marcando tropeços; depois compare cada marca com o inventário. Quebra dispara sozinha quando obriga a reler (referência sem dono, contradição interna, condição separada do que limita). Estranheza sem quebra — frase incomum, ordem inesperada ou ambiguidade construída pelo autor — é voz, não defeito.
 
-No modo `auditoria`, faça em seguida uma conferência opcional com olhos limpos (em subagente fresco quando o host permitir, ou releitura fria isolada) caçando apenas tique residual, *pattern swap* e *over-correction* sobre voz real, sem reabrir etapas.
+Confira também o que sumiu sem deixar uma frase estranha. Se o original diz “Ana paga 30 e Bia paga 40”, inverter os nomes mantém a contagem de números e muda as duas obrigações. Reconstrua os pares a partir da saída e compare com a fonte.
 
 ## 3. Delta do gate nesta camada
 
@@ -52,9 +52,9 @@ Guarda: ambiguidade em poesia, ficção e humor pode ser efeito construído; fra
 
 Par contrastivo completo:
 
-- **Antes:** "Segundo a prefeitura, as equipes seguem no local. Até 300 pessoas podem ter sido afetadas, e o prazo de retorno é sexta, se a água baixar."
-- **Depois:** "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas, e as equipes seguem no local. Se a água baixar, o prazo de retorno é sexta."
-- **Ganho:** atribuição voltou para junto do número e a condição para antes da ação que limita. Nenhum fato novo; possibilidade atribuída continua possibilidade.
+- **Antes:** "Até 300 pessoas podem ter sido afetadas, segundo a prefeitura, e o prazo de retorno é sexta, se a água baixar."
+- **Depois:** "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas. Se a água baixar, o prazo de retorno é sexta."
+- **Ganho:** a estimativa tem fonte explícita. A condição ficou junto do prazo. Não atribua o prazo à prefeitura sem confirmação.
 - **Não mexer:** poema com "ela" sem antecedente, efeito construído, fica igual.
 
 | trecho (e o que diz a fonte) | ação | decisão | por quê |
@@ -65,7 +65,7 @@ Par contrastivo completo:
 | "Todos os clientes aprovaram." (fonte: "a maioria aprovou") | restaurar "a maioria" | aprova | quantificador trocado muda a afirmação |
 | "Se o cliente aprovar, envie. O contrato segue anexo." (condição solta após revisão) | devolver a condição junto da ação | aprova | restaura relação da fonte |
 | abertura promete "o erro que custou o emprego dele" (corpo não mostra erro) | inventar o erro | reprova | fato novo proibido; ajuste a promessa ou aponte |
-| "A entrega sai amanhã, mas o prazo oficial continua indefinido." (fonte contraditória) | escolher "amanhã" e apagar a indefinição | reprova | contradição da fonte vai com ressalva fora do corpo |
+| "A entrega sai amanhã, mas o prazo oficial continua indefinido." | escolher "amanhã" e apagar a indefinição | reprova | previsão e compromisso oficial podem ser diferentes |
 
 ## 6. Limites da camada
 

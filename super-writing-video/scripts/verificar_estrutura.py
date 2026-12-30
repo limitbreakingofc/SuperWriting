@@ -1,0 +1,1 @@
+../../script-structure/scripts/verificar_estrutura.py

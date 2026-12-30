@@ -162,7 +162,8 @@ def validar_descricao(texto):
         achados.append(_achado("erro", "descricao",
             f"{caracteres} caracteres ({bytes_utf8} bytes em UTF-8), acima do limite de "
             f"{LIMITE_DESCRICAO} caracteres do YouTube", regra="descricao_acima_limite"))
-    hashtags = re.findall(r"#([\wÀ-ÿ]+)", texto)
+    sem_urls = re.sub(r"(?:https?://|www\.)\S+", " ", texto, flags=re.I)
+    hashtags = re.findall(r"#([\wÀ-ÿ]+)", sem_urls)
     if len(hashtags) > HASHTAG_IGNORA:
         achados.append(_achado("erro", "descricao",
             f"{len(hashtags)} hashtags: acima de {HASHTAG_IGNORA} o YouTube ignora todas", regra="hashtags_ignoradas"))
@@ -178,15 +179,21 @@ def validar_descricao(texto):
         elif len(tag) > 3 and tag == tag.upper():
             achados.append(_achado("aviso", "descricao",
                 f"hashtag toda em caixa alta ('#{tag}'): capitalize cada palavra, no formato #CinemaEmCasa", regra="hashtag_caixa_alta"))
-    links = re.findall(r"https?://[^\s)]+|www\.[^\s)]+", texto)
+    links = re.findall(r"(?:https?://|www\.)[^\s)]+", texto, flags=re.I)
     for link in links:
         limpo = link.rstrip(".,;")
-        if limpo.startswith("www."):
+        if limpo.lower().startswith("www."):
             achados.append(_achado("aviso", "descricao",
                 f"link sem esquema ('{limpo}'): escreva com https:// para o YouTube reconhecer", regra="link_sem_esquema"))
             continue
-        partes = urlparse(limpo)
-        if not partes.netloc or "." not in partes.netloc:
+        try:
+            partes = urlparse(limpo)
+            host = partes.hostname or ""
+            valido = bool(host and ("." in host or ":" in host) and
+                          (partes.port is None or 0 < partes.port <= 65535))
+        except ValueError:
+            valido = False
+        if not valido:
             achados.append(_achado("erro", "descricao", f"link com formato inválido: '{limpo}'", regra="link_invalido"))
         else:
             achados.append(_achado("aviso", "descricao",
@@ -236,11 +243,14 @@ def main():
     try:
         descricao = pathlib.Path(a.descricao).read_text(encoding="utf-8-sig") if a.descricao else None
         capitulos = pathlib.Path(a.capitulos).read_text(encoding="utf-8-sig") if a.capitulos else None
+    except UnicodeDecodeError:
+        print("erro: arquivo não é UTF-8 válido", file=sys.stderr)
+        return 1
     except OSError as e:
         print(f"erro: não consegui ler o arquivo ({e.strerror or e})", file=sys.stderr)
         return 1
     res = validar(titulo=a.titulo, miniatura=a.miniatura, descricao=descricao, capitulos=capitulos)
-    conteudo = "\x00".join(x or "" for x in (a.titulo, a.miniatura, descricao, capitulos))
+    conteudo = json.dumps([a.titulo, a.miniatura, descricao, capitulos], ensure_ascii=False)
     if a.hash_anterior and a.hash_anterior.strip().lower() == hash_curto(conteudo):
         print(f"sem mudança {hash_curto(conteudo)}")
     elif a.json:

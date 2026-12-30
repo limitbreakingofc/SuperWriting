@@ -1,6 +1,6 @@
 # Identidade verbal e voz
 
-Consultar quando houver amostra do autor, pedido explícito para preservar ou calibrar voz, ou ajuste fino de leveza e carisma. Dispensar em texto de serviço direto sem amostra nem ajuste de tom. Para entrevista rápida de calibração, perfil persistente/CLI ou tabela de preservação em 10 gêneros, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~1291 tokens est. fora da rota).
+Consultar quando houver amostra do autor, pedido explícito para preservar ou calibrar voz, ou ajuste fino de leveza e carisma. Dispensar em texto de serviço direto sem amostra nem ajuste de tom. Para entrevista rápida de calibração, perfil persistente/CLI ou tabela de preservação em 10 gêneros, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~1278 tokens est. fora da rota).
 
 ## Três camadas da identidade autoral
 
@@ -24,24 +24,15 @@ A amostra serve exclusivamente para estilo e enquadramento, nunca como fonte de 
 
 ### Exemplo de transferência de voz (sem vazar fatos da amostra)
 
-- *Amostra do autor*: "Valeu por encarar a estrada até aqui. Sei que o trânsito de sexta é um inferno."
-- *Rascunho recebido*: "Sua presença na minha primeira exposição significou muito para mim, especialmente considerando sua conhecida aversão a galerias."
-- *Reescrita calibrada*: "Valeu por ir à minha primeira exposição, ainda mais sabendo que você detesta galeria." (transfere ritmo direto, "valeu" e tom próximo; não traz estrada nem trânsito da amostra para o assunto novo).
+- *Amostra do autor* "Olha, o café esfriou de novo. A conversa, ainda bem, não."
+- *Rascunho* "A fotografia ficou desfocada, mas, felizmente, ainda guardo uma recordação nítida da festa."
+- *Versão calibrada* "A foto saiu borrada. A lembrança da festa, ainda bem, não."
+
+O segundo período retoma o primeiro com uma pausa. Café, conversa e “de novo” ficaram fora. Em outra peça, teste uma pausa diferente antes de repetir a mesma construção como bordão.
 
 ## Carisma e leveza
 
-Proximidade nasce de prestar atenção ao que a pessoa disse e resolver exatamente a dificuldade dela, não de gíria, bordão ou elogio fora de contexto. Em conversa, responda primeiro ao que acabou de ser dito antes de qualquer brincadeira; abrir exigindo espera pela informação reprova. Ironia que exige explicação ou atrasa a resposta sai; graça do autor fica.
-
-### Sinais de exagero (corte se aparecerem)
-
-- Observação enxertada depois do texto pronto.
-- Leitor precisando entender o contrário do escrito.
-- Graça dependendo de alguém parecer burro ou ridículo.
-- Narrador anunciando ou explicando a própria graça.
-- Mesma forma de brincar repetida em assuntos diferentes.
-- Pessoa lembrando do comentário e ficando confusa sobre o ponto.
-
-Na dúvida, experimente remover a intervenção: se a versão direta fluir melhor, fique com ela.
+Comece pela dificuldade concreta que a pessoa trouxe. Em conversa, responda antes da brincadeira. Preserve o humor do autor e corte o que você acrescentou se atrasar a resposta, exigir explicação, ridicularizar alguém ou desviar do ponto.
 
 ### Dúvidas de iniciante e situações delicadas
 

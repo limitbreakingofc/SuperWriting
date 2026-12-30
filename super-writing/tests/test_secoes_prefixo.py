@@ -1,6 +1,6 @@
 import json, pathlib, subprocess, sys, tempfile, unittest
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).absolute().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import ci_check, route
 
@@ -132,7 +132,7 @@ class TestIndiceDaSkill(unittest.TestCase):
 
     def test_selecao_explicita_e_slug_desconhecido(self):
         _, resultado, mid = self._rota_com_modulo(
-            lambda mid, dados: not dados.get("leitura_integral"))
+            lambda mid, dados: not (dados.get("leitura_integral") or dados.get("leitura_direta")))
         indice = route.indice_secoes(resultado, self.grafo)
         modulo = next(m for m in indice["modulos"] if m["modulo"] == mid)
         slug = next(s["slug"] for s in modulo["secoes"] if s["nivel"] >= 2)
@@ -322,7 +322,9 @@ class TestPrefixoEstavel(unittest.TestCase):
 
     def test_cli_secoes_json_e_budget(self):
         entrada = next(e for e in sorted(self.grafo["entradas"])
-                       if self.grafo["entradas"][e])
+                       if any(not self.grafo["modulos"][m].get("leitura_direta")
+                              and not self.grafo["modulos"][m].get("leitura_integral")
+                              for m in self.grafo["entradas"][e]))
         proc = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "route.py"),
              entrada, "--secoes", "--budget", "--json"],

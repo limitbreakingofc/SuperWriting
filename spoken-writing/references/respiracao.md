@@ -15,7 +15,7 @@ Não dispara em modificador curto que fecha na hora: "a clínica, inaugurada em 
 **3. Ritmo variado.** Curtas com uma longa conectada de vez em quando; três curtas iguais seguidas pedem junção ou abertura diferente. Frase termina em palavra forte: o fim fica no ouvido, então número decisivo, nome e conclusão moram perto dele, não enterrados no meio.
 Não dispara em lista de fatos sem relação: frases curtas ficam, e varia-se em volta delas. Em escala longa, trecho extenso sem mudança de ritmo ou intensidade convida a mente a vagar — a variação vem do conteúdo já existente (frase curta que pousa, cena concreta, pergunta do autor), nunca de emoção encenada.
 
-**4. Pontuação é direção de pausa.** Ponto fecha e pousa. Vírgula só onde se respira de verdade — vírgula espalhada vira leitura hesitante. Travessão desvia e volta. Reticências hesita, e por isso é rara: hesitação plantada reprova. Dois-pontos anuncia; em fala, muitas vezes vira ponto ou vírgula. Parágrafo é pausa maior e reinício de fôlego. Quebra e pausa alinham com a sintaxe e o sentido: pausa fora da fronteira induz leitura errada da relação.
+**4. Pontuação é direção de pausa.** Ponto fecha e pousa. Respeite a sintaxe mesmo quando faltar fôlego. Se o sujeito ficou longe do verbo, aproxime os dois em vez de pôr uma vírgula entre eles. Travessão desvia e volta. Reticências podem sugerir hesitação. Só as mantenha se esse efeito vier do autor. Dois-pontos anuncia; em fala, muitas vezes vira ponto ou vírgula. Parágrafo é pausa maior e reinício de fôlego. Quebra e pausa alinham com a sintaxe e o sentido: pausa fora da fronteira induz leitura errada da relação.
 Sem markdown, símbolo ou marca de página no texto falado: o que não se ouve, não entra.
 
 **5. Ênfase é intenção, uma por grupo.** A proeminência principal mora na palavra que a fonte já marca — contraste, número, negação. No texto limpo ela se faz com posição e pausa: palavra forte no fim, respiro antes dela. Caixa alta e tag são tradução do adaptador, nunca do núcleo. Ênfase em tudo é ênfase em nada.
@@ -32,7 +32,7 @@ Fala decisiva segue o mesmo desenho: expectativa que a fonte traz antes dela, re
 |---|---|---|
 | "A prefeitura, que havia prometido entregar a obra em março, anunciou, nesta terça-feira, o adiamento para junho." | "A prefeitura prometeu entregar a obra em março. Nesta terça-feira, anunciou o adiamento. A entrega ficou para junho." | fechar o que abriu; aparte fora do meio; palavra forte no fim |
 | "Ele chegou. Ele viu a casa. Ele entrou. Ele chamou o irmão." | "Ele chegou, viu a casa e entrou. Chamou o irmão." | metralhadora junta; uma longa conectada, uma curta que pousa |
-| "O remédio deve ser tomado duas vezes ao dia, de manhã e à noite, sempre com comida, durante sete dias." | "O remédio precisa ser tomado duas vezes ao dia, de manhã e à noite. Sempre com comida. Durante sete dias." | mantém obrigação, evita dois-pontos desnecessário e pousa cada condição |
+| "O remédio deve ser tomado duas vezes ao dia, de manhã e à noite, sempre com comida, durante sete dias." | "Durante sete dias, o remédio deve ser tomado duas vezes ao dia, de manhã e à noite, sempre com comida." | preserva “deve”, a duração e a relação de “sempre com comida” com as duas doses |
 | "Se o prazo vencer sem entrega nem justificativa formal no sistema, o contrato permite aplicar multa de dois por cento." | fica como está | uma ideia conectada com condição antes da ação; quebrar enfraqueceria a obrigação |
 
 Par contrário: frase curta por cota em texto grave vira manchete gritada; pausa antes de cada número vira suspense falso. Respiro bom é o que o sentido pede, não o que o relógio manda. Texto já com ritmo variado e fôlego certo volta igual.
@@ -48,6 +48,6 @@ Par contrário: frase curta por cota em texto grave vira manchete gritada; pausa
 - [ ] uma ideia conectada por grupo de respiração; nenhuma frase com duas ideias soltas
 - [ ] verbo perto do sujeito; aparte fora do meio da frase
 - [ ] ritmo variado; nenhuma sequência de frases iguais em metralhadora
-- [ ] vírgula só onde se respira; reticências raras e do autor
+- [ ] vírgulas respeitam a sintaxe e as reticências pertencem ao autor
 - [ ] uma ênfase principal por grupo, na palavra que a fonte marca
 - [ ] duração resolvida cortando palavra livre, nunca acelerando nem cortando travado

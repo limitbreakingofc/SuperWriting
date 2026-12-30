@@ -10,4 +10,8 @@ For YouTube packaging, director/narration pairs, or teleprompter pages, follow `
 
 For adapting already revised text to be heard by a human narrator or a TTS engine, follow `spoken-writing/SKILL.md`: listening contract and spoken inventory first, then orientation, breathing, and speakable word choice, a first-listening check, clean text as the default output, and engine tags only when an engine is named (Google three-route, ElevenLabs, or Muse adapters). When text destined for audio still has AI traits, chain `human-writing` (steps 1, 2, 3, and 5, skipping visual) into `spoken-writing` reusing the inventory.
 
-For script structure (core idea, skeleton, block order, cycles, closing), follow `script-structure/SKILL.md`. For creating, comparing, or diagnosing hooks/openings, follow `hook-writing/SKILL.md`. A read-aloud script chains structure, hook, `human-writing`, then `spoken-writing`.
+For script structure (core idea, skeleton, block order, cycles, closing), follow `script-structure/SKILL.md`. For selecting a faithful opening from a transcript or creating, comparing, or diagnosing hooks, follow `hook-writing/SKILL.md`. A read-aloud script chains structure, hook, `human-writing`, then `spoken-writing`.
+
+For mixed requests, carry the original source, constraints, inventory and approved draft across steps. Skip work already approved. Verify the result against the original source. A local correction stays local. Diagnosis alone ends before rewriting.
+
+For maintenance, edit shared files at their targets. Keep per-skill graph data local. Run `python3 super-writing/scripts/ci_check.py --with-sibling --strict-version` from the checkout. Use `python3 tools/empacotar.py DESTINATION.zip` for portable packages. Run integration tests with all six directories present.

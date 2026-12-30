@@ -5,29 +5,32 @@
 **Uma infraestrutura de escrita humana para agentes de IA, com seis partes especializadas.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.33-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-6%20partes-2563eb?style=flat-square)](#as-quatro-partes)
+[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-6%20partes-2563eb?style=flat-square)](#as-seis-partes)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Python](https://img.shields.io/badge/scripts-Python%203%20stdlib-3776ab?style=flat-square)](#ferramentas-locais)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 
 </div>
 
-A SuperWriting orienta o agente a escrever, humanizar, revisar e adaptar texto para leitura ou áudio sem cara de IA e sem inventar fato. É uma infraestrutura única no formato aberto Agent Skills: o núcleo de cada parte fica sempre disponível e os 36 módulos de referência só abrem sob demanda.
+A SuperWriting reúne seis skills para escrever, revisar e preparar texto para leitura ou narração. Cada uma tem um núcleo curto e abre referências conforme o pedido. Há 44 módulos no repositório.
 
-## Fluxo entre as quatro partes
+## Como escolher a skill
+
+Comece pela entrega. Uma correção de acento usa a escrita geral mesmo quando a frase é um título de vídeo. Um diagnóstico de abertura termina na análise, sem reescrever o roteiro.
 
 ```mermaid
 flowchart LR
-  SW["super-writing (criar e revisar)"] --> HW["human-writing (limpar traços de IA)"]
-  SWV["super-writing-video (roteiro e embalagem)"] --> HW
-  SW --> SP["spoken-writing (texto limpo para ouvir)"]
-  SWV --> SP
-  HW -->|"pula visual e passa o inventário"| SP
-  SP --> AD["Adaptadores: Google, ElevenLabs, Muse"]
+  SW["super-writing · texto"] -->|humanizar| HW["human-writing · revisão"]
+  ST["script-structure · roteiro"] -->|abertura| HK["hook-writing · gancho"]
+  HK -->|revisar| HW
+  SW -->|narrar| SP["spoken-writing · fala"]
+  HW -->|narrar| SP
+  SP -->|par de arquivos| VI["super-writing-video · produção"]
+  ST -->|título e descrição| VI
 ```
 
-Quando um texto destinado a áudio ainda traz traços de IA, o fluxo encadeia `human-writing` (etapas 1, 2, 3 e 5, pulando a organização visual) direto para `spoken-writing`, reaproveitando o inventário e migrando números, horas, moedas e porcentagens de `travado na forma` para `travado` + `risco_sonoro`.
+Cada seta representa uma tarefa opcional. Leve adiante o pedido, a fonte original, as restrições e o texto atual. Ao passar de humanização para áudio, pule o ajuste visual e reaproveite o inventário. Verifique a versão final contra a fonte original, inclusive quem fez o quê, quais condições valem e o que continua incerto.
 
 ## As seis partes
 
@@ -42,12 +45,17 @@ Quando um texto destinado a áudio ainda traz traços de IA, o fluxo encadeia `h
 
 ## Antes e depois
 
-| Superfície | Texto típico de IA | Com a SuperWriting |
-| :--- | :--- | :--- |
-| **Humanização** (`human-writing`) | *"É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação."* | *"Segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta."* |
-| **Fala / Áudio** (`spoken-writing`) | *"Foram 1.250 inscritos, segundo a organização, um recorde para o evento que acontece desde 2019 na cidade."* | *"O evento, que acontece desde dois mil e dezenove na cidade, bateu recorde de inscrições. Segundo a organização, foram mil duzentos e cinquenta inscritos."* |
-| **Abertura de vídeo** (`super-writing-video`) | *"Neste vídeo, mergulhamos na jornada fascinante de Tony Montana: o preço da ambição."* | *"Tony Montana conquistou Miami e perdeu todo mundo. É disso que o vídeo trata."* |
-| **Aviso direto** (`super-writing`) | *"Informamos que a oficina não deixará de ocorrer, porém às 10h, caso já inscrito."* | *"A oficina de sábado mudou das 14h para as 10h, e quem já se inscreveu continua inscrito."* |
+Exemplos fictícios. A terceira coluna identifica o que merece conferência.
+
+| Pedido e fonte | Saída | Conferência |
+| --- | --- | --- |
+| Encurtar o aviso. “Informamos que a oficina foi transferida para as 10h e que as inscrições existentes permanecem válidas.” | A oficina passou para as 10h. Quem já se inscreveu continua inscrito. | O dia e o horário anterior são desconhecidos. |
+| Humanizar. “É importante ressaltar que, segundo a cooperativa, até 15% das entregas podem atrasar se chover.” | Segundo a cooperativa, até 15% das entregas podem atrasar se chover. | Fonte, limite, possibilidade e condição permanecem juntos. |
+| Preservar a voz. “Eu ia. Ia mesmo. Aí o ônibus furou.” | Eu ia. Ia mesmo. Aí o ônibus furou. | A repetição dá ênfase. |
+| Preparar para áudio. “Segundo a organização, foram 1.250 inscritos.” | Segundo a organização, foram mil duzentos e cinquenta inscritos. | A atribuição permanece na fala. |
+| Ordenar o roteiro. “O arquivo estava na lixeira. A busca não o encontrou. Mostramos como restaurá-lo.” | A busca falhou. Onde estava o arquivo? Na lixeira. A demonstração mostra como restaurá-lo. | A descoberta responde à pergunta e a demonstração cumpre a promessa. |
+| Abrir o mesmo vídeo. | A busca não encontrou o arquivo. Ele estava na lixeira. | A abertura revela a descoberta e deixa a restauração para a demonstração. |
+| Dar um título ao vídeo. | Como restaurar um arquivo da lixeira | Nenhuma promessa de recuperar arquivos apagados definitivamente. |
 
 ## Como funciona
 
@@ -60,28 +68,32 @@ Quando um texto destinado a áudio ainda traz traços de IA, o fluxo encadeia `h
 
 ## Instalação
 
-Instale a infraestrutura inteira para que as seis partes trabalhem lado a lado:
+O repositório usa links simbólicos relativos para manter uma só implementação dos scripts compartilhados. Para uma instalação independente, extraia o ZIP portátil na pasta de skills do seu agente. Ele contém arquivos comuns. Para montar esse ZIP a partir de um clone com suporte a links, use Git e Python 3.9 ou superior.
 
 ```bash
-# Pela CLI skills (exige Node.js)
-npx skills add limitbreakingofc/SuperWriting
-
-# Manual — Claude Code
-cp -r human-writing spoken-writing script-structure hook-writing super-writing super-writing-video ~/.claude/skills/
-
-# Manual — no projeto atual
-cp -r human-writing spoken-writing script-structure hook-writing super-writing super-writing-video .agents/skills/
+python3 tools/empacotar.py SuperWriting.zip
+# Ou escolha apenas uma parte
+python3 tools/empacotar.py video.zip --skill super-writing-video
 ```
 
-Sem acesso a arquivos (como num GPT personalizado ou Gem), cole o corpo do `SKILL.md` desejado sem o cabeçalho YAML. Os módulos de `references/` e os scripts locais ficam fora nesse caminho.
+O empacotador usa os arquivos rastreados na árvore de trabalho, inclui suas edições locais e recusa sobrescrever um ZIP existente. Para copiar direto em Linux ou macOS, use um destino novo e mantenha a opção `-L` para materializar os links.
 
-## Módulos sob demanda (36)
+```bash
+mkdir -p .agents/skills
+cp -RL human-writing spoken-writing script-structure hook-writing super-writing super-writing-video .agents/skills/
+```
+
+Para usar a CLI `skills`, extraia o pacote em uma pasta nova e rode `npx skills add ./pasta-extraida`. A CLI requer Node.js. Em um ambiente sem acesso a arquivos, cole o corpo do `SKILL.md` apropriado sem o cabeçalho YAML. O agente só terá as instruções do núcleo.
+
+## Módulos sob demanda
 
 | Parte | Módulos | Destaques |
 | :--- | :---: | :--- |
 | **Humanização** (`human-writing`) | 5 | Inventário (com schema JSON no modo `auditoria`), palavra, ritmo, visual e sentido |
 | **Falada** (`spoken-writing`) | 9 | Contrato e inventário falado (7 campos), orientação, respiração, palavra falável, escuta, adaptadores Google (três rotas), ElevenLabs e Muse, e prova ao gerar |
 | **Escrita** (`super-writing`) | 12 | Voz e calibração por amostra, narrativa, psicologia, atenção, criatividade, copy, SEO, jornalismo, argumentação, revisor independente e manutenção |
+| **Estrutura** (`script-structure`) | 4 | Ideia central, ordem e ciclos, imagens e fechamento, conferência de fontes e promessas |
+| **Ganchos** (`hook-writing`) | 4 | Abertura, ciclos, diagnóstico e formatos |
 | **Vídeo** (`super-writing-video`) | 10 | Ganchos e ciclo de retenção, diagnóstico de abertura, formatos, dados, transcrição, roteiro, entrega diretor/narração, YouTube e página do narrador |
 
 A página do narrador ([`assets/narracao.html`](super-writing-video/assets/narracao.html)) abre direto no navegador, sem servidor: mostra um bloco de respiração por vez, sem rolagem, com leitura, edição e configuração separadas.
@@ -106,43 +118,19 @@ python3 super-writing/scripts/analyze.py --diff fonte.txt rascunho.txt --json
 # Vídeo: conferir sincronia integral entre diretor e narração
 python3 super-writing-video/scripts/check_sync.py assunto-diretor.md assunto-narracao.md
 
-# CI local cobrindo as quatro skills, higiene de prefixo e alinhamento de versão
+# CI local cobrindo as seis skills, higiene de prefixo e alinhamento de versão
 python3 super-writing/scripts/ci_check.py --with-sibling --strict-version
 ```
 
-## Estrutura
+## Arquitetura e manutenção
 
-```text
-SuperWriting/
-├── README.md                  # Esta página
-├── AGENTS.md                  # Roteamento rápido para agentes
-├── human-writing/             # Humanização: inventário, palavra, ritmo, visual e sentido
-│   ├── SKILL.md               # Núcleo
-│   ├── references/            # 5 módulos, um por peça
-│   ├── scripts/               # Verificador de travado na forma
-│   └── tests/                 # Testes e eval
-├── spoken-writing/            # Parte falada: texto revisado para ser ouvido
-│   ├── SKILL.md               # Núcleo
-│   ├── references/            # 9 módulos: núcleo falado, adaptadores e prova
-│   ├── scripts/               # Verificador falado e linter de adaptadores
-│   └── tests/                 # Testes e eval
-├── super-writing/             # Escrita em geral
-│   ├── SKILL.md               # Núcleo
-│   ├── references/            # 12 módulos sob demanda
-│   ├── scripts/               # Rota, análise, voz, validação e CI
-│   ├── tests/                 # Testes e benchmark
-│   ├── research/              # Fontes, auditoria e medições
-│   └── CHANGELOG.md           # Histórico de versões
-└── super-writing-video/       # Vídeo, YouTube e narração
-    ├── SKILL.md               # Núcleo
-    ├── references/            # 10 módulos sob demanda
-    ├── scripts/               # Sincronia, retenção, gancho, embalagem e CI
-    ├── assets/narracao.html   # Página do narrador
-    └── tests/                 # Testes
-```
+- Cada pasta traz `SKILL.md`, `references/`, `scripts/`, `tests/`, licença e configuração do agente. O [guia de roteamento](AGENTS.md) define a responsabilidade de cada parte.
+- Os grafos de [escrita](super-writing/graph.json) e [vídeo](super-writing-video/graph.json) definem entradas, dependências, restrições e orçamentos. Edite o motor comum em `super-writing/scripts/`. O caminho usado para a chamada seleciona o grafo local. A escrita aceita modos editoriais, o vídeo mantém seu contrato de saída.
+- O contrato de alertas atende escrita, vídeo e ganchos. A verificação de promessas e fontes fica em `script-structure/scripts/verificar_estrutura.py`. O vídeo usa o mesmo verificador antes de comparar falas.
+- O [workflow](.github/workflows/validar.yml) valida o checkout e a distribuição extraída. Os [testes](super-writing/tests/README.md) separam verificações determinísticas da avaliação por modelo. A [comparação editorial](super-writing/research/PILOTO-4.34.md) inclui as respostas do ensaio cego.
 
-## Limite honesto e licença
+## Limites e licença
 
-Vantagem sobre o modelo sem skill, disparo real das descrições em conjunto retido e obediência de motores TTS a pausas, ênfases e pronúncias ainda não têm garantia nem medição comparativa completa contra modelo real. O estado medido e as limitações abertas estão no [changelog](super-writing/CHANGELOG.md).
+Os scripts alertam sobre diferenças observáveis. Uma frase pode manter todos os números e atribuí-los à pessoa errada. Confira o sentido da entrega inteira. O ensaio editorial é exploratório. A naturalidade da narração exige escuta do áudio produzido no motor escolhido.
 
-Licença MIT. Use, copie e adapte mantendo o aviso de copyright.
+Licença MIT. Mantenha o [aviso de copyright](super-writing/LICENSE) ao distribuir cada pacote.

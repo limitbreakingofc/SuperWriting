@@ -1,12 +1,12 @@
 # Atenção e retenção
 
-Consultar ao diagnosticar onde um texto ou roteiro perde o leitor no meio. Dispensar para criar abertura do zero ou em ajuste pontual. Causa e conserto da abertura e diagnóstico entre peças ficam em `ganchos-diagnostico` (`super-writing-video`, fora da rota: +~2476 tokens est.); efeitos psicológicos por problema, em [psychology.md](psychology.md) (+~2304 tokens est. fora da rota).
+Consulte se um texto perde ritmo no meio. Abertura de vídeo cabe a `hook-writing`. Para escolher um recurso de atenção, consulte [psychology.md](psychology.md) (+~2050 tokens est. fora da rota).
 
 ## Riscos de queda no meio
 
-O leitor costuma sair diante de redundância, trecho previsível, excesso de contexto antes do ponto, promessa sem entrega, curiosidade artificial, encerramento prolongado ou quebra de coerência.
+Localize a primeira frase que interrompe o raciocínio. Ela repete uma conclusão, adia a resposta ou pressupõe informação ausente? Teste o menor reparo. Retire a repetição, antecipe a resposta ou restaure o elo. Preserve retornos que mudam a leitura.
 
-Para recuperar o ritmo, introduza uma nova pergunta concreta, uma consequência, uma cena, um número que mude a aposta ou corte o que já foi dito. Alterne a intensidade: pico constante vira ruído.
+No trecho “O teste falhou. Antes de explicar a causa, vale lembrar a importância de testar. Faltava uma assinatura”, aproxime o diagnóstico do evento. “O teste falhou. Faltava uma assinatura.” Só declare causa se a fonte confirmar o vínculo.
 
 ## Diagnóstico honesto
 

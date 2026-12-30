@@ -1,6 +1,7 @@
 import json, pathlib, sys, tempfile, unittest
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import run_evals
+from unittest import mock
 
 # Comando de mentira só para testar o harness: ecoa escolha e tokens
 # fixos. Resultado de eval de verdade exige modelo do usuário; aqui
@@ -18,6 +19,35 @@ else:
 """
 
 class TestRunEvals(unittest.TestCase):
+    def test_descricao_e_resposta_cobrem_as_seis_skills(self):
+        prompt = run_evals.prompt_trigger({"prompt": "pedido"})
+        for nome in run_evals.TODAS_IRMAS:
+            self.assertIn(f"- {nome}: ", prompt)
+            resposta = json.dumps({"skills": [nome, "super-writing"]})
+            self.assertEqual(run_evals.interpretar_saida(resposta)[1], nome)
+        self.assertIsNone(run_evals.interpretar_saida('{"skills":["desconhecida"]}')[1])
+        self.assertEqual(run_evals.interpretar_saida('{"skills":[]}')[1], "none")
+
+    def test_pareada_usa_rota_correta_e_recusa_saida_antiga(self):
+        caso = next(c for c in run_evals.carregar_benchmark() if c["id"] == "DEV-01")
+        self.assertEqual(caso["skills"], ["human-writing"])
+        with tempfile.TemporaryDirectory() as td:
+            anterior = pathlib.Path(td) / "com-skill" / "DEV-01.txt"
+            anterior.parent.mkdir()
+            anterior.write_text("resultado antigo", encoding="utf-8")
+            with mock.patch.object(run_evals, "carregar_benchmark", return_value=[caso]), \
+                 mock.patch.object(run_evals, "chamar_modelo", return_value={
+                     "returncode": 0, "response": " ", "tokens": None, "wall_s": 0,
+                     "duration_s": None, "stderr": ""}) as modelo:
+                rc = run_evals.main(["--mode", "paired", "--reps", "1", "--out-dir", td,
+                                     "--model-cmd", "stub", "--out", td + "/r.json"])
+            self.assertEqual(rc, 1)
+            self.assertIn("# Human Writing", modelo.call_args_list[0].args[1])
+            self.assertNotIn("# Human Writing", modelo.call_args_list[1].args[1])
+            resultados = json.loads((pathlib.Path(td) / "r.json").read_text())
+            self.assertEqual(resultados["resumo"]["paired"]["saidas_salvas"], 0)
+            self.assertIsNone(resultados["paired"][0]["output_file"])
+
     def test_divisao_60_40_estratificada_e_reproduzivel(self):
         casos = run_evals.carregar_triggers()
         dev1, held1 = run_evals.dividir_dev_heldout(casos, seed=42)

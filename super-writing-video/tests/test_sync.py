@@ -136,5 +136,32 @@ Só salvava **Documentos** por padrão.
         self.assertFalse(res_vaz["ok"])
         self.assertTrue(any(e["tipo"] == "vazamento_producao" for e in res_vaz["erros"]))
 
+
+class TestEntrega(unittest.TestCase):
+    def test_exemplo_publicado_esta_sincronizado(self):
+        exemplo = (ROOT / 'references/roteiro-entrega.md').read_text(encoding="utf-8")
+        _, diretor, narracao = exemplo.split("```text\n")
+        res = check_sync.comparar(diretor.split("```")[0], narracao.split("```")[0])
+        self.assertTrue(res["ok"], res)
+        self.assertGreater(res["palavras_faladas"], 0)
+
+    def test_preserva_sinal_percentual_e_moeda(self):
+        for origem, alterada in [("-3", "3"), ("−3", "+3"), ("3%", "3"), ("R$ 3", "€ 3")]:
+            with self.subTest(origem=origem):
+                res = check_sync.comparar(f"Cena 1\nFala: Deu {origem}.", f"Cena 1\nDeu {alterada}.")
+                self.assertFalse(res["ok"])
+                self.assertEqual(res["palavras_faladas"], 2)
+
+    def test_continuacao_de_fala(self):
+        for rotulo in ("Fala:", "Fala", "**Fala:**"):
+            diretor = f"Cena 1\n{rotulo} Na sexta.\nFalamos todos juntos.\nFala baixo."
+            narracao = "Cena 1\nNa sexta. Falamos todos juntos. Fala baixo."
+            self.assertTrue(check_sync.comparar(diretor, narracao)["ok"])
+
+    def test_pagamento_no_cabecalho_reprova(self):
+        _, erros = check_sync.conferir_contrato("Promessa: verificar\nPagamento: teste OK\nCena 1")
+        self.assertIn("fora_da_cena", [e["tipo"] for e in erros])
+
+
 if __name__ == "__main__":
     unittest.main()

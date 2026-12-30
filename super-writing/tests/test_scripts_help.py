@@ -8,7 +8,7 @@ import subprocess
 import sys
 import unittest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).absolute().parent.parent
 SCRIPTS = sorted((ROOT / "scripts").glob("*.py"))
 
 

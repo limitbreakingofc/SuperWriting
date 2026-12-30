@@ -9,8 +9,7 @@ formato do GitHub Actions. O workflow de verdade vive na raiz do
 repositório que distribui as skills, não dentro desta pasta; o modelo
 está em references/maintenance.md da skill de escrita.
 
-Versão: quando a skill irmã está ao lado (super-writing e
-super-writing-video na mesma pasta-mãe), divergência de versão gera
+Versão: entre as seis skills presentes, divergência de versão gera
 aviso, não reprovação: uma skill pode avançar sozinha num patch.
 --strict-version transforma o aviso em erro, para conferência de
 lançamento conjunto. Sem a irmã ao lado, a checagem é pulada e isso
@@ -31,9 +30,7 @@ carregado. Qualquer desvio reprova.
 """
 import importlib.util, json, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-IRMAS = {"super-writing": "super-writing-video",
-         "super-writing-video": "super-writing"}
+ROOT = pathlib.Path(__file__).absolute().parents[1]
 TODAS_IRMAS = ("super-writing", "super-writing-video",
                "human-writing", "spoken-writing",
                "script-structure", "hook-writing")
@@ -185,7 +182,8 @@ def etapas_de(pasta, ci, check_external_links):
 USO = """Uso: ci_check.py [--ci] [--check-external-links] [--with-sibling]
                  [--strict-version]
 Valida o grafo (quando existir), roda a bateria de testes e confere higiene do prefixo.
-Sem rede por padrão; link externo só com --check-external-links.
+Com --with-sibling e --strict-version, exige as seis skills.
+Sem rede externa por padrão. Links externos só com --check-external-links.
 Códigos de saída: 0 tudo passou; 1 alguma etapa reprovou;
 2 argumento desconhecido. Exemplo: python3 scripts/ci_check.py"""
 
@@ -211,6 +209,12 @@ def main(argv=None):
         else:
             print("aviso: --with-sibling pedido, mas nenhuma skill irmã está ao lado")
     ok = True
+    if "--strict-version" in argv and "--with-sibling" in argv:
+        ausentes = sorted(set(TODAS_IRMAS) - {p.name for p in pastas})
+        if ausentes:
+            print("erro: distribuição incompleta, faltam " + ", ".join(ausentes),
+                  file=sys.stderr)
+            ok = False
     for pasta in pastas:
         for rotulo, comando in etapas_de(pasta, ci, "--check-external-links" in argv):
             ok = _rodar(rotulo, comando, ci) and ok

@@ -20,7 +20,7 @@ Pronúncia no `v4` aceita IPA entre barras (`/…/`), só no item ambíguo e tes
 
 ## Modelos antigos: Multilingual v2, Flash v2 e v2.5
 
-Aceitam `<break time="1.5s" />` para pausa exata de até três segundos, com uso comedido — excesso desestabiliza, acelera a fala e gera ruído. Tag de fonema SSML existe só no Flash v2 e apenas em inglês: não resolve português.
+Use `<break time="1.5s" />` para pedir uma pausa de até três segundos nas versões com suporte. Verifique a duração real no áudio. Muitas pausas marcadas podem desestabilizar a leitura. Tag de fonema SSML existe só no Flash v2 e apenas em inglês: não resolve português.
 
 ## Número, sigla e normalização
 

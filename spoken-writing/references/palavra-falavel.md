@@ -28,7 +28,7 @@ Não dispara em sigla travada na forma com leitura combinada no pedido: manda o 
 | "O exame custa R$ 1.250,00." | "O exame custa mil duzentos e cinquenta reais." | moeda por extenso; centavo zero não se fala |
 | "A NASA confirmou o lançamento." | fica igual | sigla conhecida, normal primeiro |
 | "O IBGE divulgou o índice." (público leigo) | "O IBGE, o instituto de estatística, divulgou o índice." | expansão curta na primeira vez, sem respelling |
-| "A equipe pediu mais prazo, mas não entregou o relatório." | "A equipe pediu prazo maior, mas não entregou o relatório." | evita choque sonoro `mais`/`mas` mantendo o mesmo sentido |
+| "A equipe pediu mais prazo, mas não entregou o relatório." | "A equipe pediu mais tempo, mas não entregou o relatório." | evita choque sonoro `mais`/`mas` mantendo o mesmo sentido |
 
 Par contrário: respellar tudo "para garantir" piora motor moderno e narrador humano, que leem a grafia estranha ao pé da letra. Expandir toda sigla vira palestra. Trocar termo exato por palavra "mais simples" que muda o conceito reprova no gate: ouvido claro com sentido trocado é pior que termo difícil bem ancorado.
 

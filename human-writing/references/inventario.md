@@ -74,7 +74,7 @@ Categoria não decide a marca: "mas" e "portanto" carregam relação; condição
 | "a clínica passou a fechar às 21h, destacando seu compromisso robusto" | o elogio final | livre | não acrescenta informação; o dado travado é o horário |
 | "atualizou o servidor, reduzindo a resposta de 480 ms para 190 ms" | o gerúndio final | travado | carrega dado mensurável; apagar perde fato |
 | "É vedado o compartilhamento de credenciais. O acesso será revogado imediatamente em caso de descumprimento." | obrigação e consequência | travado | suavizar enfraquece a obrigação e abre margem para disputa |
-| "A entrega sai amanhã, mas o prazo oficial continua indefinido." | os dois prazos afirmados | travado | contradição da fonte: não escolher versão; ressalva fora do corpo |
+| "A entrega sai amanhã, mas o prazo oficial continua indefinido." | previsão e prazo oficial | travado | podem coexistir. Não apresente a previsão como prazo oficial |
 
 ## 5. Quando falta, contradiz ou não dá para saber
 

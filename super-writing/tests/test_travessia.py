@@ -1,6 +1,6 @@
 """Travessia local opt-in: desligado não grava, ligado grava sem conteúdo.
 
-Idêntico nas duas skills (o script também é). Tudo em diretório temporário
+Implementação compartilhada pelas duas skills. Tudo em diretório temporário
 com ambiente falso: nenhum teste toca o HOME real nem a pasta da skill.
 """
 import contextlib

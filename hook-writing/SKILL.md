@@ -1,17 +1,17 @@
 ---
 name: hook-writing
-description: "Creates, compares, and diagnoses hooks and openings that earn the next seconds: subject and gain clear at once, a concrete prediction the audience can form, contrast the material sustains, and a first dose of value, without structuring the whole script (script-structure), humanizing wording (human-writing), adapting speech for the ear or engine tags (spoken-writing), packaging for YouTube (super-writing-video), or writing general prose (super-writing). It never invents facts, stakes, secrets, deadlines, or beliefs the audience does not hold."
+description: "Create, compare, or diagnose hooks and opening lines, including faithful selections from transcripts. Use script-structure for full scripts and super-writing-video for YouTube packaging."
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library scoring script, no dependency."
 metadata:
-  version: "4.33"
+  version: "4.34"
 ---
 
 # Hook Writing
 
 ## Objetivo
 
-**Abertura que faz parar e ficar sem mentir: assunto claro, ganho claro e uma previsão concreta para conferir.** Esta parte cria e julga o gancho. A espinha do roteiro é da `script-structure`; a palavra humanizada, da `human-writing`; a fala para o ouvido, da `spoken-writing`. Gancho de roteiro lido passa pelas três, nesta ordem.
+**Abertura que faz parar e ficar sem mentir: assunto claro, ganho claro e uma previsão concreta para conferir.** Esta parte cria e julga o gancho. A espinha do roteiro é da `script-structure`; a palavra humanizada, da `human-writing`; a fala para o ouvido, da `spoken-writing`. Para título ou miniatura, use `super-writing-video`. Para outro texto, `super-writing`.
 
 ## Balizas
 
@@ -22,7 +22,7 @@ metadata:
 5. **Sem molde visível.** Arquétipo é lente para pensar, nunca frase pronta nem bordão repetido entre peças.
 6. **Sem promessa de clique.** Gancho é prática editorial com freio; dopamina não é botão e fórmula nenhuma garante permanência.
 
-## Mapa e grafo
+## Fluxo
 
 ```text
 material + promessa da peça (da script-structure, se houver)
@@ -54,7 +54,7 @@ Recado, serviço e conversa comum dispensam gancho: resposta primeiro. Abra só 
 | auditoria | dados de desempenho, rubrica, biblioteca | diagnóstico com fonte e critério declarados |
 | diagnóstico | julgar abertura pronta | causa localizada, sem reescrever |
 
-## Gate do gancho: cinco perguntas
+## Conferência do gancho
 
 1. **Assunto e ganho claros?** Quem para sabe do que trata e o que ganha ficando, na primeira passada.
 2. **Previsão formulável?** Há material concreto para imaginar um desfecho e querer conferir.
@@ -62,17 +62,6 @@ Recado, serviço e conversa comum dispensam gancho: resposta primeiro. Abra só 
 4. **Primeira dose paga?** Um fato, imagem ou insight que já serve sozinho, sem adiantar a resposta maior.
 5. **Sem molde nem isca?** Não soa fórmula repetida, não esconde o assunto, não promete acima da entrega.
 
-Na dúvida, abertura direta e indicativa vence arquétipo forçado.
+Na comparação, descarte primeiro o que a fonte desmente ou o roteiro deixa em aberto. Entre as opções fiéis, prefira a que deixa o público nomear a pergunta e localizar a resposta no material. Se a abertura já cumpre a função, preserve a voz do autor.
 
-## Fronteira com as irmãs
-
-| pedido | dona |
-|---|---|
-| criar, comparar ou diagnosticar gancho/abertura | `hook-writing` |
-| estrutura, ordem, ciclos e fechamento do roteiro inteiro | `script-structure` |
-| humanizar palavra, remover característica de IA | `human-writing` |
-| adaptar para ouvido, respiração, tags de motor | `spoken-writing` |
-| título, miniatura, descrição, par diretor/narração, teleprompter | `super-writing-video` |
-| criar do zero fora de abertura, resumir, traduzir | `super-writing` |
-
-Selecionar fala real de transcrição segue fidelidade absoluta: frase criada nunca vira citação, e fala posterior que corrige a inicial manda na escolha. Gancho bom com palavra artificial volta para `human-writing` sem trocar a aposta.
+**Fala real** exige trecho literal e contínuo com atribuição correta. Confira a fala anterior e qualquer correção posterior. Preserve ressalvas e só cite horários presentes na transcrição. Se nenhum trecho servir, explique a lacuna fora da entrega. Nunca apresente uma criação como citação.

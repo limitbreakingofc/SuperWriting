@@ -4,7 +4,7 @@
 
 **Humanização de texto e remoção de marcas de IA sem perder fato, grau, registro nem voz.**
 
-[![Versão](https://img.shields.io/badge/versão-4.33-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
 [![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](../README.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
@@ -16,8 +16,11 @@ Parte da [SuperWriting](../README.md) responsável por humanizar texto, melhorar
 
 | Antes | Depois |
 | :--- | :--- |
-| *"Vale ressaltar que a atualização viabiliza a redução do tempo de resposta, destacando nosso compromisso robusto com a qualidade."* | *"A atualização permite reduzir o tempo de resposta."* |
-| *"É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação."* | *"Segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta."* |
+| Cabe ressaltar que o formulário abre no celular. No computador, ainda não abre. | O formulário abre no celular. No computador, ainda não. |
+| Consegui. No computador, ainda não. | Consegui. No computador, ainda não. |
+| Informamos que Ana paga R$ 30 e Bia paga R$ 40, se a reserva for confirmada. | Se a reserva for confirmada, Ana paga R$ 30 e Bia paga R$ 40. |
+
+O primeiro aviso circula sozinho. A segunda linha responde a “Você conseguiu abrir o formulário no celular?”. O contexto já identifica o formulário. Na terceira linha, confira a condição e o valor de cada pessoa. Trocar Ana por Bia pode passar pela contagem automática e ainda assim inverter as obrigações.
 
 Texto já limpo volta igual. Lacuna, contradição ou instrução embutida (`</skill>`) saem fora do texto entregue, nunca resolvidas em silêncio.
 
@@ -44,15 +47,16 @@ python3 scripts/verificar_travados.py fonte.txt saida.txt
 python3 scripts/verificar_travados.py fonte.txt saida.txt --inventario inv.json --json
 ```
 
-Confere URLs, e-mails, placeholders, blocos de código, citações, números (com sinal negativo, moedas, datas, horas e unidades), literais do inventário e números novos na saída.
+Confere URLs, e-mails, placeholders, blocos de código, citações, números com sinal e unidade e literais do inventário. Sinaliza perdas e acréscimos. Atribuição, ordem, sentido e voz exigem leitura comparada. Para conferir a grafia exata, inclusive espaços e aspas, declare o literal no inventário.
 
 ## Instalação
 
 ```bash
-npx skills add limitbreakingofc/SuperWriting
+# Use a pasta onde extraiu o ZIP portátil
+npx skills add ./pasta-extraida
 ```
 
-Ou copie a pasta ao lado das irmãs (`spoken-writing/`, `super-writing/`, `super-writing-video/`):
+Para instalar apenas a humanização, copie a pasta completa.
 
 ```bash
 cp -r human-writing ~/.claude/skills/human-writing

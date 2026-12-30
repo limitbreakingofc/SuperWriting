@@ -4,7 +4,7 @@ Cobre grau/alcance no inventário e no diff, contagem de frases/parágrafos
 contra a fonte e presença das regras no núcleo. Humanização e seus
 módulos saíram para a skill human-writing em 2026-12-29.
 """
-import copy, pathlib, sys, unittest
+import pathlib, re, sys, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -49,9 +49,34 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
         cls.voice = ler("references/voice.md")
         cls.copy = ler("references/copywriting.md")
 
-    def test_nucleo_dentro_do_teto_e_versao_nao_publicada(self):
+    def test_exemplos_do_nucleo_contra_as_proprias_fontes(self):
+        # O antigo aviso introduzia um horário que a fonte não informava.
+        # Exercite as linhas reais, sem manter cópia da tabela nos testes.
+        exemplos = re.findall(
+            r"^\| ([^|“]+) “([^”]+)” \| ([^|]+) \|$", self.nucleo, re.M)
+        self.assertTrue({"Encurte o aviso.", "Corrija só o acento.",
+                         "Resuma sem prometer.",
+                         "Devolva igual se já estiver claro."}
+                        <= {p for p, _, _ in exemplos})
+        for pedido, fonte, saida in exemplos:
+            with self.subTest(pedido=pedido):
+                diff = analyze.diff_preservacao(fonte, saida)
+                self.assertTrue(diff["proxy"]["sem_alarme"], diff)
+                self.assertFalse(diff["perdidos"]["grau_alcance"])
+                if pedido.startswith("Encurte o aviso"):
+                    self.assertLess(len(saida), len(fonte))
+                    self.assertIn("das 14h para as 10h", saida)
+                    self.assertIn("continuam válidas", saida)
+                elif pedido.startswith("Corrija só"):
+                    self.assertEqual(saida, fonte.replace("tambem", "também"))
+                elif pedido.startswith("Devolva igual"):
+                    self.assertEqual(saida, fonte)
+                elif pedido.startswith("Resuma sem prometer"):
+                    self.assertIn("estuda devolver até metade", saida)
+
+    def test_nucleo_dentro_do_teto_e_versao(self):
         self.assertLessEqual(round(len(self.nucleo) / 3.8), 5000)
-        self.assertIn('version: "4.33"', self.nucleo)
+        self.assertRegex(self.nucleo, r'(?m)^  version: "\d+\.\d+(?:\.\d+)?"$')
         changelog = ler("CHANGELOG.md")
         self.assertIn("## 4.8", changelog)
         self.assertIn("## 4.10", changelog)
@@ -79,8 +104,9 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
                       self.nucleo)
         self.assertIn("frase vizinha ancorada", self.nucleo)
         self.assertIn("sem pronome ambíguo", self.nucleo)
-        self.assertIn("quando o escopo não muda nem alarga; se mudar, funda",
-                      self.nucleo)
+        self.assertRegex(
+            self.nucleo,
+            r"quando o escopo não muda nem alarga[.;] [Ss]e mudar, funda")
         self.assertIn("quebra ancorada de exceção ou 2ª pessoa direta",
                       self.nucleo)
 

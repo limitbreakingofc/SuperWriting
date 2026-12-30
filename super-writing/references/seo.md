@@ -2,7 +2,6 @@
 
 Consultar em texto público que precisa ser encontrado por busca. Dispensar em mensagem privada, chat ou documento interno.
 
-- Naturalidade primeiro: coloque o termo que o público pesquisa nas primeiras linhas, uma vez, numa frase que uma pessoa diria. O algoritmo lê a mesma frase que o leitor.
-- Título e estrutura: use título descritivo com a palavra importante na frente. Ao reescrever um texto que já existe, preserve palavras-chave, intertítulos e links que funcionam.
-- Sem repetição mecânica: intenção de busca, linguagem natural e legibilidade são coisas diferentes. Repetir termo para algoritmo cansa quem lê e não classifica melhor. Exemplo: use "mod manager no Linux" na abertura e depois apenas "o gerenciador".
-- Sem achismo de algoritmo: não afirme como o algoritmo classifica sem consultar documentação oficial atual.
+Identifique a pergunta que levou a pessoa à página. Responda cedo com os termos usados pelo público. Preserve títulos, links e intertítulos úteis. Repita o termo quando ajudar a localizar uma seção ou desfazer ambiguidade. Evite metas de densidade. Consulte documentação oficial atual antes de atribuir uma regra ao buscador.
+
+Para a busca “segunda via da conta de água”, se o serviço exige matrícula, abra com “Para emitir a segunda via da conta de água, informe o número de matrícula”. Use “Emitir segunda via” no link se ele levar ao formulário. Se houver apenas orientação, descreva o destino como “Consultar instruções”.

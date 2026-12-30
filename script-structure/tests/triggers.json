@@ -1,18 +1,14 @@
 {
- "dev": [
-  {
-   "texto": "estrutura esse roteiro",
-   "dispara": true
-  },
-  {
-   "texto": "humaniza esse texto",
-   "dispara": false
-  }
- ],
- "held_out": [
-  {
-   "texto": "ordena os blocos desse vídeo",
-   "dispara": true
-  }
- ]
+  "dev": [
+    {"texto": "Estruture esse roteiro.", "dispara": true},
+    {"texto": "O que devo cortar do segundo ato e por quê?", "dispara": true},
+    {"texto": "Humanize esse texto.", "dispara": false},
+    {"texto": "Compare os dois ganchos sem mudar o restante.", "dispara": false}
+  ],
+  "held_out": [
+    {"texto": "Ordene os blocos desse vídeo.", "dispara": true},
+    {"texto": "O final responde às perguntas que abri no podcast?", "dispara": true},
+    {"texto": "Extraia a narração do arquivo do diretor.", "dispara": false},
+    {"texto": "Adapte a fala do terceiro bloco para locução.", "dispara": false}
+  ]
 }

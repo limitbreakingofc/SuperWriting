@@ -22,7 +22,7 @@ Audite de cima para baixo. Falha nas duas primeiras invalida polimento estético
 3. **Coerência estrutural**: progressão clara, promessa de abertura paga no mesmo texto e ausência de fio abandonado.
 4. **Qualidade argumentativa**: força do verbo compatível com a evidência, objeções reais tratadas sem espantalho.
 5. **Naturalidade linguística**: voz e registro preservados sem achatamento; característica de IA é da skill `human-writing`, fora desta revisão.
-6. **Fidelidade autoral**: coerência com amostra ou perfil autorizado sem caricatura nem vazamento de fatos da amostra ([voice.md](voice.md) (+~1782 tokens est. fora da rota)).
+6. **Fidelidade autoral**: coerência com amostra ou perfil autorizado sem caricatura nem vazamento de fatos da amostra ([voice.md](voice.md) (+~1618 tokens est. fora da rota)).
 7. **Adequação ao gênero e registro**: preserva registros fixos (documentação de API, ressalvas jurídicas/regulatórias, resumos/TL;DR, detalhe sensorial de ficção e jargão pedido pelo usuário).
 8. **Clareza e concisão**: peso morto, ambiguidade, referências relativas em texto publicado ou instruções pouco acionáveis.
 
@@ -37,7 +37,8 @@ Entregue o diagnóstico fora do texto final, em três blocos curtos:
 
 ## Critério de parada (anti-loop)
 
-- Encerre assim que não restar nenhum achado de gravidade `alta` ou `média`. Nunca entre em ciclo por preferência estética de gravidade `baixa`.
+- Classifique como alta uma falha que muda o fato, viola restrição ou induz a uma ação errada. Média indica dificuldade concreta de compreensão ou de execução. Baixa indica preferência sem consequência verificável. Encerre sem achados de gravidade alta ou média.
+- Exemplo de gravidade alta. O regulamento permite solicitar a devolução em até sete dias. “O dinheiro volta em até sete dias” troca o prazo de solicitação por prazo de pagamento. Corrija só a promessa e confira se o título repete o erro.
 - Limite rígido: no máximo 2 rodadas de ajuste após a primeira revisão independente (3 passadas no total).
 - Se um problema factual não puder ser resolvido com o material fornecido, pare e declare a lacuna ao usuário em vez de insistir em novas reescritas.
 

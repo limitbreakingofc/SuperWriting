@@ -23,9 +23,9 @@ Conversas comuns não autorizam editar estes arquivos, salvar dados privados do 
 
 Antes de mexer em descrição, rota ou núcleo, valide com contexto limpo, sem a conversa que criou a regra:
 
-1. **Descoberta**: mostre só nome e descrição das duas skills e peça três pedidos que devem disparar cada uma, três parecidos que não devem disparar nenhuma (near-miss: mesmo vocabulário, outra tarefa) e crítica de largura. Pedido gerado que cai na skill errada vira caso em `tests/triggers.json`, não ajuste de palavra-chave solto.
+1. **Descoberta**: mostre só nome e descrição das seis skills e peça três pedidos que devem disparar cada uma, três parecidos que não devem disparar nenhuma (near-miss: mesmo vocabulário, outra tarefa) e crítica de largura. Pedido gerado que cai na skill errada vira caso em `tests/triggers.json`, não ajuste de palavra-chave solto.
 2. **Lógica**: simule a execução passo a passo de uma tarefa representativa só com o `SKILL.md` e a árvore de arquivos, marcando cada ponto em que o agente é forçado a adivinhar arquivo, ordem ou critério. Ponto de adivinhação é defeito da instrução, não do modelo: corrija o sinal, não acrescente prosa.
-3. **Casos extremos antes da correção**: liste de três a cinco perguntas de falha (material contraditório, script indisponível, rota vizinha, pedido que mistura as duas skills) e responda cada uma com a regra vigente ou com o buraco nomeado. Só então edite.
+3. **Casos extremos antes da correção**: liste de três a cinco perguntas de falha (material contraditório, script indisponível, rota vizinha, pedido que mistura várias skills) e responda cada uma com a regra vigente ou com o buraco nomeado. Só então edite.
 
 ## Formato de registro
 
@@ -44,54 +44,21 @@ Antes de propor melhoria, leia este registro: proposta rejeitada só volta com e
 - `2026-12-28 | descrição de todas as skills pagando contexto em toda conversa, bootstrap sempre ligado | oposto da economia do grafo com orçamento por rota | medição de que o custo fixo cai sem perder descoberta`
 - `2026-12-28 | placar de benchmark sem incerteza como prova de melhoria | 11 a 9 em 20 casos tem IC95% incluindo zero; apuração sai com bootstrap e teste de sinal em tests/benchmark.py | nunca: placar sempre com incerteza`
 
-## Sincronia de versão entre as duas skills
+## Sincronia de versão entre as seis skills
 
-`super-writing` e `super-writing-video` são um produto em duas pastas. Lançamento que mexe nas duas sobe a mesma versão nas duas. Patch que só corrige uma pode avançar sozinha: divergência de patch é aviso, não erro, e ninguém sobe a versão da outra só para igualar número sem mudança real nela. `scripts/ci_check.py` avisa a divergência quando as pastas estão lado a lado e pula a checagem, dizendo que pulou, quando a irmã não está presente. Em conferência de lançamento conjunto, rode com `--strict-version` para o aviso virar reprovação.
+O projeto reúne `super-writing`, `human-writing`, `spoken-writing`, `script-structure`, `hook-writing` e `super-writing-video`. Uma correção isolada pode avançar sozinha. Para publicação conjunta, combine `--with-sibling` e `--strict-version`. Assim o CI exige as seis pastas e a mesma versão em todas. Separadamente, as opções consideram as pastas presentes.
 
 ## CI mínimo
 
-Local, sem rede por padrão, um comando por skill:
+Na raiz do repositório completo, rode a verificação integrada.
 
 ```bash
-python3 super-writing/scripts/ci_check.py --ci
-python3 super-writing-video/scripts/ci_check.py --ci
-# ou, com as duas lado a lado, uma chamada cobrindo as duas:
-python3 super-writing/scripts/ci_check.py --ci --with-sibling
+python3 super-writing/scripts/ci_check.py --ci --with-sibling --strict-version
 ```
 
-Cada chamada roda `validate_graph.py` e a bateria de testes da pasta, com código de saída para pipeline e anotações no formato do GitHub Actions com `--ci`. Link externo só entra com `--check-external-links`, porque CI comum não deve depender de site de terceiro no ar.
+O comando executa a validação do grafo onde houver manifesto e os testes de cada pasta. Também verifica a estabilidade dos prefixos. Para investigar a escrita geral isoladamente, omita `--with-sibling`. Testes de integração ainda podem precisar dos arquivos das outras skills. A opção `--ci` acrescenta anotações para GitHub Actions. Use `--check-external-links` numa verificação com rede separada.
 
-O workflow de verdade vive na raiz do repositório que distribui as skills (`.github/workflows/`), fora das pastas da skill: dentro da pasta ele seria só mais um arquivo carregado à toa e não rodaria em repositório nenhum. Modelo para copiar para a raiz, ajustando os caminhos se o repositório guardar as pastas em outro lugar:
-
-```yaml
-name: skills-ci
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
-jobs:
-  validar:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Validar e testar as duas skills
-        run: python3 super-writing/scripts/ci_check.py --ci --with-sibling
-  links-externos:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Conferir links externos (usa rede, só manual)
-        run: python3 super-writing/scripts/ci_check.py --ci --with-sibling --check-external-links
-```
-
-Evals contra modelo (`tests/run_evals.py`) não entram no CI comum: dependem de comando e credencial de quem mantém, e rodam à mão ou em job próprio com segredo do repositório. Sem modelo configurado, o harness não executa nada e não inventa resultado.
+Evals com modelo (`tests/run_evals.py`) dependem de um comando configurado. Guarde credenciais fora dos arquivos versionados. Não apresente a passagem de testes locais como ganho de qualidade editorial.
 
 ## Poda por ablação e expiração por geração de modelo
 
@@ -105,12 +72,12 @@ Nunca encurtar regra por intuição. Regra só sai, funde ou encolhe com mediç�
 
 ## Travessia real: registro local opt-in
 
-Frequência simulada do grafo não diz módulo morto na prática. `scripts/travessia.py` (idêntico nas duas skills) registra uso real para alimentar a ablação acima: rota/operação escolhida, módulos e seções lidos, tokens estimados e resultado (`aprovado`, `reprovado`, `pendente`, `desconhecido`), com timestamp, skill e versão. É mecanismo local de quem mantém, não telemetria: sem rede, sem envio externo e **desligado por padrão**.
+Frequência simulada do grafo não diz módulo morto na prática. `scripts/travessia.py` registra uso real para alimentar a ablação acima: rota/operação escolhida, módulos e seções lidos, tokens estimados e resultado (`aprovado`, `reprovado`, `pendente`, `desconhecido`), com timestamp, skill e versão. É mecanismo local de quem mantém, não telemetria: sem rede, sem envio externo e **desligado por padrão**.
 
 - **Como ligar** (um basta): `SUPERWRITING_TRAVESSIA=1` no ambiente, `python3 scripts/travessia.py ativar` (cria o arquivo de consentimento local; `desativar` remove), ou flag `--ativar` numa chamada de `registrar`, valendo só para ela. Valor de ambiente desconhecido continua desligado. `travessia.py estado` mostra ligado/desligado, a fonte e o arquivo.
 - **Onde grava**: JSONL append-only fora da pasta da skill, por padrão `$XDG_DATA_HOME/superwriting/travessia.jsonl` ou `~/.local/share/superwriting/travessia.jsonl`; `--arquivo` ou `SUPERWRITING_TRAVESSIA_ARQUIVO` muda o destino, e o consentimento padrão mora ao lado (`travessia.consent`, ou `SUPERWRITING_TRAVESSIA_CONSENTIMENTO`). Nunca gravar dentro da skill instalada por padrão: registro é dado de quem usa, não parte do produto.
 - **O que nunca grava**: conteúdo do texto do usuário, trecho, nome ou dado pessoal. O esquema é allowlist fechada: campo fora dela (`texto`, `conteudo`, `prompt`, `nome`, `caso`...) rejeita o evento inteiro, e skill/rota/módulo/seção só aceitam identificador curto sem espaço. O caso só entra como `caso_hash` hex, se tanto.
-- **Registrar**: ao fim da tarefa, por flags ou JSON no stdin, ex.: `travessia.py registrar --rota escrever --modulo voice --secao voice#amostra --tokens-est 900 --resultado aprovado`. Desligado, responde `desligado: nada gravado`, não cria arquivo nem diretório e sai com código 0 para não quebrar o host; entrada inválida sai com código 2 mesmo desligado, para o erro aparecer já na integração.
+- **Registrar**: ao fim da tarefa, por flags ou JSON no stdin, ex.: `travessia.py registrar --rota calibrar_voz --modulo voice --secao voice#calibracao-por-amostra --tokens-est 900 --resultado aprovado`. Desligado, responde `desligado: nada gravado`, não cria arquivo nem diretório e sai com código 0 para não quebrar o host; entrada inválida sai com código 2 mesmo desligado, para o erro aparecer já na integração.
 - **Uso na ablação**: `travessia.py resumo --grafo graph.json` mostra frequência por rota/módulo/seção, custo por funcionalidade (tokens por evento e por aprovado) e módulos nunca lidos contra o grafo, sob teto de saída com omitidas contadas. `travessia.py exportar --grafo graph.json --saida agregado.json` grava o mesmo agregado em JSON (sem evento cru) para cruzar com `tests/ablacao.py`: módulo caro e raro ou nunca lido vira candidato prioritário a ablar; módulo frequente com custo alto por aprovado pede revisão antes de poda. Linha corrompida no JSONL é contada como inválida e pulada, nunca quebra o resumo.
 - **Apagar**: `travessia.py apagar` remove o JSONL; `desativar` remove o consentimento. Apagar o arquivo apaga o histórico inteiro, sem cópia em outro lugar.
 - **Limitação declarada**: não há coleta automática. Só existe registro se o agente/host chamar `registrar` a cada tarefa; sem essa chamada, "nunca lido" pode ser só "nunca registrado". Amostra de um mantenedor também não representa todos os usuários: travessia prioriza candidatos a ablação, quem decide poda continua sendo a medição com avaliador e não-inferioridade.

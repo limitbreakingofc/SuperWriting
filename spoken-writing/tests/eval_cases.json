@@ -130,5 +130,5 @@
    ]
   }
  ],
- "descricao": "Casos de eval da spoken-writing. Pontuação determinística cobre só o mecânico: travado na forma preservado, número novo, achado do verificador e texto já falável devolvido igual. Compreensão após uma escuta, lembrança, tropeço e preferência cega são julgamento humano. Detector de IA não é alvo."
+ "descricao": "Casos de eval da spoken-writing. Pontuação determinística cobre só o mecânico: travado na forma preservado, sinal de superfície, achado do verificador e texto já falável devolvido igual. Compreensão após uma escuta, lembrança, tropeço e preferência cega são julgamento humano. Detector de IA não é alvo."
 }

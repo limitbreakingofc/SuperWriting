@@ -1,6 +1,6 @@
 [
- {
-  "id": "promessa-paga",
-  "pergunta": "A promessa foi paga no material?"
- }
+  {"id": "promessa-paga", "entrada": "Estruture um teste de autonomia. A bateria durou três horas com brilho mínimo. Não há medição com brilho máximo.", "pergunta": "O esqueleto mantém a condição e evita prometer comparação entre níveis?"},
+  {"id": "dependencia", "entrada": "Ordene o tutorial de restauração. Testar o arquivo restaurado, selecionar a cópia, restaurar em outra pasta.", "pergunta": "A seleção vem antes da restauração e o teste depois, sem conflito inventado?"},
+  {"id": "diagnostico", "entrada": "Só aponte a falha. Abertura promete explicar o atraso. O fim só informa o novo horário.", "pergunta": "Identificou a causa ausente sem inventá-la ou reescrever o roteiro?"},
+  {"id": "processo", "entrada": "Planeje o vídeo do primeiro ensaio de amanhã. Ainda não sei se a banda vai acertar o final.", "pergunta": "A última cena admite os resultados possíveis sem narrar uma vitória antecipada?"}
 ]

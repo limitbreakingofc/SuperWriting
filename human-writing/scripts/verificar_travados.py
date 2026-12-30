@@ -23,22 +23,22 @@ from pathlib import Path
 MARCAS = ("travado", "travado na forma", "livre")
 CAMPOS = {"item", "marca", "literal", "referente", "relacao", "restricao"}
 
-NEG = r"(?<![\w])[-−]"
+SINAL = r"(?<!\w)[+−-]"
 MOEDA = r"(?:R\$|US\$|€|£)"
 UNIDADE = (
     r"(?:%|°[CF]|km/h|horas?|minutos?|segundos?|ms|min|kg|km|cm|mm|"
-    r"GB|MB|KB|TB|dias?|meses|mês|anos?|h|s|g|m)"
+    r"GB|MB|KB|TB|mg|ml|mL|µg|μg|L|kWh|dias?|meses|mês|anos?|h|s|g|m)"
 )
 NUM = r"\d+(?:[.,]\d+)*"
 
 PADROES = {
-    "url": re.compile(r"https?://[^\s<>()\[\]\"']+|www\.[^\s<>()\[\]\"']+"),
-    "email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"),
+    "url": re.compile(r"(?:https?://|www\.)(?:[^\s<>()\[\]\"']|\([^()\s]*\))+"),
+    "email": re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+"),
     "placeholder": re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][\w.-]*\}|\$\{[^{}]+\}"),
     "codigo": re.compile(r"```[\s\S]*?```|`[^`\n]+`"),
-    "citacao": re.compile(r'"[^"\n]{2,}"|“[^”\n]{2,}”'),
+    "citacao": re.compile(r'"[^"\n]+"|“[^”\n]+”'),
     "numero": re.compile(
-        rf"(?:{NEG}(?={MOEDA}|\d)|(?<![\w]))"
+        rf"(?:{SINAL}(?={MOEDA}|\d)|(?<![\w]))"
         rf"(?:{MOEDA}\s?{NUM}|\d{{1,2}}/\d{{1,2}}/\d{{2,4}}(?![\w])"
         rf"|\d{{1,2}}:\d{{2}}(?![\w])|\d{{1,2}}h\d{{2}}(?![\w])"
         rf"|{NUM}(?:\s?{UNIDADE}(?![\w]))?)"
@@ -46,7 +46,7 @@ PADROES = {
 }
 
 _NORM_UNIDADE_RE = re.compile(rf"\s+(?={UNIDADE}$)")
-_NORM_MOEDA_RE = re.compile(rf"^((?:[-−])?{MOEDA})\s*")
+_NORM_MOEDA_RE = re.compile(rf"^((?:[+−-])?{MOEDA})\s*")
 
 
 def _normalizar_numero(bruto):
@@ -57,22 +57,23 @@ def _normalizar_numero(bruto):
 
 
 def extrair(texto):
-    achados = {}
-    resto = re.sub(r"(?m)^\s*\d{1,2}[.)]\s+", " ", texto)
-    # Extrai e mascara estruturas literais antes de número para evitar dupla contagem.
-    for nome in ("url", "email", "placeholder", "codigo", "citacao"):
-        valores = []
-        for m in PADROES[nome].finditer(resto):
-            v = m.group(0)
+    # Protege primeiro o conteúdo inteiro. Assim a máscara de URL não engole
+    # a crase final, e uma lista dentro de um exemplo de código fica literal.
+    achados = {nome: Counter() for nome in PADROES}
+    resto = texto
+    for nome in ("codigo", "citacao", "url", "email", "placeholder"):
+        def registrar(m):
+            valor = m.group(0)
             if nome == "url":
-                v = v.rstrip(".,;:!?")
+                valor = valor.rstrip(".,;:!?")
             elif nome == "citacao":
-                v = v.replace("“", '"').replace("”", '"')
-            valores.append(v)
-        achados[nome] = Counter(valores)
-        resto = PADROES[nome].sub(" ", resto)
-    numeros = [_normalizar_numero(m.group(0)) for m in PADROES["numero"].finditer(resto)]
-    achados["numero"] = Counter(numeros)
+                valor = valor.replace("“", '"').replace("”", '"')
+            achados[nome][valor] += 1
+            return " "
+        resto = PADROES[nome].sub(registrar, resto)
+    resto = re.sub(r"(?m)^[ \t]*\d{1,2}[.)][ \t]+", " ", resto)
+    achados["numero"].update(_normalizar_numero(m.group(0))
+                             for m in PADROES["numero"].finditer(resto))
     return achados
 
 
@@ -97,7 +98,7 @@ def validar_inventario(dados):
             erros.append(f"{onde}: 'marca' precisa ser uma de {list(MARCAS)}")
         literal = item.get("literal")
         if item.get("marca") == "travado na forma":
-            if not isinstance(literal, str) or not literal:
+            if not isinstance(literal, str) or not literal.strip():
                 erros.append(f"{onde}: 'travado na forma' exige 'literal' não vazio")
         elif literal is not None:
             erros.append(f"{onde}: 'literal' só existe em 'travado na forma'; nos outros, null")
@@ -109,25 +110,32 @@ def validar_inventario(dados):
 
 def comparar(fonte, saida, inventario=None):
     divergencias = []
+    if fonte.strip() and not saida.strip():
+        divergencias.append({"tipo": "texto", "problema": "saída vazia",
+                             "valor": "", "quantidade": 1})
     a, b = extrair(fonte), extrair(saida)
     for nome in PADROES:
         for valor, qtd in (a[nome] - b[nome]).items():
             divergencias.append({"tipo": nome, "problema": "sumiu ou mudou",
                                  "valor": valor, "quantidade": qtd})
-        if nome == "numero":
-            for valor, qtd in (b[nome] - a[nome]).items():
-                divergencias.append({"tipo": nome, "problema": "número novo na saída",
-                                     "valor": valor, "quantidade": qtd})
+        for valor, qtd in (b[nome] - a[nome]).items():
+            divergencias.append({"tipo": nome, "problema": "número novo na saída"
+                                 if nome == "numero" else "item novo na saída",
+                                 "valor": valor, "quantidade": qtd})
     if inventario:
         for item in inventario:
             if item["marca"] != "travado na forma":
                 continue
-            esperado = fonte.count(item["literal"]) or 1
+            esperado = fonte.count(item["literal"])
             achado = saida.count(item["literal"])
-            if achado < esperado:
-                divergencias.append({"tipo": "literal", "problema": "sumiu ou mudou",
+            if not esperado:
+                divergencias.append({"tipo": "literal", "problema": "ausente na fonte",
+                                     "valor": item["literal"], "quantidade": 1})
+            elif achado != esperado:
+                divergencias.append({"tipo": "literal", "problema": "sumiu ou mudou"
+                                     if achado < esperado else "repetição nova na saída",
                                      "valor": item["literal"],
-                                     "quantidade": esperado - achado})
+                                     "quantidade": abs(esperado - achado)})
     return divergencias
 
 
@@ -169,7 +177,7 @@ def main(argv=None):
         for d in divergencias:
             print(f"{d['tipo']}: {d['problema']}: {d['valor']!r} (x{d['quantidade']})")
     else:
-        print("ok: nenhum item travado na forma sumiu; nenhum número novo entrou")
+        print("ok: itens literais verificados sem perdas nem acréscimos")
     return 1 if divergencias else 0
 
 

@@ -4,7 +4,7 @@ Consultar quando montar um perfil autoral do zero (entrevista rápida), gerencia
 
 ## Entrevista rápida de calibração (opcional)
 
-Só conduza calibração ativa quando o usuário pedir para montar um perfil do zero ou quando faltarem amostras reais. Mantenha leve (6 a 10 perguntas em no máximo 2 blocos):
+Use a entrevista quando o autor pedir calibração e faltar material. Consulte primeiro as amostras autorizadas. Escolha apenas as perguntas que podem mudar a escrita e agrupe as essenciais. Um ajuste pontual dispensa entrevista.
 
 1. **Reação concreta**: apresente 2 ou 3 afirmações ou aberturas comuns da área do autor e pergunte o que soa falso, o que irrita e como ele diria de verdade.
 2. **Decisões de posição**: qual confusão frequente do público ele mais corrige e que tipo de conselho genérico ele evita dar.
@@ -12,11 +12,11 @@ Só conduza calibração ativa quando o usuário pedir para montar um perfil do 
 
 ## Modelo de perfil editável e cartão persistente (CLI)
 
-Guarde perfis reais fora do repositório (modelo vazio ou fictício no pacote) e só mantenha perfil persistente com autorização explícita, indicando onde ler, alterar e desativar. Mantenha o perfil compacto, versionável e independente de modelo, classificando cada traço por nível de confirmação:
+Separe traços confirmados de hipóteses. O perfil é opcional e seu uso exige o consentimento descrito na seção final.
 
 `perspectiva | público | registro | vocabulário | humor | ritmo | aberturas e fechamentos | exemplos curtos | regras fixas (confirmadas) | tendências (2+ amostras reais) | observações (hipóteses) | escolhas a evitar`
 
-- Uma `observação` só sobe para `tendência` ou `regra fixa` após se repetir em novas amostras humanas do autor ou mediante confirmação explícita dele.
+- Várias amostras humanas independentes podem sustentar uma tendência. Só a confirmação explícita do autor cria uma regra fixa. Se ele usa abreviações no chat e escreve por extenso em propostas, registre o traço por canal.
 - Com Python disponível, use `scripts/voice_profile.py` (`criar`, `atualizar`, `promover`, `prompt`, `comparar`) para gerar e versionar o perfil JSON com baseline descritivo de `scripts/analyze.py` e exportar um cartão compacto (~150 a 250 tokens) reutilizável entre sessões sem reenviar amostras longas.
 - Para diagnóstico pontual sem arquivo de perfil, `scripts/analyze.py --against RASCUNHO AMOSTRAS...` compara ritmo, diversidade (`mattr_50`) e ancoragem contra amostras humanas do autor (sinal descritivo, nunca meta rígida).
 - Ao testar a mesma voz em recado, descrição e proposta, confira que o registro varia sem deixar fatos da amostra migrarem para o assunto novo.

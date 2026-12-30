@@ -1,10 +1,10 @@
 ---
 name: human-writing
-description: "Humanizes text, removes AI traits, or diagnoses AI traits without rewriting, rewrites stiff or robotic prose naturally, clarifies confusing text without changing numbers, or fixes a single passage. It inventories each item as locked in meaning, locked in form, or free, edits only free word choice, sentence rhythm, and visual organization, and rereads the whole text against the source to preserve meaning, register, referent, relation, order, and emphasis. It does not cover general writing, summarizing, translating, or writing from scratch (super-writing), video scripts or YouTube packaging (super-writing-video), adapting revised text to be heard or TTS tags (spoken-writing), narrated-video generation (narrated-video-clips), or code."
+description: "Humanizes text, removes AI traits, or diagnoses AI traits without rewriting. Revises stiff prose, a passage or its layout while preserving facts, limits and author voice. It does not cover writing from scratch, summarizing or translating (super-writing), scripts (script-structure), hooks (hook-writing), YouTube packaging (super-writing-video), narration or TTS (spoken-writing), generating video (narrated-video-clips), or code."
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.33"
+  version: "4.34"
 ---
 
 # Human Writing
@@ -37,7 +37,7 @@ diagnóstico: inventário curto -> aponta o padrão -> para, sem reescrever
 encadeamento p/ áudio: etapas 1 -> 2 -> 3 -> 5 (pula visual) -> spoken-writing
 ```
 
-Abra só a referência da peça em execução; peça sem objeto pula. Ajuste pontual trabalha só o trecho pedido e suas dependências, conferindo o resto sem corrigir fora do escopo. Se o pedido também exigir preparar o texto para ouvir ou TTS, execute `1 -> 2 -> 3 -> 5` aqui e entregue o texto e o inventário para `spoken-writing` sem reconstruir o inventário do zero. Texto gerado na hora a partir de fatos dados entra como rascunho para humanizar e conferir contra esses fatos. Rascunho gerado não tem autor: só os fatos travam. Voz, ordem, ênfase e desenho de bloco do rascunho são livres e podem ser refeitos — edição mínima sobre esqueleto genérico só pule a superfície e mantém a cara de IA. Sem detalhe concreto na fonte para sustentar uma afirmação, corte a afirmação ou volte à fonte; nunca preencha com benefício genérico.
+Abra só a referência da peça em execução. No mapa, peça sem objeto pula. Em ajuste pontual, edite apenas o trecho pedido e confira suas dependências. Se houver áudio, passe o texto e o inventário para `spoken-writing`. No rascunho que você mesmo criou, confira fatos, voz pedida e restrições contra a fonte. Refaça a estrutura genérica se preciso. Corte alegações que você acrescentou sem apoio.
 
 ## Modos e saída
 
@@ -48,7 +48,7 @@ Abra só a referência da peça em execução; peça sem objeto pula. Ajuste pon
 | auditoria | texto longo, denso, jurídico, com número, link ou citação, ou pedido de conferência | escrito em JSON, schema fechado de [references/inventario.md](references/inventario.md) | texto humanizado; inventário e conflitos depois, separados e rotulados, salvo pedido |
 | diagnóstico | apontar características de IA sem reescrever | curto: só travados e dependências | padrões apontados com trecho, sem reescrever |
 
-Schema fechado vale só no modo `auditoria`; nos demais, os mesmos campos guiam o julgamento sem formulário. No modo `auditoria`, faça ao final uma conferência adicional de completude com olhos limpos (em subagente fresco quando o host permitir, ou releitura fria isolada) caçando só tique residual, *pattern swap* e *over-correction*, sem reabrir etapas. Lacuna, dúvida ou conflito fora do escopo vão sempre depois do texto, separados e rotulados.
+Schema fechado vale só no modo `auditoria`. Diagnóstico tem prioridade sobre os outros modos. Em pedido de texto puro, mantenha o inventário interno. Nunca misture notas, conflitos ou JSON ao corpo que será copiado. Em auditoria, confira ao final se a revisão trocou um clichê por outro ou apagou uma marca do autor.
 
 ## Gate global: cinco perguntas
 
@@ -75,16 +75,15 @@ Na dúvida em qualquer pergunta, mantenha a forma atual. Cada referência traz s
 
 ## Voz sem amostra e naturalidade
 
-Com amostra autorizada ou *protect-list* (`super-writing/voice`), as assinaturas protegidas vencem o padrão: nunca achate marca do autor. Sem amostra externa, extraia 3 a 5 sinais concretos do próprio rascunho antes de editar (nível de formalidade, vocabulário característico, cadência, uso legítimo de pontuação ou repetição) e preserve-os. Corte só enchimento corporativo, simetria mecânica, voz de assistente e anúncio vazio. Maneirismo de IA não é voz do autor.
+Preserve marcas da amostra autorizada ou da lista de proteção do autor. Sem amostra externa, extraia 3 a 5 sinais do próprio texto quando houver material. Em recados curtos, use só o que há. Uma repetição que dá ênfase ou um tratamento íntimo entre interlocutores pode ser essencial. Na dúvida, preserve.
 
 Português direto e vivo, sem gíria forçada: ator ou coisa nomeada abrindo a frase quando orienta; verbo da ação no lugar de substantivo empilhado; palavra comum quando resolve e termo técnico exato quando é o nome da coisa; frase curta onde a ideia vira e longa onde ela se explica, sem rodízio regular; contraste dito uma vez, sem conectivo espelhado; fecho que afirma, sem gerúndio avaliativo inflado. Exemplo calibra julgamento; não vira molde de voz.
 
-## Procedimento comum das peças
+## Contexto e decisão de entrega
 
-- Sem inventário pronto, volte e faça o inventário. Varra apenas o livre, em sequência, nomeando o sinal/problema e o ganho internamente (não imprima o raciocínio salvo pedido).
-- Categoria não decide mudança sozinha: toda troca passa pelo gate global e pelo delta da camada.
-- Edição mínima eficaz: reconstrua frase ou bloco inteiro só com sinal em conjunto ou pedido explícito; fora do escopo pedido, confira sem corrigir e anote fora do texto.
-- Falhou item na conferência da peça: desfaça a mudança no trecho e confira de novo. Risco em item travado não se corrige em silêncio: anota-se fora do texto.
+- Resposta numa conversa? Confira se responde à pergunta anterior. Preserve o que já está entendido. Em texto avulso, recupere da fonte o referente que falta.
+- Compare nos dois sentidos. Cada fato e restrição da fonte sobreviveu? Cada afirmação da saída tem apoio? Confira também quem fez o quê, a quem e em que condição, mesmo se todos os números baterem.
+- Se sua edição causou perda, restaure o trecho da fonte e confira o entorno. Se o problema já estava na fonte, indique a dúvida fora do texto. Não complete por conta própria.
 
 ## As cinco peças
 
@@ -100,9 +99,11 @@ Português direto e vivo, sem gíria forçada: ator ou coisa nomeada abrindo a f
 |---|---|
 | humanizar texto, remover característica de IA, organizar visual para leitura, diagnosticar padrões | `human-writing` |
 | adaptar texto revisado para ouvir: áudio, narração, podcast, apresentação, TTS | `spoken-writing` |
-| roteiro de vídeo, gancho, retenção, embalagem de YouTube, par diretor/narração | `super-writing-video` |
+| estrutura e sequência de roteiro | `script-structure` |
+| criar, comparar ou avaliar gancho | `hook-writing` |
+| embalagem de YouTube, CTA, par diretor/narração e teleprompter | `super-writing-video` |
 | criar do zero, resumir, traduzir, calibração de voz, copy, SEO, jornalismo | `super-writing` |
 
 ## Verificação
 
-Havendo Python 3 e o script disponível, rode `scripts/verificar_travados.py fonte saida` (com `--inventario inv.json` no modo `auditoria`) antes de entregar texto com número, link, citação, código ou placeholder. Ele confere itens travados na forma e número novo; sentido, voz e naturalidade continuam julgamento das peças. Sem script, confira os mesmos itens um a um.
+Se houver Python 3, rode `python3 scripts/verificar_travados.py fonte saida` (mais `--inventario inv.json` em auditoria) para número, link, citação, código ou placeholder. Passe apenas o corpo. Confira divergências na fonte e repita após a correção. Sem script, confira os itens um a um. O script não avalia sentido ou voz.

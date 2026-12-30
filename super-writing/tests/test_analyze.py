@@ -243,6 +243,21 @@ class TestEstilometriaDiffLint41(unittest.TestCase):
         repetido = " ".join(["casa", "rua"] * 40) + "."
         self.assertLess(analyze.analisar(repetido)["mattr_50"], 0.1)
 
+    def test_diff_reprova_saida_vazia_e_acrescimos_literais(self):
+        d = analyze.diff_preservacao("A loja abriu.", "   ")
+        self.assertFalse(d["proxy"]["sem_alarme"])
+        d = analyze.diff_preservacao(
+            "A loja abriu.", 'A loja abriu. “É grátis”, disse a gerente. '
+            'Consulte https://exemplo.org ou use `VIP`.')
+        self.assertEqual(d["acrescentados"]["urls"], ["https://exemplo.org"])
+        self.assertEqual(set(d["acrescentados"]["citacoes_e_codigo"]), {"É grátis", "VIP"})
+        self.assertFalse(d["proxy"]["sem_alarme"])
+        self.assertFalse(analyze.conferir_inventario("Digitou “OK”.", "Digitou “X”.")["sem_alarme"])
+
+    def test_nome_novo_nao_some_dentro_de_outra_palavra(self):
+        d = analyze.diff_preservacao("Pedi uma banana.", "Pedi uma banana a Ana.")
+        self.assertIn("Ana", d["acrescentados"]["nomes_proprios"])
+
     def test_diff_detecta_perdas_e_invencoes(self):
         fonte = (
             "O plano custa R$ 79,90 e não cobre entregas fora de Campinas. "

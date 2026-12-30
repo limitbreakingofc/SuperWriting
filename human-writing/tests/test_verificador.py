@@ -9,6 +9,30 @@ from verificar_travados import comparar, validar_inventario  # noqa: E402
 
 
 class TestVerificador(unittest.TestCase):
+    def test_insercao_de_item_literal_reprova(self):
+        for item in ("https://exemplo.com", "teste@exemplo.com", "{{nome}}", '`a`', '"A"'):
+            self.assertTrue(comparar("Veja.", f"Veja {item}."), item)
+
+    def test_codigo_preserva_lista_e_url_interna(self):
+        codigo = "```\n1. https://exemplo.com\n```"
+        self.assertEqual(comparar(codigo, codigo.replace("1.", "2."))[0]["tipo"], "codigo")
+        tipos = {d["tipo"] for d in comparar("Use `https://exemplo.com`.", "Use https://exemplo.com.")}
+        self.assertEqual(tipos, {"url", "codigo"})
+
+    def test_saida_vazia_e_url_com_parenteses(self):
+        self.assertTrue(comparar("Sem números.", " "))
+        self.assertTrue(comparar("[ver](https://exemplo.com/X_(a))", "[ver](https://exemplo.com/X_(b))"))
+
+    def test_email_unidade_e_sinal(self):
+        self.assertEqual(comparar("Use oi@exemplo.com.", "Use oi@exemplo.com agora."), [])
+        self.assertTrue(comparar("Pesava 5 mg.", "Pesava 5 mL."))
+        self.assertTrue(comparar("Variação de +2%.", "Variação de 2%."))
+
+    def test_literal_inexistente_ou_duplicado_reprova(self):
+        item = {"marca": "travado na forma", "literal": "NASA"}
+        self.assertTrue(comparar("A agência", "A NASA", [item]))
+        self.assertTrue(comparar("A NASA", "A NASA NASA", [item]))
+
     def test_help_funciona(self):
         r = subprocess.run([sys.executable, str(SCRIPT), "--help"],
                            capture_output=True, text=True)
@@ -83,6 +107,35 @@ class TestVerificador(unittest.TestCase):
 
 
 class TestEval(unittest.TestCase):
+    def test_exemplos_do_readme(self):
+        fonte = (ROOT / "README.md").read_text(encoding="utf-8")
+        tabela = fonte.split("## Antes e depois", 1)[1].strip().split("\n\n", 1)[0]
+        casos = json.loads((ROOT / "tests" / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
+        fontes = {c["fonte"]: c for c in casos}
+        linhas = tabela.splitlines()[2:]
+        self.assertGreaterEqual(len(linhas), 2)
+        for linha in linhas:
+            antes, depois = (c.strip() for c in linha.strip("|").split("|"))
+            with self.subTest(antes=antes):
+                self.assertIn(antes, fontes)
+                for sinal in fontes[antes]["sinais"]:
+                    self.assertNotIn(sinal.casefold(), depois.casefold())
+                self.assertEqual(comparar(antes, depois), [])
+                if fontes[antes].get("limpo"):
+                    self.assertEqual(depois, antes)
+
+    def test_eval_vazio_nao_e_acerto(self):
+        with tempfile.TemporaryDirectory() as d:
+            saida = pathlib.Path(d) / "resposta.json"
+            casos = json.loads((ROOT / "tests" / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
+            for invalido in ("   ", 123, []):
+                saida.write_text(json.dumps({casos[0]["id"]: invalido}), encoding="utf-8")
+                r = subprocess.run([sys.executable, str(EVAL), "--com-skill", str(saida)],
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                resumo = json.loads(r.stdout)["com_skill"]["resumo"]
+                self.assertEqual(resumo, {"medidos": 0, "nao_medidos": len(casos)})
+
     def test_eval_sem_saida_nao_mede(self):
         r = subprocess.run([sys.executable, str(EVAL)], capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)

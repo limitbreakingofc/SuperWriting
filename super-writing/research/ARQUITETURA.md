@@ -1,4 +1,39 @@
-# Documentação Arquitetural — SuperWriting v4.2
+# Arquitetura da SuperWriting 4.34
+
+A distribuição reúne seis pastas instaláveis. Cada uma tem instruções e referências próprias. O agente escolhe a dona da entrega e abre só as referências necessárias. O orçamento abaixo é a soma dos núcleos para fins de comparação. Uma solicitação comum usa apenas parte desse total.
+
+| Núcleo | 4.33 | 4.34 |
+| --- | ---: | ---: |
+| super-writing | 4.479 | 3.091 |
+| human-writing | 2.640 | 2.363 |
+| spoken-writing | 2.578 | 2.568 |
+| script-structure | 1.446 | 1.214 |
+| hook-writing | 1.290 | 1.129 |
+| super-writing-video | 2.452 | 1.486 |
+| **Soma** | **14.885** | **11.851** |
+
+Estimativa calculada com `round(len(texto) / 3.8)` para cada `SKILL.md` em UTF-8, incluindo o cabeçalho, comparada com o commit `661b703`. A redução de 20,4% mede extensão. O consumo real depende do modelo, das referências e das etapas escolhidas.
+
+## Onde fazer cada mudança
+
+| Responsabilidade | Fonte |
+| --- | --- |
+| Catálogo das seis pastas, teste conjunto e validação de versão | `super-writing/scripts/ci_check.py` |
+| Regras de leitura e orçamento | `graph.json` de cada uma das duas skills com grafo |
+| Resolução, validação e registro opcional | `super-writing/scripts/route.py`, `validate_graph.py` e `travessia.py` |
+| Alertas compactos de escrita, gancho e vídeo | `super-writing/scripts/contrato_saida.py` |
+| Correspondência entre promessa e entrega no roteiro e no par de produção | `script-structure/scripts/verificar_estrutura.py` |
+| ZIP portátil sem links | `tools/empacotar.py` na raiz do checkout |
+
+No código-fonte, os consumidores mantêm os caminhos antigos por meio de links relativos. Por isso a raiz do grafo vem da pasta pela qual o script foi chamado. Seguir o link até a implementação antes de escolher o grafo faria vídeo ler as regras de escrita. O validador importa o roteador por caminho local para permitir validar dois grafos no mesmo processo. A licença fica em cada skill para acompanhar a cópia individual.
+
+O roteador visita as dependências em largura, indexadas por origem. Cada módulo entra uma vez. Para calcular o maior orçamento, basta ativar juntas as condições independentes. A expansão condicional só acrescenta arquivos e os bloqueios restringem ações. O validador separa as condições incompatíveis antes de medir. Se uma nova regra puder remover módulos, reavalie essa propriedade e os testes de cobertura.
+
+## Histórico
+
+O documento a seguir descreve a versão 4.2. Para a distribuição atual, use os dados acima.
+
+## Documentação arquitetural da versão 4.2
 
 Registro da evolução arquitetural da SuperWriting, fluxo operacional, responsabilidades dos módulos, critérios de roteamento, orçamento real de tokens e decisões técnicas.
 

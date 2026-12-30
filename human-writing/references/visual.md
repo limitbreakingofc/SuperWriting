@@ -7,7 +7,7 @@ mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ ordem igual
                  ∧ relação, ênfase e voz iguais ∧ destino claro
 ```
 
-Escopo: quebra e respiro de parágrafo, título e subtítulo, lista, destaque, tabela, link e primeira tela no celular. Visual antes da palavra é maquiagem em texto artificial. Fala e áudio são da parte `spoken-writing`; roteiro e embalagem de vídeo, da `super-writing-video`.
+Escopo: quebra e respiro de parágrafo, título e subtítulo, lista, destaque, tabela, link e primeira tela no celular. Visual antes da palavra é maquiagem em texto artificial. Fala e áudio são da parte `spoken-writing`; estrutura do roteiro é da `script-structure` e embalagem de vídeo, da `super-writing-video`.
 
 ## 1. Vocabulário da camada
 
@@ -63,7 +63,7 @@ Par contrastivo completo:
   >
   > A equipe vai parar o servidor por duas horas. Por isso, os relatórios não ficam disponíveis nesse intervalo.
   >
-  > Quem tiver envio pendente precisa concluir até **quinta-feira, às 18h**. Dúvidas: fale com a [página de suporte](https://exemplo.com/suporte).
+  > Quem tiver envio pendente precisa concluir até **quinta-feira, às 18h**. Se tiver dúvidas, [fale com o suporte](https://exemplo.com/suporte).
 - **Ganho:** o título nomeia o evento, a lista falsa de causa/efeito virou parágrafo ligado, o negrito ficou só no prazo decisivo e o link nomeia o destino mantendo o endereço literal. Ordem das ideias inalterada.
 - **Não mexer:** parágrafo longo de ensaio com respiração do autor fica igual. Comprimento ali é voz; parede de texto é ideia escondida, não parágrafo longo.
 
@@ -73,7 +73,7 @@ Par contrastivo completo:
 | "Benefícios: rápido, simples, seu." sem fato | manter a lista como está | reprova | item sem fato é molde; com prazo, preço e condição, fica |
 | lista numerada de motivos sem ordem na fonte | trocar número por marcador | aprova | número inventa ranking; marcador mantém sem prioridade |
 | título "Conclusão" sobre bloco que decide o prazo | "Prazo final: sexta-feira" com palavra da fonte | aprova | nomeia o assunto sem prometer além do bloco |
-| "Para o formulário, clique aqui." | "Abra o formulário de inscrição." com o mesmo endereço | aprova | rótulo nomeia destino; endereço travado não muda |
+| "Para o formulário, clique aqui." | "Abra o formulário." com o mesmo endereço | aprova | rótulo nomeia destino; endereço travado não muda |
 | crônica que guarda a revelação para o fim | subir a revelação para a abertura | reprova | ordem de revelação do autor é travada |
 
 ## 6. Limites da camada

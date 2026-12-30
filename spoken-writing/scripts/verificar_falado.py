@@ -22,6 +22,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from xml.etree import ElementTree
 
 ALARME_PALAVRAS = 25
 SIGLAS_OK = {"NASA"}
@@ -76,7 +77,7 @@ ARTEFATO_VISUAL_RE = re.compile(
     re.M,
 )
 REF_VISUAL_RE = re.compile(
-    r"\b(?:clique aqui|link abaixo|abaixo|na tabela|na imagem|veja a seguir|como mostra)\b",
+    r"\b(?:clique aqui|(?:links?|formulário|tabela|imagem|texto) abaixo|na tabela|na imagem|veja a seguir|como mostra (?:a tela|o gráfico))\b",
     re.I,
 )
 NUM_NAO_EXPANDIDO_RE = re.compile(
@@ -113,36 +114,16 @@ def _mascarar_spans(resto, spans):
     return "".join(buf)
 
 
-def _frases_com_pos(texto):
-    frases = []
+def _trechos_com_pos(texto, separador):
+    """Preserva os offsets mesmo quando a mesma frase aparece mais de uma vez."""
     inicio = 0
-    for m in re.finditer(r"(?<=[.!?…])\s+", texto):
-        trecho = texto[inicio:m.start()].strip()
+    for m in re.finditer(separador + r"|\Z", texto):
+        segmento = texto[inicio:m.start()]
+        trecho = segmento.strip()
         if trecho:
-            off = texto.find(trecho, inicio, m.start())
-            frases.append((trecho, off, off + len(trecho)))
+            off = inicio + len(segmento) - len(segmento.lstrip())
+            yield trecho, off, off + len(trecho)
         inicio = m.end()
-    trecho = texto[inicio:].strip()
-    if trecho:
-        off = texto.find(trecho, inicio)
-        frases.append((trecho, off, off + len(trecho)))
-    return frases
-
-
-def _blocos_com_pos(texto):
-    blocos = []
-    inicio = 0
-    for m in re.finditer(r"\n\s*\n", texto):
-        bloco = texto[inicio:m.start()].strip()
-        if bloco:
-            off = texto.find(bloco, inicio, m.start())
-            blocos.append((bloco, off, off + len(bloco)))
-        inicio = m.end()
-    bloco = texto[inicio:].strip()
-    if bloco:
-        off = texto.find(bloco, inicio)
-        blocos.append((bloco, off, off + len(bloco)))
-    return blocos
 
 
 def _checar_literais(texto, inventario):
@@ -182,7 +163,7 @@ def validar_inventario_falado(dados):
             erros.append(f"{onde}: 'marca' precisa ser uma de {list(MARCAS)}")
         literal = item.get("literal")
         if item.get("marca") == "travado na forma":
-            if not isinstance(literal, str) or not literal:
+            if not isinstance(literal, str) or not literal.strip():
                 erros.append(f"{onde}: 'travado na forma' exige 'literal' não vazio")
         elif literal is not None:
             erros.append(f"{onde}: 'literal' só existe em 'travado na forma'; nos outros, null")
@@ -194,6 +175,9 @@ def validar_inventario_falado(dados):
 
 def verificar(texto, sem_tela=False, inventario=None):
     """Retorna achados no texto limpo: {tipo, severidade, trecho, detalhe}."""
+    if not texto.strip():
+        return [{"tipo": "texto-vazio", "severidade": "erro", "trecho": "",
+                 "detalhe": "não há texto para narrar"}]
     achados = []
     resto = texto
 
@@ -235,7 +219,7 @@ def verificar(texto, sem_tela=False, inventario=None):
     consumir(SIMBOLO_RE, "simbolo", "aviso",
              "símbolo se diz por extenso ou sai")
 
-    frases_pos = _frases_com_pos(texto)
+    frases_pos = list(_trechos_com_pos(texto, r"(?<=[.!?…])\s+"))
     tamanhos = [len(f.split()) for f, _, _ in frases_pos]
     for (frase, a, b), n in zip(frases_pos, tamanhos):
         if n > ALARME_PALAVRAS:
@@ -259,7 +243,7 @@ def verificar(texto, sem_tela=False, inventario=None):
         else:
             i += 1
 
-    for bloco, a, b in _blocos_com_pos(texto):
+    for bloco, a, b in _trechos_com_pos(texto, r"\n\s*\n"):
         n = len(bloco.split())
         if n > 110:
             achados.append({
@@ -268,20 +252,19 @@ def verificar(texto, sem_tela=False, inventario=None):
                 "detalhe": f"{n} palavras sem quebra: pausa maior e reancoragem curta",
             })
 
-    for frase, a, b in frases_pos:
-        palavras = len(frase.split())
+    for (frase, a, b), palavras in zip(frases_pos, tamanhos):
         if palavras and frase.count(",") >= 4 and frase.count(",") / palavras > 0.18:
             achados.append({
                 "tipo": "virgula-excesso", "severidade": "aviso",
                 "trecho": _trecho(texto, a, b),
-                "detalhe": "vírgula só onde se respira de verdade",
+                "detalhe": "conferir a sintaxe e a duração do trecho em voz alta",
             })
     if texto.count("...") + texto.count("…") >= 3:
         m = re.search(r"\.\.\.|…", texto)
         achados.append({
             "tipo": "reticencias-cota", "severidade": "aviso",
             "trecho": _trecho(texto, m.start(), m.end()),
-            "detalhe": "reticências hesita e é rara; hesitação plantada reprova",
+            "detalhe": "reticências repetidas podem sugerir hesitação ausente na fonte",
         })
     if texto.count("!") >= 3:
         m = re.search(r"!", texto)
@@ -321,6 +304,10 @@ def _coletar_tags_motor(texto, motor):
     angle_hits = list(GEMINI_ANGLE_RE.finditer(texto))
     bracket_hits = list(BRACKET_ANY_RE.finditer(texto))
     ipa_hits = list(IPA_RE.finditer(texto))
+
+    for m in re.finditer(r"</?[a-zA-Z][^<>]*>", texto):
+        if not SSML_TAG_RE.fullmatch(m.group()) and not GEMINI_ANGLE_RE.fullmatch(m.group()):
+            add_inv(m, f"tag angular desconhecida em {motor}")
 
     for m in ssml_hits:
         raw = m.group(0)
@@ -422,6 +409,19 @@ def verificar_adaptador(texto_marcado, motor, texto_limpo=None, inventario=None)
             "detalhe": motivo,
         })
 
+    if motor in ("google-cloud", "google-cloud-chirp", "elevenlabs-v2") and any(
+        SSML_TAG_RE.match(t[2]) for t in validas
+    ):
+        # O adaptador também recebe fragmentos sem a raiz <speak>.
+        try:
+            ElementTree.fromstring(f"<fragmento>{texto_marcado}</fragmento>")
+        except ElementTree.ParseError as erro:
+            achados.append({
+                "tipo": "ssml-malformado", "severidade": "erro",
+                "trecho": texto_marcado[:60].strip(),
+                "detalhe": f"revise abertura, fechamento e atributos das tags ({erro})",
+            })
+
     if motor == "google-cloud-chirp":
         tem_ssml = any(SSML_TAG_RE.match(t[2]) for t in validas)
         tem_markup = any(CHIRP_MARKUP_RE.match(t[2]) for t in validas)
@@ -432,29 +432,29 @@ def verificar_adaptador(texto_marcado, motor, texto_limpo=None, inventario=None)
                 "detalhe": "Chirp 3 HD não mistura SSML e tags [pause ...] na mesma requisição",
             })
 
-    # Três ou mais tags consecutivas estouram o orçamento de marcação no mesmo ponto.
+    spans = [(a, b) for a, b, _, _ in validas + invalidas]
+    sem_tags = _mascarar_spans(texto_marcado, spans)
+    # Estrutura SSML não conta como atuação. Fechar um par também não
+    # acrescenta uma segunda intenção de ênfase ou de velocidade.
+    tags_nao_estruturais = [
+        t for t in validas if not _is_tag_estrutural(t[2]) and not t[2].startswith("</")
+    ]
     corrida = []
-    for tag in validas:
-        if corrida and re.fullmatch(r"\s*", texto_marcado[corrida[-1][1]:tag[0]]):
-            corrida.append(tag)
-        else:
-            if len(corrida) >= 3:
-                achados.append({
-                    "tipo": "excesso-tags", "severidade": "erro",
-                    "trecho": _trecho(texto_marcado, corrida[0][0], corrida[-1][1]),
-                    "detalhe": f"{len(corrida)} tags seguidas no mesmo ponto; máximo permitido é duas",
-                })
-            corrida = [tag]
-    if len(corrida) >= 3:
-        achados.append({
-            "tipo": "excesso-tags", "severidade": "erro",
-            "trecho": _trecho(texto_marcado, corrida[0][0], corrida[-1][1]),
-            "detalhe": f"{len(corrida)} tags seguidas no mesmo ponto; máximo permitido é duas",
-        })
+    for tag in tags_nao_estruturais:
+        if corrida and sem_tags[corrida[-1][1]:tag[0]].strip():
+            corrida.clear()
+        corrida.append(tag)
+        if len(corrida) == 3:
+            achados.append({
+                "tipo": "excesso-tags", "severidade": "erro",
+                "trecho": _trecho(texto_marcado, corrida[0][0], tag[1]),
+                "detalhe": "máximo de duas marcações expressivas no mesmo ponto",
+            })
 
-    sem_tags = _mascarar_spans(texto_marcado, [(a, b) for a, b, _, _ in validas + invalidas])
-    tags_nao_estruturais = [t for t in validas if not _is_tag_estrutural(t[2])]
     n_palavras = len(sem_tags.split())
+    if not n_palavras:
+        achados.append({"tipo": "texto-vazio", "severidade": "erro", "trecho": "",
+                        "detalhe": "não há texto entre as marcações"})
     if n_palavras >= 30 and len(tags_nao_estruturais) / n_palavras > 1 / 25:
         achados.append({
             "tipo": "densidade-tags", "severidade": "aviso",
@@ -533,6 +533,8 @@ def main(argv=None):
     p.add_argument("--limpo", help="texto limpo de referência para conferir palavras com --motor")
     p.add_argument("--json", action="store_true", help="saída em JSON")
     args = p.parse_args(argv)
+    if args.limpo and not args.motor:
+        p.error("--limpo exige --motor")
 
     try:
         texto = sys.stdin.read() if args.arquivo == "-" else \

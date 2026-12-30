@@ -2,7 +2,7 @@
 
 Consultar ao entregar roteiro para narração em tela, montar teleprompter ou página de leitura por blocos. Dispensar em roteiro só em texto ou leitura silenciosa comum.
 
-Módulos relacionados: montagem de roteiro em [roteiro.md](roteiro.md) (+~61 tokens est. fora da rota), entrega em dois arquivos em [roteiro-entrega.md](roteiro-entrega.md) (+~1451 tokens est. fora da rota), forma falada na parte `spoken-writing` e leitura comum em tela em `visual` (`human-writing`, fora da rota). Modelo pronto para adaptar: [../assets/narracao.html](../assets/narracao.html).
+Módulos relacionados: montagem de roteiro em [roteiro.md](roteiro.md) (+~151 tokens est. fora da rota), entrega em dois arquivos em [roteiro-entrega.md](roteiro-entrega.md) (+~1561 tokens est. fora da rota), forma falada na parte `spoken-writing` e leitura comum em tela em `visual` (`human-writing`, fora da rota). Modelo pronto para adaptar: [../assets/narracao.html](../assets/narracao.html).
 
 ## A página é ferramenta, não documento
 
@@ -39,7 +39,7 @@ A página detecta o aparelho automaticamente e permite forçar o modo na configu
 
 ## Persistência, importação e sincronia com o diretor
 
-A página do narrador é a interface de leitura do arquivo de narração, não uma terceira versão do roteiro. O arquivo do diretor continua sendo a fonte única ([roteiro.md](roteiro.md) (+~61 tokens est. fora da rota)): cena, bloco e fala precisam bater integralmente. Toda edição de fala feita na página volta ao diretor e a versão do par sobe junta.
+A página do narrador é a interface de leitura do arquivo de narração, não uma terceira versão do roteiro. O arquivo do diretor continua sendo a fonte única ([roteiro.md](roteiro.md) (+~151 tokens est. fora da rota)): cena, bloco e fala precisam bater integralmente. Toda edição de fala feita na página volta ao diretor e a versão do par sobe junta.
 
 Para evitar perda ou mistura de roteiros no navegador:
 

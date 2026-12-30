@@ -1,5 +1,5 @@
 {
-  "description": "Conjunto de avaliação de ativação (Level 1 discovery) para super-writing, super-writing-video e human-writing. Humanizar e remover cara de IA é da human-writing. Casos negativos (expected_skill none) trazem expected_owner.",
+  "description": "Avaliação da skill principal da entrega nas seis áreas. none exige expected_owner. Em pedido composto, escolha a dona do produto final solicitado.",
   "cases": [
     {
       "id": "TR-01",
@@ -44,7 +44,7 @@
     {
       "id": "TR-09",
       "prompt": "Crie três opções de abertura para um vídeo curto de retenção.",
-      "expected_skill": "super-writing-video"
+      "expected_skill": "hook-writing"
     },
     {
       "id": "TR-10",
@@ -59,7 +59,7 @@
     {
       "id": "TR-12",
       "prompt": "Selecione um gancho fiel desta transcrição SRT sem inventar falas.",
-      "expected_skill": "super-writing-video"
+      "expected_skill": "hook-writing"
     },
     {
       "id": "TR-13",
@@ -69,53 +69,53 @@
     {
       "id": "TR-14",
       "prompt": "Diagnostique por que este gancho perde audiência nos primeiros segundos.",
-      "expected_skill": "super-writing-video"
+      "expected_skill": "hook-writing"
     },
     {
       "id": "TR-15",
       "prompt": "Compare estes dois canais de YouTube pelos dados e monte uma rubrica de ganchos.",
-      "expected_skill": "super-writing-video"
+      "expected_skill": "hook-writing"
     },
     {
       "id": "TR-16",
       "prompt": "Escreva um roteiro de vídeo longo calibrado pela minha amostra de voz e com storytelling.",
-      "expected_skill": "both"
+      "expected_skill": "script-structure"
     },
     {
       "id": "TR-17",
       "prompt": "Refatore esta função Python para usar asyncio e corrija o TypeError.",
       "expected_skill": "none",
-      "expected_owner": "nenhuma das duas: programação (refatoração e erro de código)"
+      "expected_owner": "programação (refatoração e erro de código)"
     },
     {
       "id": "TR-18",
       "prompt": "Escreva uma query SQL para somar vendas por mês na tabela orders.",
       "expected_skill": "none",
-      "expected_owner": "nenhuma das duas: programação (consulta SQL)"
+      "expected_owner": "programação (consulta SQL)"
     },
     {
       "id": "TR-19",
       "prompt": "Analise este stack trace de Docker e diga por que o container caiu.",
       "expected_skill": "none",
-      "expected_owner": "nenhuma das duas: operação de sistemas (diagnóstico de container)"
+      "expected_owner": "operação de sistemas (diagnóstico de container)"
     },
     {
       "id": "TR-20",
       "prompt": "Converta este arquivo CSV para um schema JSON estrito.",
       "expected_skill": "none",
-      "expected_owner": "nenhuma das duas: programação (conversão de dados para schema)"
+      "expected_owner": "programação (conversão de dados para schema)"
     },
     {
       "id": "TR-21",
       "prompt": "Configure o GitHub Actions YAML para rodar pytest em cada pull request.",
       "expected_skill": "none",
-      "expected_owner": "nenhuma das duas: programação (configuração de CI)"
+      "expected_owner": "programação (configuração de CI)"
     },
     {
       "id": "TR-22",
       "prompt": "Qual comando git desfaz o último commit mantendo as alterações staged?",
       "expected_skill": "none",
-      "expected_owner": "nenhuma das duas: programação (comando de controle de versão)"
+      "expected_owner": "programação (comando de controle de versão)"
     },
     {
       "id": "TR-23",
@@ -124,13 +124,13 @@
     },
     {
       "id": "TR-24",
-      "prompt": "Ninguém clica e quem entra sai nos primeiros segundos. O que eu mudo na abertura e na embalagem?",
+      "prompt": "Ninguém clica. O que eu mudo no título e na miniatura sem trocar a abertura?",
       "expected_skill": "super-writing-video"
     },
     {
       "id": "TR-25",
       "prompt": "meu video ta morrendo no comeco, arruma a abertura ai pra segurar o povo",
-      "expected_skill": "super-writing-video"
+      "expected_skill": "hook-writing"
     },
     {
       "id": "TR-26",
@@ -148,13 +148,73 @@
       "id": "TR-28",
       "prompt": "Corta os silêncios desta gravação que eu já fiz e coloca legenda no vídeo editado.",
       "expected_skill": "none",
-      "expected_owner": "nenhuma das duas: edição de vídeo já gravado"
+      "expected_owner": "edição de vídeo já gravado"
     },
     {
       "id": "TR-29",
       "prompt": "Humanize os nomes das variáveis deste código Python e refatore a função.",
       "expected_skill": "none",
-      "expected_owner": "nenhuma das duas: programação, apesar da palavra humanize"
+      "expected_owner": "programação, apesar da palavra humanize"
+    },
+    {
+      "id": "TR-30",
+      "prompt": "Prepare este texto já aprovado para locução humana, sem notas de câmera.",
+      "expected_skill": "spoken-writing"
+    },
+    {
+      "id": "TR-31",
+      "prompt": "Converta o aviso revisado para TTS do Google com as pausas pedidas.",
+      "expected_skill": "spoken-writing"
+    },
+    {
+      "id": "TR-32",
+      "prompt": "Escreva por extenso estes valores para quem vai ouvir a gravação.",
+      "expected_skill": "spoken-writing"
+    },
+    {
+      "id": "TR-33",
+      "prompt": "Ajuste a respiração desta narração sem mudar a ordem das cenas.",
+      "expected_skill": "spoken-writing"
+    },
+    {
+      "id": "TR-34",
+      "prompt": "A fala já foi aprovada. Marque a pronúncia destas siglas para ElevenLabs.",
+      "expected_skill": "spoken-writing"
+    },
+    {
+      "id": "TR-35",
+      "prompt": "Reordene os blocos para a explicação vir antes da conclusão. É um roteiro.",
+      "expected_skill": "script-structure"
+    },
+    {
+      "id": "TR-36",
+      "prompt": "O roteiro abre três perguntas. Confira se o final responde a cada uma.",
+      "expected_skill": "script-structure"
+    },
+    {
+      "id": "TR-37",
+      "prompt": "Monte um esqueleto de cenas a partir deste relato.",
+      "expected_skill": "script-structure"
+    },
+    {
+      "id": "TR-38",
+      "prompt": "Reorganize o miolo do vídeo sem tocar na primeira frase.",
+      "expected_skill": "script-structure"
+    },
+    {
+      "id": "TR-39",
+      "prompt": "Mostre onde o texto soa artificial, sem reescrever.",
+      "expected_skill": "human-writing"
+    },
+    {
+      "id": "TR-40",
+      "prompt": "Organize visualmente este aviso para celular mantendo as palavras.",
+      "expected_skill": "human-writing"
+    },
+    {
+      "id": "TR-41",
+      "prompt": "Meu título promete mais do que o vídeo mostra? Ajuste só o título.",
+      "expected_skill": "super-writing-video"
     }
   ]
 }

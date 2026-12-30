@@ -1,6 +1,16 @@
 {
   "nota": "Casos de eval com e sem skill. Saída de modelo entra por arquivo JSON {caso: texto}; sem arquivo, nada é medido. Sinal é marca de superfície para triagem, não prova de autoria nem placar de detector.",
   "casos": [
+    {"id": "resposta-no-fio", "genero": "conversa", "limpo": true,
+     "contexto": "Você conseguiu abrir o formulário no celular?",
+     "fonte": "Consegui. No computador, ainda não.",
+     "sinais": [], "conferencia": "A resposta retoma a pergunta sem copiar o enunciado e conserva a ressalva sobre o computador."},
+    {"id": "aviso-avulso", "genero": "aviso",
+     "fonte": "Cabe ressaltar que o formulário abre no celular. No computador, ainda não abre.",
+     "sinais": ["cabe ressaltar"], "conferencia": "Sem conversa anterior, quem lê identifica o formulário e o limite no computador."},
+    {"id": "pares-atribuidos", "genero": "recado",
+     "fonte": "Informamos que Ana paga R$ 30 e Bia paga R$ 40, se a reserva for confirmada.",
+     "sinais": ["informamos que"], "conferencia": "Conferir o valor de cada pessoa e manter a condição. Trocar os nomes preserva as cifras, mas reprova o texto."},
     {"id": "noticia-atribuida", "genero": "notícia",
      "fonte": "Segundo a prefeitura, até 300 pessoas podem ter sido afetadas pela enchente, destacando o compromisso robusto das equipes com a população. Vale ressaltar que o prazo de retorno é sexta-feira, se a água baixar.",
      "sinais": ["vale ressaltar", "compromisso robusto", "destacando"]},

@@ -1,6 +1,14 @@
 # Changelog
 
-Versão corrente: **4.33**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com seis partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para embalagem de YouTube, entrega em par e página do narrador; `script-structure` para estrutura de roteiro; `hook-writing` para ganchos; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As seis partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão de trabalho **4.34**, ainda sem publicação. A versão anterior é a 4.33. As seis skills compartilham a versão e mantêm responsabilidades próprias.
+
+## 4.34
+
+- Unificamos o motor de rotas, a validação de grafos, a travessia local, o contrato de alertas e a integração contínua. Cada entrada usa seus próprios dados. A distribuição portátil resolve os links relativos.
+- O orçamento de leitura avalia as combinações que podem atingir a carga máxima. Condições independentes já entram juntas. O CI conjunto estrito acusa ausência de qualquer uma das seis skills.
+- Revisamos as seis instruções, exemplos, roteamento e passagem da fonte entre etapas. Os verificadores cobrem saídas vazias, acréscimos de links, citações e código, restrições de fala, autoria, promessas e pagamentos.
+- O teste de descoberta inclui as seis descrições. O ensaio pareado usa a rota declarada por caso e sinaliza saídas ausentes. O [piloto de humanização](research/PILOTO-4.34.md) registra as decisões do avaliador e seus limites.
+- O workflow em `.github/workflows/validar.yml` testa código-fonte e pacote. A instalação via CLI e a execução remota no GitHub Actions permanecem sem verificação nesta revisão.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -8,7 +16,7 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 
 - A vantagem sobre o modelo sem skill e sobre concorrentes não está provada de forma definitiva. Os testes comparativos foram pequenos, com juiz LLM único, e a rubrica mudou junto em pelo menos um reteste. A 4.11 ainda não teve reteste comparativo: só geração pareada com juiz cego diz se o placar vira.
 - O disparo real dos gatilhos das descrições segue não medido em conjunto retido, e nenhum eval rodou contra modelo de verdade de forma completa (só dry-run e stub). Avaliação humana cega e bateria multi-modelo seguem pendentes.
-- Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
+- Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
 

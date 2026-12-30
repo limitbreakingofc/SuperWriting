@@ -22,8 +22,9 @@ import argparse, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from contrato_saida import adicionar_argumentos_contrato, formatar_violacoes, hash_curto, violacao
 
-CENA_RE = re.compile(r"^\s*(?:#{1,6}\s*)?(?:\*{1,2})?Cena\s+(\d+)\b", re.I)
-FALA_RE = re.compile(r"^\s*(?:[-*]\s*)?(?:\*{1,2})?Fala\s*:?\s*(?:\*{1,2})?\s*:?\s*(.*)$", re.I)
+from verificar_estrutura import CENA_RE, conferir_contrato as _conferir, extrair_contrato
+
+FALA_RE = re.compile(r"^\s*(?:[-*]\s*)?(?:\*{1,2})?Fala\b\s*(?:\*{1,2})?\s*:?\s*(?:\*{1,2})?\s*(.*)$", re.I)
 CAMPO_PROD_RE = re.compile(
     r"^\s*(?:[-*]\s*)?(?:\*{1,2})?"
     r"(?:Imagem|Tela|Áudio|Audio|Edição|Edicao|Prova|Lacuna|Função|Funcao|Fonte|Crédito|Credito|Checagem"
@@ -31,21 +32,13 @@ CAMPO_PROD_RE = re.compile(
     r"(?:\s+e\s+\w+)?(?:\s*\[[^\]]+\])?\s*:?\s*(?:\*{1,2})?\s*:",
     re.I,
 )
-CONTRATO_RE = re.compile(
-    r"^\s*(?:[-*]\s*)?(?:\*{1,2})?"
-    r"(Promessa|Pagamento|Pergunta aberta|Fechamento|Afirmação|Afirmacao)"
-    r"\s*(?:\[([^\]]+)\])?\s*(?:\*{1,2})?\s*:\s*(.*)$",
-    re.I,
-)
-FONTE_RE = re.compile(r"\bFonte\s*:\s*(.+)$", re.I)
-FONTE_VAZIA = {"", "pendente", "a confirmar", "sem fonte", "?", "-", "conferir", "verificar"}
 URL_RE = re.compile(r"https?://\S+", re.I)
 MARCA_LEITURA_RE = re.compile(
     r"\[\s*(?:pausa(?:\s+(?:curta|longa|\d+(?:[.,]\d+)?s))?"
     r"|respira[çc][ãa]o|pron[úu]ncia\s*:[^\]]*)\s*\]",
     re.I,
 )
-TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*|[\wÀ-ÿ]+(?:[-'][\wÀ-ÿ]+)*")
+TOKEN_RE = re.compile(r"(?:[Rr]\$|[$€£]|[+−-](?=\s*\d)|[%‰])|\d+(?:[.,]\d+)*|[\wÀ-ÿ]+(?:[-'][\wÀ-ÿ]+)*")
 
 def _limpar_leitura(texto):
     """Remove apenas marcações de leitura autorizadas, preservando toda a fala."""
@@ -54,7 +47,7 @@ def _limpar_leitura(texto):
     return t
 
 def _tokens(texto):
-    return [tok.lower() for tok in TOKEN_RE.findall(_limpar_leitura(texto))]
+    return [tok.lower().replace("−", "-") for tok in TOKEN_RE.findall(_limpar_leitura(texto))]
 
 def extrair_diretor(texto):
     """Extrai [(numero_cena, texto_fala)] na ordem do arquivo do diretor."""
@@ -80,7 +73,7 @@ def extrair_diretor(texto):
         if cena_atual is None:
             continue
         mf = FALA_RE.match(linha)
-        if mf:
+        if mf and (not em_fala or ":" in linha[:mf.start(1)]):
             em_fala = True
             resto = mf.group(1).strip()
             if resto:
@@ -145,93 +138,8 @@ def extrair_narracao(texto):
     fechar()
     return cenas, vazamentos
 
-def extrair_contrato(texto_diretor):
-    """Extrai promessas, pagamentos, perguntas, fechamentos e afirmações."""
-    itens = {"promessa": [], "pagamento": [], "pergunta": [], "fechamento": [], "afirmacao": []}
-    cena_atual = None
-    for num_linha, linha in enumerate(texto_diretor.splitlines(), start=1):
-        mc = CENA_RE.match(linha)
-        if mc:
-            cena_atual = int(mc.group(1))
-            continue
-        m = CONTRATO_RE.match(linha)
-        if not m:
-            continue
-        rotulo = m.group(1).lower()
-        chave = {"promessa": "promessa", "pagamento": "pagamento",
-                 "pergunta aberta": "pergunta", "fechamento": "fechamento"}.get(rotulo, "afirmacao")
-        itens[chave].append({
-            "id": (m.group(2) or "").strip() or None,
-            "texto": m.group(3).strip(),
-            "cena": cena_atual,
-            "linha": num_linha,
-        })
-    return itens
-
-def _id_efetivo(item, padrao):
-    return item["id"] or padrao
-
 def conferir_contrato(texto_diretor):
-    """Promessa paga, pergunta fechada e afirmação com fonte; falha alto."""
-    itens = extrair_contrato(texto_diretor)
-    erros = []
-    promessas = {}
-    for p in itens["promessa"]:
-        pid = _id_efetivo(p, "P1")
-        if pid in promessas:
-            erros.append({"tipo": "promessa_duplicada", "id": pid, "cena": p["cena"],
-                          "linha": p["linha"],
-                          "detalhe": f"id de promessa repetido ({pid}); use ids distintos como [P1], [P2]"})
-        else:
-            promessas[pid] = p
-    perguntas = {}
-    for q in itens["pergunta"]:
-        qid = _id_efetivo(q, "Q1")
-        if qid in perguntas:
-            erros.append({"tipo": "pergunta_duplicada", "id": qid, "cena": q["cena"],
-                          "linha": q["linha"],
-                          "detalhe": f"id de pergunta aberta repetido ({qid}); use ids distintos como [Q1], [Q2]"})
-        else:
-            perguntas[qid] = q
-    pagos = set()
-    for pg in itens["pagamento"]:
-        alvo = _id_efetivo(pg, "P1")
-        if alvo not in promessas:
-            erros.append({"tipo": "pagamento_sem_promessa", "id": alvo, "cena": pg["cena"],
-                          "linha": pg["linha"], "detalhe": "pagamento referencia promessa não declarada"})
-        else:
-            pagos.add(alvo)
-    for pid, promessa in promessas.items():
-        if pid not in pagos:
-            erros.append({"tipo": "promessa_sem_pagamento", "id": pid, "linha": promessa["linha"],
-                          "detalhe": f"promessa do gancho sem pagamento marcado: {promessa['texto']}"})
-    fechadas = set()
-    for fe in itens["fechamento"]:
-        alvo = _id_efetivo(fe, "Q1")
-        if alvo not in perguntas:
-            erros.append({"tipo": "fechamento_sem_pergunta", "id": alvo, "cena": fe["cena"],
-                          "linha": fe["linha"], "detalhe": "fechamento referencia pergunta não declarada"})
-            continue
-        pergunta = perguntas[alvo]
-        if fe["cena"] is not None and pergunta["cena"] is not None and fe["cena"] < pergunta["cena"]:
-            erros.append({"tipo": "fechamento_antes_da_pergunta", "id": alvo, "cena": fe["cena"],
-                          "linha": fe["linha"], "detalhe": "fechamento em cena anterior à pergunta aberta"})
-            continue
-        fechadas.add(alvo)
-    for qid, pergunta in perguntas.items():
-        if qid not in fechadas:
-            erros.append({"tipo": "pergunta_sem_fechamento", "id": qid, "cena": pergunta["cena"],
-                          "linha": pergunta["linha"],
-                          "detalhe": f"pergunta aberta sem fechamento marcado: {pergunta['texto']}"})
-    for af in itens["afirmacao"]:
-        m = FONTE_RE.search(af["texto"])
-        fonte = m.group(1).strip().strip(".").lower() if m else ""
-        if fonte in FONTE_VAZIA:
-            erros.append({"tipo": "afirmacao_sem_fonte", "id": af["id"], "cena": af["cena"],
-                          "linha": af["linha"],
-                          "detalhe": f"afirmação do livro-razão sem fonte conferível: {af['texto']}"})
-    resumo = {chave: len(lista) for chave, lista in itens.items()}
-    return resumo, erros
+    return _conferir(texto_diretor, diretor=True)
 
 
 def _duplicados(ids):
@@ -273,10 +181,12 @@ def comparar(texto_diretor, texto_narracao, wpm=150):
     if ids_dir != ids_nar:
         erros.append({"tipo": "cenas_divergentes", "diretor": ids_dir, "narracao": ids_nar})
 
-    total_palavras = sum(len(_tokens(fala_n)) for _, fala_n in cenas_nar)
+    total_palavras = 0
     mapa_nar = {}
     for num_n, fala_n in cenas_nar:
-        mapa_nar.setdefault(num_n, fala_n)
+        tokens = _tokens(fala_n)
+        total_palavras += sum(t[0].isalnum() and t != "r$" for t in tokens)
+        mapa_nar.setdefault(num_n, tokens)
 
     comparadas = set()
     for num_d, fala_d in cenas_dir:
@@ -284,7 +194,7 @@ def comparar(texto_diretor, texto_narracao, wpm=150):
             continue
         comparadas.add(num_d)
         toks_d = _tokens(fala_d)
-        toks_n = _tokens(mapa_nar[num_d])
+        toks_n = mapa_nar[num_d]
         if toks_d != toks_n:
             pos = 0
             while pos < min(len(toks_d), len(toks_n)) and toks_d[pos] == toks_n[pos]:

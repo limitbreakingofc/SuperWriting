@@ -1,10 +1,10 @@
 ---
 name: script-structure
-description: "Structures a script that must hold attention: it fixes the core idea and lens, promise, skeleton, block order, cycles of stake, question, payoff and rehook, image alignment, and closing, without writing the hook itself (hook-writing), humanizing wording (human-writing), adapting speech for the ear or engine tags (spoken-writing), packaging for YouTube or director/narration delivery (super-writing-video), or writing general prose (super-writing). It never invents facts, stakes, deadlines, or scenes the material does not support."
+description: "Structure or diagnose a script, from the core promise through block order, evidence, visual cues and closing. Use hook-writing for opening lines and super-writing-video for production files."
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.33"
+  version: "4.34"
 ---
 
 # Script Structure
@@ -22,17 +22,17 @@ metadata:
 5. **Peso desigual.** O que importa respira; o menor se despacha de passagem. Bloco igual para tudo soa lido, não narrado.
 6. **Sem promessa de retenção.** Arquitetura é prática editorial com freio; nenhuma estrutura garante clique, permanência ou retorno.
 
-## Mapa e grafo
+## Fluxo
 
 ```text
 material + pedido
   -> [0 contrato] formato | duração | público | tela? | aposta real ou peça direta?
   -> [1 núcleo e lente] ideia numa frase | ângulo sustentado | destino
   -> [2 esqueleto] promessa | blocos em ordem | pagamento de cada pergunta
-       portão barato: esqueleto aprovado antes do roteiro inteiro, quando longo
+       se houver aprovação solicitada, apresente o esqueleto primeiro
   -> [3 ciclos] aposta -> pergunta -> pagamento -> rehook da consequência
        entre blocos: "mas" (complicação) ou "portanto" (consequência)
-  -> [4 imagem e fechamento] quadro mostrável por bloco | última reviravolta | frase final
+  -> [4 imagem e fechamento] quadro mostrável por bloco | consequência final | frase final
   -> [5 conferência] promessa paga? bloco muda algo? molde repetido?
   => ESQUELETO ou ROTEIRO ESTRUTURADO
   -> hook-writing (abertura) -> human-writing (palavra) -> spoken-writing (ouvido)
@@ -58,25 +58,12 @@ Peça de serviço, resposta direta ou crônica sem aposta real declara a dispens
 | auditoria | roteiro longo, aprovação, promessa decisiva | esqueleto com contrato promessa/pagamento etiquetado |
 | diagnóstico | apontar onde perde atenção | causa localizada, sem reescrever |
 
-## Gate de estrutura: cinco perguntas
+## Conferência da estrutura
 
 1. **Núcleo nomeável?** A ideia cabe numa frase repetível e cada bloco serve a ela.
 2. **Promessa paga?** Tudo que a abertura e os blocos abrem fecha no material, sem reter resposta prometida.
 3. **Bloco muda algo?** Aposta, conhecimento ou percepção mudam; senão corta ou funde.
-4. **Ordem necessária?** Trocar dois blocos quebraria sentido ou consequência; se não quebra, a ordem é lista, não espinha.
+4. **Ordem necessária?** Em narrativa, a ordem preserva causa e consequência. Em lista ou tutorial, siga relevância ou dependência.
 5. **Sem molde?** Blocos não repetem o mesmo desenho com aberturas variadas disfarçando.
 
-Na dúvida, simplifique a estrutura. Cada referência lista só o delta do gate na sua camada.
-
-## Fronteira com as irmãs
-
-| pedido | dona |
-|---|---|
-| estrutura, ordem, ciclos e fechamento de roteiro | `script-structure` |
-| criar, comparar ou diagnosticar gancho/abertura | `hook-writing` |
-| humanizar palavra, remover característica de IA | `human-writing` |
-| adaptar para ouvido, respiração, tags de motor | `spoken-writing` |
-| título, miniatura, descrição, par diretor/narração, teleprompter | `super-writing-video` |
-| criar do zero fora de roteiro, resumir, traduzir | `super-writing` |
-
-Rascunho gerado na hora não tem estrutura a preservar: só os fatos travam. Estrutura boa com palavra artificial volta para `human-writing`; abertura fraca, para `hook-writing`, sem reabrir a espinha inteira.
+Ao passar a estrutura para a abertura, indique o que se promete, onde está a prova e qual ressalva muda o sentido. Em revisão, conserve a ordem que já funciona. Se a falha é de expressão, encaminhe só o trecho para a etapa responsável. Em texto fora de roteiro, use `super-writing`.

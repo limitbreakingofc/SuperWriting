@@ -12,7 +12,13 @@ Quem parou decide ficar com duas respostas rápidas: do que trata e o que ganha 
 - **Primeira dose cedo.** Fato, imagem ou insight que já serve sozinho dentro da abertura, e a promessa do resto nasce dele, sem adiantar a resposta maior nem resumir a peça.
 - **Segunda pessoa na medida.** "Você" quando erro, escolha ou resultado são de quem assiste, sem presumir fatos da vida dela. História de personagem mantém o sujeito real.
 
-Exemplo: ruim, "Você não vai acreditar no que ele fez ao voltar para casa." Bom, nomear quem, aposta e consequência, e quem ouve formula previsão antes da última frase.
+## Exemplo de revisão
+
+Material fictício. A leitora devolveu o livro na segunda. Na sexta, o sistema ainda cobrava multa. A biblioteca conferiu o recibo e cancelou a cobrança.
+
+- Antes. “Você não vai acreditar no que aconteceu na biblioteca.”
+- Abertura. “Na segunda, ela devolveu o livro. Na sexta, o sistema ainda cobrava multa.”
+- O recibo e o cancelamento resolvem a dúvida. Chamar a cobrança de fraude atribuiria uma intenção sem prova.
 
 ## Par contrário
 

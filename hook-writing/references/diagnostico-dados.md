@@ -6,11 +6,11 @@ Auditoria de encaixes, só em gancho de promessa ou transformação: quem age, q
 
 Teste a frio: quem chega sem contexto pode entender errado tema, sujeito ou promessa numa primeira passada plausível? Reancore na própria abertura; explicação no meio não recupera quem já saiu.
 
-Entre peças: não parou é imagem, título ou relevância; parou e saiu é antecipação confusa, reviravolta sem pista ou pagamento fraco; ficou e não voltou é peça abaixo da régua. Modelo prático, não lei biológica.
+Separe observação de hipótese. Se a retenção caiu entre duas medições, registre o intervalo. Confira o que mudou na imagem, no som e na promessa. Se a explicação e um corte de áudio coincidem, levante as duas hipóteses. Só o gráfico não diz qual pesou.
 
 ## Dados com freio
 
-Rubrica combina princípios da abertura com critérios personalizados só com fonte: canal, vencedores e perdedores, período e amostra. Sem exemplo, é opinião disfarçada. Reserve peças recentes fora da construção para validar. Correlação não vira causa e nota de `scripts/pontuar_gancho.py` é triagem pelo elo mais fraco, calibrada nos dados de quem usa, sem promessa de resultado.
+Rubrica combina princípios da abertura com critérios personalizados só com fonte: canal, vencedores e perdedores, período e amostra. Sem exemplo, é opinião disfarçada. Reserve peças recentes para validar a rubrica depois de construí-la. Compare a mesma métrica no mesmo período. Use um arquivo por canal e métrica. Se misturar períodos no registro, selecione `--janela 7` ou `--janela 28`. Correlação não vira causa e nota de `scripts/pontuar_gancho.py` é triagem pelo elo mais fraco, calibrada nos dados de quem usa, sem promessa de resultado.
 
 Fala real de transcrição: seleção fiel, contexto que não inverte sentido, fala posterior que corrige a inicial manda, e frase criada nunca vira citação.
 

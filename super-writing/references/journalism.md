@@ -31,5 +31,6 @@ Número só entra onde é defensável: contagem, completude ou limite da fonte, 
 
 ## Exemplos
 
-- Informação principal primeiro: "A sessão de sexta vai começar às 19h, uma hora mais cedo. Se você já comprou o ingresso, pode usar o mesmo."
-- Fato, prova e incerteza separados: "A taxa passou de 4% para 6%" é fato; "a capa causou a melhora" exige prova; "ainda não dá para saber quanto veio da capa, porque o título mudou junto" declara a incerteza sem enfraquecer o fato.
+Comunicado hipotético da escola em 2 de maio. “Há 80 inscrições registradas. Até 4 de maio, os inscritos poderão confirmar presença.” Uma notícia fiel diria “A escola registrou 80 inscrições até 2 de maio. Os inscritos podem confirmar presença até 4 de maio, segundo a escola.” Escrever que 80 pessoas confirmaram presença troca a unidade e antecipa uma decisão.
+
+Duas fontes divergentes. A prefeitura estima 300 participantes e a organização conta 420 entradas. Atribua cada número com sua unidade. Confira se houve reentrada antes de tratar os dados como contagens distintas das mesmas pessoas. Uma média de 360 ocultaria a divergência.

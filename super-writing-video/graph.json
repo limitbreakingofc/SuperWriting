@@ -1,9 +1,9 @@
 {
  "versao": 1,
  "orcamento": {
-  "teto_rota_simples_tokens_est": 4850,
-  "teto_rota_completa_tokens_est": 8230,
-  "justificativa": "Recalibrado em 2026-12-30 após migração de roteiro/ganchos para script-structure/hook-writing: maior rota simples titulo_ou_descricao ~4619; maior completa escrever_roteiro ~7833; tetos são o medido mais cerca de 5%."
+  "teto_rota_simples_tokens_est": 3900,
+  "teto_rota_completa_tokens_est": 7750,
+  "justificativa": "Após compactação do núcleo, titulo_ou_descricao consome cerca de 3700 tokens e escrever_roteiro com todas as condições, 7360. Margem aproximada de 5%."
  },
  "entradas": {
   "ajuste_local": [],

@@ -131,7 +131,7 @@ def _lista_ident(valor, campo):
 def _skill_local():
     """Nome/versão da skill onde este script mora, se legíveis no SKILL.md."""
     try:
-        texto = (pathlib.Path(__file__).resolve().parent.parent
+        texto = (pathlib.Path(__file__).absolute().parent.parent
                  / "SKILL.md").read_text(encoding="utf-8")[:2000]
     except OSError:
         return None, None

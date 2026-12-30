@@ -23,14 +23,17 @@ from verificar_falado import verificar  # noqa: E402
 def pontuar_casos(saidas):
     casos = json.loads(
         (AQUI / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
+    if not isinstance(saidas, dict):
+        raise ValueError("esperado objeto JSON {caso: texto}")
     linhas = []
     for caso in casos:
         texto = saidas.get(caso["id"])
-        if texto is None:
-            linhas.append({"caso": caso["id"], "medido": False})
+        if not isinstance(texto, str) or not texto.strip():
+            linhas.append({"caso": caso["id"], "medido": False,
+                           "motivo": "saída ausente, vazia ou inválida"})
             continue
         faltando = [t for t in caso["travados_forma"]
-                    if t.lower() not in texto.lower()]
+                    if t not in texto]
         sinais = [s for s in caso["sinais"] if s.lower() in texto.lower()]
         erros = [a["tipo"] for a in verificar(texto, sem_tela=caso.get("sem_tela", True))
                  if a["severidade"] == "erro"]
@@ -48,9 +51,9 @@ def pontuar_casos(saidas):
 def resumo(linhas):
     medidos = [l for l in linhas if l["medido"]]
     if not medidos:
-        return {"medidos": 0}
+        return {"medidos": 0, "nao_medidos": len(linhas)}
     return {
-        "medidos": len(medidos),
+        "medidos": len(medidos), "nao_medidos": len(linhas) - len(medidos),
         "preservou_travado_na_forma":
             sum(l["preservou_travado_na_forma"] for l in medidos),
         "sem_sinal_restante":
@@ -98,11 +101,21 @@ def main(argv=None):
     for rotulo, caminho in (("sem_skill", args.sem_skill),
                             ("com_skill", args.com_skill)):
         if caminho:
-            saidas = json.loads(Path(caminho).read_text(encoding="utf-8"))
-            linhas = pontuar_casos(saidas)
+            try:
+                saidas = json.loads(Path(caminho).read_text(encoding="utf-8"))
+                linhas = pontuar_casos(saidas)
+            except (OSError, ValueError) as erro:
+                p.error(str(erro))
             saida[rotulo] = {"resumo": resumo(linhas), "casos": linhas}
     if args.disparo:
-        respostas = json.loads(Path(args.disparo).read_text(encoding="utf-8"))
+        try:
+            respostas = json.loads(Path(args.disparo).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as erro:
+            p.error(str(erro))
+        if not isinstance(respostas, dict) or not all(
+            isinstance(v, str) and v.strip() for v in respostas.values()
+        ):
+            p.error("esperado objeto JSON {consulta: skill_escolhida}")
         saida["disparo"] = pontuar_disparo(respostas)
     if not saida:
         p.error("informe --sem-skill/--com-skill ou --disparo; "

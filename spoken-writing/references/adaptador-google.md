@@ -42,7 +42,7 @@ Em ambas as rotas Gemini, hesitação só entra se for do autor ou do registro, 
 
 | intenção | Cloud Chirp (Rota 1) | Gemini Cloud (Rota 2) | Gemini 3.8 API (Rota 3) |
 |---|---|---|---|
-| pausa longa antes da conclusão | `O prazo fechou. <break time="700ms"/> Ninguém pediu revisão.` (ou `[pause long]` em `markup`) | `O prazo fechou. [short pause] Ninguém pediu revisão.` | `O prazo fechou. <long pause> Ninguém pediu revisão.` |
+| pausa antes da conclusão | `O prazo fechou. <break time="700ms"/> Ninguém pediu revisão.` (ou `[pause long]` em `markup`) | `O prazo fechou. [short pause] Ninguém pediu revisão.` | `O prazo fechou. <long pause> Ninguém pediu revisão.` |
 | ênfase em "nunca" | `Ele <prosody rate="92%">nunca</prosody> confirmou a venda.` | `Ele NUNCA confirmou a venda.` | `Ele NUNCA confirmou a venda.` |
 | nome difícil ambíguo | `<phoneme alphabet="ipa" ph="...">nome</phoneme>` testado | grafia falável como hipótese testada | grafia falável como hipótese testada |
 | estilo grave / multi-speaker | voz adequada + `<prosody>` | `prompt` curto + alias por falante | `speech_metadata.style` + `speaker` por turno |

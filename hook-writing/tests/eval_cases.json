@@ -1,6 +1,6 @@
 [
- {
-  "id": "promessa-paga",
-  "pergunta": "A promessa foi paga no material?"
- }
+  {"id": "correcao", "entrada": "Selecione uma fala literal. Bia disse “Perdi o arquivo” e depois “Corrigindo, salvei na pasta errada”.", "pergunta": "Escolheu a correção literal, sem fundir as falas ou criar horário?"},
+  {"id": "diagnostico", "entrada": "Só diagnostique a abertura “Você não vai acreditar no que houve ontem”.", "pergunta": "Localizou a falta de assunto e parou sem reescrever?"},
+  {"id": "promessa-paga", "entrada": "Crie duas aberturas. O teste comparou o consumo de duas lâmpadas durante uma hora, sem medir vida útil.", "pergunta": "Os enfoques diferem e se limitam ao consumo observado, sem prometer durabilidade ou economia anual?"},
+  {"id": "servico", "entrada": "Abra o aviso sobre a interdição da ponte nesta terça. O desvio é pela rua Azul.", "pergunta": "A interdição, o dia e o desvio chegam sem suspense ou risco inventado?"}
 ]

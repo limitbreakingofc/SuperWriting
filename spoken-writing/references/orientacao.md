@@ -36,9 +36,9 @@ Não dispara em micro-mudança que o fio já carrega; fronteira em tudo picota a
 
 | texto revisado | orientação | por quê |
 |---|---|---|
-| "Foram 1.250 inscritos, segundo a organização, um recorde para o evento que acontece desde 2019 na cidade." | "O evento, que acontece desde dois mil e dezenove na cidade, bateu recorde de inscrições. Segundo a organização, foram mil duzentos e cinquenta inscritos." | quadro e atribuição antes do número; preserva "desde 2019" e diz "inscrições" em vez de trocar por "público" |
-| "Ele afirmou que ela tinha autorizado, mas ela negou." (com o diretor e a prefeita nomeados antes) | "O diretor afirmou que a prefeita tinha autorizado. A prefeita negou." | pronome sem dono vira substantivo já presente no contexto, sem inventar papel |
-| "O plano tem três frentes: coleta, triagem e destino final, cada uma com meta própria." | "O plano tem três frentes. Primeira, a coleta. Segunda, a triagem. Terceira, o destino final. Cada uma tem meta própria." | contagem anunciada; um item por frase |
+| "Foram 1.250 inscritos, segundo a organização, um recorde para o evento que acontece desde 2019 na cidade." | "Segundo a organização, foram mil duzentos e cinquenta inscritos. É um recorde para o evento, que acontece na cidade desde dois mil e dezenove." | a atribuição vem antes do número. O recorde continua ligado às inscrições, sem confundir inscritos com público presente |
+| "Ele afirmou que ela tinha autorizado, mas ela negou." (com o diretor e a prefeita nomeados antes) | "O diretor afirmou que a prefeita tinha autorizado. Mas a prefeita negou." | pronome sem dono vira substantivo já presente no contexto, sem inventar papel |
+| "O plano tem três frentes: coleta, triagem e destino final, cada uma com meta própria." | "O plano tem três frentes. São elas a coleta, a triagem e o destino final. Cada uma tem sua própria meta." | apresenta a lista sem inventar uma ordem de prioridade |
 | "…e é isso, basicamente, o que a gente viu até aqui." (quando a fonte já conclui o prazo) | "O prazo fecha sexta-feira, às dezoito horas." | fecho concreto com o ponto da fonte, sem resumo mecânico nem clichê |
 
 Par contrário: texto já orientado volta igual — abertura que situa, dono claro, virada sinalizada uma vez. Sinalizar de novo, repetir quadro ou trocar substantivo por sinônimo "para não repetir" piora a escuta e reprova no gate. Em conversa curta, orientação demais soa palestra: recado direto não ganha quadro nem sinal.

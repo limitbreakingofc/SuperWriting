@@ -1,6 +1,6 @@
 # Esqueleto e ciclos
 
-Esqueleto mínimo, uma linha por item: núcleo e lente; promessa; aposta e pergunta; prova; por bloco, aposta, pagamento e rehook; destino. Em roteiro longo ou sob aprovação, esqueleto aprovado antes do roteiro inteiro: consertar estrutura no esqueleto custa minutos, no roteiro pronto custa a peça.
+Esqueleto mínimo, uma linha por item: núcleo e lente; promessa; aposta e pergunta; prova; por bloco, aposta, pagamento e rehook; destino. Em roteiro longo, confira o esqueleto antes de redigir. Pare para aprovação apenas quando o pedido exigir.
 
 Ordem de escrita não é ordem de leitura: meio primeiro, onde a entrega acontece; gancho depois, prometendo o que o meio entrega (`hook-writing`); frase final por último, realizando o destino.
 
@@ -8,7 +8,7 @@ Ordem de escrita não é ordem de leitura: meio primeiro, onde a entrega acontec
 
 Cada bloco: aposta com consequência real, pergunta concreta com base para prever, pagamento que quita a pergunta e rehook nascido da consequência. Sem número fixo de blocos, segundos ou rehooks: cota de retenção é o que artificializa. Ciclo muda escala, consequência ou percepção; bloco que não muda nada corta ou funde.
 
-Entre blocos, "mas" complica e "portanto" consequencia. Só "e então" é cronologia: corte, funda ou ache a consequência que o material já tem. Resistência se nomeia pelo efeito concreto, sem vilão inventado; quando a fonte tem antagonista real — pessoa, grupo, prática ou sistema que empurra contra — nomeá-lo dá contraste e alguém ou algo contra o que torcer, sem pintar caricatura nem atribuir intenção que a fonte não sustenta. Picos e liberações distribuídos; guardar tudo para um clímax único cansa, e liberação dá respiro para o próximo pico valer.
+Teste a relação entre os blocos. O segundo complica o primeiro ou decorre dele? Em relato cronológico, preserve a sequência sem sugerir uma causalidade que a fonte não demonstra. Resistência se nomeia pelo efeito concreto, sem vilão inventado; quando a fonte tem antagonista real — pessoa, grupo, prática ou sistema que empurra contra — nomeá-lo dá contraste e alguém ou algo contra o que torcer, sem pintar caricatura nem atribuir intenção que a fonte não sustenta. Picos e liberações distribuídos; guardar tudo para um clímax único cansa, e liberação dá respiro para o próximo pico valer.
 
 Aposta se audita pelos dois lados com fato da fonte: objetivo, perda concreta se falhar, ganho concreto se der certo e prazo só se real; aposta social (vergonha, julgamento, parecer incompetente) conta quando a fonte a sustenta. Campo sem fato fica vazio: risco, catástrofe e prazo inventados reprovam, e dois lados bem usados bastam, sem checklist completo.
 
@@ -30,4 +30,4 @@ Tutorial direto de instalação: ordem de dependência manda, não ciclo de apos
 
 ## Conferência
 
-Cada pergunta aberta tem pagamento marcado, cada bloco muda algo, transições têm "mas" ou "portanto" honesto e nenhum molde de bloco se repete com abertura variada disfarçando.
+Cada pergunta aberta tem pagamento marcado, cada bloco muda algo, a ordem faz sentido mesmo sem conectivos e nenhum molde de bloco se repete com abertura variada disfarçando.

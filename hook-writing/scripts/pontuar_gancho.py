@@ -72,7 +72,7 @@ RESULTADOS = {
     "rico", "rica", "pobre", "limpo", "limpa", "pronto", "pronta", "de volta",
     "sem nada", "no zero", "do zero", "pela metade", "o dobro", "metade",
 }
-CONTRASTE_MARCAS = ["mas ", "so que", "apesar", "antes", "depois", "agora", "enquanto",
+CONTRASTE_MARCAS = ["mas", "so que", "apesar", "antes", "depois", "agora", "enquanto",
                     "porem", "ainda assim", "mesmo assim", "achando que", "em vez de"]
 MEDIDAS = {"meses", "anos", "dias", "horas", "minutos", "segundos", "reais", "kg",
            "km", "metros", "vezes", "por cento", "%"}
@@ -92,18 +92,28 @@ def _nome_proprio(texto):
             return m.group(0)
     return None
 
+def _expressao(termos):
+    return re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(termos, key=len, reverse=True))) + r")\b")
+
+
+ISCA = _expressao(CLICKBAIT)
+RESULTADO = _expressao(RESULTADOS)
+CONTRASTE = _expressao(CONTRASTE_MARCAS)
+MEDIDA_UNITARIA = _expressao(("um dia", "uma hora", "um ano", "um mes", "um minuto",
+                              "um segundo", "um real", "um metro", "um km", "um kg"))
+
+
 def pontuar(texto, nao_aplica=(), notas_manuais=None):
     """Devolve painel por critério e nota pelo elo mais fraco aplicável."""
     notas_manuais = notas_manuais or {}
-    norm = _norm(texto)
-    palavras = _palavras(texto)
-    norm_palavras = [_norm(p) for p in palavras]
+    norm = " ".join(_norm(texto).split())
+    norm_palavras = _palavras(norm)
     conjunto = set(norm_palavras)
-    numero = bool(re.search(r"\d", texto)) or bool(conjunto & {
-        "um", "uma", "dois", "duas", "tres", "quatro", "cinco", "seis", "sete",
+    numero = bool(re.search(r"\d", texto) or MEDIDA_UNITARIA.search(norm)) or bool(conjunto & {
+        "dois", "duas", "tres", "quatro", "cinco", "seis", "sete",
         "oito", "nove", "dez", "cem", "mil", "primeiro", "primeira", "dobro", "metade"})
     nome = _nome_proprio(texto)
-    clickbait = next((c for c in CLICKBAIT if c in norm), None)
+    clickbait = ISCA.search(norm)
     vagos = conjunto & VAGOS
     painel = {}
 
@@ -112,11 +122,13 @@ def pontuar(texto, nao_aplica=(), notas_manuais=None):
         painel["sujeito"] = (2, "pronome ou pessoa nomeada na abertura")
     elif nome:
         painel["sujeito"] = (2, f"nome próprio presente: {nome}")
+    elif norm_palavras and norm_palavras[0] in ("isso", "aquilo"):
+        painel["sujeito"] = (0, "abre com demonstrativo sem antecedente")
     elif re.match(r"^[A-ZÀ-Ý][a-zà-ÿ]{2,}\s+\w+(ou|eu|iu|ava|ia)\b", texto):
         painel["sujeito"] = (2, "abre com nome próprio seguido de verbo")
     elif norm_palavras and norm_palavras[0] in ("o", "a", "os", "as", "um", "uma") and len(norm_palavras) > 2:
         painel["sujeito"] = (2, "abre com artigo e substantivo nomeando o sujeito")
-    elif norm_palavras and norm_palavras[0] in ("isso", "aquilo", "esse", "essa", "este", "esta"):
+    elif norm_palavras and norm_palavras[0] in ("esse", "essa", "este", "esta"):
         painel["sujeito"] = (0, "abre com demonstrativo vago, sem dizer de quem ou do que se trata")
     else:
         painel["sujeito"] = (1, "sujeito não detectado por marca de texto; conferir a olho")
@@ -133,7 +145,7 @@ def pontuar(texto, nao_aplica=(), notas_manuais=None):
         painel["acao"] = (0, "nenhum verbo de ação detectado")
 
     # Estado final concreto
-    resultados = {r for r in RESULTADOS if r in norm}
+    resultados = RESULTADO.findall(norm)
     if resultados:
         painel["estado_final"] = (2, f"resultado concreto nomeado: {sorted(resultados)[0]}")
     elif re.search(r"\bnao (foi|era|comprou|vendeu|voltou|funcionou|deu|passou)\b", norm):
@@ -146,7 +158,7 @@ def pontuar(texto, nao_aplica=(), notas_manuais=None):
         painel["estado_final"] = (1, "estado final não detectado por marca; conferir se dá para imaginar o resultado")
 
     # Contraste
-    marcas = [m for m in CONTRASTE_MARCAS if m in norm]
+    marcas = CONTRASTE.findall(norm)
     negacao_concreta = bool(re.search(r"\bnao (foi|era|comprou|vendeu|voltou|funcionou|deu|passou)\b", norm))
     if marcas and (acoes or resultados or numero):
         painel["contraste"] = (2, f"marca de contraste com conteúdo dos dois lados: '{marcas[0].strip()}'")
@@ -159,7 +171,7 @@ def pontuar(texto, nao_aplica=(), notas_manuais=None):
 
     # Pergunta ou previsão formulável
     if clickbait:
-        painel["previsao"] = (0, f"isca vaga ('{clickbait}'): esconde o assunto em vez de abrir previsão")
+        painel["previsao"] = (0, f"isca vaga ('{clickbait[0]}'): esconde o assunto em vez de abrir previsão")
     elif "?" in texto and not vagos:
         painel["previsao"] = (2, "pergunta explícita sobre assunto nomeado")
     elif re.search(r"\b(por que|porque|como|sera que|o que)\b", norm) and (nome or numero or acoes):
@@ -252,10 +264,15 @@ def _postos(valores):
 
 def calibrar(registros, janela=None):
     """Confere se a nota separa resultado no registro do próprio canal."""
+    if any(not isinstance(r, dict) for r in registros):
+        raise ValueError("cada registro deve ser um objeto JSON")
+    if janela is None and len({str(r.get("janela_dias")) for r in registros}) > 1:
+        raise ValueError("janelas diferentes no registro, escolha --janela 7 ou --janela 28")
     if janela is not None:
         registros = [r for r in registros if r.get("janela_dias") == janela]
     pares = [(r["nota"], r["resultado"]) for r in registros
-             if isinstance(r.get("nota"), (int, float)) and isinstance(r.get("resultado"), (int, float))]
+             if type(r.get("nota")) in (int, float) and r["nota"] in (0, 1, 2)
+             and type(r.get("resultado")) in (int, float) and math.isfinite(r["resultado"])]
     n = len(pares)
     base = {"registros": n, "janela_dias": janela}
     if n < 8:
@@ -283,11 +300,13 @@ def _ler_registro(caminho):
         dados = json.loads(p.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError:
         raise ValueError(f"{caminho} existe e não é JSON válido; nada foi gravado")
-    if not isinstance(dados, list):
+    if not isinstance(dados, list) or not all(isinstance(r, dict) for r in dados):
         raise ValueError(f"{caminho} não contém uma lista JSON de registros; nada foi gravado")
     return dados
 
 def registrar(caminho, avaliacao, resultado, janela, video, data):
+    if not math.isfinite(resultado):
+        raise ValueError("resultado deve ser finito")
     dados = _ler_registro(caminho)
     dados.append({
         "data": data,
@@ -351,7 +370,7 @@ def main():
             print(json.dumps(res, ensure_ascii=False, indent=2) if a.json
                   else f"Calibração ({res['registros']} registros): {res['veredito']}. {res['detalhe']}")
             return 0
-        if not a.gancho:
+        if not a.gancho or not a.gancho.strip():
             ap.error("informe o texto do gancho ou use --calibrar")
         nao_aplica = [c.strip() for c in a.nao_aplica.split(",") if c.strip()]
         desconhecidos = [c for c in nao_aplica if c not in CRITERIOS]
@@ -378,7 +397,7 @@ def main():
                                 conteudo=conteudo))
         else:
             print(texto_painel(av))
-        if a.registrar and not a.conciso:
+        if a.registrar and not a.conciso and not a.json:
             print(f"Registrado em {a.registrar} (resultado {a.resultado:g} aos {a.janela} dias).")
         return 0
     except (ValueError, OSError) as e:

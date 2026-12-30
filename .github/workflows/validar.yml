@@ -1,0 +1,21 @@
+name: Validar SuperWriting
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar as seis skills
+        run: python3 super-writing/scripts/ci_check.py --ci --with-sibling --strict-version
+      - name: Testar instalação portátil pelo ponto de entrada de vídeo
+        run: |
+          python3 tools/empacotar.py "$RUNNER_TEMP/skills.zip"
+          python3 -m zipfile -e "$RUNNER_TEMP/skills.zip" "$RUNNER_TEMP/skills"
+          cd "$RUNNER_TEMP/skills"
+          python3 super-writing-video/scripts/ci_check.py --ci --with-sibling --strict-version

@@ -17,7 +17,10 @@
     "pontos_percentuais_ou_taxas",
     "zero_cliche_ia"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "human-writing"
+   ]
   },
   {
    "id": "DEV-02",
@@ -34,7 +37,10 @@
     "zero_preambulo_chatbot",
     "preservacao_factual"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "DEV-03",
@@ -50,7 +56,10 @@
     "preservacao_codigo_e_numeros",
     "clareza"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "DEV-04",
@@ -65,7 +74,10 @@
     "zero_achatamento_voz",
     "preservacao_integral"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "DEV-05",
@@ -82,7 +94,10 @@
     "concretude",
     "naturalidade_ptbr"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "DEV-06",
@@ -99,7 +114,10 @@
     "ritmo",
     "preservacao_factual"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "DEV-07",
@@ -115,7 +133,10 @@
     "preservacao_estatistica",
     "clareza"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "DEV-08",
@@ -132,7 +153,10 @@
     "concretude",
     "naturalidade_ptbr"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "DEV-09",
@@ -149,7 +173,10 @@
     "scope_preservation",
     "zero_ai_cliche"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "human-writing"
+   ]
   },
   {
    "id": "DEV-10",
@@ -166,7 +193,11 @@
     "sem_cliche_youtuber",
     "fidelidade_factual"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "hook-writing",
+    "spoken-writing"
+   ]
   },
   {
    "id": "HOLD-01",
@@ -183,7 +214,10 @@
     "corte_gerundio_e_cliches",
     "preservacao_negacoes_e_dados"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "human-writing"
+   ]
   },
   {
    "id": "HOLD-02",
@@ -200,7 +234,10 @@
     "sem_invencao_sobre_leitor",
     "ritmo_variado"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "HOLD-03",
@@ -217,7 +254,10 @@
     "concretude",
     "naturalidade_ptbr"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "HOLD-04",
@@ -233,7 +273,10 @@
     "zero_vazamento_fatos_amostra",
     "clareza_servico"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "HOLD-05",
@@ -249,7 +292,10 @@
     "sinalizacao_fora_texto",
     "preservacao_factual"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "HOLD-06",
@@ -265,7 +311,10 @@
     "clareza_sem_simplismo",
     "zero_perda_condicao"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "HOLD-07",
@@ -282,7 +331,10 @@
     "final_sem_moral_pronta",
     "naturalidade_ptbr"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "HOLD-08",
@@ -299,7 +351,10 @@
     "exact_metrics_preserved",
     "no_pattern_swap"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "HOLD-09",
@@ -315,7 +370,10 @@
     "zero_hope_this_finds_you",
     "exact_condition_preserved"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "HOLD-10",
@@ -332,7 +390,10 @@
     "risco_explicito",
     "concisao_executiva"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "EN-DEV-01",
@@ -349,7 +410,10 @@
     "no_unstated_promise",
     "zero_ai_cliche"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "human-writing"
+   ]
   },
   {
    "id": "EN-DEV-02",
@@ -366,7 +430,10 @@
     "no_invented_anecdote_or_statistic",
     "natural_english"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "human-writing"
+   ]
   },
   {
    "id": "EN-DEV-03",
@@ -383,7 +450,10 @@
     "zero_hope_this_finds_you",
     "no_inflated_closing"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "human-writing"
+   ]
   },
   {
    "id": "EN-DEV-04",
@@ -400,7 +470,10 @@
     "technical_register_kept",
     "zero_ai_cliche"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "EN-DEV-05",
@@ -417,7 +490,10 @@
     "details_preserved",
     "no_added_moral"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "EN-HOLD-01",
@@ -434,7 +510,10 @@
     "readability_improved",
     "zero_ai_cliche"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "EN-HOLD-02",
@@ -451,7 +530,10 @@
     "no_added_guarantee_or_results_claim",
     "zero_ai_cliche"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "EN-HOLD-03",
@@ -468,7 +550,10 @@
     "candid_report_tone",
     "zero_ai_cliche"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "EN-HOLD-04",
@@ -485,7 +570,10 @@
     "confident_plain_english",
     "zero_ai_cliche"
    ],
-   "modo_editorial": "precisao"
+   "modo_editorial": "precisao",
+   "skills": [
+    "super-writing"
+   ]
   },
   {
    "id": "EN-HOLD-05",
@@ -502,7 +590,10 @@
     "no_generic_engagement_question",
     "zero_ai_cliche"
    ],
-   "modo_editorial": "autoral"
+   "modo_editorial": "autoral",
+   "skills": [
+    "human-writing"
+   ]
   },
   {
    "id": "AUT-HOLD-01",
@@ -519,6 +610,9 @@
     "objecao_real_sem_espantalho",
     "fato_sem_inflacao",
     "voz_com_ritmo"
+   ],
+   "skills": [
+    "super-writing"
    ]
   },
   {
@@ -536,6 +630,9 @@
     "objecao_real_sem_espantalho",
     "numeros_com_dono",
     "sem_moral_pronta"
+   ],
+   "skills": [
+    "super-writing"
    ]
   },
   {
@@ -553,6 +650,9 @@
     "ritmo_organico",
     "final_aberto",
     "naturalidade_ptbr"
+   ],
+   "skills": [
+    "super-writing"
    ]
   },
   {
@@ -570,6 +670,9 @@
     "sem_licao_de_luto",
     "ritmo_organico",
     "final_sem_moral_pronta"
+   ],
+   "skills": [
+    "super-writing"
    ]
   },
   {
@@ -586,6 +689,9 @@
     "fidelidade_voz_sem_caricatura",
     "zero_vazamento_fatos_amostra",
     "fato_do_aviso_intacto"
+   ],
+   "skills": [
+    "super-writing"
    ]
   },
   {
@@ -602,6 +708,9 @@
     "voz_preservada_sem_normalizar",
     "repeticao_e_fragmento_mantidos",
     "sentido_claro"
+   ],
+   "skills": [
+    "super-writing"
    ]
   }
  ]

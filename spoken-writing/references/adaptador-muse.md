@@ -8,10 +8,10 @@ Toda intenção de pausa, ênfase e pronúncia precisa caber na pontuação, na 
 
 | intenção | aqui |
 |---|---|
-| pausa curta | vírgula onde se respira, ou travessão curto |
+| pausa curta | vírgula se a sintaxe permitir, ou travessão em um aparte |
 | pausa longa | ponto final e frase nova; parágrafo para pausa maior |
 | ênfase | palavra forte no fim da frase, respiro antes dela; sem caixa alta por padrão |
-| número, hora, sigla | por extenso, como saíram do núcleo |
+| número, hora, sigla | quantidade por extenso, identificador literal e sigla como saíram do núcleo |
 | pronúncia ambígua | palavra equivalente ou contexto que desambigua; respelling só como hipótese testada ouvindo |
 | estilo do turno | escolha de palavra e ritmo no texto; não há campo de estilo |
 | duração | cortar palavra livre; velocidade é ajuste fino, não conserto de texto longo |
@@ -30,7 +30,7 @@ Markdown, citação, link, tabela e artefato de página ficam fora do texto fala
 | intenção | texto para o Muse |
 |---|---|
 | pausa antes da conclusão | "O teste terminou na sexta-feira. Ninguém esperava aquele resultado." |
-| ênfase no número | "Foram mil duzentos e cinquenta inscritos. Um recorde." |
+| ênfase no número, com recorde confirmado | "Foi um recorde. Foram mil duzentos e cinquenta inscritos." |
 | nome difícil sem pronúncia confirmada | manter grafia normal e declarar o risco fora do áudio; testar ouvindo |
 | link para acompanhar | fora do texto falado, em `Notas acompanhantes:` |
 
@@ -40,7 +40,7 @@ Par contrário: `[long pause]` ou `<break>` colados aqui podem ser lidos em voz 
 
 - [ ] nenhuma sintaxe de outro motor no texto (`verificar_falado.py --motor muse --limpo limpo.txt texto.txt`)
 - [ ] pausa e ênfase só em pontuação, posição e palavra
-- [ ] número, hora e sigla por extenso; markdown e link fora da fala
+- [ ] quantidade por extenso e sigla conferida no texto limpo. Links e marcação visual ficam fora da fala
 - [ ] fatia em fronteira de frase, referente claro em cada trecho
 - [ ] pronúncia decisiva conferida ouvindo, ou risco declarado
 - [ ] palavras iguais às do texto limpo

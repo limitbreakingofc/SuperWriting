@@ -27,6 +27,20 @@ def tipos_motor(texto, motor, **kw):
 
 
 class TestVerificador(unittest.TestCase):
+    def test_abaixo_nao_implica_tela(self):
+        self.assertEqual(tipos("A taxa ficou abaixo da meta.", sem_tela=True), {})
+        self.assertEqual(tipos("Consulte a tabela abaixo.", sem_tela=True)["referencia-visual"], "erro")
+
+    def test_texto_vazio_ou_apenas_tag(self):
+        self.assertEqual(tipos("  ")["texto-vazio"], "erro")
+        self.assertEqual(tipos_motor("[pause]", "elevenlabs-v3")["texto-vazio"], "erro")
+
+    def test_estrutura_ssml_nao_consume_orcamento_expressivo(self):
+        marcado = "<speak><p><s>Olá.</s></p></speak>"
+        self.assertEqual(tipos_motor(marcado, "google-cloud", texto_limpo="Olá."), {})
+        excesso = '[pause] [pause] [pause] Agora.'
+        self.assertIn("excesso-tags", tipos_motor(excesso, "elevenlabs-v3"))
+
     def test_texto_limpo_sem_erro(self):
         texto = ("O evento bateu recorde de público. Segundo a organização, "
                  "foram mil duzentos e cinquenta inscritos.")
@@ -116,6 +130,11 @@ class TestAdaptadorEInventario(unittest.TestCase):
         self.assertEqual(tipos("A NASA confirmou.", inventario=bom), {})
         self.assertEqual(tipos("A agência confirmou.", inventario=bom).get("literal-ausente"), "erro")
 
+    def test_ssml_malformado_e_tag_desconhecida(self):
+        self.assertIn("ssml-malformado", tipos_motor("<speak><p>Oi.</speak>", "google-cloud"))
+        self.assertIn("sintaxe-incompativel", tipos_motor("<voz>Oi.</voz>", "muse"))
+        self.assertEqual(tipos_motor('Oi.<break time="1s"/> Tudo bem?', "elevenlabs-v2"), {})
+
     def test_tres_rotas_google(self):
         self.assertEqual(tipos_motor("Ele <emphasis>nunca</emphasis> saiu.", "google-cloud-chirp").get("sintaxe-incompativel"), "erro")
         self.assertEqual(tipos_motor("Olá. <break time='500ms'/> [pause short] Tudo bem.", "google-cloud-chirp").get("sintaxe-mista"), "erro")
@@ -149,6 +168,35 @@ class TestAdaptadorEInventario(unittest.TestCase):
 
 
 class TestEval(unittest.TestCase):
+    def test_exemplos_do_readme(self):
+        fonte = (ROOT / "README.md").read_text(encoding="utf-8")
+        tabela = fonte.split("## Antes e depois", 1)[1].strip().split("\n\n", 1)[0]
+        casos = json.loads((ROOT / "tests" / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
+        fontes = {c["fonte"]: c for c in casos}
+        linhas = tabela.splitlines()[2:]
+        self.assertGreaterEqual(len(linhas), 2)
+        for linha in linhas:
+            antes, depois = (c.strip() for c in linha.strip("|").split("|"))
+            with self.subTest(antes=antes):
+                self.assertIn(antes, fontes)
+                for sinal in fontes[antes]["sinais"]:
+                    self.assertNotIn(sinal.casefold(), depois.casefold())
+                self.assertEqual(tipos(depois, sem_tela=True), {})
+                for literal in fontes[antes]["travados_forma"]:
+                    self.assertIn(literal, depois)
+
+    def test_eval_vazio_nao_e_acerto(self):
+        with tempfile.TemporaryDirectory() as d:
+            saida = pathlib.Path(d) / "resposta.json"
+            casos = json.loads((ROOT / "tests" / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
+            for invalido in ("   ", 123, []):
+                saida.write_text(json.dumps({casos[0]["id"]: invalido}), encoding="utf-8")
+                r = subprocess.run([sys.executable, str(EVAL), "--com-skill", str(saida)],
+                                   capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                resumo = json.loads(r.stdout)["com_skill"]["resumo"]
+                self.assertEqual(resumo, {"medidos": 0, "nao_medidos": len(casos)})
+
     def test_eval_sem_args_sai_2(self):
         r = subprocess.run([sys.executable, str(EVAL)], capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)

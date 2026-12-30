@@ -28,10 +28,14 @@ rota orçada. maintenance.md fica fora desta regra por ser material
 de manutenção, fora do uso diário.
 """
 import pathlib, re, sys, urllib.error, urllib.request
-sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import route
+import importlib.util
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+# A mesma implementação serve grafos distintos. Não reutilizar o "route"
+# de outra skill já carregada no mesmo processo nem mudar sys.path.
+ROOT = pathlib.Path(__file__).absolute().parents[1]
+_spec = importlib.util.spec_from_file_location("route_local", ROOT / "scripts" / "route.py")
+route = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(route)
 MAX_SKILL_LINES = 500
 MAX_SKILL_EST_TOKENS = 5000
 MAX_DESC_CHARS = 1024
@@ -127,6 +131,29 @@ def _checar_link_externo(url, timeout=10):
 def _tokens_texto(texto):
     return round(len(texto) / route.CHARS_POR_TOKEN)
 
+def _condicoes_de_maior_carga(grafo):
+    """Cobrir a carga máxima sem enumerar subconjuntos independentes.
+
+    Cada ativa_se só acrescenta módulos. Impede bloqueia ações, sem tirar
+    arquivos da rota. Basta ligar todas as condições livres e ramificar
+    onde há conflito. Cada solução válida fica contida em alguma candidata,
+    inclusive com grupos exclusivos sobrepostos.
+    """
+    candidatas = {frozenset(grafo.get("condicoes", []))}
+    for grupo in grafo.get("condicoes_exclusivas", []):
+        if not isinstance(grupo, list):
+            continue
+        proximas = set()
+        for ativas in candidatas:
+            conflito = ativas.intersection(grupo)
+            if len(conflito) < 2:
+                proximas.add(ativas)
+            else:
+                proximas.update((ativas - conflito) | {c} for c in conflito)
+        candidatas = proximas
+    return sorted(sorted(c) for c in candidatas)
+
+
 def _erros_orcamento(grafo, tokens_modulo, tokens_nucleo):
     """Teto de rota declarado, medido e sem folga arbitrária."""
     orc = grafo.get("orcamento") or {}
@@ -143,16 +170,7 @@ def _erros_orcamento(grafo, tokens_modulo, tokens_nucleo):
     if teto_completa < teto_simples:
         erros.append(f"teto de rota completa ({teto_completa}) menor que o de "
                      f"rota simples ({teto_simples})")
-    condicoes = list(grafo.get("condicoes", []))
-    # Rota completa é a maior combinação realizável de condições:
-    # condições mutuamente exclusivas (texto_ptbr x texto_en) nunca
-    # somam, porque nenhum pedido carrega as duas.
-    exclusivas = [set(g) for g in grafo.get("condicoes_exclusivas", [])]
-    combinacoes = [[]]
-    for cond in condicoes:
-        combinacoes += [c + [cond] for c in combinacoes
-                        if not any(cond in g and set(c) & g
-                                   for g in exclusivas)]
+    combinacoes = _condicoes_de_maior_carga(grafo)
     maiores = {"simples": (0, None), "completa": (0, None)}
     for entrada in grafo.get("entradas", {}):
         for classe, lista_conds in (("simples", [[]]),
