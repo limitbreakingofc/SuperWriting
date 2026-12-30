@@ -4,7 +4,7 @@ description: "Create, compare, or diagnose hooks and opening lines, including fa
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library scoring script, no dependency."
 metadata:
-  version: "4.34"
+  version: "4.35"
 ---
 
 # Hook Writing
@@ -32,7 +32,7 @@ material + promessa da peça (da script-structure, se houver)
   -> [3 ciclo] pagamento -> rehook da consequência, sem cota de segundos
   -> [4 diagnóstico] atraso | confusão | irrelevância | desinteresse
   => GANCHO (ou diagnóstico, sem reescrever)
-  -> human-writing (palavra) -> spoken-writing (ouvido)
+  -> human-writing sempre (palavra) -> spoken-writing depois (ouvido)
 ```
 
 Recado, serviço e conversa comum dispensam gancho: resposta primeiro. Abra só a referência da peça em execução.

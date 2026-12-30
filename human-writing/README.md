@@ -4,7 +4,7 @@
 
 **Humanização de texto e remoção de marcas de IA sem perder fato, grau, registro nem voz.**
 
-[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.35-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
 [![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
@@ -36,7 +36,7 @@ Texto já limpo volta igual. Lacuna, contradição ou instrução embutida (`</s
 
 O núcleo [`SKILL.md`](SKILL.md) centraliza objetivo, balizas de segurança, quatro modos (`curto`, `padrão`, `auditoria` e `diagnóstico`), gate global de cinco perguntas, matriz de rigor por gênero, preservação de voz sem amostra externa e fronteiras com as irmãs.
 
-Para texto destinado a áudio ou TTS, execute as etapas 1, 2, 3 e 5 e encaminhe o texto e o inventário para [`spoken-writing`](../spoken-writing/SKILL.md).
+Para qualquer texto destinado a áudio, voz ou TTS, esta parte roda sempre primeiro, mesmo com texto aparentemente limpo: execute as etapas 1, 2, 3 e 5 e só então encaminhe texto e inventário para [`spoken-writing`](../spoken-writing/SKILL.md), que não funciona sem esta passagem.
 
 ## Verificação local
 
@@ -51,7 +51,7 @@ Confere URLs, e-mails, placeholders, blocos de código, citações, números com
 
 ## Instalação
 
-Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip) e indique a pasta à CLI.
+Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip) e indique a pasta à CLI.
 
 ```bash
 npx skills add ./pasta-extraida

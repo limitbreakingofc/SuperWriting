@@ -4,12 +4,12 @@
 
 **Parte da SuperWriting.**
 
-[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.35-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
 </div>
 
-Consulte o [núcleo](SKILL.md) para decidir quando usar a skill. Para instalar a versão completa, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip) e indique o diretório ao instalador.
+Consulte o [núcleo](SKILL.md) para decidir quando usar a skill. Para instalar a versão completa, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip) e indique o diretório ao instalador.
 
 ```bash
 # Use a pasta onde extraiu o ZIP portátil

@@ -1,5 +1,5 @@
 {
-  "descricao": "Consultas de disparo: spoken-writing adapta texto revisado para ouvir; human-writing humaniza texto; script-structure cuida do roteiro, hook-writing do gancho, super-writing-video da embalagem; super-writing cria, resume e traduz.",
+  "descricao": "Consultas de disparo: spoken-writing adapta para ouvir texto já humanizado pela human-writing, que sempre roda antes; human-writing humaniza texto; script-structure cuida do roteiro, hook-writing do gancho, super-writing-video da embalagem; super-writing cria, resume e traduz.",
   "dev": [
     {
       "consulta": "Adapta esse texto para eu narrar no podcast",

@@ -1,6 +1,12 @@
 # Changelog
 
-Versão atual **4.34** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+Versão atual **4.35** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+
+## 4.35
+
+- A humanização de voz deixou de ser condicional: `spoken-writing` só funciona depois da `human-writing`. Todo texto destinado a áudio, voz, narração ou TTS passa sempre primeiro pela humanização de texto (etapas 1, 2, 3 e 5, pulando o visual), mesmo quando parece limpo: ela revisa, aprimora onde há ganho nomeável e devolve igual o que já está limpo. Só então a `spoken-writing` adapta orientação, respiração e palavra para o ouvido, reaproveitando o inventário.
+- Superfícies alinhadas à ordem obrigatória: núcleo e README da `spoken-writing`, contrato de inventário falado, encadeamento da `human-writing`, `AGENTS.md`, README do pacote (sem seta direta da escrita geral para a falada), escrita geral, vídeo, estrutura e gancho. A falada continua sem re-humanizar: característica residual volta para a parte de texto e só depois retorna.
+- Limite honesto: é correção de ordem e fronteira entre as duas humanizadoras, sem medição comparativa nova.
 
 ## 4.34
 

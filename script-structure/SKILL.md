@@ -4,14 +4,14 @@ description: "Structure or diagnose a script, from the core promise through bloc
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.34"
+  version: "4.35"
 ---
 
 # Script Structure
 
 ## Objetivo
 
-**Roteiro com espinha: uma ideia, uma promessa e blocos que pagam o que abrem.** Esta parte decide estrutura e ordem. Abertura é da `hook-writing`; palavra humanizada, da `human-writing`; fala para o ouvido e tags, da `spoken-writing`; embalagem e entrega, da `super-writing-video`. Roteiro lido usa as partes juntas, nesta ordem: estrutura, gancho, humanização, fala.
+**Roteiro com espinha: uma ideia, uma promessa e blocos que pagam o que abrem.** Esta parte decide estrutura e ordem. Abertura é da `hook-writing`; palavra humanizada, da `human-writing`; fala para o ouvido e tags, da `spoken-writing`; embalagem e entrega, da `super-writing-video`. Roteiro lido usa as partes juntas, nesta ordem: estrutura, gancho, humanização de texto sempre, fala depois.
 
 ## Balizas
 

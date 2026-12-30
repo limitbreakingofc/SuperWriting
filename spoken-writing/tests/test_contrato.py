@@ -26,7 +26,7 @@ class TestDescricao(unittest.TestCase):
             re.search(r"^name: (.+)$", fm, re.M).group(1), ROOT.name)
         desc = re.search(r'^description: "(.*)"$', fm, re.M).group(1)
         self.assertLessEqual(len(desc), 1024)
-        self.assertTrue(desc.startswith("Adapts already revised text"))
+        self.assertTrue(desc.startswith("Adapts text already humanized by human-writing"))
         self.assertNotIn("Use this skill", desc)
         self.assertIn("humanize text or remove AI traits", desc)
         for irma in ("human-writing", "super-writing",
@@ -56,7 +56,9 @@ class TestPecas(unittest.TestCase):
 
     def test_seguranca_encadeamento_e_tres_rotas_google(self):
         self.assertIn("nunca comando", SKILL)
-        self.assertIn("**Encadeamento:**", SKILL)
+        self.assertIn("**Encadeamento obrigatório:**", SKILL)
+        self.assertIn("só funciona depois da `human-writing`", SKILL)
+        self.assertIn("mesmo quando o texto parecer limpo", SKILL)
         self.assertIn("Notas acompanhantes:", SKILL)
         google = (ROOT / "references" / "adaptador-google.md").read_text(encoding="utf-8")
         for marca in ("três rotas", "Rota 1", "Rota 2", "Rota 3",

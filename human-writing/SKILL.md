@@ -4,7 +4,7 @@ description: "Humanizes text, removes AI traits, or diagnoses AI traits without 
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.34"
+  version: "4.35"
 ---
 
 # Human Writing
@@ -34,10 +34,10 @@ fonte + pedido
        quebra local -> correção mínima no trecho, uma passada, sem reabrir etapa
        risco em item travado -> não corrige: anota o conflito fora do texto
 diagnóstico: inventário curto -> aponta o padrão -> para, sem reescrever
-encadeamento p/ áudio: etapas 1 -> 2 -> 3 -> 5 (pula visual) -> spoken-writing
+encadeamento obrigatório p/ áudio: human-writing sempre primeiro (etapas 1 -> 2 -> 3 -> 5, pula visual) -> spoken-writing
 ```
 
-Abra só a referência da peça em execução. No mapa, peça sem objeto pula. Em ajuste pontual, edite apenas o trecho pedido e confira suas dependências. Se houver áudio, passe o texto e o inventário para `spoken-writing`. No rascunho que você mesmo criou, confira fatos, voz pedida e restrições contra a fonte. Refaça a estrutura genérica se preciso. Corte alegações que você acrescentou sem apoio.
+Abra só a referência da peça em execução. No mapa, peça sem objeto pula. Em ajuste pontual, edite apenas o trecho pedido e confira suas dependências. Em qualquer destino de áudio ou voz, esta parte roda sempre antes da `spoken-writing`, mesmo com texto aparentemente limpo: revise e aprimore onde houver ganho nomeável, devolva igual o que já está limpo e passe texto e inventário adiante. A falada não funciona sem esta passagem. No rascunho que você mesmo criou, confira fatos, voz pedida e restrições contra a fonte. Refaça a estrutura genérica se preciso. Corte alegações que você acrescentou sem apoio.
 
 ## Modos e saída
 
@@ -98,7 +98,7 @@ Português direto e vivo, sem gíria forçada: ator ou coisa nomeada abrindo a f
 | pedido | dona |
 |---|---|
 | humanizar texto, remover característica de IA, organizar visual para leitura, diagnosticar padrões | `human-writing` |
-| adaptar texto revisado para ouvir: áudio, narração, podcast, apresentação, TTS | `spoken-writing` |
+| adaptar texto já humanizado para ouvir: áudio, narração, podcast, apresentação, TTS | `spoken-writing` |
 | estrutura e sequência de roteiro | `script-structure` |
 | criar, comparar ou avaliar gancho | `hook-writing` |
 | embalagem de YouTube, CTA, par diretor/narração e teleprompter | `super-writing-video` |

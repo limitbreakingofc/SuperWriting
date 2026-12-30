@@ -66,7 +66,7 @@ Par contrário: número decisivo nunca arredonda por economia ("cerca de mil" po
 
 ## 4. Limites da camada
 
-1. Não re-humaniza: característica de IA residual volta para `human-writing`.
+1. Não re-humaniza e não começa sem a etapa anterior: a entrada exige texto já humanizado pela `human-writing` (sempre, mesmo se parecer limpo). Sem essa passagem, ou com característica de IA residual, volte para `human-writing` e só depois retorne aqui.
 2. Não cria gancho nem reordena revelação do autor.
 3. Não inventa pronúncia, gíria, hesitação nem intimidade.
 4. Na dúvida, travado; entre parar e inventar, parar.

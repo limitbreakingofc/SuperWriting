@@ -2,12 +2,12 @@
 
 <div align="center">
 
-[![Versão 4.34](https://img.shields.io/badge/vers%C3%A3o-4.34-17665e?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão 4.35](https://img.shields.io/badge/vers%C3%A3o-4.35-17665e?style=flat-square)](super-writing/CHANGELOG.md)
 [![Validação](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-17665e?style=flat-square)](https://agentskills.io/)
 [![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17665e?style=flat-square)](super-writing/LICENSE)
 
-**[Baixar o pacote 4.34](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
+**[Baixar o pacote 4.35](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
 
 </div>
 
@@ -20,7 +20,7 @@ O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar r
 
 ## Instalação
 
-1. Baixe o [ZIP portátil da versão 4.34](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
+1. Baixe o [ZIP portátil da versão 4.35](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
 2. Extraia as seis pastas diretamente no diretório de skills do seu agente. Para atualizar uma instalação, guarde uma cópia das pastas antigas e substitua apenas as do SuperWriting.
 3. Abra uma nova sessão e experimente o pedido acima. No Codex, você também pode começar o pedido com `$human-writing`.
 
@@ -74,13 +74,12 @@ flowchart LR
   SW["super-writing · texto"] -->|humanizar| HW["human-writing · revisão"]
   ST["script-structure · roteiro"] -->|abertura| HK["hook-writing · gancho"]
   HK -->|revisar| HW
-  SW -->|narrar| SP["spoken-writing · fala"]
   HW -->|narrar| SP
   SP -->|par de arquivos| VI["super-writing-video · produção"]
   ST -->|título e descrição| VI
 ```
 
-Cada seta representa uma tarefa opcional. Leve adiante o pedido, a fonte original, as restrições e o texto atual. Ao passar de humanização para áudio, pule o ajuste visual e reaproveite o inventário. Verifique a versão final contra a fonte original, inclusive quem fez o quê, quais condições valem e o que continua incerto.
+Quase toda seta representa uma tarefa opcional, com uma exceção: narração sempre passa primeiro pela `human-writing` e só depois pela `spoken-writing`, mesmo com texto aparentemente limpo. Leve adiante o pedido, a fonte original, as restrições e o texto atual. Ao passar de humanização para áudio, pule o ajuste visual e reaproveite o inventário. Verifique a versão final contra a fonte original, inclusive quem fez o quê, quais condições valem e o que continua incerto.
 
 ## Antes e depois
 
@@ -102,11 +101,9 @@ Exemplos fictícios. A terceira coluna identifica o que merece conferência.
 - **Escopo.** Se o pedido for um diagnóstico, indique o problema e pare. Separe observações e dúvidas do texto pronto para copiar.
 - **Narração.** Escute o áudio final para conferir a pronúncia, o ritmo e o sentido. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
 
-## O que mudou na 4.34
+## O que mudou na 4.35
 
-As seis skills compartilham verificadores e reaproveitam a fonte durante a revisão. Os núcleos passaram de 14.885 para 11.851 tokens estimados no total, uma redução de **20,4%**. A [medição de arquitetura](super-writing/research/ARQUITETURA.md) usa caracteres por arquivo. Cada pedido carrega apenas as partes de que precisa.
-
-No [piloto cego de humanização](super-writing/research/PILOTO-4.34.md), um avaliador de IA preferiu a versão local em três dos seis pedidos e registrou três empates. A amostra é pequena. O relatório traz as duas respostas de cada par e os critérios do avaliador.
+A humanização de voz deixou de ser condicional: `spoken-writing` só funciona depois da `human-writing`. Todo texto destinado a áudio ou voz passa sempre primeiro pela humanização de texto (etapas 1, 2, 3 e 5, pulando o visual), mesmo quando parece limpo, e só então pela humanização de voz, reaproveitando o inventário. A falada continua sem re-humanizar: quem revisa e aprimora a palavra é a parte de texto.
 
 ## Os 44 módulos de referência
 
@@ -154,7 +151,7 @@ python3 super-writing/scripts/ci_check.py --with-sibling --strict-version
 - Cada pasta traz `SKILL.md`, `references/`, `scripts/`, `tests/`, licença e configuração do agente. O [guia de roteamento](AGENTS.md) define a responsabilidade de cada parte.
 - Os grafos de [escrita](super-writing/graph.json) e [vídeo](super-writing-video/graph.json) definem entradas, dependências, restrições e orçamentos. Edite o motor comum em `super-writing/scripts/`. O caminho usado para a chamada seleciona o grafo local. A escrita aceita modos editoriais, o vídeo mantém seu contrato de saída.
 - O contrato de alertas atende escrita, vídeo e ganchos. A verificação de promessas e fontes fica em `script-structure/scripts/verificar_estrutura.py`. O vídeo usa o mesmo verificador antes de comparar falas.
-- O [workflow](.github/workflows/validar.yml) valida o checkout e a distribuição extraída. Os [testes](super-writing/tests/README.md) separam verificações determinísticas da avaliação por modelo. A [comparação editorial](super-writing/research/PILOTO-4.34.md) inclui as respostas do ensaio cego.
+- O [workflow](.github/workflows/validar.yml) valida o checkout e a distribuição extraída. Os [testes](super-writing/tests/README.md) separam verificações determinísticas da avaliação por modelo. A [comparação editorial](super-writing/research/PILOTO-4.35.md) inclui as respostas do ensaio cego.
 
 ## Licença
 

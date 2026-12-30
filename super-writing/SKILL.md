@@ -4,7 +4,7 @@ description: "Writes, rewrites, and reviews non-video text when wording, clarity
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.34"
+  version: "4.35"
 ---
 
 # SuperWriting
@@ -20,7 +20,7 @@ Escreva no idioma solicitado. Identifique quem fala, quem lê, o que a pessoa pr
 | Reescrever ou resumir | Identifique a posição do autor e as restrições antes de cortar. Se o trecho já resolve o pedido, mantenha-o. |
 | Criar | Use os fatos disponíveis e o gênero solicitado. Na ficção, respeite a premissa. |
 
-Tarefas especializadas ficam fora da rota geral. A humanização é da `human-writing`, inclusive remoção de traços de IA e organização visual. Use `script-structure` para estruturar roteiro, `hook-writing` para ganchos e recortes de transcrição, `super-writing-video` para YouTube e entrega ao narrador, `spoken-writing` para escuta e TTS.
+Tarefas especializadas ficam fora da rota geral. A humanização é da `human-writing`, inclusive remoção de traços de IA e organização visual. Use `script-structure` para estruturar roteiro, `hook-writing` para ganchos e recortes de transcrição, `super-writing-video` para YouTube e entrega ao narrador e `spoken-writing` para escuta e TTS, sempre depois da `human-writing`: texto para voz passa primeiro pela humanização de texto, mesmo se parecer limpo, e só então pela de voz.
 
 Em pedidos mistos, passe adiante o pedido original, as fontes, as restrições e a versão atual. Reaproveite o inventário e compare a saída final com a fonte inicial. Se faltar uma skill, declare a limitação sem simular a etapa.
 

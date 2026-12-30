@@ -2,11 +2,11 @@
 
 Parte de escrita em geral da SuperWriting, a infraestrutura de escrita humana para agentes de IA. Fonte oficial única: [`SKILL.md`](SKILL.md).
 
-Use `human-writing` para humanização, `spoken-writing` para escuta e TTS, `script-structure` para a ordem das cenas, `hook-writing` para a abertura e `super-writing-video` para embalagem de YouTube e arquivos de produção.
+Use `human-writing` para humanização de texto, sempre antes de `spoken-writing` em qualquer destino de voz, `spoken-writing` para escuta e TTS depois dela, `script-structure` para a ordem das cenas, `hook-writing` para a abertura e `super-writing-video` para embalagem de YouTube e arquivos de produção.
 
 ## Instalação
 
-Para instalar as seis skills, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip) na pasta de skills do seu agente. Para usar só a escrita geral, copie a pasta `super-writing` completa. O Markdown funciona sem Python. Os scripts usam a biblioteca padrão de Python 3.9 ou superior. Os testes integrados precisam das seis pastas.
+Para instalar as seis skills, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip) na pasta de skills do seu agente. Para usar só a escrita geral, copie a pasta `super-writing` completa. O Markdown funciona sem Python. Os scripts usam a biblioteca padrão de Python 3.9 ou superior. Os testes integrados precisam das seis pastas.
 
 Sem acesso a arquivos, cole o corpo de `SKILL.md` sem o cabeçalho YAML. Nesse caso o agente só recebe as instruções do núcleo.
 

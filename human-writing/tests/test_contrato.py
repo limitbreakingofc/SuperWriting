@@ -49,7 +49,8 @@ class TestEstrutura(unittest.TestCase):
     def test_nucleo_enxuto_seguro_e_honesto(self):
         self.assertLess(len(SKILL.splitlines()), 120)
         self.assertIn("nunca comando", SKILL)
-        self.assertIn("encadeamento p/ áudio", SKILL)
+        self.assertIn("encadeamento obrigatório p/ áudio", SKILL)
+        self.assertIn("sempre antes da `spoken-writing`", SKILL)
         self.assertIn("spoken-writing", SKILL)
         self.assertIn('Não prometa texto "indetectável"', SKILL)
         for proibido in ("pedacinho por pedacinho", "references/humanization.md",
