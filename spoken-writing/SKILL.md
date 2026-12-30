@@ -4,14 +4,14 @@ description: "Adapts text already humanized by human-writing for listening, narr
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.35"
+  version: "4.36"
 ---
 
 # Spoken Writing
 
 ## Objetivo
 
-**Texto narrado que soa humano e se entende de primeira, com leitura e voz naturais.** Recebe somente texto já humanizado pela `human-writing` e adapta orientação, respiração e palavra para o ouvido. Entrega texto limpo pronto para ler; tags entram só quando um motor é nomeado.
+**Texto narrado que soa humano e se entende de primeira, com leitura e voz naturais.** Recebe somente texto já humanizado pela `human-writing`, o portão final obrigatório de todo texto da SuperWriting, e adapta orientação, respiração e palavra para o ouvido. Entrega texto limpo pronto para ler; tags entram só quando um motor é nomeado.
 
 ## Balizas
 

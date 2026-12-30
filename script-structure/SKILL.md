@@ -4,14 +4,14 @@ description: "Structure or diagnose a script, from the core promise through bloc
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.35"
+  version: "4.36"
 ---
 
 # Script Structure
 
 ## Objetivo
 
-**Roteiro com espinha: uma ideia, uma promessa e blocos que pagam o que abrem.** Esta parte decide estrutura e ordem. Abertura é da `hook-writing`; palavra humanizada, da `human-writing`; fala para o ouvido e tags, da `spoken-writing`; embalagem e entrega, da `super-writing-video`. Roteiro lido usa as partes juntas, nesta ordem: estrutura, gancho, humanização de texto sempre, fala depois.
+**Roteiro com espinha: uma ideia, uma promessa e blocos que pagam o que abrem.** Esta parte decide estrutura e ordem. Abertura é da `hook-writing`; palavra humanizada, da `human-writing`; fala para o ouvido e tags, da `spoken-writing`; embalagem e entrega, da `super-writing-video`. Roteiro lido usa as partes juntas, nesta ordem: estrutura, gancho, humanização de texto sempre, fala depois. E qualquer texto entregue a partir desta parte, inclusive esqueleto e diagnóstico, passa pela `human-writing` antes da entrega: nenhum texto sai sem essa passagem.
 
 ## Balizas
 
@@ -35,7 +35,8 @@ material + pedido
   -> [4 imagem e fechamento] quadro mostrável por bloco | consequência final | frase final
   -> [5 conferência] promessa paga? bloco muda algo? molde repetido?
   => ESQUELETO ou ROTEIRO ESTRUTURADO
-  -> hook-writing (abertura) -> human-writing (palavra) -> spoken-writing (ouvido)
+  -> human-writing sempre (portão final de todo texto entregue)
+  -> hook-writing (abertura) -> human-writing sempre (palavra) -> spoken-writing (ouvido)
 diagnóstico: aponta onde a espinha quebra -> para, sem reescrever
 ```
 

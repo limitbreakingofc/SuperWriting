@@ -4,12 +4,14 @@ description: "Writes, rewrites, and reviews non-video text when wording, clarity
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.35"
+  version: "4.36"
 ---
 
 # SuperWriting
 
-Escreva no idioma solicitado. Identifique quem fala, quem lê, o que a pessoa precisa entender ou fazer e o que deve permanecer intacto. Escolha a operação pelo pedido. Corrigir o acento de um título de vídeo continua sendo uma correção local.
+**Portão final obrigatório:** todo texto escrito, postado ou entregue por qualquer IA usando a SuperWriting, inclusive recado curto, ajuste pontual, título, gancho, roteiro, descrição e diagnóstico, passa sempre pela `human-writing` antes da entrega, mesmo quando parece limpo. Nenhum texto sai sem essa passagem. Ela revisa e aprimora onde há ganho nomeável e devolve igual o que já está limpo; as outras partes não re-humanizam. Sem `human-writing` instalada, declare a limitação e não apresente a saída como conforme.
+
+Escreva no idioma solicitado. Identifique quem fala, quem lê, o que a pessoa precisa entender ou fazer e o que deve permanecer intacto. Escolha a operação pelo pedido. Corrigir o acento de um título de vídeo continua sendo uma correção local no escopo, e o resultado ainda passa pelo portão final.
 
 ## 1. Operação e limites
 
@@ -20,9 +22,9 @@ Escreva no idioma solicitado. Identifique quem fala, quem lê, o que a pessoa pr
 | Reescrever ou resumir | Identifique a posição do autor e as restrições antes de cortar. Se o trecho já resolve o pedido, mantenha-o. |
 | Criar | Use os fatos disponíveis e o gênero solicitado. Na ficção, respeite a premissa. |
 
-Tarefas especializadas ficam fora da rota geral. A humanização é da `human-writing`, inclusive remoção de traços de IA e organização visual. Use `script-structure` para estruturar roteiro, `hook-writing` para ganchos e recortes de transcrição, `super-writing-video` para YouTube e entrega ao narrador e `spoken-writing` para escuta e TTS, sempre depois da `human-writing`: texto para voz passa primeiro pela humanização de texto, mesmo se parecer limpo, e só então pela de voz.
+Tarefas especializadas ficam fora da rota geral. A humanização é da `human-writing`, inclusive remoção de traços de IA e organização visual, e ela fecha toda entrega de texto desta parte. Use `script-structure` para estruturar roteiro, `hook-writing` para ganchos e recortes de transcrição, `super-writing-video` para YouTube e entrega ao narrador e `spoken-writing` para escuta e TTS, sempre depois da `human-writing`: texto para voz passa primeiro pela humanização de texto, mesmo se parecer limpo, e só então pela de voz.
 
-Em pedidos mistos, passe adiante o pedido original, as fontes, as restrições e a versão atual. Reaproveite o inventário e compare a saída final com a fonte inicial. Se faltar uma skill, declare a limitação sem simular a etapa.
+Em pedidos mistos, passe adiante o pedido original, as fontes, as restrições e a versão atual. Reaproveite o inventário e compare a saída final com a fonte inicial. Se faltar a `human-writing`, declare a limitação, não simule a etapa e não apresente a saída como conforme; sem ela, nenhum texto sai como entrega da SuperWriting.
 
 ## 2. Invariantes e fidelidade
 
@@ -35,7 +37,7 @@ Priorize fatos, sentido e ressalvas. Em seguida, respeite pedido e formato, voz,
 
 ## 3. Esforço e registro
 
-**Rápido** para ajuste pontual ou recado. Confira trecho e sentido sem abrir módulos por rotina. **Padrão** para criação e revisão comuns. Abra só o módulo que destrava uma decisão. **Avançado** para alto risco ou múltiplas fontes, mesmo em texto curto. Confronte versões e recorra a `reviewer` se uma revisão independente puder mudar a entrega.
+**Rápido** para ajuste pontual ou recado. Confira trecho e sentido sem abrir módulos por rotina, e feche sempre com a `human-writing` em modo curto. **Padrão** para criação e revisão comuns. Abra só o módulo que destrava uma decisão. **Avançado** para alto risco ou múltiplas fontes, mesmo em texto curto. Confronte versões e recorra a `reviewer` se uma revisão independente puder mudar a entrega.
 
 Escolha o registro pelo pedido e pelo gênero. Em caso misto, aplique precisão aos fatos e liberdade autoral à voz.
 

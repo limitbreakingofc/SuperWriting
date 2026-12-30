@@ -2,16 +2,16 @@
 
 <div align="center">
 
-[![Versão 4.35](https://img.shields.io/badge/vers%C3%A3o-4.35-17665e?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão 4.36](https://img.shields.io/badge/vers%C3%A3o-4.36-17665e?style=flat-square)](super-writing/CHANGELOG.md)
 [![Validação](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-17665e?style=flat-square)](https://agentskills.io/)
 [![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17665e?style=flat-square)](super-writing/LICENSE)
 
-**[Baixar o pacote 4.35](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
+**[Baixar o pacote 4.36](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
 
 </div>
 
-O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar roteiros e preparar falas para narração. Cada skill trabalha com o material do autor e preserva fatos, ressalvas e voz. Você pode usar uma só ou combinar as seis.
+O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar roteiros e preparar falas para narração. Cada skill trabalha com o material do autor e preserva fatos, ressalvas e voz. Você pode combinar as seis. Seja qual for o caminho, todo texto escrito, postado ou entregue — inclusive recado curto e ajuste pontual — passa sempre pela `human-writing` antes da entrega, mesmo quando parece limpo. Nenhum texto sai sem essa passagem.
 
 > **Experimente**<br>
 > “Humanize este aviso sem mudar o grau de certeza da fonte.”<br>
@@ -20,7 +20,7 @@ O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar r
 
 ## Instalação
 
-1. Baixe o [ZIP portátil da versão 4.35](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
+1. Baixe o [ZIP portátil da versão 4.36](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
 2. Extraia as seis pastas diretamente no diretório de skills do seu agente. Para atualizar uma instalação, guarde uma cópia das pastas antigas e substitua apenas as do SuperWriting.
 3. Abra uma nova sessão e experimente o pedido acima. No Codex, você também pode começar o pedido com `$human-writing`.
 
@@ -67,19 +67,20 @@ Se o agente só aceita texto, cole o corpo do `SKILL.md` desejado sem o cabeçal
 
 ### Como combinar as etapas
 
-O pedido determina o caminho. Uma correção de acento em um título usa apenas a escrita geral. Para um roteiro narrado, organize a história, escolha a abertura e prepare o texto para ser ouvido.
+O pedido determina o caminho, e o portão final é sempre o mesmo: `human-writing` antes de entregar. Uma correção de acento em um título usa a escrita geral e depois passa pela humanização de texto. Para um roteiro narrado, organize a história, escolha a abertura, humanize o texto e só então prepare a fala para ser ouvida.
 
 ```mermaid
 flowchart LR
   SW["super-writing · texto"] -->|humanizar| HW["human-writing · revisão"]
   ST["script-structure · roteiro"] -->|abertura| HK["hook-writing · gancho"]
-  HK -->|revisar| HW
+  HK -->|revisar sempre| HW
+  ST -->|revisar sempre| HW
   HW -->|narrar| SP
   SP -->|par de arquivos| VI["super-writing-video · produção"]
-  ST -->|título e descrição| VI
+  VI -->|texto final sempre| HW
 ```
 
-Quase toda seta representa uma tarefa opcional, com uma exceção: narração sempre passa primeiro pela `human-writing` e só depois pela `spoken-writing`, mesmo com texto aparentemente limpo. Leve adiante o pedido, a fonte original, as restrições e o texto atual. Ao passar de humanização para áudio, pule o ajuste visual e reaproveite o inventário. Verifique a versão final contra a fonte original, inclusive quem fez o quê, quais condições valem e o que continua incerto.
+As setas de tarefa variam com o pedido, mas a passagem final pela `human-writing` nunca é opcional: nenhum texto é postado ou entregue sem ela, nem recado curto, ajuste pontual ou diagnóstico. Na narração, essa mesma passagem vem antes da `spoken-writing`. Leve adiante o pedido, a fonte original, as restrições e o texto atual. Ao passar de humanização para áudio, pule o ajuste visual e reaproveite o inventário. Verifique a versão final contra a fonte original, inclusive quem fez o quê, quais condições valem e o que continua incerto.
 
 ## Antes e depois
 
@@ -101,9 +102,9 @@ Exemplos fictícios. A terceira coluna identifica o que merece conferência.
 - **Escopo.** Se o pedido for um diagnóstico, indique o problema e pare. Separe observações e dúvidas do texto pronto para copiar.
 - **Narração.** Escute o áudio final para conferir a pronúncia, o ritmo e o sentido. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
 
-## O que mudou na 4.35
+## O que mudou na 4.36
 
-A humanização de voz deixou de ser condicional: `spoken-writing` só funciona depois da `human-writing`. Todo texto destinado a áudio ou voz passa sempre primeiro pela humanização de texto (etapas 1, 2, 3 e 5, pulando o visual), mesmo quando parece limpo, e só então pela humanização de voz, reaproveitando o inventário. A falada continua sem re-humanizar: quem revisa e aprimora a palavra é a parte de texto.
+A humanização de texto virou portão final de tudo: qualquer IA usando a SuperWriting passa todo texto escrito, postado ou entregue pela `human-writing` antes da entrega, inclusive recado curto, ajuste pontual, título, gancho, roteiro, descrição e diagnóstico, mesmo quando o texto parece limpo. Nenhum texto sai sem essa passagem. Ela devolve igual o que já está limpo, e as outras partes não re-humanizam. Para áudio, a ordem da 4.35 continua: humanização de texto primeiro, humanização de voz depois.
 
 ## Os 44 módulos de referência
 

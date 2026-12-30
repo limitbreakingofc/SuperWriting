@@ -1,6 +1,12 @@
 # Changelog
 
-Versão atual **4.35** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+Versão atual **4.36** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+
+## 4.36
+
+- A humanização de texto virou portão final de tudo: qualquer IA usando a SuperWriting passa todo texto escrito, postado ou entregue pela `human-writing` antes da entrega, inclusive recado curto, ajuste pontual, título, gancho, roteiro, descrição e diagnóstico, mesmo quando o texto parece limpo. Nenhum texto sai sem essa passagem. Ela revisa e aprimora onde há ganho nomeável e devolve igual o que já está limpo; as outras partes não re-humanizam.
+- Superfícies alinhadas: `AGENTS.md`, README do pacote e das seis partes, núcleos da escrita geral, vídeo, estrutura e gancho, e o encadeamento da falada. A ordem de áudio da 4.35 continua: humanização de texto primeiro, humanização de voz depois; mudança de palavra depois do portão volta para a `human-writing`. Sem ela instalada, a limitação é declarada e a saída não é apresentada como conforme.
+- Limite honesto: é correção de ordem e fronteira, sem medição comparativa nova.
 
 ## 4.35
 

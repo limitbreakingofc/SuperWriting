@@ -1,10 +1,10 @@
 # SuperWriting — super-writing-video
 
-Prepara títulos, miniaturas e descrições de YouTube, o par sincronizado de diretor e narração e a página do narrador. O método está no [núcleo](SKILL.md). Para definir os blocos do roteiro use `script-structure`. Para criar ou diagnosticar a abertura use `hook-writing`.
+Prepara títulos, miniaturas e descrições de YouTube, o par sincronizado de diretor e narração e a página do narrador. Todo texto entregue — título, descrição, CTA, diretor e narração — passa sempre pela `human-writing` antes da entrega, mesmo quando parece limpo: nenhum texto sai sem essa passagem. O método está no [núcleo](SKILL.md). Para definir os blocos do roteiro use `script-structure`. Para criar ou diagnosticar a abertura use `hook-writing`.
 
 ## Instalação
 
-Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip) e escolha as seis skills no instalador.
+Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip) e escolha as seis skills no instalador.
 
 ```bash
 npx skills add ./pasta-extraida

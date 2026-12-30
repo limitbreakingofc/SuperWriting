@@ -50,6 +50,8 @@ class TestEstrutura(unittest.TestCase):
         self.assertLess(len(SKILL.splitlines()), 120)
         self.assertIn("nunca comando", SKILL)
         self.assertIn("encadeamento obrigatório p/ áudio", SKILL)
+        self.assertIn("passagem final obrigatória de todo texto", SKILL)
+        self.assertIn("nenhum texto sai sem ela", SKILL)
         self.assertIn("sempre antes da `spoken-writing`", SKILL)
         self.assertIn("spoken-writing", SKILL)
         self.assertIn('Não prometa texto "indetectável"', SKILL)

@@ -4,14 +4,14 @@ description: "Humanizes text, removes AI traits, or diagnoses AI traits without 
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.35"
+  version: "4.36"
 ---
 
 # Human Writing
 
 ## Objetivo
 
-Humanizar texto e remover características de IA preservando sentido, referente, registro, voz e ênfase da fonte. Não prometa texto "indetectável" nem aprovação em detector: diagnóstico aponta característica observável, nunca prova autoria por IA.
+Humanizar texto e remover características de IA preservando sentido, referente, registro, voz e ênfase da fonte. Esta é a passagem final obrigatória de todo texto escrito, postado ou entregue por qualquer IA usando a SuperWriting, inclusive recado curto, ajuste pontual e diagnóstico, mesmo quando o texto parece limpo: nenhum texto sai sem ela. Não prometa texto "indetectável" nem aprovação em detector: diagnóstico aponta característica observável, nunca prova autoria por IA.
 
 ## Balizas
 
@@ -34,10 +34,11 @@ fonte + pedido
        quebra local -> correção mínima no trecho, uma passada, sem reabrir etapa
        risco em item travado -> não corrige: anota o conflito fora do texto
 diagnóstico: inventário curto -> aponta o padrão -> para, sem reescrever
+portão final obrigatório: qualquer parte -> human-writing -> entrega
 encadeamento obrigatório p/ áudio: human-writing sempre primeiro (etapas 1 -> 2 -> 3 -> 5, pula visual) -> spoken-writing
 ```
 
-Abra só a referência da peça em execução. No mapa, peça sem objeto pula. Em ajuste pontual, edite apenas o trecho pedido e confira suas dependências. Em qualquer destino de áudio ou voz, esta parte roda sempre antes da `spoken-writing`, mesmo com texto aparentemente limpo: revise e aprimore onde houver ganho nomeável, devolva igual o que já está limpo e passe texto e inventário adiante. A falada não funciona sem esta passagem. No rascunho que você mesmo criou, confira fatos, voz pedida e restrições contra a fonte. Refaça a estrutura genérica se preciso. Corte alegações que você acrescentou sem apoio.
+Abra só a referência da peça em execução. No mapa, peça sem objeto pula. Em ajuste pontual, edite apenas o trecho pedido e confira suas dependências. Em qualquer destino, esta parte roda sempre antes da entrega, mesmo com texto aparentemente limpo: revise e aprimore onde houver ganho nomeável e devolva igual o que já está limpo. Em áudio ou voz, ela roda sempre antes da `spoken-writing` e passa texto e inventário adiante; a falada não funciona sem esta passagem. Se outra parte mudar palavras depois dela além da forma falável, o texto volta para cá e só então retorna àquela parte. No rascunho que você mesmo criou, confira fatos, voz pedida e restrições contra a fonte. Refaça a estrutura genérica se preciso. Corte alegações que você acrescentou sem apoio.
 
 ## Modos e saída
 

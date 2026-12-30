@@ -59,6 +59,7 @@ class TestPecas(unittest.TestCase):
         self.assertIn("**Encadeamento obrigatório:**", SKILL)
         self.assertIn("só funciona depois da `human-writing`", SKILL)
         self.assertIn("mesmo quando o texto parecer limpo", SKILL)
+        self.assertIn("portão final obrigatório de todo texto", SKILL)
         self.assertIn("Notas acompanhantes:", SKILL)
         google = (ROOT / "references" / "adaptador-google.md").read_text(encoding="utf-8")
         for marca in ("três rotas", "Rota 1", "Rota 2", "Rota 3",

@@ -4,13 +4,13 @@
 
 **Texto humanizado adaptado para ser ouvido: narrador humano, podcast, apresentação ou TTS.**
 
-[![Versão](https://img.shields.io/badge/versão-4.35-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.36-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
 [![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
 </div>
 
-Parte da [SuperWriting](https://github.com/limitbreakingofc/SuperWriting) que prepara para escuta de primeira passagem somente texto que já passou pela [`human-writing`](../human-writing/SKILL.md). A ordem é sempre humanização de texto primeiro (etapas 1, 2, 3 e 5, pulando visual, mesmo com texto aparentemente limpo) e humanização de voz depois, reaproveitando o inventário migrando números, horas, moedas e porcentagens para `travado` + `risco_sonoro`.
+Parte da [SuperWriting](https://github.com/limitbreakingofc/SuperWriting) que prepara para escuta de primeira passagem somente texto que já passou pela [`human-writing`](../human-writing/SKILL.md). Como todo texto da SuperWriting, o destinado a voz passa pelo portão final da humanização de texto. A ordem é sempre humanização de texto primeiro (etapas 1, 2, 3 e 5, pulando visual, mesmo com texto aparentemente limpo) e humanização de voz depois, reaproveitando o inventário migrando números, horas, moedas e porcentagens para `travado` + `risco_sonoro`.
 
 ## Antes e depois
 
@@ -53,7 +53,7 @@ Motores aceitos: `google-cloud`, `google-cloud-chirp`, `google-gemini-cloud`, `g
 
 ## Instalação
 
-Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.35/SuperWriting-4.35.zip) e indique a pasta à CLI.
+Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip) e indique a pasta à CLI.
 
 ```bash
 npx skills add ./pasta-extraida

@@ -4,14 +4,14 @@ description: "Create, compare, or diagnose hooks and opening lines, including fa
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library scoring script, no dependency."
 metadata:
-  version: "4.35"
+  version: "4.36"
 ---
 
 # Hook Writing
 
 ## Objetivo
 
-**Abertura que faz parar e ficar sem mentir: assunto claro, ganho claro e uma previsão concreta para conferir.** Esta parte cria e julga o gancho. A espinha do roteiro é da `script-structure`; a palavra humanizada, da `human-writing`; a fala para o ouvido, da `spoken-writing`. Para título ou miniatura, use `super-writing-video`. Para outro texto, `super-writing`.
+**Abertura que faz parar e ficar sem mentir: assunto claro, ganho claro e uma previsão concreta para conferir.** Esta parte cria e julga o gancho. A espinha do roteiro é da `script-structure`; a palavra humanizada, da `human-writing`; a fala para o ouvido, da `spoken-writing`. Para título ou miniatura, use `super-writing-video`. Para outro texto, `super-writing`. Todo gancho, abertura ou diagnóstico entregue passa pela `human-writing` antes da entrega, mesmo quando parece limpo: nenhum texto sai sem essa passagem.
 
 ## Balizas
 
@@ -35,7 +35,7 @@ material + promessa da peça (da script-structure, se houver)
   -> human-writing sempre (palavra) -> spoken-writing depois (ouvido)
 ```
 
-Recado, serviço e conversa comum dispensam gancho: resposta primeiro. Abra só a referência da peça em execução.
+Recado, serviço e conversa comum dispensam gancho: resposta primeiro, e ela também passa pela `human-writing` antes de sair. Abra só a referência da peça em execução.
 
 ## Peças e arquivos
 
