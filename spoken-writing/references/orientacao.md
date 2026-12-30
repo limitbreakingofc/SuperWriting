@@ -28,7 +28,7 @@ Não dispara em enumeração curta que o ritmo já carrega.
 Não dispara como fórmula: texto que termina em instrução ou convite do autor fecha com ele, sem frase de pouso inventada. Fecho é do texto, não de cada bloco: benefício ou frase de pouso inventados para fechar cada item viram molde de apresentador — item sem fecho próprio simplesmente termina no fato e o próximo entra.
 
 **8. Mudança de cena é fronteira.** Lugar, tempo, pessoa, objetivo ou causa mudaram: pausa maior e reancoragem curta de onde, quando e quem agora. Dentro da mesma cena, continuidade sem anúncio.
-Não dispara em micro-mudança que o fio já carrega; fronteira em tudo picota a história.
+Não dispara em micro-mudança que o fio já carrega; fronteira em tudo picota a história. Cena narrada entra por onde e pela ação em curso, antes de pensamento e fala; o nome do lugar basta, sem inventário de cenário. Fala e pensamento citados ficam curtos e como foram ditos, sem formalizar a paráfrase por cima.
 
 ## Exemplos no ponto de decisão
 

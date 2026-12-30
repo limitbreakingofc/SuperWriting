@@ -32,7 +32,7 @@ class TestDescricaoTruncamento(unittest.TestCase):
         self.assertGreater(desc.index("titles"),
                            desc.index("super-writing)"))
         # metadata.version continua string entre aspas.
-        self.assertIsNotNone(re.search(r'^\s+version: "4\.28"$', txt, re.M))
+        self.assertIsNotNone(re.search(r'^\s+version: "4\.29"$', txt, re.M))
 
     def test_openai_yaml_existe_e_parseia_simples(self):
         caminho = ROOT / "agents" / "openai.yaml"
@@ -111,7 +111,7 @@ class TestContratoSaida(unittest.TestCase):
                             capture_output=True, text=True)
         self.assertEqual(r2.stdout.strip(), f"sem mudança {h}")
 
-        gancho = ROOT / "scripts" / "pontuar_gancho.py"
+        gancho = ROOT.parent / "hook-writing" / "scripts" / "pontuar_gancho.py"
         r3 = subprocess.run([sys.executable, str(gancho),
                              "Isso mudou tudo e ninguém te conta o segredo",
                              "--conciso"], capture_output=True, text=True)

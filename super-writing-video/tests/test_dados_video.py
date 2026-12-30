@@ -2,6 +2,7 @@ import json, pathlib, subprocess, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT.parent / "hook-writing" / "scripts"))
 import check_sync, pontuar_gancho, retencao, validar_embalagem
 
 CSV_PT = """Tempo decorrido do vídeo (%);Retenção absoluta do público (%);Retenção relativa do público (%)
@@ -124,7 +125,7 @@ class TestPontuarGancho(unittest.TestCase):
     def test_registro_append_e_cli_calibrar(self):
         with tempfile.TemporaryDirectory() as td:
             registro = pathlib.Path(td) / "registro.json"
-            script = ROOT / "scripts" / "pontuar_gancho.py"
+            script = ROOT.parent / "hook-writing" / "scripts" / "pontuar_gancho.py"
             r = subprocess.run([sys.executable, str(script), self.FORTE, "--registrar", str(registro),
                                 "--resultado", "1.8", "--janela", "7", "--video", "exemplo",
                                 "--data", "2026-12-28"], capture_output=True, text=True)

@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.28**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com seis partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para embalagem de YouTube, entrega em par e página do narrador; `script-structure` para estrutura de roteiro; `hook-writing` para ganchos; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As seis partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.29**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com seis partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para embalagem de YouTube, entrega em par e página do narrador; `script-structure` para estrutura de roteiro; `hook-writing` para ganchos; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As seis partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,17 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.29
+
+Zoom no momento decisivo, a partir de estudo de vídeo de storytelling indicado pelo usuário: parar de resumir a cena que importa e entrar nela, sem inventar o que a fonte não traz.
+
+- `script-structure/references/imagem-fechamento.md`: seção "Cena no momento decisivo". Zoom só onde a aposta se decide ou muda de sentido, o resto comprime em resumo; cinco âncoras como repertório da cena (onde, ação em curso, pensamento, emoção, fala), só com o que a fonte tem; lugar se nomeia, sem inventário; emoção no gesto da fonte, não só nomeada.
+- `human-writing/references/palavra.md`: resumo abstrato que apaga a cena da fonte (emoção só nomeada, fala parafraseada formal, pensamento polido) se corrige com o gesto, a fala ou o pensamento que a fonte já traz; sem âncora na fonte, o resumo honesto fica.
+- `spoken-writing/references/orientacao.md`: cena narrada entra por onde e pela ação em curso, antes de pensamento e fala; fala e pensamento citados curtos e como foram ditos, sem formalizar por cima.
+- Fora, de propósito: recriar diálogo de memória como citação, pensamento ou gesto fabricados, âncoras como checklist por bloco e promessa percentual sem medição. Fato manda; peso desigual continua.
+- Correção da migração da 4.28: testes e ponteiros da `super-writing-video` apontavam para o `pontuar_gancho.py` antigo; agora apontam para `hook-writing`, que ganhou sua cópia de `contrato_saida.py`. `ci_check --with-sibling --strict-version` verde nas seis partes.
+- Limite honesto: técnica de palco sem evidência medida, entrou como regra prática com não-disparo e freio de fonte; ganho segue sem medição comparativa contra modelo.
 
 ## 4.28
 

@@ -4,7 +4,7 @@ description: "Adapts already revised text to be heard by a human narrator or a t
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.28"
+  version: "4.29"
 ---
 
 # Spoken Writing

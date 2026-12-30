@@ -49,7 +49,7 @@ python3 scripts/check_sync.py assunto-diretor.md assunto-narracao.md
 
 # Analisar retenção real, pontuar gancho pelo elo mais fraco e validar embalagem YouTube
 python3 scripts/retencao.py dados-retencao.csv
-python3 scripts/pontuar_gancho.py "O backup estava ligado há 6 meses e voltou vazio."
+python3 ../hook-writing/scripts/pontuar_gancho.py "O backup estava ligado há 6 meses e voltou vazio."
 python3 scripts/validar_embalagem.py embalagem.md
 
 # Validar manifesto, spec Agent Skills, orçamento (--budget), duplicatas, links e índice

@@ -50,6 +50,7 @@ Guarda: termo técnico do domínio, termo definido, nome de marca e palavra que 
 | frase portátil que serve para qualquer empresa/produto: "busca excelência contínua" | corte o vazio ou use só o detalhe concreto já presente na fonte | não invente exemplo, métrica nem prova fora da fonte |
 | benefício genérico ou tautologia: "traz efeito de sabão" para um mod chamado Soap; "esse detalhe importa"; "vai sentir a diferença" | teste do nome trocado: troque o assunto por outro qualquer — se a frase continua verdadeira, ela não diz nada deste assunto; corte, ou diga o que muda concretamente segundo a fonte | sem fato concreto na fonte, a frase sai e o item encolhe; item menor ganha menos texto, não uma frase de enchimento para fechar o bloco |
 | metáfora genérica no lugar de afirmação: "divisor de águas", "mover o ponteiro" | diga o efeito literal afirmado na fonte | metáfora autoral concreta fica |
+| resumo abstrato apagando a cena da fonte: emoção só nomeada ("ficou aliviado"), fala parafraseada formal, pensamento polido como relatório | use o gesto, a fala ou o pensamento que a fonte já traz, na forma dela; nome do lugar basta, inventário de cenário sai | âncora que a fonte não tem não se inventa: sem gesto, fala ou pensamento na fonte, o resumo honesto fica |
 | voz de assistente RLHF: "Ótima pergunta", "Espero ter ajudado", "Em suma, fica evidente" | corte a abertura/fecho servil e vá ao ponto | saudação real em e-mail ou carta do autor fica |
 
 ## 5. Exemplos no ponto de decisão

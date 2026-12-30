@@ -4,7 +4,7 @@ description: "Creates, compares, and diagnoses hooks and openings that earn the 
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library scoring script, no dependency."
 metadata:
-  version: "4.28"
+  version: "4.29"
 ---
 
 # Hook Writing

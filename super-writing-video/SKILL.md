@@ -4,7 +4,7 @@ description: "Packages video for YouTube and delivers director/narration pairs a
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.28"
+  version: "4.29"
 ---
 
 # SuperWriting: vídeo e áudio
@@ -53,7 +53,7 @@ Com Python disponível:
 - `python3 scripts/route.py ENTRADA [ENTRADA...] --condicao NOME --compact` resolve arquivos, bloqueios e verificações de `graph.json` (`--explain` para depurar; `--budget` mede tokens, teto da rota e custo fora da rota; `--secoes` decide por módulo entre leitura direta e índice de seções). Módulo marcado `(leitura direta)` no índice abaixo lê-se inteiro pelo arquivo, sem rodar `--secoes`; nos demais, leia só a seção necessária pela faixa de linhas. Aviso de teto no `--budget`: rota simples acima do teto não segue sem reduzir a carga ou justificar; rota completa acima do teto simples exige confirmar cada condição. Link ou menção com marcador de custo é fora da rota: só abra com a condição do marcador verdadeira ou decisão nova, somando o custo ao orçamento.
 - `python3 scripts/check_sync.py diretor.md narracao.md` valida deterministicamente a sincronia integral entre diretor e narração (cenas, palavras, números, negações, vazamento de produção e duração estimada).
 - `python3 scripts/retencao.py dados.csv` lê retenção exportada e reporta quedas como janela entre pontos medidos, com notas persistentes por canal.
-- `python3 scripts/pontuar_gancho.py "gancho"` pontua pelo elo mais fraco com diagnóstico; calibração nos dados de quem usa, sem promessa de resultado.
+- `python3 ../hook-writing/scripts/pontuar_gancho.py "gancho"` pontua pelo elo mais fraco com diagnóstico; calibração nos dados de quem usa, sem promessa de resultado.
 - `python3 scripts/validar_embalagem.py` confere título, miniatura, capítulos, descrição e hashtags, com prévia de celular.
 - Página pronta de teleprompter por blocos: [assets/narracao.html](assets/narracao.html) (regras no módulo `narracao`).
 
