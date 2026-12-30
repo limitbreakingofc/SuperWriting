@@ -2,6 +2,8 @@
 
 Localize a causa antes de mexer, porque o conserto de uma piora a outra: atraso de contexto pede subir o que está em jogo, não mistério; confusão pede nomear e ancorar, não reter; irrelevância pede conectar ao desejo ou filtrar com abertura indicativa; desinteresse pede consequência real ou pergunta concreta. Curiosidade extra sobre abertura confusa só acelera a saída. Diagnóstico pedido sozinho para no diagnóstico.
 
+Auditoria de encaixes, só em gancho de promessa ou transformação: quem age, que ação, que estado final e contra que base o contraste se mede; prova e tempo entram apenas quando reais e quando a decisão os pede. Encaixe ausente explica fraqueza sem virar obrigação de preencher todos: cena, pergunta, notícia e abertura indicativa podem funcionar sem essa gramática. Prova emprestada, prazo inventado e estado final acima da entrega reprovam mesmo com todos os encaixes presentes.
+
 Teste a frio: quem chega sem contexto pode entender errado tema, sujeito ou promessa numa primeira passada plausível? Reancore na própria abertura; explicação no meio não recupera quem já saiu.
 
 Entre peças: não parou é imagem, título ou relevância; parou e saiu é antecipação confusa, reviravolta sem pista ou pagamento fraco; ficou e não voltou é peça abaixo da régua. Modelo prático, não lei biológica.

@@ -42,11 +42,13 @@ Cabeçalho com promessa, público, formato, duração estimada e destino (mais t
 
 Feche com a checagem da peça: testes sem som e de olhos fechados, links abertos e conferidos e sincronia do par. Detalhe de construção que não muda cena, fala nem edição não entra; o diretor traz o necessário para montar sem adivinhar, não ata do processo.
 
-Arco distribuído entre superfícies: em formato curto, problema pode viver no texto da tela, busca na legenda e pagamento no fim do vídeo (ou variações), desde que cada parte seja encontrável sem caçar e o essencial não fique escondido onde quase ninguém lê. Distribuir não é duplicar: superfície que só repete a vizinha sai, e quem assiste sem abrir a legenda ainda entende assunto e aposta.
+Arco distribuído entre superfícies: em formato curto, problema na tela, busca na legenda e pagamento no fim, desde que o essencial não fique onde quase ninguém lê. Superfície que só repete a vizinha sai.
+
+Arco entre vídeos, quando o canal sustenta: cada vídeo paga a própria promessa sozinho e pode avançar uma história maior entre vídeos. Continuidade é camada para quem acompanha, nunca pedágio para quem chegou agora; segurar pagamento essencial para o próximo vídeo reprova.
 
 Portão barato dos primeiros 30 segundos: em vídeo longo que passa por aprovação, aprove gancho e fixação escritos antes de produzir o vídeo inteiro, porque é esse trecho que decide se o resto é assistido.
 
-Blueprint sonoro antes de filmar: em vídeo narrado longo ou sob aprovação, grave a narração provisória e monte sobre música provisória na linha do tempo antes de filmar ou montar o final. Ouvir ritmo e emoção cedo revela bloco arrastado, virada sem respiro e cena que falta, quando consertar ainda custa pouco. Música provisória é referência de sentimento, não trilha final: licença e troca se resolvem antes de publicar, e blueprint não aprova texto nem substitui a prova da parte falada.
+Blueprint sonoro antes de filmar: em vídeo narrado longo ou sob aprovação, narração provisória sobre música provisória revela ritmo e emoção cedo, quando consertar custa pouco. Música provisória não é trilha final nem substitui a prova da parte falada.
 
 ## Exemplo curto da mesma cena nos dois formatos
 

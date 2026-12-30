@@ -30,6 +30,8 @@ Não dispara como fórmula: texto que termina em instrução ou convite do autor
 **8. Mudança de cena é fronteira.** Lugar, tempo, pessoa, objetivo ou causa mudaram: pausa maior e reancoragem curta de onde, quando e quem agora. Dentro da mesma cena, continuidade sem anúncio.
 Não dispara em micro-mudança que o fio já carrega; fronteira em tudo picota a história. Cena narrada entra por onde e pela ação em curso, antes de pensamento e fala; o nome do lugar basta, sem inventário de cenário. Fala e pensamento citados ficam curtos e como foram ditos, sem formalizar a paráfrase por cima.
 
+**9. Uma pessoa, não plateia.** Fala narrada soa conversa quando mira uma pessoa concreta do público, não uma multidão abstrata: segunda pessoa só onde o erro ou ganho é dela, e frase que caberia numa mensagem de voz a um amigo vence frase de palco. Não dispara em cerimônia, notícia ou instrução formal, onde o registro do autor manda; intimidade fabricada e gíria plantada reprovam.
+
 ## Exemplos no ponto de decisão
 
 | texto revisado | orientação | por quê |
