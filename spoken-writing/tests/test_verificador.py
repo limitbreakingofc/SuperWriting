@@ -43,6 +43,19 @@ class TestVerificador(unittest.TestCase):
         texto = " ".join(["palavra"] * 40) + "."
         self.assertEqual(tipos(texto)["frase-longa"], "aviso")
 
+    def test_tag_e_lista_vazadas(self):
+        self.assertEqual(tipos("Texto. [laughs] Continua.")["marcacao-vazada"], "erro")
+        self.assertEqual(tipos("- primeiro item\n- segundo item")["artefato-visual"], "erro")
+
+    def test_caixa_alta_por_cota(self):
+        self.assertIn("caixa-alta-cota", tipos("Isso NUNCA MAIS ACONTECE aqui."))
+
+    def test_bloco_longo_avisa(self):
+        bloco = " ".join(["A casa ficava no fim da rua estreita."] * 20)
+        self.assertEqual(tipos(bloco)["bloco-longo"], "aviso")
+        quebrado = bloco.replace(". ", ".\n\n", 10)
+        self.assertNotIn("bloco-longo", tipos(quebrado))
+
     def test_duracao_e_faixa(self):
         curta, longa = duracao_faixa(" ".join(["palavra"] * 150))
         self.assertLess(curta, longa)

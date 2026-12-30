@@ -11,7 +11,9 @@ Por frase e pelo todo, quem ouve uma vez, sem ver e sem voltar:
 - reconhece cada referente sem procurar o dono;
 - ouve número, negação e condição certos, com espaço para pousar;
 - percebe a virada quando ela acontece, e o fecho quando pousa;
-- não cansa: ritmo variado, sem metralhadora nem frase que não acaba.
+- não cansa: ritmo variado, sem metralhadora nem frase que não acaba;
+- em texto longo ou denso, depois de trecho pesado há pouso e reancoragem curta do ponto decisivo — segmentar ajuda a integrar, repetir tudo vira eco;
+- **teste do distraído**: quem vagou por alguns segundos reentra no início do bloco seguinte sem precisar voltar — bloco que só se entende com o anterior inteiro pede reancoragem curta na abertura, não repetição do bloco.
 
 Pulou o teste se houver: frase com duas ideias sem relação, nome sem papel, atribuição depois da afirmação, virada sem sinal, número colado em número, ou leitura em sequência de frases iguais. Achou, corrige no trecho mínimo e relê só o entorno.
 
@@ -23,9 +25,9 @@ Código caça o mecânico; ouvido julga o resto. `scripts/verificar_falado.py` l
 - sigla crua para conferir leitura;
 - parêntese, markdown e artefato visual;
 - referência a tela ("abaixo", "clique aqui") quando o contrato é só áudio;
-- frase acima do alarme de comprimento e sequência uniforme de frases;
+- frase acima do alarme de comprimento, sequência uniforme de frases e bloco longo sem quebra nem reancoragem;
 - vírgula em excesso, reticências e exclamação por cota;
-- marcação de motor vazada no texto limpo.
+- marcação de motor vazada no texto limpo, caixa alta por cota e lista de página.
 
 Não decide naturalidade, ênfase, voz nem pronúncia dependente de contexto. Nota-resumo, se aparecer, resume achados mecânicos: prontidão mecânica não é qualidade da leitura, e verificador verde não prova leitura humana.
 

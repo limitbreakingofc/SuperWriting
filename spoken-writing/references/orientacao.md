@@ -16,16 +16,19 @@ Não dispara quando a lista de nomes é o próprio assunto; aí cada nome ganha 
 Não dispara em fato estabelecido do próprio texto, sem dono externo. E atribuição nunca some para encurtar: possibilidade atribuída sem dono vira fato.
 
 **4. Sinal só onde a estrutura muda.** Virada, contraste, exemplo e retorno se dizem em voz alta, curtos: "o problema é outro", "um exemplo", "voltando ao ponto". Dentro do mesmo fio, silêncio — sinal em toda frase vira anúncio vazio e o ouvido para de escutar o sinal.
-Não dispara em texto curto de um fio só: abertura que situa já orienta.
+Não dispara em texto curto de um fio só: abertura que situa já orienta. Lacuna que o autor abriu — pergunta, desfecho esperado — se protege: não fechar antes da hora, não repetir a pergunta por cota nem abrir lacuna nova; curiosidade é do autor, esta peça só não a estraga.
 
 **5. Um nome por coisa.** Referente decisivo se repete pelo substantivo quando o pronome perde o dono; palavra nova soa coisa nova, e sinônimo elegante para variar faz quem ouve procurar um segundo objeto que não existe.
-Não dispara quando a palavra diferente carrega informação real — aí é fato novo do autor, não variação. Repetição que vira eco irritante também reprova: repete-se o referente, não a frase.
+Não dispara quando a palavra diferente carrega informação real — aí é fato novo do autor, não variação. Repetição que vira eco irritante também reprova: repete-se o referente, não a frase. Dado conhecido entra leve e cedo; informação nova pousa no fim, onde o ouvido espera o acento — inverter os dois cobra memória e soa ênfase no lugar errado.
 
 **6. Lista vira contagem ou frases.** Lista de página não se ouve. Dois ou três itens cabem numa frase com "e" final; mais que isso, anuncia-se a contagem — "são três motivos" — e cada item ganha frase própria, ou a lista vira sequência narrada. Item com número decisivo não se mistura com os outros na mesma respiração.
 Não dispara em enumeração curta que o ritmo já carrega.
 
 **7. Fecho que pousa.** O fim afirma e pousa: última ideia completa, palavra forte no fim, sem resumo mecânico do que acabou de ser dito nem pergunta retórica plantada. Quem ouve uma vez lembra do começo e do fim; fecho frouxo apaga o ponto.
 Não dispara como fórmula: texto que termina em instrução ou convite do autor fecha com ele, sem frase de pouso inventada.
+
+**8. Mudança de cena é fronteira.** Lugar, tempo, pessoa, objetivo ou causa mudaram: pausa maior e reancoragem curta de onde, quando e quem agora — quem ouve atualiza o modelo da situação e o anterior fica menos acessível. Dentro da mesma cena, continuidade sem anúncio.
+Não dispara em micro-mudança que o fio já carrega; fronteira em tudo picota a história.
 
 ## Exemplos no ponto de decisão
 
@@ -52,3 +55,4 @@ Par contrário: texto já orientado volta igual — abertura que situa, dono cla
 - [ ] pronome decisivo com dono claro ou substantivo repetido
 - [ ] lista longa anunciada ou quebrada; número decisivo com espaço
 - [ ] fecho afirma e pousa, sem resumo mecânico nem conclusão inventada
+- [ ] mudança de cena com pausa e reancoragem; lacuna do autor intacta

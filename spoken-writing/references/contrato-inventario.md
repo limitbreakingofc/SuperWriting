@@ -28,7 +28,7 @@ Preencha só o que o pedido dá ou o destino implica. Faltou algo que muda o cen
 
 | campo | decide |
 |---|---|
-| quem ouve | vocabulário, contexto antes do detalhe |
+| quem ouve | vocabulário e contexto antes do detalhe; familiaridade com o assunto, idade, segunda língua, ruído, legenda e atenção dividida — dirigindo, andando, fazendo outra coisa — mudam densidade, repetição, pausa e reancoragem — sem presumir déficit nem simplificar fato |
 | uma vez ou pode voltar | repetição de referente, sinal de virada, número que precisa pousar |
 | tela ou só áudio | referência visual fica, vira instrução ouvível ou sai |
 | duração | cortar palavra, nunca acelerar a voz; estimativa é faixa, nunca promessa |

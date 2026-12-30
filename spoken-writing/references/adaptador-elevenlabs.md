@@ -4,13 +4,7 @@ Só entra com motor nomeado, sobre o texto limpo já fechado. Traduz intenção 
 
 Nos modelos novos não há SSML: o controle é direção de atuação dentro do próprio texto. Suporte muda por modelo e voz: nomeie modelo e voz antes de marcar, e reconfira a documentação oficial quando o suporte importar. Sintaxe daqui nunca vaza para o texto limpo nem para outro motor.
 
-## Regras comuns de marcação
-
-- **Orçamento:** tag só onde o texto sozinho não carrega. Uma ou duas por ponto, nunca três; colada nas palavras que colore. Energia de base não é tag — tag é pico. Contraste espaçado vence intensidade constante; trecho baixo pede retorno de energia na linha seguinte.
-- **Linha de clareza limpa:** número, data, preço, nome decisivo e palavra-chave sem tag dentro; marcação, se houver, antes da frase, nunca dentro do item.
-- **Reação rara:** risada, suspiro e sussurro só onde uma pessoa faria, espaçados, nunca sobre número, oferta ou tema sensível. Sem tag de encenação ou música.
-- **Respelling cirúrgico:** exceção no item ambíguo, hipótese até o ouvido confirmar na voz real. Marca e sigla normais primeiro — respelling fonético costuma piorar em voz pt-BR de modelo multilíngue.
-- **Linter:** marcação incompatível com o modelo, excesso, repetição e tag em linha de clareza são erro e bloqueiam; aviso exige justificativa dita.
+Orçamento, linha de clareza, reação rara, respelling e linter: regras comuns no núcleo, seção Intenção e adaptador.
 
 ## Modelos novos: Eleven v4 e v3
 

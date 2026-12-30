@@ -4,7 +4,7 @@ description: "Humanizes text, removes AI traits, or diagnoses AI traits without 
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.24"
+  version: "4.25"
 ---
 
 # Human Writing

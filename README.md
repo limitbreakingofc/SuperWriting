@@ -5,7 +5,7 @@
 **Uma infraestrutura de escrita humana para agentes de IA, com partes especializadas dentro dela.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.24-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.25-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
 

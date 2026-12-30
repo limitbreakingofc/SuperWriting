@@ -4,13 +4,7 @@ Só entra com motor nomeado, sobre o texto limpo já fechado. Traduz intenção 
 
 O Google tem dois sistemas de voz com controles opostos. Misturar a sintaxe de um no outro é o erro principal a caçar. Suporte muda por modelo e voz: nomeie rota, modelo e voz antes de marcar, e reconfira a documentação oficial quando o suporte importar. Sintaxe daqui nunca vaza para o texto limpo nem para outro motor.
 
-## Regras comuns de marcação
-
-- **Orçamento:** tag só onde o texto sozinho não carrega. Uma ou duas por ponto, nunca três; colada nas palavras que colore. Energia de base não é tag — tag é pico. Contraste espaçado vence intensidade constante; trecho baixo pede retorno de energia na linha seguinte.
-- **Linha de clareza limpa:** número, data, preço, nome decisivo e palavra-chave sem tag dentro; marcação, se houver, antes da frase, nunca dentro do item.
-- **Reação rara:** risada, suspiro e sussurro só onde uma pessoa faria, espaçados, nunca sobre número, oferta ou tema sensível. Sem tag de encenação ou música.
-- **Respelling cirúrgico:** exceção no item ambíguo, hipótese até o ouvido confirmar na voz real. Marca e sigla normais primeiro.
-- **Linter:** marcação incompatível com a rota, excesso, repetição e tag em linha de clareza são erro e bloqueiam; aviso exige justificativa dita.
+Orçamento, linha de clareza, reação rara, respelling e linter: regras comuns no núcleo, seção Intenção e adaptador.
 
 ## Rota Cloud Text-to-Speech: SSML por família
 

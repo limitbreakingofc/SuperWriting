@@ -4,14 +4,27 @@ description: "Adapts already revised text to be heard by a human narrator or a t
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.24"
+  version: "4.25"
 ---
 
 # Spoken Writing
 
-Parte da SuperWriting que prepara texto para ser ouvido. Recebe o texto já revisado pela escrita em geral — humanizado para a página quando o destino pede — e trabalha em cima dele: orientação, ritmo e palavra para a boca, texto limpo pronto para ler, e tags só quando um motor é nomeado. Não refaz o trabalho das irmãs, e texto que nasce para o ouvido não passa pela organização visual da página.
+## Objetivo
 
-Construída pedacinho por pedacinho, cada peça revisada antes da seguinte. Este núcleo é o roteador — mapa, modos, gate e fronteira uma vez só; as referências trazem só gatilho, limite da camada, exceção e exemplo. Tag é empurrão; texto bem escolhido carrega. Não prometa leitura humana garantida por marcação.
+**Texto narrado que soa humano e se entende de primeira, com qualidade excelente de leitura e voz.** Recebe o texto já revisado pela escrita em geral — humanizado para a página quando o destino pede — e trabalha em cima dele: orientação, ritmo e palavra para a boca, texto limpo pronto para ler, e tags só quando um motor é nomeado. Não refaz o trabalho das irmãs; texto que nasce para o ouvido não passa pela organização visual da página.
+
+## Balizas: aplicadas, não decorativas
+
+Toda entrega confere as seis; baliza quebrada bloqueia ou volta para a dona:
+
+1. **Sentido intacto.** Dado, atribuição, negação, condição e grau iguais aos do texto revisado.
+2. **Uma escuta basta.** Quem ouve uma vez, sem voltar e sem ver, sabe de quem e do que se fala.
+3. **Boca sem tropeço.** Fôlego, pronúncia e palavra que o ouvido reconhece sem ver.
+4. **Naturalidade acima de técnica.** Regra só dispara onde há tropeço real; sem tropeço, texto volta igual. Nada de pausa, ênfase, hesitação ou emoção por cota — é isso que artificializa.
+5. **Texto carrega, tag empurra.** Marcação só onde o texto sozinho não carrega, e só com motor nomeado.
+6. **Sem promessa de motor.** Pausa, ênfase e pronúncia são intenção declarada; quem prova é a escuta do áudio gerado.
+
+Este núcleo é o roteador — mapa, modos, gate e fronteira uma vez só; as referências trazem só gatilho, limite da camada, exceção e exemplo.
 
 ## Mapa e grafo
 
@@ -21,8 +34,8 @@ super-writing cria / human-writing revisa e humaniza
 texto revisado + pedido
   -> [0 contrato de escuta] quem ouve | uma vez? | tela? | duração | humano/TTS | registro
   -> [1 inventário falado] travado | travado na forma | livre | risco sonoro
-  -> [2 orientação]        quadro | atribuição | sinal de virada | um nome por coisa | fecho
-  -> [3 respiração]        fôlego | fechar o que abriu | ritmo variado | pontuação-direção
+  -> [2 orientação]        quadro | atribuição | virada | fronteira de cena | um nome por coisa | fecho
+  -> [3 respiração]        fôlego | fechar o que abriu | ritmo variado | surpresa pousada | pontuação-direção
   -> [4 palavra falável]   número por extenso | sigla normal | respelling hipótese | cacofonia
   -> [5 escuta]            primeira passagem contra o inventário + verificador
        tropeço local -> correção mínima no trecho, uma passada, sem reabrir etapa
@@ -88,3 +101,5 @@ Característica de IA que sobrou volta para a human-writing; gancho que falta é
 ## Intenção e adaptador
 
 O núcleo declara intenção — pausa, ênfase, pronúncia, forma do número, ritmo, estilo do turno. O adaptador traduz para a sintaxe do motor nomeado ou declara que não há tradução, e a intenção volta para pontuação e palavra. Pausa tem três sintaxes incompatíveis e uma forma portátil: a pontuação. Sintaxe de um motor nunca vaza para o texto limpo nem para outro motor; adaptador não inventa intenção nem muda palavra sem voltar ao núcleo e à aprovação.
+
+Marcação comum aos adaptadores, uma vez só: orçamento — tag só onde o texto sozinho não carrega, uma ou duas por ponto, nunca três, colada nas palavras que colore; energia de base não é tag, tag é pico, contraste espaçado vence intensidade constante e trecho baixo pede retorno. Linha de clareza limpa: número, data, preço, nome decisivo e palavra-chave sem tag dentro. Reação rara e espaçada, nunca sobre número, oferta ou tema sensível, sem encenação ou música. Respelling cirúrgico, hipótese até o ouvido confirmar; marca e sigla normais primeiro. Linter: incompatível, excesso, repetição e tag em linha de clareza são erro; aviso exige justificativa.

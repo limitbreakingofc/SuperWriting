@@ -13,15 +13,18 @@ Alarme prático: acima de umas vinte e cinco palavras, olhar duas vezes — não
 Não dispara em modificador curto que fecha na hora: "a clínica, inaugurada em março, fecha às nove" respira bem.
 
 **3. Ritmo variado.** Curtas com uma longa conectada de vez em quando; três curtas iguais seguidas pedem junção ou abertura diferente. Frase termina em palavra forte: o fim é o que fica no ouvido, então número decisivo, nome e conclusão moram perto dele, não enterrados no meio.
-Não dispara em lista de fatos sem relação: frases curtas ficam, e varia-se em volta delas.
+Não dispara em lista de fatos sem relação: frases curtas ficam, e varia-se em volta delas. Em escala longa vale o mesmo: trecho extenso sem mudança de ritmo, registro ou intensidade convida a mente a vagar — a variação vem do conteúdo que já existe (frase curta que pousa, cena concreta do autor, pergunta dele), nunca de emoção encenada.
 
-**4. Pontuação é direção de pausa.** Ponto fecha e pousa. Vírgula só onde se respira de verdade — vírgula espalhada vira leitura hesitante. Travessão desvia e volta. Reticências hesita, e por isso é rara: hesitação plantada para parecer humano reprova. Dois-pontos anuncia; em fala, muitas vezes vira ponto ou some. Parágrafo é pausa maior e reinício de fôlego.
+**4. Pontuação é direção de pausa.** Ponto fecha e pousa. Vírgula só onde se respira de verdade — vírgula espalhada vira leitura hesitante. Travessão desvia e volta. Reticências hesita, e por isso é rara: hesitação plantada para parecer humano reprova. Dois-pontos anuncia; em fala, muitas vezes vira ponto ou some. Parágrafo é pausa maior e reinício de fôlego. Quebra e pausa alinham com a sintaxe e o sentido: pausa fora da fronteira agrupa o que não anda junto e induz leitura errada da relação.
 Sem markdown, símbolo ou marca de página no texto falado: o que não se ouve, não entra.
 
 **5. Ênfase é intenção, uma por grupo.** A proeminência principal mora na palavra que a fonte já marca — contraste, número, negação. No texto limpo ela se faz com posição e pausa: palavra forte no fim, respiro antes dela. Caixa alta e tag são tradução do adaptador, nunca do núcleo. Ênfase em tudo é ênfase em nada.
-Não se cria ênfase nova: destacar o que o autor não destacou muda o sentido.
+Não se cria ênfase nova: destacar o que o autor não destacou muda o sentido. Tom congruente com a valência do trecho: prosódia alegre sobre perda, ou grave sobre alívio, colore a memória do que foi dito — intenção de tom segue o autor, não o contrário.
 
-**6. Duração corta palavra, nunca acelera a voz.** Estourou o tempo, corta-se o livre — detalhe que não muda o ponto, repetição que não orienta — e nunca fato travado nem a pausa que pousa. Estimativa de duração é faixa calibrada por voz, nunca promessa de segundos exatos. Velocidade segue a densidade: informação nova, ouvinte mais velho ou em segunda língua pedem mais pausa depois de número, nome e virada; não há palavras-por-minuto universal, e faixa de literatura em outra língua não vira regra em português.
+**6. Duração corta palavra, nunca acelera a voz.** Estourou o tempo, corta-se o livre — detalhe que não muda o ponto, repetição que não orienta — e nunca fato travado nem a pausa que pousa. Estimativa de duração é faixa calibrada por voz, nunca promessa de segundos exatos. Velocidade segue a densidade, não só palavras por minuto: informação nova, nome e número empilhados, ouvinte mais velho ou em segunda língua pedem ritmo mais folgado e mais pausa depois de número, nome e virada; não há palavras-por-minuto universal, e faixa de literatura em outra língua não vira regra em português.
+
+**7. Previsão guiada, surpresa pousada.** Quem ouve prevê o que vem; palavra nova, nome difícil e virada decisiva chegam com contexto que prepara — quadro, papel, categoria — e ganham respiro depois, para a atualização acontecer. Duas surpresas coladas competem: separa-se a segunda ou prepara-se melhor a primeira.
+Não dispara para fabricar suspense: preparar não é esconder o que o autor já entregou, nem atrasar resposta que ele deu.
 
 ## Exemplos no ponto de decisão
 

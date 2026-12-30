@@ -48,13 +48,13 @@ def verificar(texto, sem_tela=False):
 
     # Marcação de motor vazada no texto limpo: erro.
     for m in re.finditer(r"</?(?:speak|break|prosody|emphasis|say-as|sub|phoneme)\b[^>]*>"
-                         r"|\[(?:short pause|long pause|pause|whispers|sighs|excited)[^\]]*\]"
+                         r"|\[(?:short pause|long pause|pause|whispers?|sighs?|excited|laughs?|chuckles?|gasps?|sarcastic|pause short|pause long)[^\]]*\]"
                          r"|<short pause>|<long pause>", texto, re.I):
         add("marcacao-vazada", "erro", m,
             "sintaxe de motor no texto limpo; marcação é do adaptador")
 
     # Artefato visual: markdown, link, parêntese.
-    for m in re.finditer(r"\*\*[^*]+\*\*|^#{1,6}\s|https?://\S+|\[[^\]]+\]\([^)]+\)",
+    for m in re.finditer(r"\*\*[^*]+\*\*|\*[^*\n]+\*|^#{1,6}\s|^\s*(?:[-*]|\d+[.)])\s+\S|https?://\S+|\[[^\]]+\]\([^)]+\)",
                          texto, re.M):
         add("artefato-visual", "erro", m, "markdown/link não se ouve")
     for m in re.finditer(r"\([^)]{2,}\)", texto):
@@ -103,6 +103,15 @@ def verificar(texto, sem_tela=False):
                     "três frases do mesmo tamanho: metralhadora provável")
             break
 
+    # Bloco longo sem quebra: quem vagou não reentra; pede reancoragem.
+    for bloco in re.split(r"\n\s*\n", texto.strip()):
+        n = len(bloco.split())
+        if n > 110:
+            m = re.search(re.escape(bloco[:40]), texto)
+            if m:
+                add("bloco-longo", "aviso", m,
+                    f"{n} palavras sem quebra: pausa maior e reancoragem curta")
+
     # Vírgula em excesso, reticências e exclamação por cota.
     for frase in frases:
         palavras = len(frase.split())
@@ -115,6 +124,9 @@ def verificar(texto, sem_tela=False):
         m = re.search(r"\.\.\.|…", texto)
         add("reticencias-cota", "aviso", m,
             "reticências hesita e é rara; hesitação plantada reprova")
+    for m in re.finditer(r"\b[A-ZÁÉÍÓÚ]{2,}(?:\s+[A-ZÁÉÍÓÚ]{2,}){2,}\b", texto):
+        add("caixa-alta-cota", "aviso", m,
+            "ênfase é uma por grupo; caixa alta em sequência vira grito")
     if texto.count("!") >= 3:
         m = re.search(r"!", texto)
         add("exclamacao-cota", "aviso", m,
