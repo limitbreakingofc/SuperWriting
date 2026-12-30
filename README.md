@@ -151,7 +151,7 @@ python3 super-writing/scripts/ci_check.py --with-sibling --strict-version
 - Cada pasta traz `SKILL.md`, `references/`, `scripts/`, `tests/`, licença e configuração do agente. O [guia de roteamento](AGENTS.md) define a responsabilidade de cada parte.
 - Os grafos de [escrita](super-writing/graph.json) e [vídeo](super-writing-video/graph.json) definem entradas, dependências, restrições e orçamentos. Edite o motor comum em `super-writing/scripts/`. O caminho usado para a chamada seleciona o grafo local. A escrita aceita modos editoriais, o vídeo mantém seu contrato de saída.
 - O contrato de alertas atende escrita, vídeo e ganchos. A verificação de promessas e fontes fica em `script-structure/scripts/verificar_estrutura.py`. O vídeo usa o mesmo verificador antes de comparar falas.
-- O [workflow](.github/workflows/validar.yml) valida o checkout e a distribuição extraída. Os [testes](super-writing/tests/README.md) separam verificações determinísticas da avaliação por modelo. A [comparação editorial](super-writing/research/PILOTO-4.35.md) inclui as respostas do ensaio cego.
+- O [workflow](.github/workflows/validar.yml) valida o checkout e a distribuição extraída. Os [testes](super-writing/tests/README.md) separam verificações determinísticas da avaliação por modelo. A [comparação editorial](super-writing/research/PILOTO-4.34.md) inclui as respostas do ensaio cego.
 
 ## Licença
 
