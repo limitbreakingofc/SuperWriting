@@ -1,6 +1,6 @@
 # Copywriting e persuasão ética
 
-Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Retenção sem ação segue `ganchos` (`super-writing-video`, fora da rota: +~3436 tokens est.); narrativa como sequência, [storytelling.md](storytelling.md) (+~1004 tokens est. fora da rota).
+Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Retenção sem ação segue `ganchos` (`super-writing-video`, fora da rota: +~2468 tokens est.); narrativa como sequência, [storytelling.md](storytelling.md) (+~1004 tokens est. fora da rota).
 
 ## Diagnóstico antes de escrever
 

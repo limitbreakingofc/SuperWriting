@@ -2,7 +2,7 @@
 
 Consultar quando o roteiro de vídeo narrado tem cenas ou edição planejadas, narrador e editor são pessoas diferentes, a gravação é em teleprompter ou o roteiro é longo e passa por aprovação. Dispensar em áudio sem cena, vídeo sem fala fixa ou peça curta gravada e editada pela mesma pessoa (salvo pedido dos dois arquivos).
 
-A estrutura do roteiro fica em [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota), a forma falada na parte `spoken-writing`, a embalagem de YouTube em [youtube.md](youtube.md) (+~2235 tokens est. fora da rota) e a página de leitura por blocos em [narracao.md](narracao.md) (+~1629 tokens est. fora da rota).
+A estrutura do roteiro fica em [roteiro.md](roteiro.md) (+~61 tokens est. fora da rota), a forma falada na parte `spoken-writing`, a embalagem de YouTube em [youtube.md](youtube.md) (+~2235 tokens est. fora da rota) e a página de leitura por blocos em [narracao.md](narracao.md) (+~1629 tokens est. fora da rota).
 
 ## Quando entregar dois arquivos, só narração ou só diretor
 
@@ -38,7 +38,7 @@ Cabeçalho com promessa, público, formato, duração estimada e destino (mais t
 - Áudio: música, efeito ou silêncio decididos na escrita, nas viradas.
 - Edição: corte, transição e *rehook* visual ou sonoro onde a escrita decide.
 - Prova e lacuna: fonte do fato afirmado e o que ainda falta confirmar, declarado abertamente.
-- Contrato (roteiro longo): promessa do gancho no cabeçalho, pagamento, pergunta aberta, fechamento e afirmação com fonte nas cenas, no formato de [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota); o `check_sync.py` cobra o que foi declarado.
+- Contrato (roteiro longo): promessa do gancho no cabeçalho, pagamento, pergunta aberta, fechamento e afirmação com fonte nas cenas, no formato de [roteiro.md](roteiro.md) (+~61 tokens est. fora da rota); o `check_sync.py` cobra o que foi declarado.
 
 Feche com a checagem da peça: testes sem som e de olhos fechados, links abertos e conferidos e sincronia do par. Detalhe de construção que não muda cena, fala nem edição não entra; o diretor traz o necessário para montar sem adivinhar, não ata do processo.
 

@@ -35,7 +35,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 IRMAS = {"super-writing": "super-writing-video",
          "super-writing-video": "super-writing"}
 TODAS_IRMAS = ("super-writing", "super-writing-video",
-               "human-writing", "spoken-writing")
+               "human-writing", "spoken-writing",
+               "script-structure", "hook-writing")
 EXTENSOES_HIGIENE = {".md", ".py", ".json"}
 PASTAS_FORA_DO_PREFIXO = {"__pycache__", "research"}
 

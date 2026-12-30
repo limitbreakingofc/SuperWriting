@@ -1,0 +1,18 @@
+{
+ "dev": [
+  {
+   "texto": "estrutura esse roteiro",
+   "dispara": true
+  },
+  {
+   "texto": "humaniza esse texto",
+   "dispara": false
+  }
+ ],
+ "held_out": [
+  {
+   "texto": "ordena os blocos desse vídeo",
+   "dispara": true
+  }
+ ]
+}

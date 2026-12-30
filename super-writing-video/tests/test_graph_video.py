@@ -106,8 +106,8 @@ class TestGrafoVideo(unittest.TestCase):
         gigante = route.orcamento_rota(
             route.resolver(self.grafo, list(self.grafo["entradas"]),
                            self.grafo["condicoes"]), self.grafo)
-        self.assertTrue(gigante["acima_do_teto"])
-        self.assertIn("AVISO", gigante["aviso_teto"])
+        self.assertTrue(gigante["acima_do_teto_simples"])
+        self.assertIn("teto de rota simples", gigante["aviso_teto"])
 
     def test_teto_ausente_baixo_ou_folgado_reprova(self):
         g = copy.deepcopy(self.grafo)

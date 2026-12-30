@@ -23,13 +23,13 @@ Para temas que disputam atenção, busque uma ideia incomum ou uma ideia comum c
 
 - Alcance com identidade: procure audiência endereçável ampla o bastante para a peça ser encontrada por quem ainda não conhece o autor, sem apagar o recorte próprio.
 - Validação por *outlier*: tema ou formato que já rendeu muito acima da média em canal comparável sinaliza demanda existente, mas não garante repetir o resultado. Copiar sem lente própria nem material novo é repetir o que já existe.
-- Estratégia mista: num conjunto de peças, alterne alcance (descoberta) e profundidade (confiança e retorno), sem exigir que toda peça faça os dois ao mesmo tempo. Recortar o material já escolhido mora em `roteiro` (`super-writing-video`, fora da rota: +~5052 tokens est.).
+- Estratégia mista: num conjunto de peças, alterne alcance (descoberta) e profundidade (confiança e retorno), sem exigir que toda peça faça os dois ao mesmo tempo. Recortar o material já escolhido mora em `roteiro` (`super-writing-video`, fora da rota: +~2507 tokens est.).
 
 ## Ideia atômica e efeito visualizável
 
 - Recontável em uma frase: se quem viu não consegue recontar o núcleo em uma frase, a ideia ainda está difusa. Faça dois testes antes de fechar: como contaria a um colega em uma frase, e qual metáfora simples carrega o mecanismo (não só enfeite). Recorte até o núcleo aparecer, sem achatar nuance que muda o sentido nem prometer compartilhamento.
 - Nomear só o conceito central: se o núcleo voltar ao longo da peça ou precisar ser lembrado, dê a ele um nome curto e concreto depois de mostrá-lo funcionando. O rótulo vira alça para a ideia, mas não substitui a explicação. Nomear cada etapa cria jargão decorativo e disputa memória com o ponto; nome inventado não cria mecanismo nem prova ([copywriting.md](copywriting.md) (+~1586 tokens est. fora da rota)).
-- Efeito observável antes do mecanismo: mostre primeiro o que muda na tela, no objeto ou na rotina de quem usa, e só depois o mecanismo, na medida de acreditar e repetir. Abrir com definição abstrata cobra esforço antes de dar motivo. Efeito exagerado ou inventado para simplificar reprova como fato inventado. Onde o quadro entra no roteiro mora em `roteiro` (`super-writing-video`, fora da rota: +~5052 tokens est.).
+- Efeito observável antes do mecanismo: mostre primeiro o que muda na tela, no objeto ou na rotina de quem usa, e só depois o mecanismo, na medida de acreditar e repetir. Abrir com definição abstrata cobra esforço antes de dar motivo. Efeito exagerado ou inventado para simplificar reprova como fato inventado. Onde o quadro entra no roteiro mora em `roteiro` (`super-writing-video`, fora da rota: +~2507 tokens est.).
 
 ## Leveza pela descoberta
 

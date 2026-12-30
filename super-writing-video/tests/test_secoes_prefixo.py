@@ -132,7 +132,7 @@ class TestIndiceDaSkill(unittest.TestCase):
 
     def test_selecao_explicita_e_slug_desconhecido(self):
         _, resultado, mid = self._rota_com_modulo(
-            lambda mid, dados: not dados.get("leitura_integral"))
+            lambda mid, dados: mid == "youtube")
         indice = route.indice_secoes(resultado, self.grafo)
         modulo = next(m for m in indice["modulos"] if m["modulo"] == mid)
         slug = next(s["slug"] for s in modulo["secoes"] if s["nivel"] >= 2)
@@ -321,8 +321,7 @@ class TestPrefixoEstavel(unittest.TestCase):
             self.assertNotIn(str(ROOT), texto1)
 
     def test_cli_secoes_json_e_budget(self):
-        entrada = next(e for e in sorted(self.grafo["entradas"])
-                       if self.grafo["entradas"][e])
+        entrada = "titulo_ou_descricao"
         proc = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "route.py"),
              entrada, "--secoes", "--budget", "--json"],

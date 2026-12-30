@@ -17,7 +17,7 @@ class TestNeuroConforto(unittest.TestCase):
         cls.psy = ler(ROOT, "references/psychology.md")
         cls.spoken = ler(SPOKEN, "references/respiracao.md") + ler(SPOKEN, "references/palavra-falavel.md")
         cls.video = ler(VIDEO, "SKILL.md")
-        cls.roteiro = ler(VIDEO, "references/roteiro.md")
+        cls.roteiro = ler(VIDEO.parent / "script-structure", "references/imagem-fechamento.md")
 
     def test_principios_com_evidencia_e_limite(self):
         for marca in ("Memória de trabalho pequena (evidência forte)",
@@ -66,7 +66,7 @@ class TestNeuroAprofundado(unittest.TestCase):
     def setUpClass(cls):
         cls.psy = ler(ROOT, "references/psychology.md")
         cls.spoken = ler(SPOKEN, "references/respiracao.md") + ler(SPOKEN, "references/palavra-falavel.md")
-        cls.roteiro = ler(VIDEO, "references/roteiro.md")
+        cls.roteiro = ler(VIDEO.parent / "script-structure", "references/imagem-fechamento.md")
 
     def test_leitura_aprofundada(self):
         for marca in ("Bloco não é palavra", "surprisal",

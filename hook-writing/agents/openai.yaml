@@ -1,0 +1,3 @@
+interface:
+  short_description: "Creates and diagnoses hooks that earn staying"
+  default_prompt: "Use $hook-writing to create or diagnose this hook: subject and gain clear at once, a concrete prediction, contrast the material sustains, and a first dose of value, without inventing facts or promising clicks."

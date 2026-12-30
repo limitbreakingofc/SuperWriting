@@ -1,9 +1,9 @@
 {
  "versao": 1,
  "orcamento": {
-  "teto_rota_simples_tokens_est": 5690,
-  "teto_rota_completa_tokens_est": 16370,
-  "justificativa": "Medido em 2026-12-28 (chars/3.8, núcleo mais módulos): maior rota simples avaliar_dados ~5415; maior rota completa escrever_roteiro com todas as condições ~15590, perto da biblioteca porque roteiro completo com abertura, ciclos, entrega, embalagem, narrador, formatos e dados é carga legítima, e por isso tem teto próprio com aviso acima do teto simples. Tetos são o máximo medido de cada classe mais cerca de 5% para edição pequena; validate_graph reprova rota canônica acima do teto e teto mais de 15% acima do máximo medido, então recalibrar exige nova medição."
+  "teto_rota_simples_tokens_est": 4850,
+  "teto_rota_completa_tokens_est": 8230,
+  "justificativa": "Recalibrado em 2026-12-30 após migração de roteiro/ganchos para script-structure/hook-writing: maior rota simples titulo_ou_descricao ~4619; maior completa escrever_roteiro ~7833; tetos são o medido mais cerca de 5%."
  },
  "entradas": {
   "ajuste_local": [],
@@ -36,32 +36,38 @@
   "ganchos": {
    "caminho": "references/ganchos.md",
    "finalidade": "abertura que decide ficar",
-   "quando": "criar abertura que disputa atenção"
+   "quando": "criar abertura que disputa atenção",
+   "leitura_direta": true
   },
   "ganchos-ciclo": {
    "caminho": "references/ganchos-ciclo.md",
    "finalidade": "progressão e rehook por trecho",
-   "quando": "vários blocos disputam atenção"
+   "quando": "vários blocos disputam atenção",
+   "leitura_direta": true
   },
   "ganchos-diagnostico": {
    "caminho": "references/ganchos-diagnostico.md",
    "finalidade": "localizar a falha da abertura",
-   "quando": "julgar ou consertar abertura enviada"
+   "quando": "julgar ou consertar abertura enviada",
+   "leitura_direta": true
   },
   "ganchos-formatos": {
    "caminho": "references/ganchos-formatos.md",
    "finalidade": "comparar arquétipos e modelar estrutura sem copiar",
-   "quando": "comparar abordagens ou adaptar estrutura de exemplo"
+   "quando": "comparar abordagens ou adaptar estrutura de exemplo",
+   "leitura_direta": true
   },
   "ganchos-dados": {
    "caminho": "references/ganchos-dados.md",
    "finalidade": "desempenho, rubrica e biblioteca",
-   "quando": "dados, rubrica ou avaliação comparativa"
+   "quando": "dados, rubrica ou avaliação comparativa",
+   "leitura_direta": true
   },
   "gancho-transcricao": {
    "caminho": "references/gancho-transcricao.md",
    "finalidade": "seleção fiel de fala real",
-   "quando": "extrair trecho de transcrição"
+   "quando": "extrair trecho de transcrição",
+   "leitura_direta": true
   },
   "roteiro": {
    "caminho": "references/roteiro.md",
@@ -79,7 +85,9 @@
    "caminho": "references/youtube.md",
    "finalidade": "plataforma YouTube e CTA de abertura animado",
    "quando": "título, miniatura, descrição ou CTA animado",
-   "secoes_integrais": ["cta-de-abertura-com-animacao-fixa"]
+   "secoes_integrais": [
+    "cta-de-abertura-com-animacao-fixa"
+   ]
   },
   "narracao": {
    "caminho": "references/narracao.md",

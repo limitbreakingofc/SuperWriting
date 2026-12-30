@@ -1,0 +1,17 @@
+# Conferência
+
+Passadas separadas, nunca de memória: espinha (núcleo, promessa, blocos, destino), fato a fato contra a fonte e escuta pela `spoken-writing` quando for narrado. Ao mexer num trecho, releia o trecho e a emenda.
+
+## Contrato conferível
+
+Em roteiro longo ou auditoria, etiquete no esqueleto: `Promessa [P1]: ...`, `Pagamento [P1]: ...`, `Pergunta aberta [Q1]: ...`, `Fechamento [Q1]: ...` e `Afirmação [A1]: fato. Fonte: origem conferível`. Promessa sem pagamento, pergunta sem fechamento e afirmação sem fonte reprovam em `scripts/verificar_estrutura.py`. Id opcional com uma promessa só; arquivo sem marcação continua válido, o contrato só cobra o que foi declarado.
+
+Teste do molde: blocos com mesmo desenho e peso igual, ou frase verdadeira trocando o assunto, reprovam mesmo com cada bloco claro. Teste da troca: se dois blocos trocam de lugar sem quebrar nada, é lista; assuma lista ou ache a espinha.
+
+## Par contrário
+
+Lista honesta de novidades independentes não precisa fingir espinha: ordem por importância declarada e peso desigual resolvem sem ciclo inventado.
+
+## Conferência
+
+Gate de cinco perguntas respondido, verificador sem erro quando houver marcação e lacunas fora do roteiro, rotuladas.

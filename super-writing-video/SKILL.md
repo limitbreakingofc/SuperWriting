@@ -1,15 +1,15 @@
 ---
 name: super-writing-video
-description: "Writes and revises video scripts and spoken hooks for text watched or heard aloud. It does not cover non-video writing (super-writing), humanizing text or removing AI traits (human-writing), TTS tags (spoken-writing), generating video (narrated-video-clips), or code. It applies even when weak clicks or drop-off are reported. It covers YouTube titles, thumbnails, descriptions, director/narration and teleprompter pages, and never invents facts."
+description: "Packages video for YouTube and delivers director/narration pairs and teleprompter pages. It does not cover script structure (script-structure), create or diagnose hooks (hook-writing), humanize text (human-writing), adapt speech or engine tags (spoken-writing), write general prose (super-writing), or generate video (narrated-video-clips). It covers titles, thumbnails, descriptions, and CTA, and never invents facts."
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.27"
+  version: "4.28"
 ---
 
 # SuperWriting: vídeo e áudio
 
-Parte de vídeo da SuperWriting. Roteiros de vídeo e áudio, ganchos, embalagem de YouTube, seleção fiel de falas, par diretor/narração e página de leitura por blocos.
+Parte de vídeo da SuperWriting. Embalagem de YouTube, par diretor/narração e página de leitura por blocos. Estrutura de roteiro é da `script-structure`; gancho, da `hook-writing`.
 
 Complementa `super-writing` (fora da rota), `human-writing` e `spoken-writing`, mas funciona sozinha com todas as invariantes de fidelidade abaixo.
 
@@ -60,16 +60,16 @@ Com Python disponível:
 <!-- rotas:inicio (gerado de graph.json; não editar à mão) -->
 Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições pelas expansões ao abrir cada módulo, sem repetir; bloqueio e verificação de módulo aberto valem):
 - `ajuste_local`: só o núcleo, nenhuma referência.
-- `criar_abertura`: [references/ganchos.md](references/ganchos.md); se comparar_formatos ou adaptar_exemplo: [references/ganchos-formatos.md](references/ganchos-formatos.md); se usar_rubrica: [references/ganchos-dados.md](references/ganchos-dados.md).
-- `diagnosticar_abertura`: [references/ganchos-diagnostico.md](references/ganchos-diagnostico.md); requer [references/ganchos.md](references/ganchos.md); bloqueio se somente_diagnostico: reescrever.
-- `escrever_roteiro`: [references/roteiro.md](references/roteiro.md) (leitura direta); se trabalhar_abertura: [references/ganchos.md](references/ganchos.md); se progressao_em_ciclos: [references/ganchos-ciclo.md](references/ganchos-ciclo.md); se entregar_dois_arquivos: [references/roteiro-entrega.md](references/roteiro-entrega.md) (leitura direta); se entregar_titulo_ou_capa ou cta_abertura_animado: [references/youtube.md](references/youtube.md); se entregar_pagina_narrador: [references/narracao.md](references/narracao.md).
+- `criar_abertura`: [references/ganchos.md](references/ganchos.md) (leitura direta); se comparar_formatos ou adaptar_exemplo: [references/ganchos-formatos.md](references/ganchos-formatos.md) (leitura direta); se usar_rubrica: [references/ganchos-dados.md](references/ganchos-dados.md) (leitura direta).
+- `diagnosticar_abertura`: [references/ganchos-diagnostico.md](references/ganchos-diagnostico.md) (leitura direta); requer [references/ganchos.md](references/ganchos.md) (leitura direta); bloqueio se somente_diagnostico: reescrever.
+- `escrever_roteiro`: [references/roteiro.md](references/roteiro.md) (leitura direta); se trabalhar_abertura: [references/ganchos.md](references/ganchos.md) (leitura direta); se progressao_em_ciclos: [references/ganchos-ciclo.md](references/ganchos-ciclo.md) (leitura direta); se entregar_dois_arquivos: [references/roteiro-entrega.md](references/roteiro-entrega.md) (leitura direta); se entregar_titulo_ou_capa ou cta_abertura_animado: [references/youtube.md](references/youtube.md); se entregar_pagina_narrador: [references/narracao.md](references/narracao.md).
 - `entregar_roteiro_par`: [references/roteiro-entrega.md](references/roteiro-entrega.md) (leitura direta); verificação: conferir_sincronia.
-- `avaliar_dados`: [references/ganchos-dados.md](references/ganchos-dados.md); requer [references/ganchos.md](references/ganchos.md).
-- `selecionar_gancho_real`: [references/gancho-transcricao.md](references/gancho-transcricao.md); requer [references/ganchos.md](references/ganchos.md); bloqueio: fabricar_fala; verificação: conferir_origem.
+- `avaliar_dados`: [references/ganchos-dados.md](references/ganchos-dados.md) (leitura direta); requer [references/ganchos.md](references/ganchos.md) (leitura direta).
+- `selecionar_gancho_real`: [references/gancho-transcricao.md](references/gancho-transcricao.md) (leitura direta); requer [references/ganchos.md](references/ganchos.md) (leitura direta); bloqueio: fabricar_fala; verificação: conferir_origem.
 - `titulo_ou_descricao`: [references/youtube.md](references/youtube.md).
 - `pagina_narrador`: [references/narracao.md](references/narracao.md).
 Expansões ao abrir módulo (reaplicar condições sem repetir):
-- ao abrir `ganchos`: se comparar_formatos ou adaptar_exemplo: [references/ganchos-formatos.md](references/ganchos-formatos.md); se usar_rubrica: [references/ganchos-dados.md](references/ganchos-dados.md).
-- ao abrir `ganchos-dados`: requer [references/ganchos.md](references/ganchos.md).
+- ao abrir `ganchos`: se comparar_formatos ou adaptar_exemplo: [references/ganchos-formatos.md](references/ganchos-formatos.md) (leitura direta); se usar_rubrica: [references/ganchos-dados.md](references/ganchos-dados.md) (leitura direta).
+- ao abrir `ganchos-dados`: requer [references/ganchos.md](references/ganchos.md) (leitura direta).
 - ao abrir `roteiro-entrega`: verificação: conferir_sincronia.
 <!-- rotas:fim -->

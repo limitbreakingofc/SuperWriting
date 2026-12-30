@@ -2,11 +2,11 @@
 
 # SuperWriting
 
-**Uma infraestrutura de escrita humana para agentes de IA, com quatro partes especializadas.**
+**Uma infraestrutura de escrita humana para agentes de IA, com seis partes especializadas.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.27-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-4%20partes-2563eb?style=flat-square)](#as-quatro-partes)
+[![Versão](https://img.shields.io/badge/versão-4.28-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-6%20partes-2563eb?style=flat-square)](#as-quatro-partes)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Python](https://img.shields.io/badge/scripts-Python%203%20stdlib-3776ab?style=flat-square)](#ferramentas-locais)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](super-writing/LICENSE)
@@ -29,14 +29,16 @@ flowchart LR
 
 Quando um texto destinado a áudio ainda traz traços de IA, o fluxo encadeia `human-writing` (etapas 1, 2, 3 e 5, pulando a organização visual) direto para `spoken-writing`, reaproveitando o inventário e migrando números, horas, moedas e porcentagens de `travado na forma` para `travado` + `risco_sonoro`.
 
-## As quatro partes
+## As seis partes
 
 | Parte | Função principal | Quando usar | Guia |
 | :--- | :--- | :--- | :--- |
 | [`human-writing`](human-writing/SKILL.md) | Humanizar texto e remover marcas de IA sem perder fato, grau, registro nem voz | Reescrita natural, limpeza de texto robótico, organização visual para tela ou diagnóstico sem reescrever (modos `curto`, `padrão`, `auditoria` com JSON e `diagnóstico`) | [README](human-writing/README.md) |
 | [`spoken-writing`](spoken-writing/SKILL.md) | Adaptar texto revisado para ser ouvido por narrador humano ou TTS | Áudio, podcast, apresentação ou TTS; entrega texto limpo (com `Notas acompanhantes:` opcional fora da fala) e tags só com motor nomeado (Google em três rotas, ElevenLabs ou Muse) | [README](spoken-writing/README.md) |
 | [`super-writing`](super-writing/SKILL.md) | Escrita em geral e revisão editorial em português, inglês e outros idiomas | Mensagens, e-mails, artigos, ensaios, copy, SEO, jornalismo, resumo, tradução e calibração de voz | [README](super-writing/README.md) |
-| [`super-writing-video`](super-writing-video/SKILL.md) | Texto para assistir e narrar em vídeo | Roteiros, ganchos, retenção, embalagem de YouTube, seleção em transcrição, par diretor/narração e teleprompter | [README](super-writing-video/README.md) |
+| [`script-structure`](script-structure/SKILL.md) | Estrutura de roteiro: núcleo, esqueleto, ciclos e fechamento | Roteiro novo ou revisão de ordem e blocos | [README](script-structure/README.md) |
+| [`hook-writing`](hook-writing/SKILL.md) | Criação e diagnóstico de ganchos | Abertura que disputa atenção, comparação e diagnóstico | [README](hook-writing/README.md) |
+| [`super-writing-video`](super-writing-video/SKILL.md) | Embalagem e entrega de vídeo | Título, miniatura, descrição, par diretor/narração e teleprompter | [README](super-writing-video/README.md) |
 
 ## Antes e depois
 
@@ -58,17 +60,17 @@ Quando um texto destinado a áudio ainda traz traços de IA, o fluxo encadeia `h
 
 ## Instalação
 
-Instale a infraestrutura inteira para que as quatro partes trabalhem lado a lado:
+Instale a infraestrutura inteira para que as seis partes trabalhem lado a lado:
 
 ```bash
 # Pela CLI skills (exige Node.js)
 npx skills add limitbreakingofc/SuperWriting
 
 # Manual — Claude Code
-cp -r human-writing spoken-writing super-writing super-writing-video ~/.claude/skills/
+cp -r human-writing spoken-writing script-structure hook-writing super-writing super-writing-video ~/.claude/skills/
 
 # Manual — no projeto atual
-cp -r human-writing spoken-writing super-writing super-writing-video .agents/skills/
+cp -r human-writing spoken-writing script-structure hook-writing super-writing super-writing-video .agents/skills/
 ```
 
 Sem acesso a arquivos (como num GPT personalizado ou Gem), cole o corpo do `SKILL.md` desejado sem o cabeçalho YAML. Os módulos de `references/` e os scripts locais ficam fora nesse caminho.

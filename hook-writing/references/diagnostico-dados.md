@@ -1,0 +1,21 @@
+# Diagnóstico e dados
+
+Localize a causa antes de mexer, porque o conserto de uma piora a outra: atraso de contexto pede subir o que está em jogo, não mistério; confusão pede nomear e ancorar, não reter; irrelevância pede conectar ao desejo ou filtrar com abertura indicativa; desinteresse pede consequência real ou pergunta concreta. Curiosidade extra sobre abertura confusa só acelera a saída. Diagnóstico pedido sozinho para no diagnóstico.
+
+Teste a frio: quem chega sem contexto pode entender errado tema, sujeito ou promessa numa primeira passada plausível? Reancore na própria abertura; explicação no meio não recupera quem já saiu.
+
+Entre peças: não parou é imagem, título ou relevância; parou e saiu é antecipação confusa, reviravolta sem pista ou pagamento fraco; ficou e não voltou é peça abaixo da régua. Modelo prático, não lei biológica.
+
+## Dados com freio
+
+Rubrica combina princípios da abertura com critérios personalizados só com fonte: canal, vencedores e perdedores, período e amostra. Sem exemplo, é opinião disfarçada. Reserve peças recentes fora da construção para validar. Correlação não vira causa e nota de `scripts/pontuar_gancho.py` é triagem pelo elo mais fraco, calibrada nos dados de quem usa, sem promessa de resultado.
+
+Fala real de transcrição: seleção fiel, contexto que não inverte sentido, fala posterior que corrige a inicial manda, e frase criada nunca vira citação.
+
+## Par contrário
+
+Abertura que já abre previsão formulável não ganha bloco extra por rubrica. Nota baixa em critério sem fonte não derruba gancho que o material sustenta.
+
+## Conferência
+
+Causa nomeada antes do conserto, critério com fonte declarada e diagnóstico sem reescrita quando só diagnóstico foi pedido.

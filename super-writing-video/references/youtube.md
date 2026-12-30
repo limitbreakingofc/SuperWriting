@@ -2,7 +2,7 @@
 
 Consultar para título, texto de miniatura, descrição de vídeo ou canal, roteiro (quando houver CTA de abertura animado ou embalagem), Shorts, comentário fixado ou comunidade. Dispensar em texto fora da plataforma ou em correção pontual de grafia.
 
-Regras da plataforma mudam sem aviso: confira a documentação oficial atual antes de afirmar comportamento do YouTube. Roteiro e retenção moram em [roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota) e [ganchos.md](ganchos.md) (+~1127 tokens est. fora da rota); extrair fala real de transcrição segue [gancho-transcricao.md](gancho-transcricao.md) (+~470 tokens est. fora da rota), mesmo quando o pedido for só o gancho.
+Regras da plataforma mudam sem aviso: confira a documentação oficial atual antes de afirmar comportamento do YouTube. Roteiro e retenção moram em [roteiro.md](roteiro.md) (+~61 tokens est. fora da rota) e [ganchos.md](ganchos.md) (+~22 tokens est. fora da rota); extrair fala real de transcrição segue [gancho-transcricao.md](gancho-transcricao.md) (+~39 tokens est. fora da rota), mesmo quando o pedido for só o gancho.
 
 ## Título e miniatura
 
@@ -22,7 +22,7 @@ Use este bloco somente quando o canal tiver animação fixa de like, inscrição
 Quando aplicável, o bloco vem logo após o gancho, em três movimentos (alvo de 5 a 7 segundos, com micro-pausa entre as ações, sem acelerar até virar lista decorada nem arrastar até matar o gancho):
 
 1. Ponte ligada ao vídeo: nasce da última frase do gancho e na voz de quem apresenta. Ponte genérica que caberia em outro vídeo sem trocar uma palavra volta para a escrita.
-2. Três ações na ordem da animação: *like*, *inscreva-se*, *ative o sininho*, sem trocar a ordem nem intercalar outro pedido. No arquivo de narração, cada ação fica em uma linha própria; no arquivo do diretor, marque o ponto da animação ([roteiro.md](roteiro.md) (+~2743 tokens est. fora da rota)).
+2. Três ações na ordem da animação: *like*, *inscreva-se*, *ative o sininho*, sem trocar a ordem nem intercalar outro pedido. No arquivo de narração, cada ação fica em uma linha própria; no arquivo do diretor, marque o ponto da animação ([roteiro.md](roteiro.md) (+~61 tokens est. fora da rota)).
 3. Retorno imediato ao assunto: reabra a promessa do gancho (como "bora pro vídeo" ou "bora reagir a esse trailer", adaptando à voz e ao tema).
 
 Fixa é a ordem, nunca a frase. Mesma ponte copiada em todo vídeo vira vinheta artificial, e gíria forçada para parecer natural reprova igual. Teste antes de entregar: leia o bloco em voz alta colado no gancho; se parecer que a voz mudou de pessoa, reescreva.
