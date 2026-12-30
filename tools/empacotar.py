@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gera um ZIP reproduzível das skills com arquivos reais, sem links simbólicos."""
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -11,10 +12,50 @@ sys.path.insert(0, str(ROOT / "super-writing" / "scripts"))
 from ci_check import TODAS_IRMAS
 
 
+def _indice(raiz):
+    lista = subprocess.check_output(
+        ["git", "ls-files", "--stage", "-z", "--", *TODAS_IRMAS], cwd=raiz)
+    arquivos = {}
+    for registro in lista.decode().split("\0"):
+        if registro:
+            cabecalho, nome = registro.split("\t", 1)
+            modo, _, estagio = cabecalho.split()
+            if estagio != "0" or modo not in {"100644", "100755", "120000"}:
+                raise ValueError(f"entrada Git incompatível ou em conflito: {nome}")
+            arquivos[raiz / nome] = modo
+    return arquivos
+
+
+def _origem(caminho, arquivos):
+    """Segue apenas links registrados pelo Git entre arquivos das skills."""
+    vistos = set()
+    alvo = caminho
+    while alvo in arquivos:
+        if alvo in vistos:
+            raise ValueError(f"ciclo de links: {caminho}")
+        vistos.add(alvo)
+        if alvo.parent.resolve(strict=True) != alvo.parent:
+            raise ValueError(f"diretório redirecionado: {alvo.parent}")
+        if arquivos[alvo] != "120000":
+            if not alvo.is_symlink() and alvo.is_file():
+                return alvo
+            break
+        # Com core.symlinks=false o Git grava o destino em um arquivo comum.
+        if alvo.is_symlink():
+            destino = alvo.readlink()
+        elif alvo.is_file():
+            destino = Path(alvo.read_text(encoding="utf-8"))
+        else:
+            break
+        if destino.anchor:
+            raise ValueError(f"link absoluto: {alvo}")
+        alvo = Path(os.path.normpath(alvo.parent / destino))
+    raise ValueError(f"destino não rastreado nas skills: {caminho}")
+
+
 def fontes(raiz, nomes):
-    # Inclui arquivos rastreados, sem caches, amostras locais ou perfis privados.
-    lista = subprocess.check_output(["git", "ls-files", "-z", "--", *TODAS_IRMAS], cwd=raiz)
-    arquivos = {raiz / nome for nome in lista.decode().split("\0") if nome}
+    raiz = raiz.resolve(strict=True)
+    arquivos = _indice(raiz)
     for nome in nomes:
         for essencial in ("SKILL.md", "LICENSE", "README.md"):
             if raiz / nome / essencial not in arquivos:
@@ -23,10 +64,7 @@ def fontes(raiz, nomes):
         relativo = caminho.relative_to(raiz)
         if relativo.parts[0] not in nomes:
             continue
-        alvo = caminho.resolve(strict=True)
-        if alvo not in arquivos or not alvo.is_file():
-            raise ValueError(f"destino não rastreado nas skills: {relativo}")
-        yield relativo.as_posix(), alvo
+        yield relativo.as_posix(), _origem(caminho, arquivos)
 
 
 def empacotar(destino, nomes):

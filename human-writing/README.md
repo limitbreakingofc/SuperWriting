@@ -4,13 +4,13 @@
 
 **Humanização de texto e remoção de marcas de IA sem perder fato, grau, registro nem voz.**
 
-[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
-[![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](../README.md)
+[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
+[![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
 </div>
 
-Parte da [SuperWriting](../README.md) responsável por humanizar texto, melhorar legibilidade visual ou diagnosticar padrões de IA sem reescrever. Não promete texto "indetectável" nem aprovação em detector: o alvo é leitura natural e fiel à fonte.
+Parte da [SuperWriting](https://github.com/limitbreakingofc/SuperWriting) responsável por humanizar texto, melhorar legibilidade visual ou diagnosticar padrões de IA sem reescrever. Não promete texto "indetectável" nem aprovação em detector: o alvo é leitura natural e fiel à fonte.
 
 ## Antes e depois
 
@@ -51,8 +51,9 @@ Confere URLs, e-mails, placeholders, blocos de código, citações, números com
 
 ## Instalação
 
+Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip) e indique a pasta à CLI.
+
 ```bash
-# Use a pasta onde extraiu o ZIP portátil
 npx skills add ./pasta-extraida
 ```
 

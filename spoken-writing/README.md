@@ -4,13 +4,13 @@
 
 **Texto revisado adaptado para ser ouvido: narrador humano, podcast, apresentação ou TTS.**
 
-[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
-[![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](../README.md)
+[![Versão](https://img.shields.io/badge/versão-4.34-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
+[![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
 </div>
 
-Parte da [SuperWriting](../README.md) que prepara texto já revisado para escuta de primeira passagem. Se o material chegar com características de IA, encadeia [`human-writing`](../human-writing/SKILL.md) antes (etapas 1, 2, 3 e 5, pulando visual) e reaproveita o inventário migrando números, horas, moedas e porcentagens para `travado` + `risco_sonoro`.
+Parte da [SuperWriting](https://github.com/limitbreakingofc/SuperWriting) que prepara texto já revisado para escuta de primeira passagem. Se o material chegar com características de IA, encadeia [`human-writing`](../human-writing/SKILL.md) antes (etapas 1, 2, 3 e 5, pulando visual) e reaproveita o inventário migrando números, horas, moedas e porcentagens para `travado` + `risco_sonoro`.
 
 ## Antes e depois
 
@@ -53,8 +53,9 @@ Motores aceitos: `google-cloud`, `google-cloud-chirp`, `google-gemini-cloud`, `g
 
 ## Instalação
 
+Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip) e indique a pasta à CLI.
+
 ```bash
-# Use a pasta onde extraiu o ZIP portátil
 npx skills add ./pasta-extraida
 ```
 

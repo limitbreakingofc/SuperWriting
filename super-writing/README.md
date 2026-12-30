@@ -6,7 +6,7 @@ Use `human-writing` para humanização, `spoken-writing` para escuta e TTS, `scr
 
 ## Instalação
 
-Para instalar as seis skills, extraia o ZIP portátil na pasta de skills do seu agente. Para usar só a escrita geral, copie a pasta `super-writing` completa. O Markdown funciona sem Python. Os scripts usam a biblioteca padrão de Python 3.9 ou superior. Os testes integrados precisam das seis pastas.
+Para instalar as seis skills, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.34/SuperWriting-4.34.zip) na pasta de skills do seu agente. Para usar só a escrita geral, copie a pasta `super-writing` completa. O Markdown funciona sem Python. Os scripts usam a biblioteca padrão de Python 3.9 ou superior. Os testes integrados precisam das seis pastas.
 
 Sem acesso a arquivos, cole o corpo de `SKILL.md` sem o cabeçalho YAML. Nesse caso o agente só recebe as instruções do núcleo.
 
