@@ -51,7 +51,7 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
 
     def test_nucleo_dentro_do_teto_e_versao_nao_publicada(self):
         self.assertLessEqual(round(len(self.nucleo) / 3.8), 5000)
-        self.assertIn('version: "4.31"', self.nucleo)
+        self.assertIn('version: "4.32"', self.nucleo)
         changelog = ler("CHANGELOG.md")
         self.assertIn("## 4.8", changelog)
         self.assertIn("## 4.10", changelog)

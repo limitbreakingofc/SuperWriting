@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.31**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com seis partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para embalagem de YouTube, entrega em par e página do narrador; `script-structure` para estrutura de roteiro; `hook-writing` para ganchos; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As seis partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.32**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com seis partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para embalagem de YouTube, entrega em par e página do narrador; `script-structure` para estrutura de roteiro; `hook-writing` para ganchos; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As seis partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,18 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.32
+
+Vídeo de storytelling pessoal estudado a pedido do usuário, integrado com freio de fonte nas donas de estrutura e entrega de vídeo.
+
+- Escavação por domínios da vida e três porquês em `script-structure/references/contrato-nucleo.md`: quando o autor trava no tema óbvio, procurar momento em relações e gostos, identidade e origem, corpo e saúde, trabalho e dinheiro, sem obrigação de expor vida pessoal. Os três porquês vão da razão óbvia ao sentimento por baixo e à parte não dita, só se o autor declarar; camada profunda não se deduz nem se inventa, e nem toda peça pede confissão.
+- Problema, busca e pagamento sem virar fórmula em `script-structure/references/esqueleto-ciclos.md`: busca como método próprio, porque antes e depois sem meio lê como exibição; pagamento sem resolução vale, ainda não resolvi mas sei o próximo passo; proporção sem cota, problema e busca dominam e pagamento pousa curto.
+- Diagnóstico do arco pessoal em `script-structure/references/conferencia.md`: problema vago, busca pulada ou pagamento genérico reprovam.
+- Imagem de apoio em `script-structure/references/imagem-fechamento.md`: imagem carrega emoção e texto carrega fato, com freio de foto de outro momento não fingir ser registro da cena; recriação só declarada.
+- Arco distribuído entre superfícies em `super-writing-video/references/roteiro-entrega.md`: tela, legenda e fim do vídeo podem carregar partes do arco, sem esconder o essencial onde ninguém lê.
+- Fora, de propósito: templates prontos como molde repetível, contagem de linhas por ato como cota, foto recortada fingindo o momento, confissão crua como receita em toda peça, números e autoridade sem medição e venda de desafio.
+- Limite honesto: técnica de criador de conteúdo pessoal sem evidência medida; entrou como regra prática com não-disparo e freio de fonte, sem medição comparativa contra modelo e sem garantia de clique ou retenção.
 
 ## 4.31
 
