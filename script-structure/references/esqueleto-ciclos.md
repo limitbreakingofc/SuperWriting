@@ -14,7 +14,11 @@ Aposta se audita pelos dois lados com fato da fonte: objetivo, perda concreta se
 
 Peça de desafio, processo ou investigação pode usar arquitetura de missão: missão declarada cedo, plano ou regras verificáveis antes de executar (o plano abre a pergunta "vai funcionar?"), progresso e revés alternando com reveses crescendo, clímax respondendo à missão e uma só reflexão. Forçar essa arquitetura em resenha, ensaio ou comentário deforma a peça; plano sem consequência posterior sai. Resolução só entra quando o modo de sair do problema interessa ou surpreende; etapa fraca se omite em vez de completar molde. Falso cume só com obstáculo real e cronologicamente verdadeiro antes do desfecho; reordenar fato para fingir complicação reprova.
 
+Modelo narrativo se escolhe pelo material, não por prestígio: jornada de transformação só quando há mudança real de quem viveu; origem/criação quando a peça nasce de não encontrar e fazer; desvantagem real vencida quando a fonte a sustenta. Forçar jornada do herói em resenha, serviço ou relato sem transformação infla a peça e inventa arco. Licença de forma (comprimir tempo, reordenar com verdade cronológica preservada onde importa, enfatizar) não é licença de fato: romantizar detalhe, fundir pessoas ou melhorar desfecho em peça factual reprova; em ficção declarada, a invenção é do gênero.
+
 Travas com freio: nomeie o conceito central depois de mostrá-lo funcionando; dúvida provável só com resposta logo em seguida; perda só a real. Trava não cria fato.
+
+Horizonte de conhecimento: em história vivida, revele no ponto em que quem viveu descobriu, não da retrospectiva de quem já sabe o fim. Narrar sabendo demais entrega cedo o que sustentaria a pergunta e achata a emoção da descoberta. Não dispara onde o público precisa do quadro completo para entender ou decidir (serviço, notícia, instrução): aí segurar fato essencial é retenção indevida, não suspense.
 
 ## Par contrário
 

@@ -1,6 +1,6 @@
 # Changelog
 
-Versão corrente: **4.30**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com seis partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para embalagem de YouTube, entrega em par e página do narrador; `script-structure` para estrutura de roteiro; `hook-writing` para ganchos; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As seis partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
+Versão corrente: **4.31**, publicada em 2026-12-30 com aprovação do usuário. A SuperWriting é uma infraestrutura só, com seis partes especializadas dentro dela e versão sincronizada: `human-writing` para humanizar texto e remover característica de IA; `super-writing` para texto em geral; `super-writing-video` para embalagem de YouTube, entrega em par e página do narrador; `script-structure` para estrutura de roteiro; `hook-writing` para ganchos; e `spoken-writing`, a parte falada, que recebe o texto já revisado pelas outras e o prepara para ser ouvido. As seis partes rodam só com Python 3 da biblioteca padrão, sem dependência externa, e são escritas para qualquer pessoa e qualquer canal, sem nome de canal ou de pessoa nas regras e nos exemplos. O núcleo de cada uma fica sob o teto de 5.000 tokens estimados e sem travessões, com validação mecânica do grafo de módulos.
 
 Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. Placares, contagens de testes e de tokens, IDs de caso e listas completas de arquivos de cada época estão no histórico integral apontado no fim.
 
@@ -11,6 +11,19 @@ Este arquivo resume o que cada versão acrescentou e o que ainda importa dela. P
 - Nenhuma poda real por ablação foi executada; o ganho do modo de leitura por seções é estimativa. `agents/openai.yaml`, `npx skills` e plugin não foram validados em host ou publicação reais, o CI real ainda precisa do workflow na raiz do repositório e latência e número de chamadas não foram medidos.
 - O pontuador de gancho e as faixas por gênero são triagem por marcas de texto e dependem de calibração nos dados de quem usa; separar sair de pular na retenção depende de colunas que a exportação nem sempre traz. O avanço do teleprompter por voz não foi testado em aparelho e navegador reais.
 - Neuroescrita apoia conforto de leitura e de fala, sem garantia: a evidência vem muito de laboratório e de aprendizagem, com desfechos de compreensão e memória, não de retenção garantida. Dopamina não é botão.
+
+## 4.31
+
+Dois vídeos de storytelling estudados a pedido do usuário, integrados com freio de fonte nas donas de estrutura e entrega de vídeo.
+
+- Desejo com porquê como lente em `script-structure/references/contrato-nucleo.md`: querer viajar é assunto, querer provar que aguenta sozinho é lente identificável; porquê não declarado pelo autor não se inventa. Em peça planejada antes do acontecimento, desejo e porquê cedo e desfecho aberto; roteirizar o futuro como se soubesse o fim reprova.
+- Horizonte de conhecimento em `script-structure/references/esqueleto-ciclos.md`: revelar no ponto em que quem viveu descobriu, não da retrospectiva de quem sabe o fim. Não dispara em serviço, notícia ou instrução, onde segurar fato essencial é retenção indevida.
+- Teste da remoção e pergunta vigente em `script-structure/references/conferencia.md`: tirou e sentido e impacto ficam iguais, sai, mesmo sendo importante para quem viveu; por bloco, o que quem assiste se pergunta agora, sem pergunta e sem pagamento é candidato a corte, sem virar cota de loop.
+- Confiança no que a imagem já diz e contraste emocional vizinho em `script-structure/references/imagem-fechamento.md`: emoção visível não ganha fala legendando o óbvio; sequência de sentimentos que o material já tem se planeja, sem fabricar humor antes de luto nem vitória para aliviar.
+- Blueprint sonoro antes de filmar em `super-writing-video/references/roteiro-entrega.md`: em vídeo narrado longo ou sob aprovação, narração provisória sobre música provisória para ouvir ritmo e emoção cedo; música provisória é referência de sentimento, não trilha final licenciada, e blueprint não substitui a prova da parte falada.
+- Destino de ação em `script-structure`: quando o roteiro pede comprar, assinar ou responder, declarar a ação única e a objeção real que trava a decisão; a história se escolhe pela objeção que responde com prova, não pela emoção solta, e objeção inventada para encenar superação reprova. Modelo narrativo se escolhe pelo material, não por prestígio; comprimir e enfatizar pode, romantizar fato, fundir pessoas ou melhorar desfecho em peça factual, não.
+- Fora, de propósito: fórmula de cinco linhas duplicando o esqueleto, percentuais sem medição, história de infância como receita, merchandising e treino diário do autor como regra de execução.
+- Limite honesto: técnica de criador e de palco sem evidência medida; entrou como regra prática com não-disparo e freio de fonte, sem medição comparativa contra modelo e sem garantia de clique ou retenção.
 
 ## 4.30
 

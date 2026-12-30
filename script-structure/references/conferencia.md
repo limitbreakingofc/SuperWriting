@@ -6,7 +6,7 @@ Passadas separadas, nunca de memória: espinha (núcleo, promessa, blocos, desti
 
 Em roteiro longo ou auditoria, etiquete no esqueleto: `Promessa [P1]: ...`, `Pagamento [P1]: ...`, `Pergunta aberta [Q1]: ...`, `Fechamento [Q1]: ...` e `Afirmação [A1]: fato. Fonte: origem conferível`. Promessa sem pagamento, pergunta sem fechamento e afirmação sem fonte reprovam em `scripts/verificar_estrutura.py`. Id opcional com uma promessa só; arquivo sem marcação continua válido, o contrato só cobra o que foi declarado.
 
-Teste do molde: blocos com mesmo desenho e peso igual, ou frase verdadeira trocando o assunto, reprovam mesmo com cada bloco claro. Teste da troca: se dois blocos trocam de lugar sem quebrar nada, é lista; assuma lista ou ache a espinha.
+Teste do molde: blocos com mesmo desenho e peso igual, ou frase verdadeira trocando o assunto, reprovam mesmo com cada bloco claro. Teste da troca: se dois blocos trocam de lugar sem quebrar nada, é lista; assuma lista ou ache a espinha. Teste da remoção: tire o detalhe, personagem ou trecho em dúvida; se sentido e impacto ficam iguais, ele sai, mesmo sendo importante para quem viveu — importância pessoal não é função na peça. Verdade, respiração e prova continuam função; remoção que apaga fato travado ou atribuição reprova. Pergunta vigente: em cada bloco, saiba dizer o que quem assiste se pergunta agora; bloco sem pergunta e sem pagamento é candidato a corte ou fusão, sem virar cota de loop.
 
 ## Par contrário
 

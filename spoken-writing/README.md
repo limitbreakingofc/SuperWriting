@@ -4,7 +4,7 @@
 
 **Texto revisado adaptado para ser ouvido: narrador humano, podcast, apresentação ou TTS.**
 
-[![Versão](https://img.shields.io/badge/versão-4.30-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.31-f59e0b?style=flat-square)](../super-writing/CHANGELOG.md)
 [![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](../README.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 

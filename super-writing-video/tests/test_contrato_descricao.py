@@ -32,7 +32,7 @@ class TestDescricaoTruncamento(unittest.TestCase):
         self.assertGreater(desc.index("titles"),
                            desc.index("super-writing)"))
         # metadata.version continua string entre aspas.
-        self.assertIsNotNone(re.search(r'^\s+version: "4\.30"$', txt, re.M))
+        self.assertIsNotNone(re.search(r'^\s+version: "4\.31"$', txt, re.M))
 
     def test_openai_yaml_existe_e_parseia_simples(self):
         caminho = ROOT / "agents" / "openai.yaml"

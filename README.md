@@ -5,7 +5,7 @@
 **Uma infraestrutura de escrita humana para agentes de IA, com seis partes especializadas.**
 *Por Limit Breaking*
 
-[![Versão](https://img.shields.io/badge/versão-4.30-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.31-f59e0b?style=flat-square)](super-writing/CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-6%20partes-2563eb?style=flat-square)](#as-quatro-partes)
 [![Formato](https://img.shields.io/badge/formato-Agent%20Skills-1f2937?style=flat-square)](super-writing/SKILL.md)
 [![Python](https://img.shields.io/badge/scripts-Python%203%20stdlib-3776ab?style=flat-square)](#ferramentas-locais)
