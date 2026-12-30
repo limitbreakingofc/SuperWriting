@@ -25,7 +25,7 @@ Não dispara quando a palavra diferente carrega informação real. Repetição q
 Não dispara em enumeração curta que o ritmo já carrega.
 
 **7. Fecho que pousa.** O fim afirma e pousa: última ideia completa, palavra forte no fim, sem resumo mecânico nem pergunta retórica plantada.
-Não dispara como fórmula: texto que termina em instrução ou convite do autor fecha com ele, sem frase de pouso inventada.
+Não dispara como fórmula: texto que termina em instrução ou convite do autor fecha com ele, sem frase de pouso inventada. Fecho é do texto, não de cada bloco: benefício ou frase de pouso inventados para fechar cada item viram molde de apresentador — item sem fecho próprio simplesmente termina no fato e o próximo entra.
 
 **8. Mudança de cena é fronteira.** Lugar, tempo, pessoa, objetivo ou causa mudaram: pausa maior e reancoragem curta de onde, quando e quem agora. Dentro da mesma cena, continuidade sem anúncio.
 Não dispara em micro-mudança que o fio já carrega; fronteira em tudo picota a história.

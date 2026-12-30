@@ -4,7 +4,7 @@ description: "Writes, rewrites, and reviews non-video text when wording, clarity
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.26"
+  version: "4.27"
 ---
 
 # SuperWriting: escrita em geral

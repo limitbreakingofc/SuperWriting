@@ -14,6 +14,7 @@ Por frase e pelo todo, quem ouve uma vez, sem ver e sem voltar:
 - não cansa: ritmo variado, sem metralhadora nem frase que não acaba;
 - em texto longo ou denso, há pouso e reancoragem curta depois de trecho pesado;
 - **teste do distraído**: quem vagou por alguns segundos reentra no início do bloco seguinte sem precisar voltar.
+- **teste do molde**: os blocos repetem o mesmo desenho — anuncia, descreve, fecha com benefício — com peso igual para item grande e item menor? E alguma frase continua verdadeira trocando o nome do assunto por outro? Molde e frase portátil reprovam mesmo com cada frase clara: quem ouve percebe apresentador lendo lista, não pessoa que entendeu. Correção é estrutural no trecho: encolher o item menor, cortar o benefício genérico, deixar o item importante respirar mais.
 
 Pulou o teste: frase com duas ideias sem relação, nome sem papel, atribuição depois da afirmação, virada sem sinal, número colado em número ou sequência de frases iguais. Achou, corrige no trecho mínimo e relê só o entorno.
 

@@ -18,7 +18,7 @@ Escopo: frase e sequência de frases dentro do parágrafo (quebra, fusão, ordem
 
 ## 2. Disparo e comprimento
 
-Frase sobrecarregada — ideias independentes disputando a mesma frase a ponto de obrigar a reler — dispara sozinha. Frase composta com hierarquia clara não é sobrecarga. Regularidade artificial só dispara em conjunto: tamanho parecido **e** abertura ou estrutura repetida **e** mesmo peso para ideias de pesos diferentes no mesmo trecho. Duas frases parecidas não são padrão.
+Frase sobrecarregada — ideias independentes disputando a mesma frase a ponto de obrigar a reler — dispara sozinha. Frase composta com hierarquia clara não é sobrecarga. Regularidade artificial só dispara em conjunto: tamanho parecido **e** abertura ou estrutura repetida **e** mesmo peso para ideias de pesos diferentes no mesmo trecho. Duas frases parecidas não são padrão. O mesmo vale no nível do bloco: parágrafos que repetem o mesmo molde — anuncia, descreve, fecha com benefício — são regularidade mesmo com aberturas variadas de propósito; variar a abertura para disfarçar o molde é o sinal, não a cura. Item de peso menor ganha bloco menor ou entra de passagem; peso igual para tudo é desenho de lista, não de quem entendeu o assunto. Em rascunho gerado sem autor, o molde inteiro é livre para refazer.
 
 Comprimento é alarme, não meta. Alternar longa e curta em rodízio regular é só outra regularidade.
 

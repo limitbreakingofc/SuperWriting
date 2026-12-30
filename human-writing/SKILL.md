@@ -4,7 +4,7 @@ description: "Humanizes text, removes AI traits, or diagnoses AI traits without 
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.26"
+  version: "4.27"
 ---
 
 # Human Writing
@@ -37,7 +37,7 @@ diagnóstico: inventário curto -> aponta o padrão -> para, sem reescrever
 encadeamento p/ áudio: etapas 1 -> 2 -> 3 -> 5 (pula visual) -> spoken-writing
 ```
 
-Abra só a referência da peça em execução; peça sem objeto pula. Ajuste pontual trabalha só o trecho pedido e suas dependências, conferindo o resto sem corrigir fora do escopo. Se o pedido também exigir preparar o texto para ouvir ou TTS, execute `1 -> 2 -> 3 -> 5` aqui e entregue o texto e o inventário para `spoken-writing` sem reconstruir o inventário do zero. Texto gerado na hora a partir de fatos dados entra como rascunho para humanizar e conferir contra esses fatos.
+Abra só a referência da peça em execução; peça sem objeto pula. Ajuste pontual trabalha só o trecho pedido e suas dependências, conferindo o resto sem corrigir fora do escopo. Se o pedido também exigir preparar o texto para ouvir ou TTS, execute `1 -> 2 -> 3 -> 5` aqui e entregue o texto e o inventário para `spoken-writing` sem reconstruir o inventário do zero. Texto gerado na hora a partir de fatos dados entra como rascunho para humanizar e conferir contra esses fatos. Rascunho gerado não tem autor: só os fatos travam. Voz, ordem, ênfase e desenho de bloco do rascunho são livres e podem ser refeitos — edição mínima sobre esqueleto genérico só pule a superfície e mantém a cara de IA. Sem detalhe concreto na fonte para sustentar uma afirmação, corte a afirmação ou volte à fonte; nunca preencha com benefício genérico.
 
 ## Modos e saída
 

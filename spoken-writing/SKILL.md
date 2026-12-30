@@ -4,7 +4,7 @@ description: "Adapts already revised text to be heard by a human narrator or a t
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.26"
+  version: "4.27"
 ---
 
 # Spoken Writing
@@ -92,7 +92,7 @@ Na dúvida, mantenha a forma atual. Cada referência lista só o delta do gate n
 | roteiro de vídeo, gancho, retenção, CTA, embalagem, par diretor/narração | `super-writing-video` |
 | criar do zero, resumir, traduzir | `super-writing` |
 
-Característica de IA residual volta para `human-writing` (etapas `1 -> 2 -> 3 -> 5`, sem visual); gancho que falta é da `super-writing-video`. Sem amostra do autor, não invente voz, gíria, hesitação nem intimidade: mandam o registro do gênero e a formalidade do texto revisado.
+Característica de IA residual volta para `human-writing` (etapas `1 -> 2 -> 3 -> 5`, sem visual); gancho que falta é da `super-writing-video`. Rascunho gerado na hora não tem autor nem voz a preservar: só os fatos travam, e molde de bloco genérico se refaz em vez de ganhar pausa e ênfase por cima. Sem amostra do autor, não invente voz, gíria, hesitação nem intimidade: mandam o registro do gênero e a formalidade do texto revisado.
 
 ## Intenção e adaptador
 

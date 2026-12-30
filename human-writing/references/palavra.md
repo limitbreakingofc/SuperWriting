@@ -48,6 +48,7 @@ Guarda: termo técnico do domínio, termo definido, nome de marca e palavra que 
 | paralelismo negativo sem adversário real: "não é sobre X, é sobre Y" | diga a relação direto, com o fato que a sustenta | relação é travada: adição não vira insuficiência, prioridade não vira exclusão |
 | falsa agência de inanimado: "os dados nos dizem", "a decisão emerge" | nomeie o ator humano ou o fato direto | sem ator na fonte, não invente pessoa ou equipe |
 | frase portátil que serve para qualquer empresa/produto: "busca excelência contínua" | corte o vazio ou use só o detalhe concreto já presente na fonte | não invente exemplo, métrica nem prova fora da fonte |
+| benefício genérico ou tautologia: "traz efeito de sabão" para um mod chamado Soap; "esse detalhe importa"; "vai sentir a diferença" | teste do nome trocado: troque o assunto por outro qualquer — se a frase continua verdadeira, ela não diz nada deste assunto; corte, ou diga o que muda concretamente segundo a fonte | sem fato concreto na fonte, a frase sai e o item encolhe; item menor ganha menos texto, não uma frase de enchimento para fechar o bloco |
 | metáfora genérica no lugar de afirmação: "divisor de águas", "mover o ponteiro" | diga o efeito literal afirmado na fonte | metáfora autoral concreta fica |
 | voz de assistente RLHF: "Ótima pergunta", "Espero ter ajudado", "Em suma, fica evidente" | corte a abertura/fecho servil e vá ao ponto | saudação real em e-mail ou carta do autor fica |
 
