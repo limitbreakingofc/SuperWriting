@@ -15,7 +15,7 @@ Comprima tempo morto; desacelere na decisão ou descoberta decisiva. Recupere ex
 
 Confira o plano sem som (assunto e aposta legíveis?) e só em áudio (decisão, consequência e condição intactas?). A fala explica o que a imagem deixa aberto; no destaque visual, use uma palavra-chave ou número que oriente o olhar. Preserve legendas de acessibilidade.
 
-**Exemplo fictício:** tela mostra dois `projeto.pdf` (9h e 11h). Destaque os horários; na fala: “Os nomes são iguais. Se eu substituir o arquivo das onze pelo das nove, perco a versão mais recente”. Sem acesso à gravação, marque a revisão como plano.
+**Exemplo fictício:** tela mostra dois contratos com o mesmo número: a minuta de março sem multa e a versão assinada em abril com cláusula de 10%. Destaque as datas e a cláusula; na fala: “Os dois arquivos têm o mesmo número, mas só a versão assinada em abril traz a multa de dez por cento”. Sem acesso à gravação, marque a revisão como plano.
 
 **Onde encerrar:** volte à pergunta principal e termine no fato, imagem ou consequência que a resolve (ou diga o que falta verificar). História pessoal fecha na voz/gesto final; serviço fecha na instrução acionável.
 

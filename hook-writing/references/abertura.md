@@ -12,9 +12,9 @@ Quem para decide ficar com duas respostas rápidas: do que trata e o que ganha f
 
 ## Exemplo
 
-Material fictício: leitora devolveu o livro na segunda; na sexta, o sistema ainda cobrava multa; biblioteca conferiu o recibo e cancelou.
-- **Antes:** “Você não vai acreditar no que aconteceu na biblioteca.”
-- **Abertura:** “Na segunda, ela devolveu o livro. Na sexta, o sistema ainda cobrava multa.” (chamar de fraude atribuiria intenção sem prova).
+Material fictício: em março, o tráfego da plataforma ficou estável, mas a fatura de nuvem dobrou; a auditoria apontou uma única consulta sem índice no relatório diário.
+- **Antes:** “Você não vai acreditar no erro bobo que destruiu o orçamento.”
+- **Abertura:** “Em março, o tráfego ficou igual, mas a conta de nuvem dobrou. A causa estava em uma única consulta no banco.” (atribuir negligência sem prova reprova).
 - **Referências diretas (presidentes):** “A única coisa que temos a temer é o próprio medo” (Franklin D. Roosevelt, 1933, trad. direta) e “Escolhemos ir à Lua nesta década e fazer as outras coisas, não porque sejam fáceis, mas porque são difíceis” (John F. Kennedy, 1962, trad. direta) — assunto e aposta claros já na primeira respiração.
 
 ## Par contrário

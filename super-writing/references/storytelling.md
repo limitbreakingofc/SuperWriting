@@ -12,6 +12,6 @@ História nasce de desejo e resistência (sistema, hábito, regra, escassez ou p
 
 ## Fechamento e conferência
 
-Prepare viradas antes; termine na imagem ou no fato quando a cena resolve o ponto (moral só quando pedida). Em análise, marque interpretação como interpretação apoiada em gesto concreto; em cena pura, deixe o gesto falar (garçom vê casal discutindo e volta com a sobremesa para a cozinha dispensa "Até o garçom percebeu!").
+Prepare viradas antes; termine na imagem ou no fato quando a cena resolve o ponto (moral só quando pedida). Em análise, marque interpretação como interpretação apoiada em gesto concreto; em cena pura, deixe o gesto falar (o diretor fecha a pasta antes da última pergunta e encerra a entrevista dispensa "Ficou claro que ele se irritou").
 
 Antes de entregar, reconte a mudança em uma frase, confirme cada elo no material, pague o que a abertura prometeu e preserve ambiguidade intencional.

@@ -25,6 +25,6 @@ Busque ideia incomum ou tema comum com lente própria sustentada pelo material, 
 - **Nomear só o conceito central:** dê rótulo curto ao núcleo depois de mostrá-lo funcionando; nomear cada etapa vira jargão e nome não cria prova ([copywriting.md](copywriting.md) (+~765 tokens est. fora da rota)).
 - **Efeito antes do mecanismo:** mostre primeiro o que muda na rotina/tela e depois como funciona, sem exagerar o efeito.
 
-**Exemplo:** se a biblioteca abre até 21h só às quartas e encerra empréstimos às 18h, “Biblioteca amplia horário” esconde o limite; prefira “Às quartas, biblioteca fica aberta até as 21h e encerra empréstimos às 18h”.
+**Exemplo:** se a isenção de tarifa vale só até R$ 5 mil e exige débito automático, “Banco zera tarifas” esconde os limites; prefira “Isenção de tarifa vale até R$ 5 mil para contas em débito automático”.
 
-Leveza nasce de descoberta real visível no material; sem descoberta, não fabrique piada.
+Surpresa nasce de dado ou mecanismo verificável no material; sem descoberta real, vá direto ao ponto sem forçar graça.

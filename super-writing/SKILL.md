@@ -4,7 +4,7 @@ description: "Writes, rewrites, and reviews non-video text when wording, clarity
 license: "MIT"
 compatibility: "Any Agent Skills host; scripts optional (Python 3.9+ stdlib)."
 metadata:
-  version: "4.39"
+  version: "4.40"
 ---
 
 # SuperWriting
@@ -24,7 +24,7 @@ Prioridade: fatos/sentido/ressalvas > pedido/formato > voz > clareza > acabament
 - **Inventário interno e lacunas:** ligue ator a valor, unidade, base, data, lugar, condição, fonte, certeza, negação e avaliação; preserve a conclusão do autor mesmo se discordar. Em versões divergentes, confira correções ou atribua; lacuna bloqueante vira pergunta objetiva; link só conta verificado após abrir. Não troque ranking por empate ou simultaneidade, nem plano por promessa ou tentativa por resultado.
 - **Esforço:** **Rápido** (ajuste/recado -> `human-writing` curto), **Padrão** (abra só o módulo útil), **Avançado** (alto risco/múltiplas fontes -> confronte versões e use `reviewer`).
 - **Precisão** (jurídico, técnico, relatório, e-mail formal): trava de fato dura, termos exatos e ressalvas. Em português, prefira 2ª pessoa direta só quando o leitor é destinatário ou ator, a fonte já se dirige a ele e o gênero admite; em aviso formal ou institucional, relatório sobre terceiros e norma impessoal, preserve sujeito e registro.
-- **Autoral** (ensaio, narrativa, opinião, voz calibrada): trava de fato continua dura; ritmo, posição e conclusão do autor mandam; a amostra autorizada sobrepõe o padrão. Preserve fragmentos, humor, repetições e detalhes reais sem fabricar intimidade ou gíria.
+- **Autoral** (ensaio, narrativa, opinião, voz calibrada): trava de fato continua dura; ritmo, posição e conclusão do autor mandam; a amostra autorizada sobrepõe o padrão. Sem amostra, use escrita séria, simples e direta (sem didatismo infantil, intimidade fabricada nem humor gratuito); preserve fragmentos, humor, repetições e detalhes reais quando vierem do autor.
 
 ## 3. Construção e clareza
 

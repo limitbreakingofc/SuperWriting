@@ -1,6 +1,12 @@
 # Changelog
 
-Versão atual **4.39** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.39/SuperWriting-4.39.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+Versão atual **4.40** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+
+## 4.40
+
+- Padrão editorial fixado em **escrita séria, simples e direta** nos núcleos de `human-writing`, `spoken-writing`, `script-structure`, `hook-writing` e `super-writing`, removendo vieses de tom informal/vlog ("áudio para um amigo", "luta emocional", "Carisma e leveza") quando o autor ou o gênero não pedem.
+- Substituição de exemplos triviais/escolares em roteiro, gancho, fala, entrega de vídeo e voz (lanterna, multa de biblioteca, arquivo na lixeira, `projeto.pdf`, "Ele chegou. Ele viu a casa.", "Ela abriu a porta.", "café esfriou / foto borrada", cena de garçom) por casos adultos e concretos (auditoria de custo em nuvem, cláusula contratual, incidente de sistema, revisão de contrato, margem operacional, orçamento/escopo e isenção de tarifa).
+- Limite honesto: validação local completa com `ci_check.py --with-sibling --strict-version` (406 testes) e pacote portátil extraído, sem nova avaliação cega com modelo.
 
 ## 4.39
 

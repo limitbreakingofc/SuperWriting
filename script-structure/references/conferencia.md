@@ -7,14 +7,14 @@ Faça passadas separadas: espinha (núcleo, promessa, blocos, destino), fato a f
 Em roteiro longo ou auditoria, etiquete no esqueleto (uma marcação por linha; IDs opcionais se houver só um par; abertura antes da resposta): `Promessa [P1]: ...`, `Pagamento [P1]: ...`, `Pergunta aberta [Q1]: ...`, `Fechamento [Q1]: ...` e `Afirmação [A1]: fato. Fonte: origem conferível`. Promessa sem pagamento, pergunta sem fechamento e afirmação sem fonte reprovam em `scripts/verificar_estrutura.py`.
 
 ```text
-Promessa [P1]: medir quanto a lanterna dura no modo econômico.
-Pergunta aberta [Q1]: quando a luz apagou?
-Afirmação [A1]: a luz apagou após três horas. Fonte: registro do teste no modo econômico.
-Fechamento [Q1]: ao fim da terceira hora.
-Pagamento [P1]: mostrar o ajuste e a duração medida.
+Promessa [P1]: mostrar por que o gasto em nuvem dobrou em março sem aumento de tráfego.
+Pergunta aberta [Q1]: qual serviço puxou a alta da fatura?
+Afirmação [A1]: consultas sem índice responderam por 64% do custo adicional. Fonte: fatura de abril e log do banco.
+Fechamento [Q1]: o gargalo estava nas consultas sem índice do relatório diário.
+Pagamento [P1]: exibir a fatura por serviço e a consulta que gerou a cobrança.
 ```
 
-O código checa vínculos; a leitura barra extrapolações (como "dura três horas em qualquer modo").
+O código checa vínculos; a leitura barra extrapolações (como "todo banco sem índice dobra a fatura").
 
 ## Testes de espinha
 

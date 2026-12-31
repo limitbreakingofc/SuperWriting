@@ -23,7 +23,7 @@ Reparo: nomeie o tropeço -> corrija só trecho e dependências na peça dona (r
 | achado na escuta | correção mínima | por quê |
 |---|---|---|
 | "O diretor falou com o gerente e ele aprovou o orçamento." (fonte confirma o diretor) | "O diretor falou com o gerente e aprovou o orçamento." | corta pronome ambíguo sem eco |
-| "Ela abriu a porta. Ela acendeu a luz. Ela pegou a chave." | "Ela abriu a porta e acendeu a luz. Depois, pegou a chave." | desfaz metralhadora (ordem temporal confirmada) |
+| "O banco revisou o contrato. O banco alterou a taxa. O banco enviou o aditivo." | "O banco revisou o contrato e alterou a taxa. Depois, enviou o aditivo." | desfaz metralhadora (ordem temporal confirmada) |
 | "O lote tinha 42 caixas, 3 foram devolvidas e o prejuízo foi R$ 1.800,00 no mês." | "O lote tinha quarenta e duas caixas e três foram devolvidas. O prejuízo no mês foi de mil e oitocentos reais." | número decisivo ganha frase própria |
 | "Primeiro, o filtro reduz o ruído. Isso traz mais foco. Segundo, o atalho salva o histórico. Isso traz mais agilidade." | "O filtro reduz o ruído, e o atalho salva o histórico." | quebra molde repetido e corta benefícios vazios |
 | "O voo LA 3412 sai às nove da noite." | `LA 3412` fica em dígito, com justificativa | código de voo é forma do dado |

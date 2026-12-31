@@ -18,21 +18,21 @@ Notas de produção: em formato curto, distribua o arco entre tela, legenda e fi
 
 ## Exemplo curto da mesma cena nos dois formatos
 
-Material fictício: recibo registra devolução na segunda; sistema ainda cobra multa na sexta (causa não apurada).
+Material fictício: em março, o volume de acessos ficou estável, mas a fatura de nuvem dobrou (causa ainda não explicada nesta cena).
 
 Diretor
 
 ```text
 Cena 1
-Fala: Ela devolveu o livro na segunda. Na sexta, o sistema ainda cobrava multa.
-Imagem: recibo de segunda e tela da cobrança de sexta, com os dados pessoais ocultos.
+Fala: Em março, o tráfego ficou igual. Mas a conta de nuvem dobrou.
+Imagem: gráfico de acessos estável ao lado da fatura de março, com dados internos ocultos.
 ```
 
 Narração
 
 ```text
 Cena 1
-Ela devolveu o livro na segunda.
+Em março, o tráfego ficou igual.
 [pausa]
-Na sexta, o sistema ainda cobrava multa.
+Mas a conta de nuvem dobrou.
 ```

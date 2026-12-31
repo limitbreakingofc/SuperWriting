@@ -12,7 +12,7 @@ Quem ouve não volta o olho: orientação situa assunto, dono da afirmação, vi
 6. **Lista vira contagem ou frases:** 2–3 itens cabem numa frase com "e"; acima disso, anuncie a contagem e dê frase própria a cada item. Número decisivo fica separado.
 7. **Fecho que pousa:** última ideia completa, palavra forte no fim, sem resumo mecânico nem frase de pouso inventada por item.
 8. **Fronteira de cena:** mudou lugar, tempo, pessoa ou causa -> pausa maior e reancoragem curta. Cena entra por lugar e ação, sem inventário de cenário; fala/pensamento ficam curtos e literais.
-9. **Uma pessoa, não plateia:** fale como num áudio para um amigo (2ª pessoa só onde o ganho/erro é dela); não dispara em cerimônia, notícia ou formal; sem intimidade ou gíria fabricadas.
+9. **Uma pessoa, não plateia:** fale em tom sério, simples e direto para uma pessoa concreta, sem retórica de palco nem intimidade ou gíria fabricadas; 2ª pessoa só onde o ganho ou erro é dela (não dispara em cerimônia, notícia ou formal).
 
 ## Exemplos
 
@@ -22,7 +22,7 @@ Quem ouve não volta o olho: orientação situa assunto, dono da afirmação, vi
 | "Ele afirmou que ela tinha autorizado, mas ela negou." (diretor e prefeita nomeados) | "O diretor afirmou que a prefeita tinha autorizado. Mas a prefeita negou." | pronome sem dono vira substantivo já presente |
 | "O plano tem três frentes: coleta, triagem e destino final, cada uma com meta própria." | "O plano tem três frentes: coleta, triagem e destino final. Cada uma tem a própria meta." | enumeração enxuta sem "São elas" engessado nem ranking |
 | "…e é isso, basicamente, o que a gente viu até aqui." (fonte conclui prazo) | "O prazo fecha sexta-feira, às dezoito horas." | fecho concreto sem resumo mecânico |
-| "Nesta oportunidade, vamos explorar três ajustes simples que podem transformar a forma como todos vocês organizam o tempo." | "Vou mostrar três ajustes simples que podem mudar o jeito como você organiza o tempo." | mira uma pessoa concreta, preservando "podem" |
+| "Nesta oportunidade, vamos explorar três falhas operacionais que podem comprometer a margem do negócio de todos vocês." | "Vou mostrar três falhas operacionais que podem reduzir a sua margem." | fala direta para uma pessoa concreta, sem palco nem jargão, preservando "podem" |
 | Referência real (Franklin D. Roosevelt, 1ª conversa pelo rádio, 1933, trad. direta) | "Quero conversar por alguns minutos com o povo dos Estados Unidos sobre bancos — com os poucos que entendem a mecânica bancária, mas sobretudo com a imensa maioria que usa bancos para fazer depósitos e passar cheques." | anuncia assunto e ouvinte real em linguagem comum |
 
 Par contrário: texto já orientado volta igual; repetir quadro, sinalizar toda frase ou usar sinônimo no lugar do referente piora a escuta.

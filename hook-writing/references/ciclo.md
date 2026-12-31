@@ -8,14 +8,14 @@ Liga dois blocos quando a ordem já está definida (`script-structure`), garanti
 
 ## Exemplo fictício
 
-Arquivo aparece na lixeira, mas a pasta de destino já tem outro com o mesmo nome; a gravação compara datas de modificação antes de restaurar.
-- **Resposta:** “O arquivo estava na lixeira.”
-- **Rehook:** “Na pasta de destino já tem um arquivo com esse nome. Qual dos dois foi editado por último?”
-- **Entrega:** mostrar as duas datas (se o vídeo não comparar, não prometa descobrir). Não invente conflito nem adie resposta para pedir comentário.
+Auditoria encontra o gargalo na consulta sem índice, mas criar o índice travou o relatório por 12 minutos em horário de pico; a gravação mostra a fila de gravação e a janela usada na correção.
+- **Resposta:** “As consultas sem índice responderam por 64% da alta.”
+- **Rehook:** “Criar o índice na hora travou o relatório por doze minutos no pico. O que faltava ajustar?”
+- **Entrega:** mostrar a fila de gravação e a janela usada (se o vídeo não mostrar a solução, não prometa explicar). Não invente conflito nem adie resposta para pedir comentário.
 
 ## Par contrário
 
-Tutorial passo a passo: “Abra a lixeira e selecione o arquivo” basta; pergunta de suspense entre comandos atrapalha.
+Procedimento técnico direto: “Rode a migração e confira o log de erro” basta; pergunta de suspense entre comandos atrapalha.
 
 ## Conferência
 

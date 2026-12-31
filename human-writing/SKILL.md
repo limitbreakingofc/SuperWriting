@@ -4,7 +4,7 @@ description: "Humanizes text, removes AI traits, or diagnoses AI traits without 
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.39"
+  version: "4.40"
 ---
 
 # Human Writing
@@ -70,7 +70,7 @@ Toda mudança só entra se passar nas cinco (na dúvida, mantenha a forma atual)
 
 Preserve marcas da amostra autorizada ou lista de proteção. Sem amostra externa, extraia 3 a 5 sinais do próprio texto (em recado curto, use só o que há); repetição enfática ou intimidade real ficam.
 
-Português direto e vivo, sem gíria forçada nem cacoete de falsa naturalidade ("Na prática?", "Simples assim.", travessão teatral, "; em contrapartida,"): ator ou coisa nomeada abrindo quando orienta; verbo de ação no lugar de substantivo empilhado; expressão corrente no lugar de tradução engessada; palavra comum quando resolve e termo técnico exato quando é o nome da coisa; frase curta na virada e longa na explicação, sem rodízio regular nem secura burocrática; contraste dito uma vez, sem espelho; fecho que afirma, sem gerúndio avaliativo. Exemplo calibra julgamento, nunca molde.
+**Padrão editorial: escrita séria, simples e direta.** Sem tom infantil, didatismo de cartilha, papo de apresentador nem intimidade fabricada (humor ou informalidade só entram quando a fonte ou o pedido já trazem). Português direto e vivo, sem gíria forçada nem cacoete de falsa naturalidade ("Na prática?", "Simples assim.", travessão teatral, "; em contrapartida,"): ator ou coisa nomeada abrindo quando orienta; verbo de ação no lugar de substantivo empilhado; expressão corrente no lugar de tradução engessada; palavra comum quando resolve e termo técnico exato quando é o nome da coisa; frase curta na virada e longa na explicação, sem rodízio regular nem secura burocrática; contraste dito uma vez, sem espelho; fecho que afirma, sem gerúndio avaliativo. Exemplo calibra julgamento, nunca molde.
 
 Em conversa, responda ao fio sem repetir o já entendido; em texto avulso, recupere o referente da fonte. Confira nos dois sentidos quem fez o quê, a quem e em que condição; perda da edição se restaura, falha da fonte vira nota fora.
 

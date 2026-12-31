@@ -2,12 +2,12 @@
 
 <div align="center">
 
-[![Versão 4.39](https://img.shields.io/badge/vers%C3%A3o-4.39-17665e?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão 4.40](https://img.shields.io/badge/vers%C3%A3o-4.40-17665e?style=flat-square)](super-writing/CHANGELOG.md)
 [![Validação](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-17665e?style=flat-square)](https://agentskills.io/)
 [![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17665e?style=flat-square)](super-writing/LICENSE)
 
-**[Baixar o pacote 4.39](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.39/SuperWriting-4.39.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
+**[Baixar o pacote 4.40](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
 
 </div>
 
@@ -20,7 +20,7 @@ O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar r
 
 ## Instalação
 
-1. Baixe o [ZIP portátil da versão 4.39](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.39/SuperWriting-4.39.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
+1. Baixe o [ZIP portátil da versão 4.40](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
 2. Extraia as seis pastas diretamente no diretório de skills do seu agente. Para atualizar uma instalação, guarde uma cópia das pastas antigas e substitua apenas as do SuperWriting.
 3. Abra uma nova sessão e experimente o pedido acima. No Codex, você também pode começar o pedido com `$human-writing`.
 
@@ -92,9 +92,9 @@ Exemplos fictícios. A terceira coluna identifica o que merece conferência.
 | Encurtar o aviso. “Informamos que a oficina foi transferida para as 10h e que as inscrições existentes permanecem válidas.” | A oficina passou para as 10h. Quem já se inscreveu continua inscrito. | O dia e o horário anterior são desconhecidos. |
 | Preservar a voz. “Eu ia. Ia mesmo. Aí o ônibus furou.” | Eu ia. Ia mesmo. Aí o ônibus furou. | A repetição dá ênfase. |
 | Preparar para áudio. “Segundo a organização, foram 1.250 inscritos.” | Segundo a organização, foram mil duzentos e cinquenta inscritos. | A atribuição permanece na fala. |
-| Ordenar o roteiro. “O arquivo estava na lixeira. A busca não o encontrou. Mostramos como restaurá-lo.” | A busca falhou. Onde estava o arquivo? Na lixeira. A demonstração mostra como restaurá-lo. | A descoberta responde à pergunta e a demonstração cumpre a promessa. |
-| Abrir o mesmo vídeo. | A busca não encontrou o arquivo. Ele estava na lixeira. | A abertura revela a descoberta e deixa a restauração para a demonstração. |
-| Dar um título ao vídeo. | Como restaurar um arquivo da lixeira | Nenhuma promessa de recuperar arquivos apagados definitivamente. |
+| Ordenar o roteiro. “A fatura de nuvem dobrou em março. O tráfego ficou estável. A auditoria achou uma consulta sem índice.” | Em março, o tráfego ficou igual, mas a conta de nuvem dobrou. Qual serviço puxou a alta? A auditoria aponta uma única consulta sem índice no relatório diário. | A descoberta responde à pergunta sem atribuir negligência sem prova. |
+| Abrir o mesmo vídeo. | Em março, o tráfego ficou igual, mas a conta de nuvem dobrou. A causa estava em uma única consulta no banco. | Assunto e fato concreto já na abertura; detalhes da auditoria ficam para o corpo. |
+| Dar um título ao vídeo. | Por que uma consulta dobrou a conta de nuvem | Sem prometer corte de custos garantido em qualquer sistema. |
 
 ## Como conferir a entrega
 
@@ -103,9 +103,9 @@ Exemplos fictícios. A terceira coluna identifica o que merece conferência.
 - **Escopo.** Se o pedido for um diagnóstico, indique o problema e pare. Separe observações e dúvidas do texto pronto para copiar.
 - **Narração.** Escute o áudio final para conferir a pronúncia, o ritmo e o sentido. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
 
-## O que mudou na 4.39
+## O que mudou na 4.40
 
-Revisão integral dos 51 arquivos de instrução (`AGENTS.md`, os seis `SKILL.md` e as 44 referências) para remover duplicações, comentários dispensáveis e ruído de contexto sem perder nenhuma regra de fidelidade, segurança ou exemplo real: queda acumulada de 65.254 para 36.362 tokens estimados (-44,3% no total e -37,7% nos seis núcleos), com novos tetos de rota em `super-writing/graph.json` (`3350`/`3850`) e `super-writing-video/graph.json` (`2200`/`4150`).
+O tom padrão das seis skills foi fixado como **sério, simples e direto** (barrando didatismo infantil, papo de apresentador, relato emocional forçado e intimidade gratuita) e todos os exemplos banais de roteiro, gancho, fala e voz (lanterna, multa de biblioteca, arquivo na lixeira, "Ele chegou. Ele viu a casa.", "café esfriou") foram substituídos por casos reais e sóbrios (auditoria de custo em nuvem, cláusula contratual, incidente de sistema, margem operacional e orçamento).
 
 ## Os 44 módulos de referência
 
@@ -138,7 +138,7 @@ python3 super-writing/scripts/route.py argumento --genero ensaio --compact --bud
 python3 super-writing/scripts/analyze.py --diff fonte.txt rascunho.txt --json
 
 # Gancho e estrutura
-python3 hook-writing/scripts/pontuar_gancho.py "A busca falhou. O arquivo estava na lixeira." --conciso
+python3 hook-writing/scripts/pontuar_gancho.py "Em março, o tráfego ficou igual, mas a conta de nuvem dobrou." --conciso
 python3 script-structure/scripts/verificar_estrutura.py esqueleto.md
 
 # Vídeo: conferir sincronia integral entre diretor e narração

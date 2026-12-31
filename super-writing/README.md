@@ -6,7 +6,7 @@ Todo texto entregue passa sempre pela `human-writing` antes da entrega, inclusiv
 
 ## Instalação
 
-Para instalar as seis skills, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.39/SuperWriting-4.39.zip) na pasta de skills do seu agente. Para usar só a escrita geral, copie a pasta `super-writing` completa. O Markdown funciona sem Python. Os scripts usam a biblioteca padrão de Python 3.9 ou superior. Os testes integrados precisam das seis pastas.
+Para instalar as seis skills, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip) na pasta de skills do seu agente. Para usar só a escrita geral, copie a pasta `super-writing` completa. O Markdown funciona sem Python. Os scripts usam a biblioteca padrão de Python 3.9 ou superior. Os testes integrados precisam das seis pastas.
 
 Sem acesso a arquivos, cole o corpo de `SKILL.md` sem o cabeçalho YAML. Nesse caso o agente só recebe as instruções do núcleo.
 

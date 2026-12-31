@@ -4,12 +4,12 @@
 
 **Parte da SuperWriting.**
 
-[![Versão](https://img.shields.io/badge/versão-4.39-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.40-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
 </div>
 
-Todo texto entregue a partir desta parte passa sempre pela [`human-writing`](../human-writing/SKILL.md) antes da entrega, mesmo quando parece limpo: nenhum texto sai sem essa passagem. Consulte o [núcleo](SKILL.md) para decidir quando usar a skill. Para instalar a versão completa, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.39/SuperWriting-4.39.zip) e indique o diretório ao instalador.
+Todo texto entregue a partir desta parte passa sempre pela [`human-writing`](../human-writing/SKILL.md) antes da entrega, mesmo quando parece limpo: nenhum texto sai sem essa passagem. Consulte o [núcleo](SKILL.md) para decidir quando usar a skill. Para instalar a versão completa, extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip) e indique o diretório ao instalador.
 
 ```bash
 # Use a pasta onde extraiu o ZIP portátil
@@ -21,7 +21,7 @@ npx skills add ./pasta-extraida
 A partir desta pasta, rode o painel de triagem em português. Confira as sugestões contra a fonte antes de mexer na frase.
 
 ```bash
-python3 scripts/pontuar_gancho.py "Na segunda, ela devolveu o livro. Na sexta, o sistema ainda cobrava multa." --conciso
+python3 scripts/pontuar_gancho.py "Em março, o tráfego ficou igual, mas a conta de nuvem dobrou." --conciso
 python3 -m unittest discover -s tests
 ```
 

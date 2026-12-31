@@ -16,9 +16,9 @@ Modelar sem copiar: extraia blocos e ordem da previsão de outliers do nicho e s
 
 ## Duas aberturas para a mesma pauta
 
-Caso da multa com recibo e tela de cobrança:
-- **Orientação prática:** “Que documento resolveu a cobrança depois da devolução do livro?”
-- **História:** “Ela devolveu o livro na segunda. Na sexta, a biblioteca ainda cobrava multa.” (nenhuma promete que toda biblioteca aceita o mesmo documento).
+Caso da fatura de nuvem dobrada com o mesmo tráfego (fatura e log disponíveis):
+- **Orientação prática:** “Qual consulta no banco dobrou a conta de nuvem sem aumento de tráfego?”
+- **Investigação:** “Em março, o tráfego não subiu, mas a fatura de nuvem dobrou. O gargalo estava no relatório diário.” (nenhuma promete que o mesmo ajuste corta custos pela metade em qualquer sistema).
 
 ## Par contrário
 

@@ -4,7 +4,7 @@ Prepara títulos, miniaturas e descrições de YouTube, o par sincronizado de di
 
 ## Instalação
 
-Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.39/SuperWriting-4.39.zip) e escolha as seis skills no instalador.
+Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip) e escolha as seis skills no instalador.
 
 ```bash
 npx skills add ./pasta-extraida
