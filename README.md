@@ -2,12 +2,12 @@
 
 <div align="center">
 
-[![Versão 4.37](https://img.shields.io/badge/vers%C3%A3o-4.37-17665e?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão 4.38](https://img.shields.io/badge/vers%C3%A3o-4.38-17665e?style=flat-square)](super-writing/CHANGELOG.md)
 [![Validação](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-17665e?style=flat-square)](https://agentskills.io/)
 [![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17665e?style=flat-square)](super-writing/LICENSE)
 
-**[Baixar o pacote 4.37](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.37/SuperWriting-4.37.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
+**[Baixar o pacote 4.38](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.38/SuperWriting-4.38.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
 
 </div>
 
@@ -20,7 +20,7 @@ O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar r
 
 ## Instalação
 
-1. Baixe o [ZIP portátil da versão 4.37](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.37/SuperWriting-4.37.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
+1. Baixe o [ZIP portátil da versão 4.38](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.38/SuperWriting-4.38.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
 2. Extraia as seis pastas diretamente no diretório de skills do seu agente. Para atualizar uma instalação, guarde uma cópia das pastas antigas e substitua apenas as do SuperWriting.
 3. Abra uma nova sessão e experimente o pedido acima. No Codex, você também pode começar o pedido com `$human-writing`.
 
@@ -103,9 +103,9 @@ Exemplos fictícios. A terceira coluna identifica o que merece conferência.
 - **Escopo.** Se o pedido for um diagnóstico, indique o problema e pare. Separe observações e dúvidas do texto pronto para copiar.
 - **Narração.** Escute o áudio final para conferir a pronúncia, o ritmo e o sentido. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
 
-## O que mudou na 4.37
+## O que mudou na 4.38
 
-Os exemplos de humanização e a régua de naturalidade foram reforçados contra cacoetes de IA clássica e de segunda onda ("Na prática?", "Simples assim.", travessão teatral, "; em contrapartida," e listas artificiais com rótulos em negrito). Todo o conjunto das seis skills foi enxugado para economizar tokens (-38% no total e -26% nos núcleos `SKILL.md`), com tetos de rota recalibrados nos manifestos e casos novos no eval da `human-writing`.
+O conjunto ganhou seis padrões novos mapeados em estudo comparativo de humanizadores abertos (objeção fantasma, tríade forçada, autoridade emprestada vaga, metatexto sobre o documento, listagem negativa teatral e título repetido na primeira frase) e exemplos reais verificados de oradores, presidentes e jornalistas conhecidos pela clareza direta (Martin Luther King Jr., Winston Churchill, Ulysses Guimarães, John F. Kennedy, Franklin D. Roosevelt, George Orwell e Ruy Castro), preservando a redução de tokens da 4.37.
 
 ## Os 44 módulos de referência
 

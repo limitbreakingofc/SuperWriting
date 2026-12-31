@@ -27,7 +27,7 @@ Guarda: verso, diálogo, citação, código, tabela, título, item de lista e in
 |---|---|---|
 | frases médias iguais em tamanho, abertura e peso | quebre na mudança de peso; funda ideia dividida; abra por data, lugar, ator ou condição da fonte | sem rodízio longa-curta; não mudar ordem/foco nem inventar abertura |
 | frase sobrecarregada com vírgulas empilhadas | quebre na virada, repetindo sujeito/condição se precisar | condição, exceção, ressalva e atribuição junto do que limitam |
-| rajada de fragmentos sem função | funda na frase principal com a relação da fonte | batida com fato/função fica; não inventar causa/contraste |
+| rajada de fragmentos ou listagem negativa teatral ("Não foi X. Não foi Y. Foi Z.") | diga Z direto ou funda na frase principal com a relação da fonte | batida ou negação em série com função real do autor fica |
 | abertura repetida ("Além disso", "Nesse sentido", "É importante") | abra pelo ator, dado ou circunstância que orienta | paralelismo em passo ou enumeração fica |
 | pausa encenada: travessão/dois-pontos em série ou "; em contrapartida," simétrico | ponto, vírgula ou contraste direto ("mas", "só que") no registro do autor | trocar um sinal/espelho por outro só move o cacoete |
 | frase curta dramática sem virada real | funda ou devolva peso neutro | ênfase do autor fica; sai só drama da forma |
@@ -48,7 +48,7 @@ Par contrastivo completo:
 - **Antes (falso ritmo "humanizado"):** "Muita gente acha que revisar é só cortar palavras. Não é. Revisar é testar se cada frase se sustenta — sem muleta, sem enfeite, sem rodeio. Direto. Limpo. Sem enrolação."
 - **Depois:** "Muita gente acha que revisar é só cortar palavras, mas revisar é testar se cada frase se sustenta sem muleta, enfeite nem rodeio."
 - **Ganho:** saíram pausa teatral ("Não é." + travessão) e rajada vazia final, mantendo o contraste e os três pontos numa frase natural.
-- **Não mexer:** "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." fica igual (uma obrigação por frase).
+- **Não mexer:** em aviso, "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." fica igual. Em discurso autoral, "Quanto a ela, discordar, sim. Divergir, sim. Descumprir, jamais. Afrontá-la, nunca. Traidor da Constituição é traidor da Pátria." e "Temos ódio à ditadura. Ódio e nojo." (Ulysses Guimarães, 1988) ficam intactas — repetição e corte seco ali são ênfase real. E em "Escolhemos ir à Lua nesta década e fazer as outras coisas, não porque sejam fáceis, mas porque são difíceis." (John F. Kennedy, 1962, trad. direta), o contraste traz razão concreta, não molde vazio.
 
 | fonte | mudança | decisão | por quê |
 |---|---|---|---|

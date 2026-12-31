@@ -23,6 +23,7 @@ Quem ouve não volta o olho: orientação informa onde estamos, de quem é a afi
 | "O plano tem três frentes: coleta, triagem e destino final, cada uma com meta própria." | "O plano tem três frentes: coleta, triagem e destino final. Cada uma tem a própria meta." | enumeração enxuta em uma respiração, sem "São elas" engessado nem ranking inventado |
 | "…e é isso, basicamente, o que a gente viu até aqui." (fonte conclui o prazo) | "O prazo fecha sexta-feira, às dezoito horas." | fecho concreto sem resumo mecânico |
 | "Nesta oportunidade, vamos explorar três ajustes simples que podem transformar a forma como todos vocês organizam o tempo." | "Vou mostrar três ajustes simples que podem mudar o jeito como você organiza o tempo." | fala para uma pessoa concreta, sem palco e preservando "podem" |
+| Referência real (Franklin D. Roosevelt, 1ª conversa pelo rádio, 1933, trad. direta) | "Quero conversar por alguns minutos com o povo dos Estados Unidos sobre bancos — com os poucos que entendem a mecânica bancária, mas sobretudo com a imensa maioria que usa bancos para fazer depósitos e passar cheques." | anuncia assunto e ouvinte real em linguagem comum, sem jargão de palestra |
 
 Par contrário: texto já orientado volta igual. Repetir quadro, sinalizar toda frase ou trocar substantivo por sinônimo piora a escuta; recado curto com sinalização vira palestra.
 

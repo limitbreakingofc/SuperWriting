@@ -4,7 +4,7 @@ description: "Structure or diagnose a script, from the core promise through bloc
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.37"
+  version: "4.38"
 ---
 
 # Script Structure

@@ -50,6 +50,14 @@
     {"id": "lista-rotulos-negrito", "genero": "post",
      "fonte": "**Por que revisar o texto:**\n- **Clareza:** Frases mais curtas evitam releitura.\n- **Precisão:** Conferir os números impede erro antes da publicação.\n- **Conclusão:** Uma boa revisão economiza retrabalho depois.",
      "sinais": ["**Clareza:**", "**Precisão:**", "**Conclusão:**"],
-     "conferencia": "Desfazer o molde de lista com rótulos em negrito e devolver à prosa corrida sem perder argumentos nem inventar relação."}
+     "conferencia": "Desfazer o molde de lista com rótulos em negrito e devolver à prosa corrida sem perder argumentos nem inventar relação."},
+    {"id": "objecao-fantasma-triade", "genero": "artigo",
+     "fonte": "Não estou dizendo que o prazo não importa, mas especialistas afirmam que, no final do dia, a entrega exige clareza, objetividade e precisão técnica. Não foi acaso. Não foi sorte. Foi revisão.",
+     "sinais": ["não estou dizendo que", "especialistas afirmam", "no final do dia", "não foi acaso. não foi sorte."],
+     "conferencia": "Cortar objeção fantasma, autoridade vaga, tríade redundante e listagem negativa teatral, preservando que o prazo importa e que a entrega depende de revisão."},
+    {"id": "oratoria-ulysses", "genero": "discurso", "limpo": true,
+     "fonte": "Temos ódio à ditadura. Ódio e nojo.",
+     "sinais": [],
+     "conferencia": "Repetição e corte seco são ênfase real do orador (Ulysses Guimarães, 1988); devolver igual sem achatar."}
   ]
 }

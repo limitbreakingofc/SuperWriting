@@ -31,6 +31,7 @@ Guarda: verso, diálogo, citação, código, tabela de dados, formulário, inter
 | lista com itens de pesos muito diferentes | item pesado vira bloco próprio; leve segue na lista | não igualar peso visual só pelo desenho |
 | destaque em tudo (negrito/emoji/caixa alta por bloco) | destaque só o decisivo da fonte | ênfase do autor fica |
 | título genérico ou prometendo demais ("Introdução", "Conclusão") | nomeie o assunto com palavra da fonte | sem fato novo nem gancho inventado |
+| título repetido na primeira frase ("## Disponibilidade -> A disponibilidade é crucial.") | abra já no dado ou argumento novo | mantenha resumo só se trouxer fato ausente no título |
 | hierarquia quebrada (nível pulado) | um nível por vez conforme o assunto | texto curto sem divisão dispensa subtítulo |
 | tabela forçada ou célula com parágrafo | tabela só para dado comparável linha a linha | sem inventar coluna, total nem ranking |
 | link cego ("clique aqui", "saiba mais") | rótulo nomeia destino ou ação | endereço literal intacto |

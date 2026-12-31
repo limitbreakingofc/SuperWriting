@@ -41,6 +41,10 @@ Guarda: termo técnico, termo definido, marca e avaliação/voz do autor ficam (
 | resumo abstrato apagando cena da fonte | use gesto, fala ou pensamento que a fonte já traz; nome do lugar basta | não inventar âncora ausente na fonte |
 | voz de assistente: "Ótima pergunta", "Espero ter ajudado", "Em suma, fica evidente" | corte abertura/fecho servil | saudação real de e-mail/carta do autor fica |
 | falsa naturalidade (IA de segunda onda): "Na prática?", "Simples assim.", "A verdade é uma só:", "Olha," plantado | diga direto no registro do autor, sem bordão encenado | preserve se vier da voz do autor na fonte |
+| objeção fantasma: "não estou dizendo que...", "não me entenda mal", "alguns podem argumentar" | corte o adversário imaginário e diga o ponto | mantenha dilema ou objeção real que o texto responde |
+| tríade forçada: "inovação, agilidade e excelência" (3º item de enchimento) | corte o item redundante; dois reais vencem três inflados | mantenha três itens distintos presentes na fonte |
+| autoridade emprestada vaga: "especialistas dizem", "estudos mostram" sem fonte | nomeie a fonte da base ou corte o apelo vazio | nunca invente estudo nem apague atribuição real |
+| metatexto sobre o documento: "a tabela abaixo compara...", "o restante deste texto..." | fale direto do assunto | preserve método ou convenção necessária para ler o dado |
 
 ## 3. Exemplos no ponto de decisão
 
@@ -51,17 +55,17 @@ Par contrastivo completo:
 - **Ganho:** saíram anúncio vazio, verbo inflado, nominalização, decalque ("endereçando"), falsa agência ("os dados nos dizem") e gerúndio avaliativo; "permite" preserva a possibilidade sem afirmar fato consumado nem inventar número.
 - **Não mexer:** "estimador robusto na presença de extremos" fica igual ("robusto" é termo estatístico). Em "O modelo mostrou robustez diante de outliers, mantendo a precisão mesmo com dados ausentes.", preserve "robustez" e "outliers".
 
-Segundo par, ensaio com decalques, metáfora vazia e falsa naturalidade:
+Segundo par, clareza direta inspirada em grandes oradores (tese e concreto sem rodeio):
 
-- **Antes:** "No final do dia, escrever bem não é apenas sobre escolher palavras bonitas; é sobre criar uma conexão genuína com quem lê. Na prática? Simples assim. Quando um texto serve como um testemunho de clareza, ele move o ponteiro da confiança no ecossistema de comunicação."
-- **Depois:** "Escrever bem vai além de escolher palavras bonitas: cria conexão real com quem lê. Um texto claro aumenta a confiança do leitor."
-- **Ganho:** saíram decalques ("no final do dia", "é sobre"), falsa naturalidade ("Na prática? Simples assim."), evitação de cópula, metáfora gasta e genérico ("ecossistema de comunicação"); "além de" preservou a soma sem virar insuficiência.
+- **Antes (objeção fantasma, autoridade vaga e decalque):** "Não estou dizendo que os casos sejam idênticos, mas especialistas apontam que, no final do dia, a injustiça em um contexto específico ameaça a justiça de modo abrangente."
+- **Depois (Martin Luther King Jr., 1963, trad. direta):** "A injustiça em qualquer lugar é uma ameaça à justiça em todo lugar." *(original: "Injustice anywhere is a threat to justice everywhere.")*
+- **Ganho:** saíram objeção fantasma, autoridade emprestada vaga e decalque ("no final do dia"); uma frase direta carrega a tese inteira. O mesmo vale para trocar abstração vazia ("esforço contínuo, resiliência e dedicação") por concreto real, como em Winston Churchill (1940, trad. direta): "Nada tenho a oferecer senão sangue, trabalho, lágrimas e suor."
 
-Terceiro par, travado na forma com teto e possibilidade:
+Terceiro par, ensaio com falsa naturalidade e travado na forma:
 
-- **Antes:** "É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação."
+- **Antes:** "É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação. Na prática? Simples assim."
 - **Depois:** "Segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta."
-- **Ganho:** anúncio vazio e cauda elogiosa saíram; atribuição, "até 15%", "podem" e URL literal intactos.
+- **Ganho:** anúncio vazio, cauda elogiosa e falsa naturalidade saíram; atribuição, "até 15%", "podem" e URL literal intactos. Como resumiu o jornalista George Orwell (1946): "Never use a long word where a short one will do. If it is possible to cut a word out, always cut it out."
 
 | fonte | troca | decisão | por quê |
 |---|---|---|---|

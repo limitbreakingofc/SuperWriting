@@ -1,6 +1,13 @@
 # Changelog
 
-Versão atual **4.37** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.37/SuperWriting-4.37.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+Versão atual **4.38** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.38/SuperWriting-4.38.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+
+## 4.38
+
+- Seis padrões novos incorporados em `human-writing` após estudo comparativo de humanizadores abertos (princípios generalizados, sem regras cegas que comprometam grau factual ou voz): objeção fantasma, tríade forçada, autoridade emprestada vaga e metatexto sobre o documento (`palavra.md`), listagem negativa teatral (`ritmo.md`) e título repetido na primeira frase (`visual.md`).
+- Exemplos reais verificados de clareza, simplicidade e fala direta incorporados em `human-writing`, `spoken-writing`, `hook-writing` e `super-writing`: Martin Luther King Jr. (1963), Winston Churchill (1940), Ulysses Guimarães (1988), John F. Kennedy (1962), Franklin D. Roosevelt (1933), George Orwell (1946) e Ruy Castro.
+- Novos casos `objecao-fantasma-triade` e `oratoria-ulysses` em `human-writing/tests/eval_cases.json` e checagens em `test_contrato.py`, mantendo o conjunto enxuto (~40.772 tokens, -36,7% frente ao baseline pré-4.37).
+- Limite honesto: validação local completa com `ci_check.py --with-sibling --strict-version` e pacote portátil extraído, sem nova avaliação cega com modelo.
 
 ## 4.37
 

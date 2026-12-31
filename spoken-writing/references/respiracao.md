@@ -20,6 +20,7 @@ Grupo de respiração é uma ideia por fôlego, quebrando onde a ideia vira. No 
 | "Ele chegou. Ele viu a casa. Ele entrou. Ele chamou o irmão." | "Ele chegou, viu a casa e entrou. Chamou o irmão." | desfaz metralhadora; uma longa conectada e uma curta que pousa |
 | "O remédio deve ser tomado duas vezes ao dia, de manhã e à noite, sempre com comida, durante sete dias." | "Durante sete dias, o remédio deve ser tomado duas vezes ao dia, de manhã e à noite, sempre com comida." | preserva "deve", duração e vínculo de "sempre com comida" |
 | "Se o prazo vencer sem entrega nem justificativa formal no sistema, o contrato permite aplicar multa de dois por cento." | fica como está | condição antes da ação em ideia única; quebrar enfraquece obrigação |
+| Referências reais (Franklin D. Roosevelt, 1933; Ulysses Guimarães, 1988) | "A única coisa que temos a temer é o próprio medo." / "Temos ódio à ditadura. Ódio e nojo." | palavra forte no fim da respiração e repetição curta com peso real, sem enchimento |
 
 Par contrário: picotar texto grave por cota vira manchete gritada; pausar antes de cada número cria suspense falso. Texto com bom ritmo e fôlego volta igual.
 

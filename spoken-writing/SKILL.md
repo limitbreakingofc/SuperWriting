@@ -4,7 +4,7 @@ description: "Adapts text already humanized by human-writing for listening, narr
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.37"
+  version: "4.38"
 ---
 
 # Spoken Writing
