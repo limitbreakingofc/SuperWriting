@@ -1,6 +1,6 @@
 # Atenção e retenção
 
-Consulte se um texto perde ritmo no meio. Abertura de vídeo cabe a `hook-writing`. Para escolher um recurso de atenção, consulte [psychology.md](psychology.md) (+~960 tokens est. fora da rota).
+Consulte se um texto perde ritmo no meio. Abertura de vídeo cabe a `hook-writing`. Para escolher um recurso de atenção, consulte [psychology.md](psychology.md) (+~880 tokens est. fora da rota).
 
 ## Riscos de queda no meio
 

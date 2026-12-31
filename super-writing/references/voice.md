@@ -1,6 +1,6 @@
 # Identidade verbal e voz
 
-Consultar com amostra do autor, pedido de preservar/calibrar voz ou ajuste de leveza. Dispensar em texto de serviço direto sem amostra. Para entrevista, perfil CLI ou tabela de gêneros, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~756 tokens est. fora da rota).
+Consultar com amostra do autor, pedido de preservar/calibrar voz ou ajuste de leveza. Dispensar em texto de serviço direto sem amostra. Para entrevista, perfil CLI ou tabela de gêneros, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~637 tokens est. fora da rota).
 
 ## Três camadas e calibração por amostra
 

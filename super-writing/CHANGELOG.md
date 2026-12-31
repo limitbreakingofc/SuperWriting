@@ -1,6 +1,13 @@
 # Changelog
 
-Versão atual **4.38** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.38/SuperWriting-4.38.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+Versão atual **4.39** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.39/SuperWriting-4.39.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+
+## 4.39
+
+- Revisão integral dos 51 arquivos de instrução (`AGENTS.md`, os seis `SKILL.md` e as 44 referências) mantendo somente regras, limites e exemplos relevantes para a qualidade do texto.
+- Remoção de duplicações entre diagramas/listas nos núcleos, recaps redundantes de conferência, citações bibliográficas decorativas em `psychology.md` e texto longo em `AGENTS.md`, `maintenance.md`, `voice-calibration.md`, `reviewer.md`, `youtube.md`, `human-writing` e `spoken-writing`.
+- Redução acumulada (vs. 4.36) de ~65.254 para ~36.362 tokens estimados (-44,3% no total; -37,7% nos seis núcleos `SKILL.md`; -36,1% no `AGENTS.md`), com tetos de rota recalibrados em `super-writing/graph.json` (`3350`/`3850`) e `super-writing-video/graph.json` (`2200`/`4150`).
+- Limite honesto: validação local completa com `ci_check.py --with-sibling --strict-version` (406 testes) e pacote portátil extraído, sem nova avaliação cega com modelo.
 
 ## 4.38
 

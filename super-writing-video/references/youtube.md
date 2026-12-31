@@ -1,38 +1,18 @@
 # YouTube
 
-Consultar para título, miniatura, descrição de vídeo/canal, CTA de abertura animado, Shorts, comentário fixado ou comunidade. Dispensar em texto fora da plataforma ou correção pontual de grafia. Confira regras atuais da plataforma antes de afirmar comportamento do YouTube. Relacionados: [roteiro.md](roteiro.md) (+~151 tokens est. fora da rota), [ganchos.md](ganchos.md) (+~87 tokens est. fora da rota) e [gancho-transcricao.md](gancho-transcricao.md) (+~131 tokens est. fora da rota).
+Consultar para título, miniatura, descrição, CTA animado, Shorts, comentário fixado ou comunidade. Confira regras atuais da plataforma antes de afirmar comportamento do YouTube. Relacionados: [roteiro.md](roteiro.md) (+~151 tokens est. fora da rota), [ganchos.md](ganchos.md) (+~87 tokens est. fora da rota), [gancho-transcricao.md](gancho-transcricao.md) (+~131 tokens est. fora da rota).
 
 ## Título, miniatura e busca
 
-- **Título + miniatura** formam uma embalagem única: título traz assunto, dúvida e palavra-chave na frente (celular corta o fim); miniatura traz sentimento em poucas palavras sem repetir o título. Use âncora concreta (obra, pessoa, número, consequência) na medida da entrega.
-- **Busca:** em vídeo de busca, escolha a frase real mais específica que o vídeo responde por inteiro e use-a naturalmente no título e na abertura da descrição, sem lista de palavras-chave nem nota artificial de SEO.
+- **Embalagem única:** título traz assunto, dúvida e palavra-chave na frente (celular corta o fim); miniatura traz sentimento em poucas palavras sem repetir o título; âncora concreta na medida da entrega.
+- **Busca:** escolha a frase real mais específica que o vídeo responde por inteiro e use-a naturalmente no título e na abertura da descrição, sem lista de palavras-chave.
 
 ## CTA de abertura com animação fixa
 
-Use **somente** quando o canal tiver animação fixa de like/inscrição/sininho ou o pedido solicitar; sem animação, peça ação só depois da primeira entrega de valor.
+Use **somente** com animação fixa de like/inscrição/sininho ou pedido explícito; sem animação, peça ação só após a primeira entrega. Entra logo após o gancho (5–7 s): (1) ponte nascida da última frase do gancho na voz do apresentador; (2) *like*, *inscreva-se*, *ative o sininho* nessa ordem (uma por linha na narração; ponto marcado no diretor conforme [roteiro.md](roteiro.md) (+~151 tokens est. fora da rota)); (3) retorno imediato ao assunto sem gíria forçada. Não repita no meio; se a retenção cair ali, encurte, adie ou remova.
 
-Quando aplicável, entra logo após o gancho (5–7 s, micro-pausa entre ações):
-1. **Ponte ligada ao vídeo:** nasce da última frase do gancho, na voz de quem apresenta (ponte genérica volta para a escrita).
-2. **Três ações na ordem da animação:** *like*, *inscreva-se*, *ative o sininho* (uma por linha na narração; ponto marcado no diretor conforme [roteiro.md](roteiro.md) (+~151 tokens est. fora da rota)).
-3. **Retorno imediato ao assunto:** reabra a promessa do gancho sem gíria forçada nem vinheta copiada.
+## Descrição e conferência mecânica
 
-Não faça segundo pedido igual no meio. Se a retenção cair ali, encurte a ponte, adie ou remova.
-
-## Descrição de canal e de vídeo
-
-- **Canal:** curta (< 1 min de leitura), só fatos confirmados (sem inventar quadros, metas ou frequência).
-- **Vídeo (use só os itens aplicáveis, nesta ordem; o essencial vem antes do "Mostrar mais"):**
-  1. **Abertura (1–2 frases):** assunto e o que quem assiste descobre.
-  2. **Resumo curto:** o que o vídeo cobre, na ordem real, com termo de busca em frase natural.
-  3. **Pergunta (opcional):** uma só, ligada ao assunto.
-  4. **Aviso de spoiler (se houver):** antes dos capítulos (e antes do resumo se este entregar surpresa).
-  5. **Link da fonte/vídeo reagido:** com rótulo, antes dos capítulos. Só inclua link depois de abrir e confirmar que funciona e aponta para o destino certo; sem internet, preserve só se pedido explicitamente e avise fora da descrição (distinga sempre link preservado, aberto e destino confirmado).
-  6. **Capítulos:** tempos reais do vídeo final, títulos curtos com a palavra reconhecível na frente.
-  7. **Vídeo relacionado / playlist**, **contato comercial** e **créditos** no rodapé (sem repetir redes já no perfil do canal).
-  8. **Hashtags (última linha):** capitalizadas (`#CinemaEmCasa`); sugestão editorial de 4 (3 temáticas específicas + 1 do canal se fornecida, nunca inventada). Acima de 60 hashtags o YouTube ignora todas.
-
-Forma visual: linha em branco entre blocos, um link por linha com rótulo, mesmo esqueleto entre vídeos. Em correção pontual, não reformate tudo.
-
-## Conferência mecânica
-
-Rode `python3 scripts/validar_embalagem.py --titulo "..." --miniatura "..." --descricao descricao.md`. **Erros (bloqueiam):** título > 100 chars, descrição > 5000 chars, > 60 hashtags, capítulo morto (1º ≠ `00:00`, < 3 capítulos, < 10 s entre eles ou fora de ordem). **Avisos (conferir a olho):** corte no celular (~50–55 chars), caixa alta excessiva, dois-pontos de revelação, miniatura longa ou repetindo título, hashtags fora do padrão. Link continua exigindo abertura real.
+- **Canal:** < 1 min de leitura, só fatos confirmados.
+- **Vídeo (use só o aplicável; o essencial vem antes do "Mostrar mais"):** (1) abertura em 1–2 frases com assunto e descoberta; (2) resumo curto na ordem real com termo de busca natural; (3) pergunta opcional ligada ao assunto; (4) aviso de spoiler antes dos capítulos (e antes do resumo se este revelar surpresa); (5) link da fonte/vídeo reagido com rótulo antes dos capítulos, só após abrir e confirmar destino (sem internet, preserve só se pedido e sinalize fora); (6) capítulos reais com palavra reconhecível primeiro; (7) relacionado/playlist, contato e créditos no rodapé (sem repetir redes do perfil); (8) hashtags na última linha capitalizadas (`#CinemaEmCasa`; sugestão de 3 temáticas + 1 do canal se fornecida; > 60 o YouTube ignora todas). Mantenha linha em branco entre blocos e não reformate tudo em correção pontual.
+- **Validador:** `python3 scripts/validar_embalagem.py --titulo "..." --miniatura "..." --descricao descricao.md`. Erros bloqueiam (título > 100 chars, descrição > 5000, > 60 hashtags, capítulo morto); confira a olho avisos de corte (~50–55 chars), miniatura e abertura real de links.

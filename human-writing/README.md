@@ -4,7 +4,7 @@
 
 **Humanização de texto e remoção de marcas de IA sem perder fato, grau, registro nem voz.**
 
-[![Versão](https://img.shields.io/badge/versão-4.38-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.39-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
 [![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
@@ -52,7 +52,7 @@ Confere URLs, e-mails, placeholders, blocos de código, citações, números com
 
 ## Instalação
 
-Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.38/SuperWriting-4.38.zip) e indique a pasta à CLI.
+Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.39/SuperWriting-4.39.zip) e indique a pasta à CLI.
 
 ```bash
 npx skills add ./pasta-extraida
