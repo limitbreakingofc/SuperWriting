@@ -1,58 +1,24 @@
 # Entrega de roteiro: narração e diretor
 
-Consultar quando o roteiro de vídeo narrado tem cenas ou edição planejadas, narrador e editor são pessoas diferentes, a gravação é em teleprompter ou o roteiro é longo e passa por aprovação. Dispensar em áudio sem cena, vídeo sem fala fixa ou peça curta gravada e editada pela mesma pessoa (salvo pedido dos dois arquivos).
+Consultar quando o vídeo narrado tem cenas/edição planejadas, narrador e editor distintos, teleprompter ou aprovação de roteiro longo. Dispensar em áudio sem cena ou peça curta feita por uma só pessoa (salvo pedido do par). Relacionados: [roteiro.md](roteiro.md) (+~151 tokens est. fora da rota), `spoken-writing`, [youtube.md](youtube.md) (+~997 tokens est. fora da rota) e [narracao.md](narracao.md) (+~623 tokens est. fora da rota).
 
-A estrutura do roteiro fica em [roteiro.md](roteiro.md) (+~151 tokens est. fora da rota), a forma falada na parte `spoken-writing`, a embalagem de YouTube em [youtube.md](youtube.md) (+~2234 tokens est. fora da rota) e a página de leitura por blocos em [narracao.md](narracao.md) (+~1614 tokens est. fora da rota).
+## Quando entregar o par e fonte única
 
-## Quando entregar dois arquivos, só narração ou só diretor
+- **Dois arquivos (padrão com cenas):** `assunto-diretor.md` (fonte única) e `assunto-narracao.md` (extraído dele), com mesmo cabeçalho (título, versão, data, duração) e numeração de cenas.
+- **Só narração:** áudio/podcast/locução sem cena. **Só diretor:** apresentador em tópicos ou fala provisória. **Arquivo único:** peça curta gravada e editada pela mesma pessoa.
 
-Roteiro de vídeo narrado com cenas ou edição planejadas sai em dois arquivos sem precisar perguntar: quem narra lê só a fala, e quem monta vê a construção inteira.
+Toda mudança de fala nasce no diretor e atualiza a narração (ajuste de gravação volta ao diretor); mudança só de edição ainda sobe a versão do par junta. Confira integralmente cena a cena e palavra a palavra com `python3 scripts/check_sync.py assunto-diretor.md assunto-narracao.md` (divergência de fala, número, negação, autoria ou vazamento de produção bloqueia).
 
-- Só narração: quando a fala é a peça inteira e não há cena para montar (áudio, podcast, locução avulsa ou pedido só do texto para ler).
-- Só diretor: quando não há fala fixa (apresentador em tópicos, vídeo sem narração ou planejamento inicial com fala marcada como provisória).
-- Arquivo único: peça curta gravada e editada pela mesma pessoa dispensa o par, salvo pedido dos dois.
+## Formatos dos dois arquivos
 
-## Fonte única e sincronia integral
+- **Narração:** cabeçalho curto + texto já humanizado (`human-writing`) e falável (`spoken-writing`), uma respiração por linha, linha em branco nas viradas e nº de cena discreto. Sem título de cena, imagem, link, fonte nem instrução de edição; marcação mínima (**negrito** só na virada, `[pausa]` e `[pronúncia: ...]` raros). Tela por blocos -> [narracao.md](narracao.md) (+~623 tokens est. fora da rota).
+- **Diretor:** cabeçalho (promessa, público, formato, duração, destino; título/miniatura via [youtube.md](youtube.md) (+~997 tokens est. fora da rota)) e, por cena, **só os campos com material real**: `Cena N / função`, `Fala` (idêntica à narração), `Imagem` (com origem/crédito/link conferido), `Tela`, `Áudio`, `Edição`, `Prova/lacuna` e contrato de promessa/pagamento em roteiro longo ([roteiro.md](roteiro.md) (+~151 tokens est. fora da rota)). Feche com checagem sem som, só áudio, links e sincronia.
 
-O arquivo do diretor é a fonte única; o de narração é extraído dele, nunca escrito em paralelo. Os dois compartilham base de nome (`assunto-diretor.md` e `assunto-narracao.md`), cabeçalho (título, versão, data e duração estimada) e numeração de cenas.
-
-- Mudança de fala nasce no diretor e regenera o trecho na narração; ajuste feito na gravação volta ao diretor antes da próxima entrega.
-- Mudança só de imagem ou edição não altera o texto da narração, mas a versão do par sobe junta para não circularem versões descasadas.
-- Conferência integral (nunca amostral): extraia as falas do diretor e compare bloco a bloco com a narração, por cena e ordem, palavra por palavra, ignorando apenas marcações de leitura autorizadas (pausa, pronúncia, ênfase e número de cena discreto). Negação, palavra, número e autoria precisam bater; qualquer divergência no meio da cena impede a entrega e aponta cena e linha. Nenhuma marcação de produção pode vazar para a narração, e a duração estimada precisa bater com as palavras faladas.
-- Com Python disponível, valide o par deterministicamente com `python3 scripts/check_sync.py assunto-diretor.md assunto-narracao.md`.
-
-## Formato do arquivo de narração
-
-Página de leitura limpa, não documento de produção: cabeçalho curto (título, duração estimada, versão) e apenas o texto falado já humanizado pela `human-writing` e depois preparado pela parte `spoken-writing`, uma respiração por linha, linha em branco nas viradas, espaçamento generoso, sem parede de parágrafo e número de cena discreto entre blocos.
-
-Não inclua título de cena, imagem, link, fonte nem instrução de edição. Marcação mínima e constante: **negrito** na palavra de ênfase só nas viradas; `[pausa]` e `[pronúncia: ...]` raros, nunca lidos em voz alta. Para leitura em tela por blocos sem rolagem, siga [narracao.md](narracao.md) (+~1614 tokens est. fora da rota).
-
-## Formato do arquivo do diretor
-
-Cabeçalho com promessa, público, formato, duração estimada e destino (mais título e miniatura quando fizerem parte da entrega, seguindo [youtube.md](youtube.md) (+~2234 tokens est. fora da rota)). Por cena, inclua apenas os campos com material real; nunca invente para preencher campo vazio:
-
-- Cena N, função: gancho, fixação, bloco, virada ou fechamento, e o que ela precisa fazer com quem assiste.
-- Fala: texto exato, idêntico ao da narração.
-- Imagem: visual-chave e o que mostra ou prova; origem, crédito e link conferido quando vier de fora.
-- Tela: texto curto na tela sem repetir fala nem título.
-- Áudio: música, efeito ou silêncio decididos na escrita, nas viradas.
-- Edição: corte, transição e *rehook* visual ou sonoro onde a escrita decide.
-- Prova e lacuna: fonte do fato afirmado e o que ainda falta confirmar, declarado abertamente.
-- Contrato (roteiro longo): promessa do gancho no cabeçalho, pagamento, pergunta aberta, fechamento e afirmação com fonte nas cenas, no formato de [roteiro.md](roteiro.md) (+~151 tokens est. fora da rota); o `check_sync.py` cobra o que foi declarado.
-
-Feche com a checagem da peça: testes sem som e de olhos fechados, links abertos e conferidos e sincronia do par. Detalhe de construção que não muda cena, fala nem edição não entra; o diretor traz o necessário para montar sem adivinhar, não ata do processo.
-
-Arco distribuído entre superfícies: em formato curto, problema na tela, busca na legenda e pagamento no fim, desde que o essencial não fique onde quase ninguém lê. Superfície que só repete a vizinha sai.
-
-Arco entre vídeos, quando o canal sustenta: cada vídeo paga a própria promessa sozinho e pode avançar uma história maior entre vídeos. Continuidade é camada para quem acompanha, nunca pedágio para quem chegou agora; segurar pagamento essencial para o próximo vídeo reprova.
-
-Em vídeo longo com aprovação prevista, revise a abertura e o trecho que começa a cumprir a promessa antes de produzir as demais cenas.
-
-Blueprint sonoro antes de filmar: em vídeo narrado longo ou sob aprovação, narração provisória sobre música provisória revela ritmo e emoção cedo, quando consertar custa pouco. Música provisória não é trilha final nem substitui a prova da parte falada.
+Notas de produção: em formato curto, distribua o arco entre tela, legenda e fim sem esconder o essencial nem repetir superfícies. Em série, cada vídeo paga a própria promessa sozinho (continuidade nunca é pedágio). Em vídeo longo sob aprovação, revise abertura e primeiro pagamento cedo e teste um blueprint sonoro provisório antes de filmar (não substitui a prova da `spoken-writing`).
 
 ## Exemplo curto da mesma cena nos dois formatos
 
-Material fictício. O recibo registra a devolução na segunda e o sistema ainda mostra a cobrança na sexta. O plano não afirma por que houve a divergência.
+Material fictício: recibo registra devolução na segunda; sistema ainda cobra multa na sexta (causa não apurada).
 
 Diretor
 

@@ -1,9 +1,9 @@
 {
  "versao": 1,
  "orcamento": {
-  "teto_rota_simples_tokens_est": 6300,
-  "teto_rota_completa_tokens_est": 6300,
-  "justificativa": "Estimativa por caracteres/3,8 após revisão editorial. A maior rota simples é manutencao (cerca de 5980 tokens). A maior rota completa é calibrar_voz com perfil_ou_generos (cerca de 5990). A margem de cerca de 5% acomoda pequenas edições. Recalibre com nova medição se exceder o teto ou a folga de 15%."
+  "teto_rota_simples_tokens_est": 3650,
+  "teto_rota_completa_tokens_est": 4200,
+  "justificativa": "Estimativa por caracteres/3,8 após otimização de tokens. Maior rota simples: efeito_psicologico (~3340 tokens). Maior rota completa: calibrar_voz com perfil_ou_generos (~3870 tokens). Margem aproximada de 8%."
  },
  "entradas": {
   "ajuste_local": [],

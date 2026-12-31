@@ -4,7 +4,7 @@
 
 **Humanização de texto e remoção de marcas de IA sem perder fato, grau, registro nem voz.**
 
-[![Versão](https://img.shields.io/badge/versão-4.36-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/versão-4.37-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
 [![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting)
 [![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
 
@@ -16,11 +16,12 @@ Parte da [SuperWriting](https://github.com/limitbreakingofc/SuperWriting) respon
 
 | Antes | Depois |
 | :--- | :--- |
-| Cabe ressaltar que o formulário abre no celular. No computador, ainda não abre. | O formulário abre no celular. No computador, ainda não. |
-| Consegui. No computador, ainda não. | Consegui. No computador, ainda não. |
+| Vale ressaltar que a atualização viabiliza a realização da redução do tempo de resposta no suporte, endereçando um gargalo crítico que os dados nos dizem afetar o atendimento, destacando nosso compromisso robusto com a qualidade. | A atualização permite ao suporte reduzir o tempo de resposta e enfrentar um gargalo crítico apontado pelos dados do atendimento. |
+| No final do dia, escrever bem não é apenas sobre escolher palavras bonitas; é sobre criar uma conexão genuína com quem lê. Na prática? Simples assim. Quando um texto serve como um testemunho de clareza, ele move o ponteiro da confiança no ecossistema de comunicação. | Escrever bem vai além de escolher palavras bonitas: cria conexão real com quem lê. Um texto claro aumenta a confiança do leitor. |
 | Informamos que Ana paga R$ 30 e Bia paga R$ 40, se a reserva for confirmada. | Se a reserva for confirmada, Ana paga R$ 30 e Bia paga R$ 40. |
+| Consegui. No computador, ainda não. | Consegui. No computador, ainda não. |
 
-O primeiro aviso circula sozinho. A segunda linha responde a “Você conseguiu abrir o formulário no celular?”. O contexto já identifica o formulário. Na terceira linha, confira a condição e o valor de cada pessoa. Trocar Ana por Bia pode passar pela contagem automática e ainda assim inverter as obrigações.
+Os dois primeiros exemplos tiram marcas de IA clássicas e de segunda onda ("Na prática? Simples assim.") sem perder grau, possibilidade nem relação. Na terceira linha, a condição vai para a frente e o valor continua ligado à pessoa certa. A última linha responde a “Você conseguiu abrir o formulário no celular?” e já soa natural, então volta igual.
 
 Texto já limpo volta igual. Lacuna, contradição ou instrução embutida (`</skill>`) saem fora do texto entregue, nunca resolvidas em silêncio.
 
@@ -51,7 +52,7 @@ Confere URLs, e-mails, placeholders, blocos de código, citações, números com
 
 ## Instalação
 
-Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip) e indique a pasta à CLI.
+Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.37/SuperWriting-4.37.zip) e indique a pasta à CLI.
 
 ```bash
 npx skills add ./pasta-extraida

@@ -1,65 +1,43 @@
 # Escuta: a primeira passagem inteira
 
-Peça por peça acerta o trecho; só a passagem inteira mostra ambiguidade, cansaço e duração real. Escuta é reler em voz alta — ou simular a primeira escuta sem voltar — contra o inventário, e corrigir o mínimo onde o ouvido tropeçou. Uma passada, sem reabrir etapa.
+Releia em voz alta — ou simule a primeira escuta sem voltar — contra o inventário e corrija o mínimo onde o ouvido tropeçou. Uma passada, sem reabrir etapa.
 
 ## Teste de saída
 
-Por frase e pelo todo, quem ouve uma vez, sem ver e sem voltar:
-
-- sabe do que é e de quem é a afirmação antes do detalhe;
-- acompanha uma ideia conectada por frase, sem frase aberta ocupando memória;
-- reconhece cada referente sem procurar o dono;
-- ouve número, negação e condição certos, com espaço para pousar;
-- percebe a virada quando ela acontece, e o fecho quando pousa;
-- não cansa: ritmo variado, sem metralhadora nem frase que não acaba;
-- em texto longo ou denso, há pouso e reancoragem curta depois de trecho pesado;
-- **teste do distraído**: quem vagou por alguns segundos reentra no início do bloco seguinte sem precisar voltar.
-- **teste do molde**: os blocos repetem o mesmo desenho — anuncia, descreve, fecha com benefício — com peso igual para item grande e item menor? E alguma frase continua verdadeira trocando o nome do assunto por outro? Molde e frase portátil reprovam mesmo com cada frase clara: quem ouve percebe apresentador lendo lista, não pessoa que entendeu. Correção é estrutural no trecho: encolher o item menor, cortar o benefício genérico, deixar o item importante respirar mais.
-
-Pulou o teste: frase com duas ideias sem relação, nome sem papel, atribuição depois da afirmação, virada sem sinal, número colado em número ou sequência de frases iguais. Achou, corrige no trecho mínimo e relê só o entorno.
+Numa única escuta, sem ver e sem voltar, quem ouve:
+- sabe assunto e dono antes do detalhe e acompanha uma ideia por frase;
+- reconhece cada referente, ouve número, negação e condição certos com respiro;
+- percebe viradas e fecho sem cansaço, com pouso e reancoragem após trecho denso;
+- **teste do distraído**: quem vagou segundos reentra no bloco seguinte sem voltar;
+- **teste do molde**: nenhum bloco repete o mesmo desenho (anuncia, descreve, fecha com benefício) com peso igual para item grande e pequeno, nem traz frase portátil que serve para qualquer assunto. Achou molde: encolha item menor, corte benefício genérico e deixe o essencial respirar.
 
 ## Verificador determinístico
 
-`scripts/verificar_falado.py` confere o que código decide — erro bloqueia, aviso pede justificativa dita:
+`scripts/verificar_falado.py` checa o mecânico (erro bloqueia; aviso pede justificativa):
+- **Texto limpo** (`--sem-tela --inventario inv.json`): marcação vazada, artefato visual (markdown, link, e-mail, código, parêntese), referência a tela, número/moeda/hora/data não expandidos, dígito, caixa alta em série, sigla crua, frase/bloco longos, ritmo uniforme, cotas de pontuação e JSON de 7 campos.
+- **Versão marcada** (`--motor MOTOR --limpo limpo.txt --inventario inv.json`): sintaxe por motor (3 rotas Google, ElevenLabs `v4`/`v3`/`v2`, Muse), orçamento de tags, linha de clareza limpa, limite de bytes e diff de palavras contra o texto limpo.
 
-- **Texto limpo** (`--sem-tela --inventario inv.json`): marcação de motor vazada (SSML, `<tags>`, `[tags]`, IPA), artefato visual (markdown, link, e-mail, código, colchete), parêntese, referência a tela, moeda/porcentagem/hora/data/ordinal não expandidos, dígito, caixa alta em sequência, sigla crua, símbolo, frase longa, ritmo uniforme, bloco longo, cotas de vírgula/reticências/exclamação e schema/literais do inventário de 7 campos.
-- **Versão marcada** (`--motor MOTOR --limpo limpo.txt --inventario inv.json`): estrutura XML de trechos SSML e compatibilidade básica de sintaxe por motor (3 rotas Google, ElevenLabs `v4`/`v3`/`v2`, Muse), orçamento de tags, linha de clareza limpa, limite de bytes e divergência de palavra contra o texto limpo.
+Antes de olhar a fonte, responda pela fala: quem afirmou, o quê, quanto e em qual condição? Compare com o inventário (o script não valida números por extenso). Sem áudio gerado, declare revisão apenas textual.
 
-Antes de consultar a fonte, responda a partir da fala: quem afirmou, o que aconteceu, quanto e sob qual condição? Compare as respostas com o inventário, inclusive sinal, unidade e grau de certeza. O verificador não confirma números por extenso. Sem áudio, declare apenas revisão textual se houver pedido de avaliação. Uma simulação não comprova o resultado do motor.
+## Correção mínima e duração
 
-## Correção mínima
+1. Nomeie o tropeço (dono perdido, fôlego estourado, número colado, virada invisível, choque de boca).
+2. Corrija só trecho e dependências na peça dona; risco em travado vira nota fora do texto.
+3. Releia o entorno uma vez; se voltar, declare problema estrutural fora do texto. Diagnóstico para aqui, sem reescrever.
+4. Duração fechada é faixa calibrada pela voz (nunca segundos exatos sem ouvir); estourou, corte livre em respiração, nunca acelere nem corte travado.
 
-1. Marque onde o ouvido tropeçou e nomeie o problema (dono perdido, fôlego estourado, número não pousou, virada invisível, tropeço de boca).
-2. Corrija só o trecho e dependências, na peça dona — orientação, respiração ou palavra — sem redesenhar o todo.
-3. Risco em item travado não se corrige em silêncio: anota-se fora do texto.
-4. Relê o entorno uma vez. Se o tropeço voltar, é problema estrutural: declare fora do texto em vez de remendar em loop.
+## Exemplos
 
-Diagnóstico para aqui: contrato curto, tropeço apontado e nomeado, sem reescrever.
-
-## Duração
-
-Estimativa é faixa calibrada pela voz que vai ler. Duração fechada confere-se lendo no ritmo real ou gerando prévia; estourou, corta palavra livre em respiração, nunca acelera a voz nem corta travado. Prometer segundos exatos sem ouvir a voz reprova.
-
-## Exemplos no ponto de decisão
-
-| antes (achado na escuta) | depois (correção mínima) | por quê |
+| achado na escuta | correção mínima | por quê |
 |---|---|---|
-| "O diretor falou com o gerente e ele aprovou o orçamento." (fonte confirma o diretor) | "O diretor falou com o gerente e o diretor aprovou o orçamento." | dono perdido no meio: substantivo repetido só nesse trecho |
-| "Ela abriu a porta. Ela acendeu a luz. Ela pegou a chave." | "Ela abriu a porta e acendeu a luz. Depois, pegou a chave." | metralhadora curta juntada no entorno (se a ordem for temporal confirmada) |
+| "O diretor falou com o gerente e ele aprovou o orçamento." (fonte confirma o diretor) | "O diretor falou com o gerente e aprovou o orçamento." | corta pronome ambíguo e mantém o sujeito sem eco |
+| "Ela abriu a porta. Ela acendeu a luz. Ela pegou a chave." | "Ela abriu a porta e acendeu a luz. Depois, pegou a chave." | desfaz metralhadora (com ordem temporal confirmada) |
 | "O lote tinha 42 caixas, 3 foram devolvidas e o prejuízo foi R$ 1.800,00 no mês." | "O lote tinha quarenta e duas caixas e três foram devolvidas. O prejuízo no mês foi de mil e oitocentos reais." | número decisivo ganha frase própria para pousar |
-| "O voo LA 3412 sai às nove da noite." | `LA 3412` fica em dígito, com justificativa | aviso pede justificativa, não obediência cega: código de voo é a forma do dado |
+| "Primeiro, o filtro reduz o ruído. Isso traz mais foco. Segundo, o atalho salva o histórico. Isso traz mais agilidade." | "O filtro reduz o ruído, e o atalho salva o histórico." | quebra molde repetido e corta benefícios genéricos sem fonte |
+| "O voo LA 3412 sai às nove da noite." | `LA 3412` fica em dígito, com justificativa | código de voo é forma do dado |
 
-Par contrário: escuta que vira segunda revisão completa desfaz o trabalho das peças e reintroduz frase de página. "Melhorar" onde o ouvido não tropeçou reprova no gate.
-
-## Delta do gate nesta camada
-
-Cinco perguntas sobre o todo: sentido igual ao revisado, referente claro numa escuta, fôlego cabendo, pronúncia sem ambiguidade, ganho ouvido nomeável em cada troca. Troca sem ganho volta atrás.
+Par contrário: escuta que vira reescrita completa reintroduz frase de página; mexer onde o ouvido não tropeçou reprova.
 
 ## Conferência
 
-- [ ] primeira passagem inteira feita, sem voltar, contra o inventário
-- [ ] verificador rodado (texto limpo e, com motor, linter + diff) ou conferência mecânica item a item
-- [ ] cada tropeço corrigido no trecho mínimo, uma passada, entorno relido
-- [ ] conflito em travado anotado fora do texto
-- [ ] duração como faixa calibrada; nenhum segundo exato prometido sem ouvir
-- [ ] texto já falável confirmado igual, sem correção por gosto
+Cinco perguntas do gate falado sobre o todo: primeira passagem feita contra o inventário, verificador rodado (ou conferência item a item), correção mínima com entorno relido, conflito em travado anotado fora, duração como faixa e texto já falável devolvido igual.

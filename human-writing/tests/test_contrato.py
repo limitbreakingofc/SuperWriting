@@ -164,6 +164,9 @@ class TestDiagnostico422(unittest.TestCase):
         for nome in ("palavra", "ritmo", "visual", "sentido"):
             self.assertIn("Vale o gate global", textos[nome], nome)
         self.assertIn("cenário contemporâneo", textos["ritmo"])
+        self.assertIn('falso ritmo "humanizado"', textos["ritmo"])
+        self.assertIn("falsa naturalidade", textos["palavra"])
+        self.assertIn("rótulo em negrito", textos["visual"])
         self.assertIn("https://app.exemplo.com/beta", textos["palavra"])
         self.assertIn("outliers", textos["palavra"])
         self.assertIn("É vedado o compartilhamento de credenciais", textos["inventario"])

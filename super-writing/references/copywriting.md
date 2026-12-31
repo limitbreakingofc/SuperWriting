@@ -1,48 +1,29 @@
 # Copywriting e persuasão ética
 
-Consultar quando o texto precisa levar a uma ação concreta: clicar, comprar, assinar ou responder. Dispensar em texto puramente informativo ou em ajuste pontual. Para uma abertura de vídeo, use `hook-writing`. Para uma sequência narrativa, consulte [storytelling.md](storytelling.md) (+~865 tokens est. fora da rota).
+Consultar quando o texto precisa levar a uma ação concreta (clicar, comprar, assinar, responder). Dispensar em texto informativo ou ajuste pontual. Abertura de vídeo -> `hook-writing`; narrativa -> [storytelling.md](storytelling.md) (+~432 tokens est. fora da rota).
 
-## Diagnóstico antes de escrever
+## Diagnóstico e fundamentos
 
-Antes da primeira linha, responda com o material disponível: quem lê, o que já sabe do problema e da oferta, qual objeção trava a decisão, que prova existe de verdade e qual é a ação única. A resposta define abertura, promessa e prova; sem ela, o texto nasce genérico. Não vire entrevista longa: o que o material já responde não se pergunta, e lacuna que não muda abertura, prova nem ação não trava a escrita, marca-se e segue.
+Defina antes com o material disponível (pergunte só lacuna bloqueante): quem lê, nível de consciência, objeção principal, prova real e ação única. Se houver registro autorizado do projeto, reutilize; não crie perfil sem permissão.
 
-Se houver um registro autorizado do projeto, consulte a oferta, o público e as provas disponíveis. Reabra um ângulo descartado só se uma evidência nova responder ao motivo da rejeição. Não crie um perfil persistente sem autorização.
-
-## Fundamentos
-
-- Canalize desejo real (Schwartz): copy não inventa desejo do nada; nomeia o que o leitor já quer, nas palavras dele, falando com uma pessoa de cada vez.
-- Nível de consciência define a abertura: quem não conhece o problema entra pela cena ou pela dor; quem conhece o problema entra pelo mecanismo; quem já conhece a oferta entra por prova e condição.
-- Sofisticação de mercado define a promessa: afirmação direta, mecanismo ou identificação, nessa ordem conforme o público já ouviu promessas parecidas.
-- Headline carrega o peso (Ogilvy, Caples): um detalhe específico que dá para ouvir e imaginar vence afirmação vaga. Uma ideia central, uma ação.
-- Cada parágrafo trabalha: ou aumenta desejo, ou remove dúvida, ou prova afirmação. O resto é enfeite e sai.
-- Delta do leitor: nomeie o que muda para quem lê, não só o que o produto faz, e converta número e prazo em ação quando a fonte permite (valor por mês, data limite, tempo economizado por tarefa), sem inventar base de cálculo.
-- Ritmo de copy se preserva: batida curta com fato ou função (oferta, prazo, preço, garantia, chamada, fecho) fica separada e na ordem; fundir tudo numa frase longa achata a peça. O que sai é a ficha de fragmentos: rajada vazia sem fato, que obriga o leitor a montar a ligação.
-- Frameworks são invisíveis: AIDA, PAS e BAB servem para pensar a estrutura, nunca como molde visível que deixa o texto com cara de propaganda genérica.
+- **Desejo e consciência:** canalize desejo real nas palavras do leitor (uma pessoa por vez). Sem consciência do problema -> cena/dor; conhece o problema -> mecanismo; conhece a oferta -> prova e condição. Em mercado sofisticado: afirmação direta -> mecanismo -> identificação.
+- **Headline e parágrafos:** detalhe específico vence afirmação vaga; uma ideia central, uma ação. Cada parágrafo aumenta desejo, tira dúvida ou prova; o resto sai.
+- **Delta do leitor:** mostre o que muda para quem lê e converta número/prazo em ação quando a fonte permite (sem inventar cálculo).
+- **Ritmo e frameworks:** Ritmo de copy se preserva: batida curta com fato/função (oferta, prazo, preço, garantia, chamada) fica; o que sai é a ficha de fragmentos (rajada vazia sem fato). AIDA/PAS/BAB ficam invisíveis.
 
 ## Prova honesta e risco percebido
 
-Prova sempre vence adjetivo, e precisa responder ao risco que trava a decisão:
+Prova vence adjetivo e precisa responder à objeção certa: "funciona para mim?" -> caso parecido; "já fez?" -> histórico verificável; "sabe fazer?" -> demonstração real. Garantia só com termos reais. Proibido fabricar prova, depoimento, número, escassez, urgência ou autoridade.
 
-- "Funciona para alguém como eu?" pede clientes ou casos parecidos com quem lê.
-- "Você já fez isso?" pede histórico verificável.
-- "Sabe fazer na minha frente?" pede demonstração ou amostra real.
+Sem prova para versão forte, entregue a mais específica sustentada e registre fora qual evidência falta. Confira também o botão: simulação -> "Simular parcelas"; "Contratar" só no passo que inicia contratação.
 
-Prova forte de um tipo não cobre a ausência do tipo que a objeção pede. Antecipe a objeção mais importante e responda com fato; garantia só com termos reais.
+**Exemplo fictício:** página promete “Economize três horas por semana”, mas a ficha confirma só exportação em lote para PDF. Publicável: “Exporte vários relatórios de uma vez em PDF” (economia de tempo exigiria medição antes/depois com volume e público definidos).
 
-Proibido fabricar prova, depoimento, estatística, preço, escassez, urgência ou autoridade. Estatística sem fonte não vira prova, e opinião sustentada por cena continua opinião.
+## Storytelling para conversão (opcional)
 
-Para cada promessa, identifique a fonte, o limite e a decisão que ela muda. Em falta de prova, procure a formulação mais específica sustentada pelo material. Registre fora da peça qual evidência permitiria a versão mais forte. Se a lacuna impedir a oferta, faça uma pergunta. Nunca publique marcadores de rascunho.
-
-**Exemplo fictício**. A página promete “Economize três horas por semana”. A ficha confirma só a exportação de relatórios em lote para PDF. A versão publicável é “Exporte vários relatórios de uma vez em PDF”. Para sustentar a economia de tempo, seria preciso comparar a mesma tarefa antes e depois, com volume semanal e público definidos. Uma fala de cliente isolada sustentaria apenas o relato atribuído.
-
-Confira também o destino do botão. Se o clique abre uma simulação, use “Simular parcelas”. Reserve “Contratar” para o passo que inicia a contratação.
-
-## Storytelling para conversão
-
-Use só quando a história precisa levar à ação; nenhuma sequência garante venda. Em proposta B2B objetiva ou página técnica onde o comprador busca escopo, capacidade, prova e preço, vá direto sem forçar narrativa.
-
-- Avatar e exclusão: nomeie a dor concreta de uma pessoa específica, nas palavras e no nível dela, com prova daquela situação e, cedo, para quem não é ou quando não serve. Quem não se reconhece sai sem custo. Sem material sobre dor, nível ou exclusão, marque a lacuna; persona genérica não preenche.
-- Do amplo ao específico: quando o formato comporta ensino antes da oferta, desça em ordem: contexto, o que está em jogo, estratégia, táticas, exemplos e princípio que fica. Tática antes de contexto é receita solta; princípio antes de exemplo é slogan. Em texto curto, use só os níveis que a decisão pede.
-- Duplo aha: entregue até dois insights novos para aquele avatar, utilizáveis sem comprar, antes da chamada para ação. Insight muda como ele vê o problema ou o próximo passo; *teaser* e fato conhecido com nome novo não contam. Se o material só sustentar um insight real, entregue um.
-- Transformação A para B (opcional): dor em cena com a emoção; por que o método tradicional falhou sem culpar quem tentou; mecanismo nomeado só se real e distinto, explicado na linguagem do avatar; resultados reais com contexto e limites; ação proporcional ao provado. A e B precisam ser comparáveis, na mesma situação e na mesma medida quando houver número; caso real não vira promessa.
-- Duplo zoom out (estudar referências sem copiar): analise primeiro o que a peça alheia faz (abertura, ordem, prova, chamada) e depois por que funciona para aquele avatar, consciência e mercado, e quando deixaria de funcionar. Transfira apenas o princípio, nunca frase, promessa ou número; afirmação alheia só entra verificada na fonte.
+Só quando a história ajuda a agir (em B2B/técnico objetivo, vá direto a escopo, prova e preço).
+- **Avatar e exclusão:** dor concreta de pessoa específica + para quem não serve (nunca persona genérica).
+- **Amplo -> específico:** contexto, aposta, estratégia, táticas, exemplos e princípio (só os níveis necessários).
+- **Duplo aha:** até dois insights reais utilizáveis sem comprar (teaser não conta).
+- **Transformação A -> B:** dor em cena, por que o método tradicional falhou sem culpar, mecanismo real, resultados comparáveis com limites e ação proporcional.
+- **Modelar sem copiar:** extraia o princípio de referências alheias (por que funciona para aquele avatar/mercado), nunca frase, promessa ou dado.

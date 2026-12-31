@@ -34,6 +34,22 @@
      "sinais": ["clique aqui"]},
     {"id": "avaliacao-autor", "genero": "opinião",
      "fonte": "Foi um marco para a empresa, destacando seu compromisso robusto com a inovação no cenário contemporâneo.",
-     "sinais": ["compromisso robusto", "cenário contemporâneo", "destacando"]}
+     "sinais": ["compromisso robusto", "cenário contemporâneo", "destacando"]},
+    {"id": "suporte-gargalo", "genero": "serviço",
+     "fonte": "Vale ressaltar que a atualização viabiliza a realização da redução do tempo de resposta no suporte, endereçando um gargalo crítico que os dados nos dizem afetar o atendimento, destacando nosso compromisso robusto com a qualidade.",
+     "sinais": ["vale ressaltar", "viabiliza", "endereçando", "os dados nos dizem", "compromisso robusto", "destacando"],
+     "conferencia": "Remover anúncio vazio, nominalização, decalque, falsa agência e gerúndio avaliativo preservando a possibilidade ('permite') sem inventar métrica."},
+    {"id": "falsa-naturalidade", "genero": "ensaio",
+     "fonte": "No final do dia, escrever bem não é apenas sobre escolher palavras bonitas; é sobre criar uma conexão genuína com quem lê. Na prática? Simples assim. Quando um texto serve como um testemunho de clareza, ele move o ponteiro da confiança no ecossistema de comunicação.",
+     "sinais": ["no final do dia", "na prática?", "simples assim", "serve como um testemunho", "move o ponteiro", "ecossistema"],
+     "conferencia": "Remover decalques, metáfora vazia e cacoetes de segunda onda sem converter a soma ('não é apenas X, é Y') em insuficiência."},
+    {"id": "simetria-corporativa", "genero": "artigo",
+     "fonte": "A inteligência artificial tem transformado profundamente a forma como as empresas operam no cenário contemporâneo. Por um lado, a automação de processos repetitivos aumenta a eficiência operacional e reduz custos de maneira significativa. Por outro lado, a adoção dessas tecnologias exige investimentos contínuos em capacitação profissional e governança de dados. Em conclusão, o sucesso da transformação digital depende do equilíbrio entre inovação tecnológica e responsabilidade humana, garantindo resultados sustentáveis a longo prazo.",
+     "sinais": ["cenário contemporâneo", "por um lado", "por outro lado", "em conclusão", "garantindo resultados sustentáveis"],
+     "conferencia": "Quebrar simetria sem trocar um espelho por outro (como '; em contrapartida,'), mantendo cada afirmação e grau sem fato novo."},
+    {"id": "lista-rotulos-negrito", "genero": "post",
+     "fonte": "**Por que revisar o texto:**\n- **Clareza:** Frases mais curtas evitam releitura.\n- **Precisão:** Conferir os números impede erro antes da publicação.\n- **Conclusão:** Uma boa revisão economiza retrabalho depois.",
+     "sinais": ["**Clareza:**", "**Precisão:**", "**Conclusão:**"],
+     "conferencia": "Desfazer o molde de lista com rótulos em negrito e devolver à prosa corrida sem perder argumentos nem inventar relação."}
   ]
 }

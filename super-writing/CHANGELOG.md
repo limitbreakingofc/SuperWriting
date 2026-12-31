@@ -1,6 +1,13 @@
 # Changelog
 
-Versão atual **4.36** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+Versão atual **4.37** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.37/SuperWriting-4.37.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+
+## 4.37
+
+- Exemplos de humanização e naturalidade aprimorados no conjunto: `human-writing` (`SKILL.md`, `palavra.md`, `ritmo.md`, `visual.md`, `sentido.md`, `README.md`) e `spoken-writing` (`orientacao.md`, `respiracao.md`, `escuta.md`) passaram a barrar também cacoetes de falsa naturalidade ("Na prática?", "Simples assim.", travessão teatral, "; em contrapartida," e listas com rótulos em negrito), com pares contrastivos mais naturais e novos casos em `human-writing/tests/eval_cases.json` e `test_contrato.py`.
+- Otimização de tokens em todas as seis skills: eliminação de glossários óbvios, comentários redundantes e repetições de checklist, reduzindo o conjunto de ~64.406 para ~39.900 tokens estimados (-38,0%) e os seis núcleos `SKILL.md` de ~12.666 para ~9.340 (-26,3%), preservando regras de fidelidade, segurança e exemplos.
+- Tetos de rota e custos de links fora da rota recalibrados em `super-writing/graph.json` (`3650`/`4200`) e `super-writing-video/graph.json` (`2550`/`4600`).
+- Limite honesto: validação local completa com `ci_check.py --with-sibling --strict-version` (406 testes), sem nova medição comparativa cega com modelo.
 
 ## 4.36
 

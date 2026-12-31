@@ -2,12 +2,12 @@
 
 <div align="center">
 
-[![Versão 4.36](https://img.shields.io/badge/vers%C3%A3o-4.36-17665e?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão 4.37](https://img.shields.io/badge/vers%C3%A3o-4.37-17665e?style=flat-square)](super-writing/CHANGELOG.md)
 [![Validação](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-17665e?style=flat-square)](https://agentskills.io/)
 [![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17665e?style=flat-square)](super-writing/LICENSE)
 
-**[Baixar o pacote 4.36](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
+**[Baixar o pacote 4.37](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.37/SuperWriting-4.37.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
 
 </div>
 
@@ -15,12 +15,12 @@ O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar r
 
 > **Experimente**<br>
 > “Humanize este aviso sem mudar o grau de certeza da fonte.”<br>
-> **Antes** · É importante ressaltar que, segundo a cooperativa, até 15% das entregas podem atrasar se chover.<br>
-> **Depois** · Segundo a cooperativa, até 15% das entregas podem atrasar se chover.
+> **Antes** · Vale ressaltar que, segundo a cooperativa, a nova rota viabiliza a entrega em até 2 horas, embora até 15% dos pedidos possam atrasar se chover, destacando nosso compromisso robusto com a pontualidade.<br>
+> **Depois** · Segundo a cooperativa, a nova rota permite entregar em até 2 horas, mas até 15% dos pedidos podem atrasar se chover.
 
 ## Instalação
 
-1. Baixe o [ZIP portátil da versão 4.36](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.36/SuperWriting-4.36.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
+1. Baixe o [ZIP portátil da versão 4.37](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.37/SuperWriting-4.37.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
 2. Extraia as seis pastas diretamente no diretório de skills do seu agente. Para atualizar uma instalação, guarde uma cópia das pastas antigas e substitua apenas as do SuperWriting.
 3. Abra uma nova sessão e experimente o pedido acima. No Codex, você também pode começar o pedido com `$human-writing`.
 
@@ -88,6 +88,7 @@ Exemplos fictícios. A terceira coluna identifica o que merece conferência.
 
 | Pedido e fonte | Saída | Conferência |
 | --- | --- | --- |
+| Humanizar o parágrafo. “No final do dia, a atualização viabiliza a redução do atraso no suporte, endereçando um gargalo crítico. Na prática? Simples assim.” | A atualização permite reduzir o atraso no suporte e enfrentar um gargalo crítico. | “Permite” preserva a possibilidade; saíram decalques e falsa naturalidade. |
 | Encurtar o aviso. “Informamos que a oficina foi transferida para as 10h e que as inscrições existentes permanecem válidas.” | A oficina passou para as 10h. Quem já se inscreveu continua inscrito. | O dia e o horário anterior são desconhecidos. |
 | Preservar a voz. “Eu ia. Ia mesmo. Aí o ônibus furou.” | Eu ia. Ia mesmo. Aí o ônibus furou. | A repetição dá ênfase. |
 | Preparar para áudio. “Segundo a organização, foram 1.250 inscritos.” | Segundo a organização, foram mil duzentos e cinquenta inscritos. | A atribuição permanece na fala. |
@@ -102,9 +103,9 @@ Exemplos fictícios. A terceira coluna identifica o que merece conferência.
 - **Escopo.** Se o pedido for um diagnóstico, indique o problema e pare. Separe observações e dúvidas do texto pronto para copiar.
 - **Narração.** Escute o áudio final para conferir a pronúncia, o ritmo e o sentido. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
 
-## O que mudou na 4.36
+## O que mudou na 4.37
 
-A humanização de texto virou portão final de tudo: qualquer IA usando a SuperWriting passa todo texto escrito, postado ou entregue pela `human-writing` antes da entrega, inclusive recado curto, ajuste pontual, título, gancho, roteiro, descrição e diagnóstico, mesmo quando o texto parece limpo. Nenhum texto sai sem essa passagem. Ela devolve igual o que já está limpo, e as outras partes não re-humanizam. Para áudio, a ordem da 4.35 continua: humanização de texto primeiro, humanização de voz depois.
+Os exemplos de humanização e a régua de naturalidade foram reforçados contra cacoetes de IA clássica e de segunda onda ("Na prática?", "Simples assim.", travessão teatral, "; em contrapartida," e listas artificiais com rótulos em negrito). Todo o conjunto das seis skills foi enxugado para economizar tokens (-38% no total e -26% nos núcleos `SKILL.md`), com tetos de rota recalibrados nos manifestos e casos novos no eval da `human-writing`.
 
 ## Os 44 módulos de referência
 

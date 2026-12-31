@@ -1,34 +1,29 @@
 # Formatos
 
-Arquétipo é lente para pensar, não frase pronta, lista obrigatória nem rótulo visível. Abertura direta ou indicativa sem arquétipo é resultado válido e muitas vezes o melhor.
+Arquétipo é lente para pensar, nunca frase pronta nem rótulo visível. Abertura direta/indicativa sem arquétipo muitas vezes é a melhor. Ao comparar, varie o enfoque antes do fraseado; descarte arquétipo que exige prova, visual ou teste ausentes no material.
 
-Quando o pedido for comparar, varie o enfoque antes de variar o fraseado. Escolha pela prova disponível e pela dúvida real do público. Arquétipo que exige visual, prova, teste ou revelação que a peça não tem se descarta, mesmo em moda. Nunca invente dado ou cena para caber no formato.
-
-- **Indicativo:** assunto e para quem é, filtrando quem fica. Indicar não é resumir: desfecho aberto.
-- **Visual:** primeira imagem mostra conflito, resultado ou objeto fora do lugar; a fala nomeia sem descrever o que já se vê.
-- **Vidente:** futuro contra presente, previsão marcada como leitura com base mostrada.
-- **Experimentador:** teste real com critério visível. Sem teste, o formato não existe.
+- **Indicativo:** assunto e para quem é, sem resumir o desfecho.
+- **Visual:** primeira imagem mostra conflito/resultado/anomalia; fala nomeia sem descrever o óbvio.
+- **Vidente:** futuro contra presente, marcado como leitura com base mostrada.
+- **Experimentador:** teste real com critério visível.
 - **Professor:** conceito ou erro que o público quer dominar, só o que o material ensina.
-- **Investigador:** pergunta ou bastidor que a peça de fato apura e revela, com pista ou fonte.
-- **Contrário:** posição contra crença dominante real daquele público, defensável a peça inteira.
-- **Lista:** itens independentes com pagamento próprio; número vem da contagem real entregue.
-- **Problema:** dor atual e causa verdadeira nomeadas antes da saída; sem causa apurada, sem diagnóstico.
+- **Investigador:** pergunta ou bastidor apurado com pista/fonte.
+- **Contrário:** posição contra crença real do público, defensável a peça inteira.
+- **Lista:** itens independentes com pagamento próprio e contagem real.
+- **Problema:** dor atual e causa real antes da saída; sem causa apurada, sem diagnóstico.
 
-Modelar sem copiar: estude outliers do mesmo nicho separando blocos e ordem da previsão; substitua cada bloco por material, lente e prova próprios. Trocados os substantivos, se a promessa continua sendo a do outro, é cópia com roupa nova.
+Modelar sem copiar: extraia blocos e ordem da previsão de outliers do nicho e substitua por material, lente e prova próprios; se trocados os substantivos a promessa ainda é do outro, é cópia.
 
 ## Duas aberturas para a mesma pauta
 
-No exemplo fictício da multa, o recibo e a tela de cobrança estão disponíveis.
-
-- Para quem procura uma orientação prática, “Que documento resolveu a cobrança depois da devolução do livro?”
-- Para quem acompanha a história, “Ela devolveu o livro na segunda. Na sexta, a biblioteca ainda cobrava multa.”
-
-A pergunta serve a quem quer conferir o caso pelo recibo. A segunda frase situa o problema pelas datas. Nenhuma delas promete que toda biblioteca aceitará o mesmo documento.
+Caso da multa com recibo e tela de cobrança:
+- **Orientação prática:** “Que documento resolveu a cobrança depois da devolução do livro?”
+- **História:** “Ela devolveu o livro na segunda. Na sexta, a biblioteca ainda cobrava multa.” (nenhuma promete que toda biblioteca aceita o mesmo documento).
 
 ## Par contrário
 
-Material fraco com arquétipo forte em moda: abertura indicativa honesta vence Investigador sem revelação paga.
+Material fraco com arquétipo da moda: abertura indicativa honesta vence Investigador sem revelação paga.
 
 ## Conferência
 
-Formato escolhido pelo material, nenhum fato inventado para caber e molde não repetido entre peças do mesmo canal.
+Formato sustentado pelo material, zero fato inventado e sem molde repetido no canal.
