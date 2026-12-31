@@ -2,12 +2,12 @@
 
 <div align="center">
 
-[![Versão 4.40](https://img.shields.io/badge/vers%C3%A3o-4.40-17665e?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão 4.41](https://img.shields.io/badge/vers%C3%A3o-4.41-17665e?style=flat-square)](super-writing/CHANGELOG.md)
 [![Validação](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-17665e?style=flat-square)](https://agentskills.io/)
 [![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17665e?style=flat-square)](super-writing/LICENSE)
 
-**[Baixar o pacote 4.40](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
+**[Baixar o pacote 4.41](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.41/SuperWriting-4.41.zip)** · [Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Ver exemplos](#antes-e-depois) · [Histórico](super-writing/CHANGELOG.md)
 
 </div>
 
@@ -20,7 +20,7 @@ O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar r
 
 ## Instalação
 
-1. Baixe o [ZIP portátil da versão 4.40](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
+1. Baixe o [ZIP portátil da versão 4.41](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.41/SuperWriting-4.41.zip). Ele inclui os scripts compartilhados como arquivos comuns e funciona em sistemas sem links simbólicos.
 2. Extraia as seis pastas diretamente no diretório de skills do seu agente. Para atualizar uma instalação, guarde uma cópia das pastas antigas e substitua apenas as do SuperWriting.
 3. Abra uma nova sessão e experimente o pedido acima. No Codex, você também pode começar o pedido com `$human-writing`.
 
@@ -103,9 +103,9 @@ Exemplos fictícios. A terceira coluna identifica o que merece conferência.
 - **Escopo.** Se o pedido for um diagnóstico, indique o problema e pare. Separe observações e dúvidas do texto pronto para copiar.
 - **Narração.** Escute o áudio final para conferir a pronúncia, o ritmo e o sentido. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
 
-## O que mudou na 4.40
+## O que mudou na 4.41
 
-O tom padrão das seis skills foi fixado como **sério, simples e direto** (barrando didatismo infantil, papo de apresentador, relato emocional forçado e intimidade gratuita) e todos os exemplos banais de roteiro, gancho, fala e voz (lanterna, multa de biblioteca, arquivo na lixeira, "Ele chegou. Ele viu a casa.", "café esfriou") foram substituídos por casos reais e sóbrios (auditoria de custo em nuvem, cláusula contratual, incidente de sistema, margem operacional e orçamento).
+O padrão das seis skills é **linguagem natural, humana, simples e direta**, como a de bons jornalistas e oradores: assunto e fato cedo, quem faz o quê, palavra comum, termo difícil explicado e consequência dita sem rodeio. Clareza não é frieza nem palanque. Saíram o excesso de citações de oradores e a ideia de tom sério como padrão; exemplo serve para calibrar julgamento, não para encher a instrução.
 
 ## Os 44 módulos de referência
 

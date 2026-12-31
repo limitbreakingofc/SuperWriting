@@ -149,7 +149,7 @@ class TestDiagnostico422(unittest.TestCase):
                       "## Gate global: cinco perguntas",
                       "## Matriz de rigor por gênero",
                       "Sem amostra externa, extraia 3 a 5 sinais",
-                      "Português direto e vivo, sem gíria forçada",
+                      "linguagem natural, humana, simples e direta",
                       "sem reabrir etapa"):
             self.assertIn(marca, SKILL)
         self.assertNotIn("volta à peça dona", SKILL)

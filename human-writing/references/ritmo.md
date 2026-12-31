@@ -39,7 +39,7 @@ Par contrastivo completo:
 - **Antes (falso ritmo "humanizado"):** "Muita gente acha que revisar é só cortar palavras. Não é. Revisar é testar se cada frase se sustenta — sem muleta, sem enfeite, sem rodeio. Direto. Limpo. Sem enrolação."
 - **Depois:** "Muita gente acha que revisar é só cortar palavras, mas revisar é testar se cada frase se sustenta sem muleta, enfeite nem rodeio."
 - **Ganho:** saíram pausa teatral ("Não é." + travessão) e rajada vazia final, mantendo contraste e os três pontos.
-- **Não mexer:** "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." (uma obrigação por frase). Em discurso autoral, "Quanto a ela, discordar, sim. Divergir, sim. Descumprir, jamais. Afrontá-la, nunca. Traidor da Constituição é traidor da Pátria." e "Temos ódio à ditadura. Ódio e nojo." (Ulysses Guimarães, 1988) ficam intactas (ênfase real). Em "Escolhemos ir à Lua nesta década e fazer as outras coisas, não porque sejam fáceis, mas porque são difíceis." (John F. Kennedy, 1962, trad. direta), o contraste carrega razão concreta, não molde vazio.
+- **Não mexer:** "O prazo vence sexta. A multa é de 2%. O recurso cabe em dez dias." (uma obrigação por frase). Repetição e corte seco do autor ficam quando carregam ênfase real; contraste com razão concreta não é molde vazio.
 
 | fonte | mudança | decisão | por quê |
 |---|---|---|---|

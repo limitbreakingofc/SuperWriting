@@ -1,6 +1,13 @@
 # Changelog
 
-Versão atual **4.40** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.40/SuperWriting-4.40.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+Versão atual **4.41** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.41/SuperWriting-4.41.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+
+## 4.41
+
+- Padrão editorial corrigido nas seis partes e no `AGENTS.md`: **linguagem natural, humana, simples e direta**, como a de bons jornalistas e oradores, deixando claro ao público assunto e fato cedo, quem faz o quê, palavra comum, frase no tamanho da ideia, termo difícil explicado e consequência sem rodeio. Clareza não é frieza nem palanque: sem jargão, enfeite, gíria fabricada ou emoção emprestada.
+- Removidos o excesso de citações e exemplos de oradores nas referências de palavra, ritmo, orientação, respiração, abertura, jornalismo e argumentação. Exemplo calibra julgamento; não enche a instrução nem vira molde.
+- Mantidos o portão final da `human-writing` para todo texto e a ordem do áudio: humanização de texto sempre primeiro, humanização de voz depois.
+- Limite honesto: correção de princípio e enxugamento, sem nova avaliação cega com modelo.
 
 ## 4.40
 

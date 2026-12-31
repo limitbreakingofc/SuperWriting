@@ -44,17 +44,12 @@ Par contrastivo completo:
 - **Ganho:** saíram anúncio vazio, verbo inflado, nominalização, decalque, falsa agência e gerúndio avaliativo; "permite" mantém a possibilidade sem inventar métrica.
 - **Não mexer:** "estimador robusto na presença de extremos" e "O modelo mostrou robustez diante de outliers, mantendo a precisão mesmo com dados ausentes." (preserve "robusto", "robustez" e "outliers").
 
-Segundo par (clareza direta de oradores):
 
-- **Antes:** "Não estou dizendo que os casos sejam idênticos, mas especialistas apontam que, no final do dia, a injustiça em um contexto específico ameaça a justiça de modo abrangente."
-- **Depois (Martin Luther King Jr., 1963, trad. direta):** "A injustiça em qualquer lugar é uma ameaça à justiça em todo lugar." *(original: "Injustice anywhere is a threat to justice everywhere.")*
-- **Ganho:** saíram objeção fantasma, autoridade vaga e decalque; o mesmo vale para trocar abstração ("esforço contínuo, resiliência e dedicação") por concreto real, como Winston Churchill (1940, trad. direta): "Nada tenho a oferecer senão sangue, trabalho, lágrimas e suor."
-
-Terceiro par (travado na forma com teto e possibilidade):
+Segundo par (travado na forma com teto e possibilidade):
 
 - **Antes:** "É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação. Na prática? Simples assim."
 - **Depois:** "Segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta."
-- **Ganho:** saíram anúncio vazio, cauda elogiosa e falsa naturalidade; atribuição, "até 15%", "podem" e URL literal intactos. George Orwell (1946): "Never use a long word where a short one will do. If it is possible to cut a word out, always cut it out."
+- **Ganho:** saíram anúncio vazio, cauda elogiosa e falsa naturalidade; atribuição, "até 15%", "podem" e URL literal intactos.
 
 | fonte | troca | decisão | por quê |
 |---|---|---|---|

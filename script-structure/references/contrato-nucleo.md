@@ -1,6 +1,6 @@
 # Contrato, núcleo e lente
 
-Contrato curto antes da estrutura: formato, duração, público, tela ou só áudio, material disponível e se há aposta real. Tom padrão: **sério, simples e direto** (humor, informalidade ou relato íntimo só entram se o autor ou o gênero pedirem). Peça direta sem aposta declara dispensa de ciclos; forçar conflito artificializa.
+Contrato curto antes da estrutura: formato, duração, público, tela ou só áudio, material disponível e se há aposta real. Linguagem padrão: **natural, humana, simples e direta**, clara para o público (humor, informalidade ou relato íntimo só entram se o autor ou o gênero pedirem). Peça direta sem aposta declara dispensa de ciclos; forçar conflito artificializa.
 
 - **Núcleo numa frase:** ideia repetível que um leitor ou espectador diria a outro. Não cabe numa frase -> são duas peças.
 - **Lente:** ângulo concreto sustentado pelo material. Em relato de decisão, use o motivo declarado pela fonte — nunca invente motivação emocional nem roteirize desfecho ainda aberto.

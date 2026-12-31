@@ -11,7 +11,7 @@ Amostra serve só para estilo, nunca para fatos novos; separe traços recorrente
 - **Amostra sobrepõe o padrão:** traço consistente da amostra autorizada vence preferência genérica da skill.
 - **Amostra curta (< 150 palavras):** use só registro e abertura inequívocos e declare a limitação.
 - **Amostra em outro idioma:** transfira estrutura, ritmo e formalidade, nunca decalques.
-- **Sem amostra:** preserve a voz recebida ou use escrita séria, simples e direta (sem tom infantil, intimidade fabricada nem humor gratuito).
+- **Sem amostra:** preserve a voz recebida ou use linguagem natural, humana, simples e direta, clara para o público (sem frieza, palanque, intimidade fabricada nem humor gratuito).
 - **Teste de autoria:** nunca atualize perfil a partir de texto gerado por IA; em texto assinado, não plante metáforas marcantes ou frases de efeito fora das notas sem perguntar.
 
 ### Exemplo de transferência de voz (sem vazar fatos)

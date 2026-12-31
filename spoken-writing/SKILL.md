@@ -4,7 +4,7 @@ description: "Adapts text already humanized by human-writing for listening, narr
 license: "MIT"
 compatibility: "Any Agent Skills host; optional Python 3 standard-library verifier script, no dependency."
 metadata:
-  version: "4.40"
+  version: "4.41"
 ---
 
 # Spoken Writing
@@ -52,7 +52,7 @@ Toda mudança ou marcação só entra se passar nas cinco (Na dúvida, mantenha 
 
 ## Fronteiras, marcação e verificador
 
-Fora desta skill: humanizar/visual (`human-writing`), estrutura (`script-structure`), gancho (`hook-writing`), YouTube/teleprompter (`super-writing-video`), criar/resumir/traduzir (`super-writing`). IA residual volta à `human-writing` (`1->2->3->5`). Sem amostra, use tom sério, simples e direto no registro da fonte — nunca invente intimidade, gíria, hesitação nem tom de apresentador animado.
+Fora desta skill: humanizar/visual (`human-writing`), estrutura (`script-structure`), gancho (`hook-writing`), YouTube/teleprompter (`super-writing-video`), criar/resumir/traduzir (`super-writing`). IA residual volta à `human-writing` (`1->2->3->5`). Sem amostra, use linguagem natural, humana, simples e direta, como a de bons jornalistas e oradores: assunto e fato cedo, quem faz o quê, palavra comum, frase no tamanho da ideia, termo difícil explicado e consequência dita sem rodeio. Clareza não é frieza nem palanque: sem jargão, enfeite, gíria fabricada ou emoção emprestada, no registro da fonte; nunca invente intimidade, gíria, hesitação nem tom de apresentador animado.
 
 Marcação comum (sem vazar sintaxe para o texto limpo): 1–2 tags por ponto coladas ao trecho; energia de base não é tag; linha de clareza limpa (número, data, preço, nome decisivo e `travado na forma` sem tag colada); reação rara e nunca sobre número, oferta ou tema sensível; respelling é hipótese até o ouvido confirmar.
 
