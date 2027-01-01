@@ -31,9 +31,8 @@ o resumo mede nada e módulo "nunca lido" pode ser só módulo nunca registrado.
 Uso:
     travessia.py estado
     travessia.py ativar | desativar | apagar
-    travessia.py registrar --rota escrever --modulo voice --tokens-est 900 \\
-        --resultado aprovado
-    echo '{"rota":"escrever","modulos":["voice"]}' | travessia.py registrar --stdin
+    travessia.py registrar --rota ROTA [--modulo MODULO] [--tokens-est N] --resultado RESULTADO
+    travessia.py registrar --stdin
     travessia.py resumo [--grafo graph.json]
     travessia.py exportar [--grafo graph.json] [--saida agregado.json]
 
@@ -404,7 +403,7 @@ def _parser():
     p.add_argument("--rota")
     p.add_argument("--modulo", action="append", dest="modulos")
     p.add_argument("--secao", action="append", dest="secoes",
-                   help="seção lida, ex.: voice#amostra")
+                   help="seção lida no formato MODULO#SECAO")
     p.add_argument("--tokens-est", type=int)
     p.add_argument("--resultado", choices=RESULTADOS)
     p.add_argument("--caso-hash", help="hash hex do caso, nunca o caso")

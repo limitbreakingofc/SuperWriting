@@ -9,12 +9,6 @@ campos e literais travados na forma. Com --motor, valida compatibilidade da
 marcação, orçamento de tags, linha de clareza limpa, limite de bytes e, com
 --limpo, divergência de palavras entre texto limpo e versão marcada.
 
-Uso:
-  python3 verificar_falado.py texto.txt
-  python3 verificar_falado.py --sem-tela --inventario inv.json texto.txt
-  python3 verificar_falado.py --motor elevenlabs-v4 --limpo limpo.txt marcado.txt
-  cat texto.txt | python3 verificar_falado.py --json -
-
 Saída: 0 = sem erro (avisos exigem justificativa); 1 = erro; 2 = uso/leitura/schema.
 """
 import argparse

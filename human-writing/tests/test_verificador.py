@@ -5,7 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "verificar_travados.py"
 EVAL = ROOT / "tests" / "eval_human_writing.py"
 sys.path.insert(0, str(ROOT / "scripts"))
-from verificar_travados import comparar, validar_inventario  # noqa: E402
+from verificar_travados import CAMPOS, comparar, validar_inventario  # noqa: E402
 
 
 class TestVerificador(unittest.TestCase):
@@ -107,22 +107,21 @@ class TestVerificador(unittest.TestCase):
 
 
 class TestEval(unittest.TestCase):
-    def test_exemplos_do_readme(self):
-        fonte = (ROOT / "README.md").read_text(encoding="utf-8")
-        tabela = fonte.split("## Antes e depois", 1)[1].strip().split("\n\n", 1)[0]
+    def test_campos_do_inventario_conferem_com_o_verificador(self):
+        doc = (ROOT / "references" / "inventario.md").read_text(encoding="utf-8")
+        campos = [linha.split("`")[1] for linha in doc.splitlines() if linha.startswith("| `")]
+        self.assertCountEqual(campos, CAMPOS)
+
+    def test_casos_de_avaliacao_ficam_fora_das_instrucoes(self):
         casos = json.loads((ROOT / "tests" / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
-        fontes = {c["fonte"]: c for c in casos}
-        linhas = tabela.splitlines()[2:]
-        self.assertGreaterEqual(len(linhas), 2)
-        for linha in linhas:
-            antes, depois = (c.strip() for c in linha.strip("|").split("|"))
-            with self.subTest(antes=antes):
-                self.assertIn(antes, fontes)
-                for sinal in fontes[antes]["sinais"]:
-                    self.assertNotIn(sinal.casefold(), depois.casefold())
-                self.assertEqual(comparar(antes, depois), [])
-                if fontes[antes].get("limpo"):
-                    self.assertEqual(depois, antes)
+        self.assertTrue(casos)
+        for path in (ROOT / "README.md", ROOT / "SKILL.md", *(ROOT / "references").glob("*.md")):
+            texto = path.read_text(encoding="utf-8")
+            with self.subTest(path=path):
+                self.assertNotRegex(texto, r"(?im)^#{1,6} .*?(?:exemplos?|antes e depois|par contr)")
+                self.assertNotIn("```json", texto)
+                for caso in casos:
+                    self.assertNotIn(caso["fonte"], texto)
 
     def test_eval_vazio_nao_e_acerto(self):
         with tempfile.TemporaryDirectory() as d:

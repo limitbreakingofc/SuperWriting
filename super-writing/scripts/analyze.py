@@ -14,16 +14,14 @@ Uso:
 Sem arquivo (no modo padrão), lê da entrada padrão. Processamento local;
 só grava arquivo quando `-o` é pedido explicitamente com `--baseline`.
 Velocidades são inteiros positivos (palavras por minuto); durações em
-minutos com duas casas (150 palavras a 200 ppm = 0,75).
+minutos com duas casas.
 
 Convenção única: total, média e maior frase saem das mesmas unidades.
-Composto com hífen, valor (R$ 1.500), número com ponto/vírgula, versão
-(2.1.0), e-mail e URL contam como uma palavra cada; pontuação interna
+Composto com hífen, valor monetário, número com ponto/vírgula, versão, e-mail e URL contam como uma palavra cada; pontuação interna
 deles não encerra frase, a final que pertence ao texto encerra.
 Título ou linha sem pontuação final, separado por linha em branco,
 conta como uma unidade de leitura. Média = total / frases, uma casa.
---transcricao ignora só metadados reconhecidos ([00:00:03], blocos SRT e
-WebVTT) no cálculo da fala; horários ditos ("às 19:30") contam. Diversidade
+--transcricao ignora só metadados reconhecidos (marcas temporais e blocos de metadados SRT ou WebVTT) no cálculo da fala; horários ditos contam. Diversidade
 lexical preserva a identidade de cada valor/URL/e-mail protegido.
 
 Métricas estilométricas adicionais (v4.1):
@@ -58,7 +56,7 @@ Métricas estilométricas adicionais (v4.1):
 - --against / --baseline: comparação descritiva contra amostras do próprio autor.
 
 Limite conhecido: abreviação de pessoa no fim da frase seguida de maiúscula
-pode ser lida como continuação (ex.: "...falou com o Dr. Ele saiu.").
+pode ser lida como continuação.
 Estimativas de tempo ignoram pausas, atuação e edição.
 """
 import argparse, collections, decimal, json, pathlib, re, statistics, sys
@@ -239,7 +237,7 @@ def _frases_com_span(texto):
     Markdown que abre o bloco fica fora; marcador de lista vira espaço (mesmo
     comprimento, span intacto) para a primeira palavra do item não virar nome
     próprio interno. Pontos de URL, decimal, abreviação e ponto colado em
-    palavra (exemplo.com) não encerram frase.
+    palavra não encerram frase.
     """
     paragrafos = []
     # Mascara blocos cercados mantendo quebras de linha e comprimento exato
@@ -460,8 +458,7 @@ def _avaliacao(texto):
 # Menção numérica com valor e tipo: a comparação é por valor+tipo, não
 # pela grafia. Tipos: "numero", "percentual", "pontos_percentuais" e
 # "moeda:<código>". Percentual e pontos percentuais do mesmo valor são
-# compatíveis como diferença de forma (correção legítima, ex.: "queda de
-# 4%" -> "4 pontos percentuais"); número puro contra percentual/moeda e
+# compatíveis como diferença de forma. Número puro contra percentual/moeda e
 # troca de moeda continuam violação factual, para não mascarar invenção.
 _MOEDA_SIMBOLO = {"R$": "BRL", "US$": "USD", "$": "USD", "€": "EUR", "£": "GBP"}
 _MOEDA_PALAVRA = {"real": "BRL", "reais": "BRL", "dólar": "USD", "dólares": "USD",
@@ -1256,7 +1253,7 @@ def lint_texto(texto, publicado=False):
     tags_minusculas = [h for h in hashtags if len(h) >= 12 and h[1:] == h[1:].lower() and h[1:].isalpha()]
     if tags_minusculas:
         alertas.append({"regra": "hashtag_sem_capitalizacao", "itens": tags_minusculas,
-                        "sugestao": "capitalizar cada palavra da hashtag (#CinemaEmCasa)"})
+                        "sugestao": "capitalizar cada palavra da hashtag"})
     for m in TAXA_SUSPEITA.finditer(texto):
         trecho = m.group(0)
         if "ponto" not in trecho.lower():
@@ -1293,7 +1290,7 @@ META_SINAL_FRASE = {
     "frase_longa": ("forte", "media",
                     "quebrar onde o sujeito ou a ideia muda, não em fragmentos de efeito"),
     "sem_ancora": ("fraco", "media",
-                   "nomear fato verificável (nome, número, data, exemplo) ou cortar a afirmação solta"),
+                   "nomear fato verificável ou cortar a afirmação solta"),
     "nominalizacao_alta": ("fraco", "media",
                            "trocar substantivo abstrato pelo verbo da ação"),
     "conectivos_acumulados": ("fraco", "baixa",
@@ -1469,11 +1466,11 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--transcricao", action="store_true", help="ignora marcações de tempo SRT/WebVTT/[00:00:03]")
     ap.add_argument("--lint", action="store_true", help="inclui alertas objetivos de superfície editorial")
-    ap.add_argument("--publicado", action="store_true", help="com --lint, sinaliza datas relativas (hoje/amanhã)")
+    ap.add_argument("--publicado", action="store_true", help="com --lint, sinaliza datas relativas")
     ap.add_argument("--por-frase", action="store_true", help="aponta frase a frase sinais objetivos para edição cirúrgica")
     ap.add_argument("--inventario", metavar="ARQUIVO", help="extrai inventário factual nomeado (nomes, números, datas, negações, grau/alcance)")
     ap.add_argument("--limite-frase", type=inteiro_positivo, default=32, help="teto de palavras para marcar frase_longa em --por-frase")
-    ap.add_argument("--genero", metavar="NOME", help="compara métricas contra faixa editorial orientativa PT-BR (ex.: noticia, tecnico, email, roteiro_falado, ensaio)")
+    ap.add_argument("--genero", metavar="NOME", help="compara métricas contra faixa editorial orientativa PT-BR (consulte --listar-generos)")
     ap.add_argument("--listar-generos", action="store_true", help="lista os gêneros PT-BR disponíveis para --genero")
     ap.add_argument("--wpm-leitura", type=inteiro_positivo, default=200)
     ap.add_argument("--wpm-narracao", type=inteiro_positivo, default=150)

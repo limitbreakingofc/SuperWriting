@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """Valida sincronia integral entre arquivo do diretor e arquivo de narração.
 
-Uso: check_sync.py diretor.md narracao.md [--wpm N] [--json] [--detalhado]
+Uso: check_sync.py DIRETOR NARRACAO [--wpm N] [--json] [--detalhado]
      [--max-chars N] [--max-linhas N] [--hash-anterior HASH]
 Extrai as falas por cena do diretor e compara bloco a bloco com a narração,
 ignorando apenas marcações de leitura autorizadas ([pausa], [pronúncia: ...],
 negrito de ênfase). Bloqueia divergência no meio da cena, cenas faltantes e
 vazamento de marcação de produção na narração (ED-119, ED-124).
 
-Contrato opcional no arquivo do diretor (sem as marcações, nada muda):
-  Promessa [P1]: o que o gancho promete entregar   (cabeçalho ou cena)
-  Pagamento [P1]: onde a cena entrega a promessa   (dentro de uma cena)
-  Pergunta aberta [Q1]: dúvida que o bloco abre    (dentro de uma cena)
-  Fechamento [Q1]: onde a pergunta é respondida    (cena igual ou posterior)
-  Afirmação [A1]: fato afirmado. Fonte: origem conferível
+Contrato opcional no diretor, com um rótulo por linha seguido do
+identificador entre colchetes, dois-pontos e conteúdo. Registre Promessa
+no cabeçalho ou em cena e Pagamento em cena. Ligue Pergunta aberta a
+Fechamento na mesma cena ou em cena posterior. Registre Fonte: e a
+origem conferível na mesma linha de cada Afirmação.
 Promessa sem pagamento, pergunta sem fechamento, pagamento ou fechamento
 de id inexistente e afirmação sem fonte reprovam com código de saída 1.
 O id entre colchetes é opcional quando há uma promessa e uma pergunta só.

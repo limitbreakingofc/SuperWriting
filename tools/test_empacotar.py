@@ -12,6 +12,21 @@ import empacotar
 
 
 class TestPacote(unittest.TestCase):
+    def test_instalacao_sem_material_de_desenvolvimento(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destino = Path(tmp) / "skills.zip"
+            empacotar.empacotar(destino, empacotar.TODAS_IRMAS)
+            with ZipFile(destino) as pacote:
+                nomes = set(pacote.namelist())
+                for skill in empacotar.TODAS_IRMAS:
+                    for arquivo in ("SKILL.md", "LICENSE", "README.md", "agents/openai.yaml"):
+                        self.assertIn(f"{skill}/{arquivo}", nomes)
+                    for ref in (empacotar.ROOT / skill / "references").glob("*.md"):
+                        self.assertIn(f"{skill}/references/{ref.name}", nomes)
+                for nome in nomes:
+                    self.assertNotRegex(nome, r"/(tests/|research/|CHANGELOG|scripts/ci_check\.py)")
+                self.assertIn("super-writing-video/assets/narracao.html", nomes)
+
     def test_clone_sem_links_entrega_os_mesmos_arquivos(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

@@ -25,12 +25,7 @@ jobs:
           set -euo pipefail
           versao=$(python3 -c 'import sys; sys.path.insert(0, "super-writing/scripts"); from ci_check import versao_de; print(versao_de("super-writing"))')
           [[ "$TAG" == "v$versao" && "$versao" =~ ^[0-9]+(\.[0-9]+)+$ ]]
-          python3 tools/empacotar.py "SuperWriting-$versao.zip"
-          python3 -m zipfile -e "SuperWriting-$versao.zip" "$RUNNER_TEMP/skills"
-      - name: Validar os arquivos extraídos
-        run: |
-          cd "$RUNNER_TEMP/skills"
-          python3 super-writing/scripts/ci_check.py --ci --with-sibling --strict-version
+          python3 tools/empacotar.py "SuperWriting-$versao.zip" --validar
       - name: Anexar à versão existente sem substituir arquivos
         env:
           GH_TOKEN: ${{ github.token }}

@@ -14,12 +14,6 @@ Regras do contrato (a saída entra no contexto de quem chama; código, não):
   devolver o hash anterior e ele for igual, a saída é só
   ``sem mudança <hash>``.
 
-Uso típico:
-    from contrato_saida import formatar_violacoes, violacao
-    print(formatar_violacoes(
-        [violacao("titulo_longo", "titulo", "92 caracteres", nivel="aviso")],
-        conteudo=titulo, hash_anterior=anterior))
-
 Só biblioteca padrão, sem rede e sem escrita em disco.
 """
 import hashlib
@@ -73,7 +67,7 @@ def formatar_violacoes(violacoes, max_chars=MAX_CHARS_PADRAO,
 
     ``conteudo`` (str/bytes) é a base do hash do delta; sem ele, o hash é
     das violações deduplicadas. ``cabecalho`` opcional ocupa uma linha e
-    conta no teto (ex.: nota final de um painel). Levanta ValueError para
+    conta no teto. Levanta ValueError para
     teto impossível de cumprir junto do rodapé obrigatório.
     """
     if not isinstance(max_chars, int) or max_chars < MIN_CHARS:

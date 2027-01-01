@@ -32,8 +32,8 @@ class TestNeuroConforto(unittest.TestCase):
         self.assertIn("nunca como promessa", self.psy)
 
     def test_sem_pseudociencia_nem_garantia(self):
-        self.assertIn("Dopamina não é botão", self.psy)
-        self.assertIn("nenhum princípio acima autoriza pseudociência",
+        self.assertIn("Evite atribuir efeitos automáticos", self.psy)
+        self.assertIn("Nenhum princípio acima autoriza pseudociência",
                       self.psy)
         self.assertIn("não garante clique, venda, retenção nem conforto",
                       self.psy)
@@ -74,7 +74,7 @@ class TestNeuroAprofundado(unittest.TestCase):
                       "lacuna de informação específica com bordas",
                       "Querer continuar não é gostar",
                       "emoção que seleciona", "não é selo de verdade",
-                      "ocitocina da história"):
+                      "Qualquer ganho quantificado exige medição"):
             self.assertIn(marca, self.psy)
 
     def test_fala_aprofundada(self):

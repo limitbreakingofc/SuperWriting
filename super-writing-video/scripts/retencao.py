@@ -2,9 +2,9 @@
 """Lê CSV de retenção exportado do YouTube Studio e reporta quedas honestas.
 
 Uso:
-  retencao.py retencao.csv [--duracao SEG] [--marcos marcos.txt] [--quedas N]
-  retencao.py retencao.csv --notas notas.md --canal "Nome do canal" --video "Título ou id"
-  retencao.py --ler-notas notas.md [--ultimas N]
+  retencao.py CSV [--duracao SEG] [--marcos ARQUIVO] [--quedas N]
+  retencao.py CSV --notas ARQUIVO --canal CANAL --video VIDEO
+  retencao.py --ler-notas ARQUIVO [--ultimas N]
 
 Formato esperado do CSV (cabeçalhos PT ou EN, separador , ; ou tab):
   coluna de tempo: segundos ("Tempo (s)", "Segundos", "Time (seconds)"),
@@ -32,7 +32,7 @@ def _norm(texto):
     return "".join(c for c in t if not unicodedata.combining(c)).strip()
 
 def _numero(valor):
-    """Converte '45,2%', '0.45', '1.234,5' ou '90' em float; None se falhar."""
+    """Converte números e percentuais com vírgula ou ponto em float. Retorna None se falhar."""
     if valor is None:
         return None
     s = str(valor).strip().replace("%", "").strip()

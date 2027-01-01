@@ -73,7 +73,7 @@ class TestEstrutura(unittest.TestCase):
     def test_palavra_integrada(self):
         txt = (ROOT / "references" / "palavra.md").read_text(encoding="utf-8")
         self.assertTrue(txt.startswith("# Palavra: depois do inventário, só no livre"))
-        for marca in ("troca válida ⇔ ganho nomeável", "desligamento", "falsa agência",
+        for marca in ("troca válida ⇔ ganho nomeável", "conotação", "falsa agência",
                       "voz de assistente"):
             self.assertIn(marca, txt)
         self.assertIn("references/palavra.md", SKILL)
@@ -119,20 +119,20 @@ class TestTriggers(unittest.TestCase):
 
 
 class TestCoerenciaEntrePecas(unittest.TestCase):
-    def test_mapa_schema_exemplos_e_verificador(self):
+    def test_mapa_schema_e_verificador(self):
         for marca in ("## Mapa", "[1 inventário]", "[5 sentido]",
                       "correção mínima no trecho", "diagnóstico: inventário curto",
                       "verificar_travados.py", "Abra só a referência da peça"):
             self.assertIn(marca, SKILL)
         inv = (ROOT / "references" / "inventario.md").read_text(encoding="utf-8")
-        for marca in ("schema fechado", '"marca": "travado na forma"',
+        for marca in ("schema fechado", "`marca`", "`travado na forma`", "`literal`", "`null`",
                       "Campo extra", "verificar_travados.py"):
             self.assertIn(marca, inv)
         for nome in ("palavra", "ritmo", "visual", "sentido"):
             txt = (ROOT / "references" / f"{nome}.md").read_text(encoding="utf-8")
-            self.assertIn("Par contrastivo completo", txt, nome)
-            self.assertIn("**Não mexer:**", txt, nome)
-            self.assertIn("**Ganho:**", txt, nome)
+            self.assertNotIn("Par contrastivo completo", txt, nome)
+            self.assertNotIn("**Não mexer:**", txt, nome)
+            self.assertNotIn("**Ganho:**", txt, nome)
 
     def test_nucleo_proporcional_e_fronteira(self):
         for marca in ("peça sem objeto pula", "aponta o padrão -> para",
@@ -154,7 +154,7 @@ class TestDiagnostico422(unittest.TestCase):
             self.assertIn(marca, SKILL)
         self.assertNotIn("volta à peça dona", SKILL)
 
-    def test_referencias_sem_redundancia_e_com_casos(self):
+    def test_referencias_sem_redundancia_e_com_regras(self):
         textos = {n: (ROOT / "references" / f"{n}.md").read_text(encoding="utf-8")
                   for n in ("inventario", "palavra", "ritmo", "visual", "sentido")}
         for nome, txt in textos.items():
@@ -163,8 +163,8 @@ class TestDiagnostico422(unittest.TestCase):
             self.assertLess(len(txt.splitlines()), 115, nome)
         for nome in ("palavra", "ritmo", "visual", "sentido"):
             self.assertIn("Vale o gate global", textos[nome], nome)
-        self.assertIn("cenário contemporâneo", textos["ritmo"])
-        self.assertIn('falso ritmo "humanizado"', textos["ritmo"])
+        self.assertIn("Frase sobrecarregada", textos["ritmo"])
+        self.assertIn('Evite alternâncias mecânicas', textos["ritmo"])
         self.assertIn("listagem negativa teatral", textos["ritmo"])
         self.assertIn("falsa naturalidade", textos["palavra"])
         self.assertIn("objeção fantasma", textos["palavra"])
@@ -172,10 +172,10 @@ class TestDiagnostico422(unittest.TestCase):
         self.assertIn("autoridade emprestada", textos["palavra"])
         self.assertIn("rótulo em negrito", textos["visual"])
         self.assertIn("título repetido na primeira frase", textos["visual"])
-        self.assertIn("https://app.exemplo.com/beta", textos["palavra"])
-        self.assertIn("outliers", textos["palavra"])
-        self.assertIn("É vedado o compartilhamento de credenciais", textos["inventario"])
-        self.assertIn("prazo oficial continua indefinido", textos["sentido"])
+        self.assertIn("não invente referente", textos["palavra"])
+        self.assertIn("termos técnicos exatos", textos["palavra"])
+        self.assertIn("vínculo entre condição e ação", textos["inventario"])
+        self.assertIn("quantificador, certeza e grau", textos["sentido"])
         self.assertIn("correção local mínima", textos["sentido"])
         self.assertNotIn("volta à peça dona", textos["sentido"])
 

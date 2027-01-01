@@ -6,12 +6,7 @@ e meio), níveis de confirmação (observação -> tendência -> regra fixa) e o
 baseline quantitativo de scripts/analyze.py, exportando um resumo compacto
 (~150-250 tokens) reutilizável entre sessões sem reenviar amostras longas.
 
-Uso:
-  voice_profile.py criar --nome "Autor" [--amostras a1.txt a2.txt] -o perfil.json
-  voice_profile.py atualizar perfil.json --regra-fixa "..." --evitar "..."
-  voice_profile.py promover perfil.json --texto "..." --para regra_fixa
-  voice_profile.py prompt perfil.json [--meio email]
-  voice_profile.py comparar perfil.json rascunho.txt [--json]
+Consulte --help para os comandos de criação, edição e comparação de perfis.
 
 Regra de segurança editorial: nunca alimente --amostras com textos gerados
 pela própria IA; use apenas amostras humanas autorizadas pelo autor.

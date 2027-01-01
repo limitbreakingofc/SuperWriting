@@ -25,17 +25,6 @@ Modelos `gemini-3.8-flash-tts` e `gemini-3.8-flash-lite-tts` (`v1beta`). **Sem S
 - **Eventos inline:** `<short pause>`, `<long pause>`, `<sigh>`, `<gasp>`, `<cough>`.
 - **Multi-speaker:** `speech_config.speakers` + turnos com `speech_metadata.speaker`. **Ênfase:** caixa alta só na palavra da fonte, com pontuação. Teste primeiro sem estilo; hesitação só se vier do autor.
 
-## Exemplos
-
-| intenção | Cloud Chirp (Rota 1) | Gemini Cloud (Rota 2) | Gemini 3.8 API (Rota 3) |
-|---|---|---|---|
-| pausa antes da conclusão | `O prazo fechou. <break time="700ms"/> Ninguém pediu revisão.` | `O prazo fechou. [short pause] Ninguém pediu revisão.` | `O prazo fechou. <long pause> Ninguém pediu revisão.` |
-| ênfase em "nunca" | `Ele <prosody rate="92%">nunca</prosody> confirmou a venda.` | `Ele NUNCA confirmou a venda.` | `Ele NUNCA confirmou a venda.` |
-| nome ambíguo | `<phoneme alphabet="ipa" ph="...">nome</phoneme>` testado | grafia falável testada | grafia falável testada |
-| estilo / multi-speaker | voz + `<prosody>` | `prompt` curto + alias | `speech_metadata.style` + `speaker` |
-
-Par contrário: `<short pause>` na Rota 2 ou `[short pause]` na Rota 3 quebram contratos; SSML/`<emphasis>` sem suporte viram marcação morta. Sem intenção declarada, entregue o texto limpo igual.
-
 ## Conferência
 
-Rota/modelo/voz nomeados, sintaxe exclusiva, orçamento e linha de clareza respeitados, palavras iguais ao limpo, bytes em fronteira de frase e `verificar_falado.py --motor <rota> --limpo limpo.txt marcado.txt`.
+Rota/modelo/voz nomeados, sintaxe exclusiva, orçamento e linha de clareza respeitados, palavras iguais ao limpo, bytes em fronteira de frase e validação por `verificar_falado.py` com `--motor` e `--limpo`.

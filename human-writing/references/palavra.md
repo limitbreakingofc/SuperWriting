@@ -8,55 +8,31 @@ troca válida ⇔ ganho nomeável ∧ sentido igual ∧ referente igual ∧ regi
 
 ## Disparo e delta do gate
 
-Sinal forte dispara sozinho (anúncio vazio, decalque estranho, gerúndio avaliativo vazio, voz de assistente, falsa naturalidade, objeção fantasma, autoridade vaga). Palavra isolada só dispara com vizinho forte. Vale o gate global (`SKILL.md`): hedge de certeza ("talvez") é grau travado; conotação conta ("desligamento" ≠ "demissão"); palavra comum vence sinônimo raro, mas termo técnico exato/definido, marca e avaliação do autor ficam ("robusto" em estatística, "ecossistema" em biologia); respeite a variedade do autor.
+Anúncio vazio, decalque estranho, gerúndio avaliativo vazio, voz de assistente, falsa naturalidade, objeção fantasma ou autoridade vaga justificam revisão. Uma palavra isolada só justifica revisão quando há outro sinal forte próximo. Vale o gate global (`SKILL.md`). Preserve o grau de certeza, a conotação, o registro, a variedade linguística do autor, os termos técnicos exatos, as definições, as marcas e a avaliação do autor. Prefira palavras comuns quando forem equivalentes.
 
 ## Problemas e correção
 
 | problema no livre | correção | limite |
 |---|---|---|
-| genérico sem referente ("ecossistema", "jornada", "cenário") | nomeie o referente da fonte ou corte | não inventar referente |
-| verbo inflado ("alavancar", "potencializar", "viabilizar") | verbo exato (aumentar, acelerar, permitir) | não afirmar fato consumado |
-| nominalização vazia ("realizar a otimização de") | verbo da ação ("otimizar") | não inventar ator/obrigação |
-| evitação de cópula ("serve como testemunho", "ergue-se como") | "é", "tem" ou verbo exato | mantenha se afirmar função real |
-| anúncio vazio ("vale ressaltar", "é importante destacar") | corte e diga direto | preserve relação ou ênfase real |
-| qualificador vago ("relevante", "adequado", "robusto" solto) | equivalente no mesmo grau ou fato da fonte | não rebaixar avaliação do autor |
-| decalque ("endereçar um problema", "no final do dia") | forma natural do idioma | termo técnico/marca ficam ("deploy", "commit") |
+| genérico sem referente | nomeie o referente da fonte ou corte | não invente referente |
+| verbo inflado | escolha o verbo exato | preserve a distinção entre possibilidade e realização |
+| nominalização vazia | use o verbo da ação | não invente ator nem obrigação |
+| rodeio para evitar a cópula | simplifique a construção | mantenha a expressão se indicar função real |
+| anúncio vazio | corte o anúncio e diga o ponto | preserve relação ou ênfase real |
+| qualificador vago | procure equivalente ou fato da fonte | preserve o grau da avaliação |
+| decalque | use a forma natural do idioma | preserve termo técnico e marca |
 | rodízio de sinônimos / abstratos empilhados | um termo por conceito; desmonte nomeando relação | retomada clara e termo definido ficam |
-| gerúndio avaliativo vazio (", destacando compromisso robusto") | corte cauda livre; avaliação real vai em frase simples | gerúndio com dado/ação fica ("reduzindo de 480 ms para 190 ms") |
-| paralelismo negativo vazio ("não é sobre X, é sobre Y") | diga a relação direto com o fato | soma não vira insuficiência; prioridade não vira exclusão |
-| falsa agência ("os dados nos dizem", "a decisão emerge") | ator humano da fonte ou fato direto | não inventar ator ausente |
-| frase portátil ou tautologia ("busca excelência", "esse detalhe importa") | teste do nome trocado: se cabe em qualquer assunto, corte ou use fato da fonte | sem fato, encolha sem enchimento |
-| metáfora gasta ("divisor de águas", "mover o ponteiro") | efeito literal da fonte | metáfora autoral concreta fica |
+| gerúndio avaliativo vazio | corte o trecho livre e mantenha a avaliação real | preserve gerúndio com dado ou ação |
+| paralelismo negativo vazio | diga a relação diretamente | preserve soma, insuficiência, prioridade e exclusão como relações distintas |
+| falsa agência | nomeie o agente da fonte ou descreva o fato diretamente | não invente ator ausente |
+| frase portátil ou tautologia | corte o que couber em qualquer assunto ou recupere um dado da fonte | sem enchimento |
+| metáfora gasta | descreva o efeito presente na fonte | preserve a metáfora autoral concreta |
 | resumo abstrato apagando cena da fonte | use gesto, fala ou pensamento da fonte; nome do lugar basta | não inventar âncora ausente |
-| voz de assistente ("Ótima pergunta", "Em suma, fica evidente") | corte abertura/fecho servil | saudação real de carta/e-mail fica |
-| falsa naturalidade ("Na prática?", "Simples assim.", "Olha," plantado) | diga direto no registro do autor | preserve se vier da voz do autor |
-| objeção fantasma ("não estou dizendo que...", "não me entenda mal") | corte o adversário imaginário e diga o ponto | mantenha objeção real respondida |
-| tríade forçada ("inovação, agilidade e excelência") | corte o 3º item redundante (dois reais vencem três inflados) | mantenha três itens distintos da fonte |
-| autoridade emprestada vaga ("especialistas dizem", "estudos mostram") | nomeie a fonte da base ou corte o apelo vazio | nunca invente estudo nem apague atribuição real |
-| metatexto sobre o documento ("a tabela abaixo compara...", "o restante deste texto...") | fale direto do assunto | preserve método necessário para ler o dado |
-
-## Exemplos
-
-Par contrastivo completo:
-
-- **Antes:** "Vale ressaltar que a atualização viabiliza a realização da redução do tempo de resposta no suporte, endereçando um gargalo crítico que os dados nos dizem afetar o atendimento, destacando nosso compromisso robusto com a qualidade."
-- **Depois:** "A atualização permite ao suporte reduzir o tempo de resposta e enfrentar um gargalo crítico apontado pelos dados do atendimento."
-- **Ganho:** saíram anúncio vazio, verbo inflado, nominalização, decalque, falsa agência e gerúndio avaliativo; "permite" mantém a possibilidade sem inventar métrica.
-- **Não mexer:** "estimador robusto na presença de extremos" e "O modelo mostrou robustez diante de outliers, mantendo a precisão mesmo com dados ausentes." (preserve "robusto", "robustez" e "outliers").
-
-
-Segundo par (travado na forma com teto e possibilidade):
-
-- **Antes:** "É importante ressaltar que, segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta, o que demonstra nosso compromisso inabalável com a inovação. Na prática? Simples assim."
-- **Depois:** "Segundo o relatório oficial, até 15% dos usuários podem ter acesso antecipado ao recurso em https://app.exemplo.com/beta."
-- **Ganho:** saíram anúncio vazio, cauda elogiosa e falsa naturalidade; atribuição, "até 15%", "podem" e URL literal intactos.
-
-| fonte | troca | decisão | por quê |
-|---|---|---|---|
-| "a solução alavanca resultados no ecossistema digital" | "a solução aumenta vendas nas lojas on-line" | só com fonte | sem fonte, são fato novo |
-| "a revisão viabilizou a contratação" | "a revisão permitiu contratar" | aprova | mantém condição ("contratamos" afirma fato consumado) |
-| "foi um marco para a empresa" | "foi um passo para a empresa" | reprova | rebaixa avaliação do autor |
-| "o relatório foi publicado ontem" | "publicaram o relatório ontem" | reprova sem ator | voz ativa inventa ator |
-| "além disso, o custo caiu" | "o custo também caiu" | aprova | preserva soma |
+| voz de assistente | corte a abertura ou o fecho servil | preserve a saudação genuína de carta ou e-mail |
+| falsa naturalidade | diga o ponto no registro do autor | preserve as marcas da voz original |
+| objeção fantasma | corte o adversário imaginário e diga o ponto | mantenha a resposta a uma objeção real |
+| tríade forçada | elimine redundâncias | mantenha os itens distintos da fonte |
+| autoridade emprestada vaga | nomeie a fonte disponível ou corte o apelo vazio | nunca invente estudo nem apague atribuição real |
+| metatexto sobre o documento | trate diretamente do assunto | preserve instruções necessárias para interpretar os dados |
 
 Proibido sinônimo raro por raridade, gíria forçada, erro plantado e variação artificial.

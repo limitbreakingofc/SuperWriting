@@ -1,10 +1,10 @@
 # Identidade verbal e voz
 
-Consultar com amostra do autor ou pedido de preservar/calibrar voz. Dispensar em texto de serviço direto sem amostra. Para entrevista, perfil CLI ou tabela de gêneros, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~637 tokens est. fora da rota).
+Consultar com amostra do autor ou pedido de preservar/calibrar voz. Dispensar em texto de serviço direto sem amostra. Para entrevista, perfil CLI ou tabela de gêneros, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~624 tokens est. fora da rota).
 
 ## Três camadas e calibração por amostra
 
-Adapte a embalagem ao meio, preserve tese e voz de base: **perspectiva intelectual** (teses e distinções), **estilo observável** (ritmo, pontuação, vocabulário, humor, formalidade) e **meio** (e-mail, artigo, roteiro, proposta).
+Adapte a embalagem ao meio, preserve tese e voz de base: **perspectiva intelectual** (teses e distinções), **estilo observável** (ritmo, pontuação, vocabulário, humor, formalidade) e **meio** (formato e canal).
 
 Amostra serve só para estilo, nunca para fatos novos; separe traços recorrentes de cacoete isolado.
 - **Mesma pessoa, registros diferentes:** ajuste formalidade ao canal sem repetir bordões nem virar caricatura.
@@ -13,12 +13,6 @@ Amostra serve só para estilo, nunca para fatos novos; separe traços recorrente
 - **Amostra em outro idioma:** transfira estrutura, ritmo e formalidade, nunca decalques.
 - **Sem amostra:** preserve a voz recebida ou use linguagem natural, humana, simples e direta, clara para o público (sem frieza, palanque, intimidade fabricada nem humor gratuito).
 - **Teste de autoria:** nunca atualize perfil a partir de texto gerado por IA; em texto assinado, não plante metáforas marcantes ou frases de efeito fora das notas sem perguntar.
-
-### Exemplo de transferência de voz (sem vazar fatos)
-
-- *Amostra:* "O relatório atrasou de novo. A cobrança do cliente, claro, não."
-- *Rascunho:* "O orçamento aprovado sofreu uma redução significativa, porém, previsivelmente, o escopo das entregas permaneceu inalterado."
-- *Calibrada:* "O orçamento encolheu. O escopo das entregas, claro, não." (relatório/cobrança ficaram fora; não transforme a construção em bordão).
 
 ## Tom sóbrio e situações delicadas
 

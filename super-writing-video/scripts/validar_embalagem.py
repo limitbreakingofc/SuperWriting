@@ -2,8 +2,8 @@
 """Valida mecanicamente título, texto de miniatura, capítulos e descrição.
 
 Uso:
-  validar_embalagem.py --titulo "..." --miniatura "..." [--estrito] [--json]
-  validar_embalagem.py --descricao descricao.md [--capitulos capitulos.txt]
+  validar_embalagem.py --titulo TITULO --miniatura TEXTO [--estrito] [--json]
+  validar_embalagem.py --descricao ARQUIVO [--capitulos ARQUIVO]
   [--max-chars N] [--max-linhas N] [--hash-anterior HASH] [--detalhado]
 
 Erros são regras da plataforma que quebram a peça em silêncio (capítulo que

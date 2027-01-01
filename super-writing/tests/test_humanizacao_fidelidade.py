@@ -64,7 +64,8 @@ class TestRegrasDeFidelidadeFina(unittest.TestCase):
                       self.nucleo)
 
     def test_polaridade_da_posicao_preservada(self):
-        self.assertIn("não é apenas X, é Y", self.nucleo)
+        self.assertIn("polaridade da posição do autor", self.nucleo)
+        self.assertIn("distinção entre adição e insuficiência", self.nucleo)
 
     def test_registro_manda_na_pessoa_gramatical(self):
         self.assertIn("aviso formal ou institucional", self.nucleo)

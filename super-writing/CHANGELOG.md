@@ -1,6 +1,11 @@
 # Changelog
 
-Versão atual **4.41** · [Baixar as seis skills](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.41/SuperWriting-4.41.zip) · [Guia de instalação](https://github.com/limitbreakingofc/SuperWriting#instalação)
+## 4.42 em revisão
+
+- Retiramos os exemplos de redação, as comparações prontas e os modelos preenchidos das instruções, referências, guias e mensagens de ajuda das seis skills.
+- O teleprompter abre vazio para novos roteiros e permite recuperar rascunhos salvos.
+- O ZIP de instalação leva só os arquivos de uso. Os testes, os relatórios de pesquisa e o histórico ficam no repositório. A validação executa os testes numa cópia temporária do pacote extraído.
+- Esta revisão ainda não mede o efeito da retirada dos exemplos na qualidade da escrita.
 
 ## 4.41
 

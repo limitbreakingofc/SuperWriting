@@ -19,6 +19,18 @@ def carregar(skill, script):
 
 
 class Integracao(unittest.TestCase):
+    def test_instrucoes_sem_demonstracoes_editoriais(self):
+        ci = carregar("super-writing", "ci_check")
+        for nome in ci.TODAS_IRMAS:
+            pasta = RAIZ / nome
+            for arquivo in (pasta / "SKILL.md", pasta / "README.md",
+                            *pasta.glob("references/*.md")):
+                with self.subTest(arquivo=arquivo.relative_to(RAIZ)):
+                    texto = arquivo.read_text(encoding="utf-8")
+                    self.assertNotRegex(texto, r"(?im)^#{1,6}\s+.*\b(exemplos?|antes e depois|demonstraç(?:ão|ões))\b")
+                    self.assertNotRegex(texto, r"(?im)^\|\s*(?:antes|pedido e fonte)\s*\|\s*(?:depois|saída)\s*\|")
+                    self.assertNotRegex(texto, r"(?i)\b(?:por exemplo|exemplos?\s*:|ex\.:)")
+
     def test_inventario_e_rotas_das_duas_entradas(self):
         nomes = {p.parent.name for p in RAIZ.glob("*/SKILL.md")}
         for nome, entrada in (("super-writing", "argumento"),

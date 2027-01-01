@@ -1,9 +1,9 @@
 {
  "versao": 1,
  "orcamento": {
-  "teto_rota_simples_tokens_est": 3350,
-  "teto_rota_completa_tokens_est": 3850,
-  "justificativa": "Estimativa por caracteres/3,8 após revisão geral. Maior rota simples: efeito_psicologico (~3090 tokens). Maior rota completa: calibrar_voz com perfil_ou_generos (~3580 tokens). Margem aproximada de 8%."
+  "teto_rota_simples_tokens_est": 3220,
+  "teto_rota_completa_tokens_est": 3670,
+  "justificativa": "Estimativa por caracteres/3,8 com margem de 8%. A maior rota simples é efeito_psicologico (~2983 tokens) e a maior completa é calibrar_voz com perfil_ou_generos (~3397 tokens)."
  },
  "entradas": {
   "ajuste_local": [],
@@ -81,7 +81,8 @@
   "journalism": {
    "caminho": "references/journalism.md",
    "finalidade": "texto jornalístico",
-   "quando": "notícia ou reportagem"
+   "quando": "notícia ou reportagem",
+   "leitura_direta": true
   },
   "argumentation": {
    "caminho": "references/argumentation.md",

@@ -2,12 +2,11 @@
 """Pontua um gancho em português por painel de critérios, pelo elo mais fraco.
 
 Uso:
-  pontuar_gancho.py "texto do gancho" [--nao-aplica especificidade]
-                     [--nota-manual contraste=2] [--json]
-  pontuar_gancho.py "texto" --registrar registro.json --resultado 1.8
-                     --janela 7 [--video "título ou id"] [--data AAAA-MM-DD]
-  pontuar_gancho.py --calibrar registro.json [--janela 7]
-  pontuar_gancho.py "texto" --conciso [--max-chars N] [--max-linhas N]
+  pontuar_gancho.py TEXTO [--nao-aplica CRITERIO] [--nota-manual CRITERIO=NOTA] [--json]
+  pontuar_gancho.py TEXTO --registrar ARQUIVO --resultado VALOR
+                     --janela DIAS [--video VIDEO] [--data AAAA-MM-DD]
+  pontuar_gancho.py --calibrar ARQUIVO [--janela DIAS]
+  pontuar_gancho.py TEXTO --conciso [--max-chars N] [--max-linhas N]
                      [--hash-anterior HASH]  (só critérios abaixo de 2, com teto)
 
 Critérios (0 ausente ou falho, 1 parcial, 2 forte): sujeito, ação, estado
@@ -288,7 +287,7 @@ def calibrar(registros, janela=None):
     base.update({"spearman": round(rho, 3), "pearson": round(r, 3)})
     if rho is None or rho < 0.2:
         return {**base, "veredito": "não separa",
-                "detalhe": "neste canal e nesta amostra a nota não separa acerto de erro; aposente a nota como número e use só o diagnóstico por critério, ou recalibre os critérios com os exemplos reais"}
+                "detalhe": "neste canal e nesta amostra a nota não separa acerto de erro; aposente a nota como número e use só o diagnóstico por critério, ou recalibre os critérios com os dados reais"}
     return {**base, "veredito": "separa nesta amostra",
             "detalhe": "a nota acompanha o resultado registrado até aqui; continue conferindo a cada leva, sem transformar isso em promessa para o próximo vídeo"}
 
@@ -352,7 +351,7 @@ def main():
     ap = argparse.ArgumentParser(description="Painel de gancho pelo elo mais fraco, com calibração no próprio canal.")
     ap.add_argument("gancho", nargs="?", help="texto do gancho entre aspas")
     ap.add_argument("--nao-aplica", default="", help="critérios sem material no tema, separados por vírgula")
-    ap.add_argument("--nota-manual", action="append", default=[], help="correção de quem escreve, ex.: contraste=2")
+    ap.add_argument("--nota-manual", action="append", default=[], help="correção de quem escreve no formato CRITERIO=NOTA")
     ap.add_argument("--registrar", help="arquivo JSON de registro do canal (append)")
     ap.add_argument("--resultado", type=float, help="resultado medido do vídeo, na métrica do usuário")
     ap.add_argument("--janela", type=int, choices=(7, 28), help="janela do resultado em dias")

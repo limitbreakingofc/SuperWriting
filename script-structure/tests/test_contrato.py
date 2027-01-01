@@ -8,7 +8,10 @@ class T(unittest.TestCase):
   refs=sorted(p.name for p in (ROOT/"references").glob("*.md"))
   self.assertEqual(refs,["conferencia.md","contrato-nucleo.md","esqueleto-ciclos.md","imagem-fechamento.md"])
   for r in refs:
-   t=(ROOT/"references"/r).read_text(encoding="utf-8"); self.assertIn("Par contrário",t); self.assertIn("## Conferência",t); self.assertLess(len(t.split()),1200)
+   t=(ROOT/"references"/r).read_text(encoding="utf-8")
+   self.assertNotRegex(t, r"(?im)^#+\s+(?:Par contrário|Exemplo)")
+   self.assertIn("## Conferência",t)
+   self.assertLess(len(t.split()),1200)
  def test_verificador(self):
   with tempfile.NamedTemporaryFile("w",suffix=".md",delete=False,encoding="utf-8") as f: f.write("Promessa [P1]: x\n"); nome=f.name
   r=subprocess.run([sys.executable,str(ROOT/"scripts/verificar_estrutura.py"),nome],capture_output=True,text=True)

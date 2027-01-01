@@ -643,8 +643,7 @@ def main(argv=None):
                   "--budget imprime o orçamento de tokens; --ci emite "
                   "anotações do GitHub Actions. Sem rede, exceto com "
                   "--check-external-links. Códigos de saída: 0 válido; "
-                  "1 grafo reprovado; 2 argumento inválido. "
-                  "Exemplo: python3 scripts/validate_graph.py --budget")
+                  "1 grafo reprovado; 2 argumento inválido.")
             return 0
         if arg == "--timeout":
             if i + 1 >= len(argv):

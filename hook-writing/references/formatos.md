@@ -14,16 +14,6 @@ Arquétipo é lente para pensar, nunca frase pronta nem rótulo visível. Abertu
 
 Modelar sem copiar: extraia blocos e ordem da previsão de outliers do nicho e substitua por material, lente e prova próprios; se trocados os substantivos a promessa ainda é do outro, é cópia.
 
-## Duas aberturas para a mesma pauta
-
-Caso da fatura de nuvem dobrada com o mesmo tráfego (fatura e log disponíveis):
-- **Orientação prática:** “Qual consulta no banco dobrou a conta de nuvem sem aumento de tráfego?”
-- **Investigação:** “Em março, o tráfego não subiu, mas a fatura de nuvem dobrou. O gargalo estava no relatório diário.” (nenhuma promete que o mesmo ajuste corta custos pela metade em qualquer sistema).
-
-## Par contrário
-
-Material fraco com arquétipo da moda: abertura indicativa honesta vence Investigador sem revelação paga.
-
 ## Conferência
 
 Formato sustentado pelo material, zero fato inventado e sem molde repetido no canal.

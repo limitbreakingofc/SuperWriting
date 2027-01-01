@@ -23,17 +23,6 @@ Markdown, link, tabela e artefato de página ficam fora da fala (o que precisar 
 - **Ouvir quando importa.** Pronúncia e ritmo decisivos só se confirmam ouvindo na prova; sem ouvir, não prometa resultado.
 - **Velocidade comedida.** Ajuste extremo tira naturalidade e não resolve texto longo.
 
-## Exemplos
-
-| intenção | texto para o Muse |
-|---|---|
-| pausa antes da conclusão | "O teste terminou na sexta-feira. Ninguém esperava aquele resultado." |
-| ênfase no número (recorde confirmado) | "Foi um recorde. Foram mil duzentos e cinquenta inscritos." |
-| nome difícil não confirmado | grafia normal + risco declarado fora do áudio; testar ouvindo |
-| link útil | fora da fala, em `Notas acompanhantes:` |
-
-Par contrário: `[long pause]` ou `<break>` aqui podem ser lidos em voz alta; caixa alta repetida polui texto acompanhante; reticências em série viram hesitação plantada.
-
 ## Conferência
 
-Confira: zero sintaxe de outro motor (`verificar_falado.py --motor muse --limpo limpo.txt texto.txt`), pausa/ênfase só por pontuação e posição, quantidades por extenso, links fora da fala, fatias em fronteira de frase, pronúncia conferida ou risco declarado e palavras idênticas ao texto limpo.
+Confira: zero sintaxe de outro motor (valide em `verificar_falado.py` com `--motor` e `--limpo`), pausa/ênfase só por pontuação e posição, quantidades por extenso, links fora da fala, fatias em fronteira de frase, pronúncia conferida ou risco declarado e palavras idênticas ao texto limpo.

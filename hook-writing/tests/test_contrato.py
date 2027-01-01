@@ -8,6 +8,9 @@ class T(unittest.TestCase):
   refs=sorted(p.name for p in (ROOT/"references").glob("*.md"))
   self.assertEqual(refs,["abertura.md","ciclo.md","diagnostico-dados.md","formatos.md"])
   for r in refs:
-   t=(ROOT/"references"/r).read_text(encoding="utf-8"); self.assertIn("Par contrário",t); self.assertIn("## Conferência",t); self.assertLess(len(t.split()),1200)
+   t=(ROOT/"references"/r).read_text(encoding="utf-8")
+   self.assertNotRegex(t, r"(?im)^#+\s+(?:Par contrário|Exemplo)")
+   self.assertIn("## Conferência",t)
+   self.assertLess(len(t.split()),1200)
  def test_script_existe(self): self.assertTrue((ROOT/"scripts/pontuar_gancho.py").exists())
 if __name__=="__main__": unittest.main()

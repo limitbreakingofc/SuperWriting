@@ -10,9 +10,7 @@ Localize a causa antes de mexer (conserto errado piora outra falha): atraso de c
 
 Rubrica só inclui critérios personalizados com fonte (canal, vencedores/perdedores, período e amostra), validados em peças reservadas na mesma métrica/período (`--janela 7` ou `28`). Nota de `scripts/pontuar_gancho.py` é triagem pelo elo mais fraco, sem promessa de resultado. Em fala real de transcrição, respeite contexto e correções posteriores; frase criada nunca vira citação.
 
-## Par contrário
-
-Abertura que já gera previsão concreta não ganha bloco extra por rubrica; nota baixa em critério sem fonte não derruba gancho sustentado.
+Não acrescente blocos se a previsão já está clara. Descarte critérios sem fonte antes de alterar uma abertura bem sustentada.
 
 ## Conferência
 

@@ -67,13 +67,24 @@ class TestPecas(unittest.TestCase):
                       "prompt", "speech_metadata.style", "[short pause]", "<short pause>"):
             self.assertIn(marca, google)
 
-    def test_cada_referencia_enxuta_com_exemplo_e_conferencia(self):
+    def test_cada_referencia_enxuta_com_regra_e_conferencia(self):
+        regras = {
+            "adaptador-elevenlabs.md": "consentimento documentado",
+            "adaptador-google.md": "três rotas incompatíveis",
+            "adaptador-muse.md": "apenas texto puro",
+            "contrato-inventario.md": "`risco_sonoro`",
+            "escuta.md": "Teste do distraído",
+            "orientacao.md": "Atribuição antes da afirmação",
+            "palavra-falavel.md": "Conversão por extenso",
+            "prova.md": "Transcreva de volta contra o inventário",
+            "respiracao.md": "uma ideia por fôlego",
+        }
         for ref in REFS:
             txt = (ROOT / "references" / ref).read_text(encoding="utf-8")
             palavras = len(txt.split())
-            self.assertGreater(palavras, 300, ref)
+            self.assertIn(regras[ref], txt, ref)
             self.assertLess(palavras, 1600, ref)
-            self.assertIn("Par contrário", txt, ref)
+            self.assertNotIn("Par contrário", txt, ref)
             self.assertRegex(txt, r"(?m)^## (?:\d+\. )?Conferência", ref)
 
     def test_gate_e_fronteira_uma_vez(self):

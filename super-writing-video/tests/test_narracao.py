@@ -24,6 +24,22 @@ class TestNarracao(unittest.TestCase):
         self.assertIn("isSecureContext", HTML)
         self.assertIn("function degradarVoz", HTML)
     @unittest.skipUnless(shutil.which("node"), "node indisponível")
+    def test_blocos_vazios_permitidos_apenas_em_rascunhos(self):
+        self.assertNotIn("exemplo", HTML.lower())
+        script = re.search(r"<script>(.*?)\nconst chaveProjeto", HTML, re.S).group(1)
+        casos = """
+const vazio={...PROJECT,blocks:DEFAULT_BLOCKS};
+if(validarRoteiro(vazio).ok||!validarRoteiro(vazio,true).ok)throw Error('rascunho inicial');
+const novo=novoBloco(2);
+if(novo.lines.length||novo.scene)throw Error('novo bloco preenchido');
+vazio.blocks[0].lines=['Fala'];
+if(!validarRoteiro(vazio).ok)throw Error('roteiro preenchido');
+vazio.blocks.push(novo);
+if(validarRoteiro(vazio).ok||!validarRoteiro(vazio,true).ok)throw Error('rascunho incompleto');
+"""
+        r = subprocess.run(["node", "-e", script + casos], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+    @unittest.skipUnless(shutil.which("node"), "node indisponível")
     def test_casa_fim_do_bloco(self):
         fn = re.search(r"// voz:inicio.*?// voz:fim", HTML, re.S).group(0)
         casos = """

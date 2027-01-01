@@ -185,7 +185,7 @@ Valida o grafo (quando existir), roda a bateria de testes e confere higiene do p
 Com --with-sibling e --strict-version, exige as seis skills.
 Sem rede externa por padrão. Links externos só com --check-external-links.
 Códigos de saída: 0 tudo passou; 1 alguma etapa reprovou;
-2 argumento desconhecido. Exemplo: python3 scripts/ci_check.py"""
+2 argumento desconhecido."""
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)

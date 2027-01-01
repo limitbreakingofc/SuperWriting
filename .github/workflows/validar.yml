@@ -16,8 +16,4 @@ jobs:
       - name: Conferir pacotes com e sem links simbólicos
         run: python3 tools/test_empacotar.py
       - name: Testar instalação portátil pelo ponto de entrada de vídeo
-        run: |
-          python3 tools/empacotar.py "$RUNNER_TEMP/skills.zip"
-          python3 -m zipfile -e "$RUNNER_TEMP/skills.zip" "$RUNNER_TEMP/skills"
-          cd "$RUNNER_TEMP/skills"
-          python3 super-writing-video/scripts/ci_check.py --ci --with-sibling --strict-version
+        run: python3 tools/empacotar.py "$RUNNER_TEMP/skills.zip" --validar

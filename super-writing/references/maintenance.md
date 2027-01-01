@@ -4,7 +4,7 @@ Consultar só ao evoluir a própria skill. Sem permissão de escrita, entregue a
 
 ## Processo e validação
 
-1. Reproduza a falha com amostra fictícia, separe falha universal de preferência pessoal e enxugue antes de crescer.
+1. Reproduza a falha com dados de teste. Separe falha universal de preferência pessoal e enxugue antes de crescer.
 2. Crie teste reproduzível, faça a menor mudança eficaz, confira controles (canal, vídeo, mensagem curta, preservação de voz) e documente no `CHANGELOG.md`.
 3. Antes de mudar descrição, rota ou núcleo, valide em modelo fresco: 3 disparos + 3 *near-misses* por skill (falhas vão em `tests/triggers.json`), simulação passo a passo só com `SKILL.md` e 3–5 casos extremos.
 

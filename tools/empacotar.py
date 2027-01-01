@@ -4,6 +4,7 @@ import argparse
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -67,8 +68,16 @@ def fontes(raiz, nomes):
         yield relativo.as_posix(), _origem(caminho, arquivos)
 
 
+def para_instalacao(nome):
+    """Apenas arquivos de uso. Casos de teste e histórico ficam no repositório."""
+    _, relativo = nome.split("/", 1)
+    return (relativo in {"SKILL.md", "README.md", "LICENSE", "graph.json"}
+            or relativo.startswith(("agents/", "assets/", "references/"))
+            or (relativo.startswith("scripts/") and relativo != "scripts/ci_check.py"))
+
+
 def empacotar(destino, nomes):
-    itens = list(fontes(ROOT, nomes))
+    itens = [(nome, origem) for nome, origem in fontes(ROOT, nomes) if para_instalacao(nome)]
     with ZipFile(destino, "x") as pacote:
         for nome, origem in itens:
             info = ZipInfo(nome)
@@ -78,14 +87,45 @@ def empacotar(destino, nomes):
     return len(itens)
 
 
+def validar(destino):
+    """Confere o ZIP e executa os testes sobre o conteúdo extraído."""
+    with tempfile.TemporaryDirectory() as tmp:
+        raiz = Path(tmp)
+        arquivos = dict(fontes(ROOT, TODAS_IRMAS))
+        with ZipFile(destino) as pacote:
+            if pacote.namelist() != [nome for nome in arquivos if para_instalacao(nome)]:
+                raise ValueError("lista de arquivos do ZIP divergente")
+            pacote.extractall(raiz)
+        for nome, origem in arquivos.items():
+            if para_instalacao(nome) and (raiz / nome).read_bytes() != origem.read_bytes():
+                raise ValueError(f"arquivo divergente no ZIP: {nome}")
+        # Primeiro valide a instalação isolada, sem apoio do repositório.
+        for skill in ("super-writing", "super-writing-video"):
+            subprocess.run([sys.executable, f"{skill}/scripts/validate_graph.py"],
+                           cwd=raiz, check=True)
+        # Acrescente os arquivos de desenvolvimento apenas na cópia temporária.
+        for nome, origem in arquivos.items():
+            if not para_instalacao(nome):
+                alvo = raiz / nome
+                alvo.parent.mkdir(parents=True, exist_ok=True)
+                alvo.write_bytes(origem.read_bytes())
+        subprocess.run([sys.executable, "super-writing-video/scripts/ci_check.py",
+                        "--ci", "--with-sibling", "--strict-version"], cwd=raiz, check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destino", type=Path, help="arquivo ZIP novo")
-    parser.add_argument("--skill", choices=TODAS_IRMAS, action="append",
+    opcoes = parser.add_mutually_exclusive_group()
+    opcoes.add_argument("--skill", choices=TODAS_IRMAS, action="append",
                         help="repita para escolher várias, padrão todas")
+    opcoes.add_argument("--validar", action="store_true",
+                        help="testar o pacote completo depois de gerá-lo")
     args = parser.parse_args()
     try:
         total = empacotar(args.destino, args.skill or TODAS_IRMAS)
+        if args.validar:
+            validar(args.destino)
     except (OSError, ValueError, subprocess.CalledProcessError) as erro:
         parser.error(str(erro))
     print(f"{args.destino} ({total} arquivos)")

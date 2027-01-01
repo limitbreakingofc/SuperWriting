@@ -6,11 +6,6 @@ citação entre aspas e número (com sinal negativo, data, hora, moeda, percentu
 e unidade). Com --inventario, valida o schema fechado e exige cada `literal`
 de item `travado na forma` na mesma contagem.
 
-Uso:
-  python3 verificar_travados.py fonte.txt saida.txt
-  python3 verificar_travados.py fonte.txt saida.txt --inventario inv.json --json
-  cat saida.txt | python3 verificar_travados.py fonte.txt -
-
 Saída: 0 = ok; 1 = divergência; 2 = erro de uso, leitura ou schema.
 """
 import argparse
@@ -58,7 +53,7 @@ def _normalizar_numero(bruto):
 
 def extrair(texto):
     # Protege primeiro o conteúdo inteiro. Assim a máscara de URL não engole
-    # a crase final, e uma lista dentro de um exemplo de código fica literal.
+    # a crase final, e uma lista dentro de um bloco de código fica literal.
     achados = {nome: Counter() for nome in PADROES}
     resto = texto
     for nome in ("codigo", "citacao", "url", "email", "placeholder"):

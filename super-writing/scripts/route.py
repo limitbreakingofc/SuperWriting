@@ -12,7 +12,7 @@ o que muda é a trava de forma e o peso da voz. Escolha, nesta ordem:
 da entrada (modo_por_entrada). Entradas com padrões opostos geram
 modo misto: fato e ressalva em precisao, voz e posição em autoral.
 Sinais simples, sem texto privado: a entrada nomeia a operação e cada
-condição marca um fato do pedido (narrado, comparar_formatos...).
+condição marca um fato do pedido.
 Correção pontual é ajuste_local e não abre referência, mesmo que o
 material se chame gancho. Manifesto ausente ou inválido: erro claro;
 quem escreve usa o índice curto do SKILL.md e sinaliza a falha.

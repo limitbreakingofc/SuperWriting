@@ -9,10 +9,13 @@ from verificar_estrutura import conferir_contrato
 
 
 class TestEstrutura(unittest.TestCase):
-    def test_exemplo_documentado(self):
+    def test_rotulos_do_contrato(self):
         texto = (ROOT / "references/conferencia.md").read_text(encoding="utf-8")
-        exemplo = texto.split("```text\n")[1].split("```")[0]
-        itens, erros = conferir_contrato(exemplo)
+        rotulos = ("Promessa", "Pagamento", "Pergunta aberta", "Fechamento", "Afirmação")
+        for rotulo in rotulos:
+            self.assertIn(f"`{rotulo}`", texto)
+        contrato = "\n".join(f"{r} [id]: {r}" for r in rotulos)
+        itens, erros = conferir_contrato(contrato + ". Fonte: registro")
         self.assertEqual(erros, [])
         self.assertEqual(sum(itens.values()), 5)
 

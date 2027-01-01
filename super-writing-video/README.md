@@ -4,13 +4,9 @@ Prepara títulos, miniaturas e descrições de YouTube, o par sincronizado de di
 
 ## Instalação
 
-Extraia o [ZIP portátil](https://github.com/limitbreakingofc/SuperWriting/releases/download/v4.41/SuperWriting-4.41.zip) e escolha as seis skills no instalador.
+Extraia o ZIP portátil desta revisão e escolha as seis skills no instalador.
 
-```bash
-npx skills add ./pasta-extraida
-```
-
-Para usar só esta parte com Python 3.9 ou superior, copie a pasta a partir da raiz do repositório com `cp -RL super-writing-video ~/.claude/skills/`. Ajuste o diretório ao seu agente. A opção `-L` inclui os scripts compartilhados na cópia. O Markdown funciona sem Python. Uma instalação só com o texto do núcleo dispensa os scripts, as referências e a página HTML.
+Para usar só esta parte com Python 3.9 ou superior, copie a pasta inteira para o diretório de skills do agente. Em um clone com links simbólicos, use `cp -RL` para incluir os scripts compartilhados na cópia. O Markdown funciona sem Python. Uma instalação só com o texto do núcleo dispensa os scripts, as referências e a página HTML.
 
 ## Licença
 
@@ -18,30 +14,11 @@ MIT, no arquivo [`LICENSE`](LICENSE) e no campo `license` do frontmatter do `SKI
 
 ## Ferramentas locais
 
-```bash
-# Resolver módulos, índice de seções e orçamento de tokens de uma tarefa de vídeo
-python3 scripts/route.py escrever_roteiro --condicao trabalhar_abertura --condicao entregar_dois_arquivos --compact --budget
-python3 scripts/route.py criar_abertura --secoes --budget
+Os scripts usam a biblioteca padrão do Python. Consulte `--help` em cada ferramenta para ver os argumentos.
 
-# Validar sincronia integral e contrato narrativo entre arquivo do diretor e arquivo de narração
-python3 scripts/check_sync.py assunto-diretor.md assunto-narracao.md
-
-# Analisar retenção real, pontuar gancho pelo elo mais fraco e validar embalagem YouTube
-python3 scripts/retencao.py dados-retencao.csv
-# A linha a seguir requer a skill hook-writing ao lado da pasta de vídeo
-python3 ../hook-writing/scripts/pontuar_gancho.py "O backup estava ligado há 6 meses e voltou vazio."
-python3 scripts/validar_embalagem.py --titulo "Multa depois da devolução" --miniatura "Livro entregue" --descricao descricao.md
-
-# Validar manifesto, spec Agent Skills, orçamento (--budget), duplicatas, links e índice
-# (--ci anota no formato do GitHub Actions; --check-external-links usa rede, o padrão não)
-python3 scripts/validate_graph.py --budget
-python3 scripts/validate_graph.py --ci --check-external-links
-
-# CI mínimo: validate_graph + bateria de testes + higiene de prefixo + sincronia de versão entre as partes
-python3 scripts/ci_check.py --ci --with-sibling
-
-# Rodar os testes desta skill
-python3 -m unittest discover -s tests -p 'test_*.py' -v
-```
-
-- **Teleprompter (`assets/narracao.html`)**: página pronta para narrar em tela por blocos sem rolagem, com leitura, edição e configuração separadas e atalhos configuráveis para teclado, *clicker*, pedal e OpenDeck.
+- [Rotas](scripts/route.py) seleciona os módulos e informa o orçamento de leitura.
+- [Sincronia](scripts/check_sync.py) confere a fala e os vínculos narrativos do par diretor e narração.
+- [Retenção](scripts/retencao.py) lê os dados exportados pelo YouTube Studio. O painel de avaliação da abertura pertence à `hook-writing`.
+- [Embalagem](scripts/validar_embalagem.py) verifica título, texto da miniatura, capítulos e descrição.
+- [Validação do grafo](scripts/validate_graph.py) confere o manifesto, o índice, os links e os limites de leitura. No repositório, a integração contínua executa os testes e compara versões.
+- O [teleprompter](assets/narracao.html) abre o editor sem texto preenchido. Digite as falas ou importe um roteiro. A leitura exibe um bloco por vez e permite configurar os atalhos.

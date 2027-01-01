@@ -4,7 +4,7 @@ Cobre grau/alcance no inventário e no diff, contagem de frases/parágrafos
 contra a fonte e presença das regras no núcleo. Humanização e seus
 módulos saíram para a skill human-writing em 2026-12-29.
 """
-import pathlib, re, sys, unittest
+import pathlib, sys, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -49,30 +49,15 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
         cls.voice = ler("references/voice.md")
         cls.copy = ler("references/copywriting.md")
 
-    def test_exemplos_do_nucleo_contra_as_proprias_fontes(self):
-        # O antigo aviso introduzia um horário que a fonte não informava.
-        # Exercite as linhas reais, sem manter cópia da tabela nos testes.
-        exemplos = re.findall(
-            r"^\| ([^|“]+) “([^”]+)” \| ([^|]+) \|$", self.nucleo, re.M)
-        self.assertTrue({"Encurte o aviso.", "Corrija só o acento.",
-                         "Resuma sem prometer.",
-                         "Devolva igual se já estiver claro."}
-                        <= {p for p, _, _ in exemplos})
-        for pedido, fonte, saida in exemplos:
-            with self.subTest(pedido=pedido):
-                diff = analyze.diff_preservacao(fonte, saida)
-                self.assertTrue(diff["proxy"]["sem_alarme"], diff)
-                self.assertFalse(diff["perdidos"]["grau_alcance"])
-                if pedido.startswith("Encurte o aviso"):
-                    self.assertLess(len(saida), len(fonte))
-                    self.assertIn("das 14h para as 10h", saida)
-                    self.assertIn("continuam válidas", saida)
-                elif pedido.startswith("Corrija só"):
-                    self.assertEqual(saida, fonte.replace("tambem", "também"))
-                elif pedido.startswith("Devolva igual"):
-                    self.assertEqual(saida, fonte)
-                elif pedido.startswith("Resuma sem prometer"):
-                    self.assertIn("estuda devolver até metade", saida)
+    def test_criterios_de_edicao_sem_modelos_preenchidos(self):
+        for operacao in ("Corrigir trecho", "Diagnosticar", "Reescrever/resumir", "Criar"):
+            self.assertIn(operacao, self.nucleo)
+        self.assertIn("preservando caixa, espaços e pontuação", self.nucleo)
+        self.assertIn("sem reescrever", self.nucleo)
+        self.assertIn("se já resolve, devolva igual", self.nucleo)
+        self.assertIn("pontos percentuais", self.nucleo)
+        self.assertIn("variação relativa é indefinida", self.nucleo)
+        self.assertNotIn("Pedido e fonte | Saída", self.nucleo)
 
     def test_nucleo_dentro_do_teto_e_versao(self):
         self.assertLessEqual(round(len(self.nucleo) / 3.8), 5000)
@@ -107,21 +92,19 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
         self.assertRegex(
             self.nucleo,
             r"quando o escopo não muda nem alarga[.;] [Ss]e mudar, funda")
-        self.assertIn("quebra ancorada de exceção ou 2ª pessoa direta",
+        self.assertIn("Só aumente essas contagens com ganho concreto",
                       self.nucleo)
 
     def test_primeira_frase_e_grau_no_inventario(self):
         self.assertIn("primeira frase nomeia a decisão, o risco, a data "
                       "ou o valor decisivos", self.nucleo)
         self.assertIn("título não substitui a conclusão", self.nucleo)
-        self.assertIn("cortar advérbio de grau é perder fato", self.nucleo)
-        for termo in ("fluently", "up to", "maximum", "full", "within"):
-            self.assertIn(termo, self.nucleo)
+        self.assertIn("Em qualquer idioma", self.nucleo)
+        self.assertIn("quantidade, intensidade, abrangência e prazo", self.nucleo)
 
     def test_mecanismos_sem_importar_o_que_nao_pode(self):
-        self.assertIn("ranking por empate ou simultaneidade", self.nucleo)
-        self.assertIn("plano por promessa ou tentativa por resultado",
-                      self.nucleo)
+        self.assertIn("ordem, a posição relativa", self.nucleo)
+        self.assertIn("intenção, compromisso, tentativa e resultado", self.nucleo)
         self.assertIn("conclusão do autor mandam", self.nucleo)
         self.assertIn("humanização é da `human-writing`", self.nucleo)
         self.assertIn("amostra autorizada sobrepõe o padrão", self.nucleo)

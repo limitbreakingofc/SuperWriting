@@ -138,12 +138,12 @@ Só salvava **Documentos** por padrão.
 
 
 class TestEntrega(unittest.TestCase):
-    def test_exemplo_publicado_esta_sincronizado(self):
-        exemplo = (ROOT / 'references/roteiro-entrega.md').read_text(encoding="utf-8")
-        _, diretor, narracao = exemplo.split("```text\n")
-        res = check_sync.comparar(diretor.split("```")[0], narracao.split("```")[0])
-        self.assertTrue(res["ok"], res)
-        self.assertGreater(res["palavras_faladas"], 0)
+    def test_contrato_de_entrega(self):
+        guia = (ROOT / "references/roteiro-entrega.md").read_text(encoding="utf-8")
+        for campo in ("Fala", "Imagem", "Tela", "Áudio", "Edição", "Prova/lacuna"):
+            self.assertIn(f"`{campo}`", guia)
+        self.assertIn("`scripts/check_sync.py`", guia)
+        self.assertNotIn("```text", guia)
 
     def test_preserva_sinal_percentual_e_moeda(self):
         for origem, alterada in [("-3", "3"), ("−3", "+3"), ("3%", "3"), ("R$ 3", "€ 3")]:

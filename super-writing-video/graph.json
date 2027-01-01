@@ -1,9 +1,9 @@
 {
  "versao": 1,
  "orcamento": {
-  "teto_rota_simples_tokens_est": 2200,
-  "teto_rota_completa_tokens_est": 4150,
-  "justificativa": "Após revisão geral, entregar_roteiro_par consome cerca de 2040 tokens e escrever_roteiro com todas as condições, cerca de 3830. Margem aproximada de 8%."
+  "teto_rota_simples_tokens_est": 2140,
+  "teto_rota_completa_tokens_est": 4040,
+  "justificativa": "A rota entregar_roteiro_par consome cerca de 1977 tokens e escrever_roteiro com todas as condições, cerca de 3736. Margem aproximada de 8%."
  },
  "entradas": {
   "ajuste_local": [],
@@ -54,7 +54,7 @@
   "ganchos-formatos": {
    "caminho": "references/ganchos-formatos.md",
    "finalidade": "comparar arquétipos e modelar estrutura sem copiar",
-   "quando": "comparar abordagens ou adaptar estrutura de exemplo",
+   "quando": "comparar abordagens ou adaptar estrutura fornecida pelo usuário",
    "leitura_direta": true
   },
   "ganchos-dados": {
