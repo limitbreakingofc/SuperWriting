@@ -1,26 +1,27 @@
-# Conferência
+# Como conferir o roteiro
 
-Faça passadas separadas: espinha (núcleo, promessa, blocos, destino), fato a fato contra a fonte e escuta pela `spoken-writing` se narrado. Ao editar um trecho, releia trecho e emenda.
+Leia primeiro pelo sentido. Depois confronte as afirmações com as fontes. Corrija o trecho mais curto que resolve o problema e confira a transição dos dois lados.
 
-## Contrato conferível
+## Perguntas de revisão
 
-Em roteiro longo ou auditoria, marque cada item em uma linha. Escreva o rótulo, o identificador entre colchetes, dois-pontos e o conteúdo. O identificador pode ser omitido quando há um só par da mesma categoria.
+1. **Orientação.** Ao passar o olho nos títulos, dá para reconhecer o assunto e a sequência? Na primeira escuta, é possível identificar quem fez o quê?
+2. **Entrega.** O roteiro responde ao que a abertura promete? Se faltar base, reduza o alcance da abertura ou indique o que segue desconhecido.
+3. **Progressão.** Onde a pessoa passa a entender algo novo? Elimine a repetição que apenas anuncia ou comenta a descoberta.
+4. **Ordem.** As condições chegam a tempo de orientar a ação? Confira datas e separe o relato dos envolvidos da interpretação de quem narra.
+5. **Fechamento.** A última fala resolve a questão central ou explica o limite dos fatos? Preserve posições e incertezas do autor.
 
-- Cada `Promessa` precede o respectivo `Pagamento`.
-- Cada `Pergunta aberta` precede o respectivo `Fechamento`.
-- Cada `Afirmação` deve incluir `Fonte:` e a origem conferível na mesma linha.
+## Verificação de vínculos
 
-Reutilize o identificador para ligar os itens do par. O verificador `scripts/verificar_estrutura.py` confere os vínculos e a presença das fontes. Na leitura, verifique se as conclusões respeitam os limites da evidência.
+Em auditoria ou no plano de um roteiro longo, use uma linha por marcação. Escreva o rótulo, o identificador entre colchetes, dois-pontos e o conteúdo. Repita o identificador no item correspondente. Omita-o somente quando houver um único par da categoria.
 
-## Testes de espinha
+- Uma `Promessa` vem antes de seu `Pagamento`.
+- Uma `Pergunta aberta` vem antes de seu `Fechamento`.
+- Uma `Afirmação` exige o texto da afirmação, `Fonte:` e a origem conferível na mesma linha.
 
-- **Molde:** blocos com desenho e peso iguais, ou frase verdadeira trocando o assunto, reprovam.
-- **Troca:** se dois blocos trocam de lugar sem quebrar nada, é lista — assuma lista ou ache a espinha.
-- **Remoção:** tirou e sentido/impacto ficaram iguais -> sai, mesmo importante para quem viveu (nunca remova fato travado, prova ou atribuição).
-- **Pergunta vigente:** bloco sem pergunta ativa nem pagamento é candidato a corte/fusão (sem cota de loop).
-- **Recontar:** após uma passagem, quem assistiu reconta o núcleo numa frase ou imagem? Se não, condense e reancore ponto complexo numa comparação simples da fonte.
-- **Arco pessoal:** problema vago, busca pulada ou pagamento genérico reprovam — especifique com fatos da fonte ou assuma pagamento sem resolução.
+No arquivo do diretor, situe respostas e perguntas nas cenas correspondentes. Mantenha essas marcações fora da narração. Dispense pares artificiais quando a peça já entrega a informação diretamente.
+
+O script `scripts/verificar_estrutura.py` verifica a presença de fontes e a ordem dos vínculos marcados. Um arquivo sem marcações pode passar sem que o conteúdo tenha sido examinado. Confira por leitura se cada fonte sustenta a conclusão e se a resposta corresponde à pergunta.
 
 ## Conferência
 
-Gate de cinco perguntas respondido, verificador sem erro quando houver marcação e lacunas rotuladas fora do roteiro.
+Entregue o texto na voz do autor após a revisão de `human-writing`. Se houver narração, use depois `spoken-writing` e compare com o original. Se a adaptação alterar o sentido, volte à fonte, corrija o trecho e repita as duas passagens.

@@ -1,18 +1,19 @@
-# Jornalismo
+# Como contar um fato
 
-Consultar para notícia, reportagem, texto explicativo ou descrição que exige credibilidade. Dispensar em ficção, desabafo informal ou ajuste pontual.
+Use em notícia, reportagem ou explicação de interesse público. Defina o que o leitor passará a entender ou poderá decidir depois da leitura.
 
-## Regras essenciais
+## Escolha a abertura pela necessidade do leitor
 
-- **Lide e pirâmide invertida:** quem, o quê, quando (e onde/por que importa) nas 2 primeiras frases; fato mais importante no topo, contexto no fim, sem suspense artificial.
-- **Atribuição e verbo exato:** diga quem afirmou, onde e quando. Escolha verbos que distingam fato, interpretação, hipótese e desejo. Confira o estágio de cada decisão antes de anunciá-la.
-- **Escrita limpa:** substantivos concretos, verbos fortes, frases curtas; cite pessoas para preservar voz e parafraseie para informar.
-- **Números e ângulo humano:** preserve fonte, período, unidade e denominador. Sinalize aproximações e distinga a data de apuração do prazo para agir. Se as fontes divergirem, atribua cada valor à sua fonte e preserve a unidade. Nunca faça média de medidas incompatíveis. Ângulo humano mostra consequência apurada na rotina real, nunca detalhe inventado.
+- **Notícia ou serviço.** Dê o fato mais importante no início. Identifique quem foi afetado, a data, o lugar e a consequência prática. Em risco imediato, informe primeiro a conduta segura e a quem ela se aplica. Ordene o restante por importância.
+- **Reportagem.** Abra com uma ação ou detalhe que a apuração comprove. Logo depois, explique o alcance do caso e por que importa agora. Alterne a experiência da pessoa com os dados que mostram até onde ela representa o conjunto.
+- **Reconstrução.** Se o desfecho já é público, entregue a notícia, indique em quais registros se apoia e retome a sequência dos fatos. O interesse pode estar em como se chegou ao resultado.
 
-| Regra | Verificação |
-|---|---|
-| Lide nas 2 primeiras frases responde quem, o quê e quando | Ler só as 2 frases entrega o fato central |
-| Todo número traz fonte, período e unidade (3/3) | Sublinhar cada número e conferir os três itens |
-| Nome, data, valor e link conferidos 1 a 1 na fonte | Item sem conferência não publica |
-| Citação literal só com registro; sem registro, paráfrase atribuída | Conferir aspas contra gravação/documento |
-| Correção de erro visível no mesmo lugar do erro | Quem leu a versão errada encontra sem procurar |
+## Faça a evidência aparecer
+
+Diga quem viu, mediu ou afirmou cada ponto contestável. Diferencie fato, versão, plano e hipótese pelo verbo. Uma fala direta vale se revela algo que a paráfrase perderia. Use aspas só com registro literal. Preserve a pergunta e o contexto se alterarem o sentido.
+
+Associe todo número à fonte, ao período e à unidade. Explique o denominador e compare bases equivalentes. Mostre a dimensão na rotina de alguém apenas com informação confirmada. Não invente reação, pensamento ou detalhe de ambiente para dramatizar.
+
+## Teste antes de publicar
+
+Leia só título, abertura e intertítulos. A impressão geral ainda corresponde à apuração? Reponha a limitação onde a alegação aparece. Distinga a data da notícia do prazo de ação. Verifique cada nome, data, valor e link. Atribua números divergentes em vez de tirar a média. Publique correções visíveis no lugar do erro.

@@ -1,3 +1,3 @@
 interface:
-  short_description: "Structures scripts that hold attention"
-  default_prompt: "Use $script-structure to structure this script: contract, core idea and lens, skeleton with promise and payoff per block, cycles without quota, image and closing, under the five-question gate, without inventing facts or writing the hook itself."
+  short_description: "Organiza roteiros claros e descobertas bem fundamentadas"
+  default_prompt: "Use $script-structure para ordenar este roteiro de modo que cada descoberta mude o que o público entende. Preserve a fonte, as condições e a voz de quem conta. Dê a resposta de imediato quando ela orientar uma ação."

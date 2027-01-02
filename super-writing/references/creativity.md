@@ -1,30 +1,16 @@
-# Criatividade e ângulo
+# Encontrar um ângulo próprio
 
-Consultar para encontrar ângulo novo, escolher ideia ou sair de tema saturado. Dispensar em texto de serviço ou ajuste pontual.
+Use quando o tema se repete ou há várias ideias possíveis. Comece pelo detalhe do material que dificilmente serviria para outro assunto.
 
-## Roteador de métodos
+## Onde procurar
 
-Escolha um método pelo problema (dois só se travar) e pare no primeiro artefato testável.
+- **Tema conhecido.** Procure o resultado que contrariou uma expectativa documentada. Sem contradição, investigue um custo, uma escolha ou uma consequência pouco visível.
+- **Público distante.** Acompanhe quem tomou a decisão ou conviveu com o efeito. Só escreva em primeira pessoa com autorização e material dessa pessoa.
+- **Processo abstrato.** Mostre a mudança observável e explique o mecanismo. Se recorrer a uma analogia, confira onde a comparação deixa de funcionar.
+- **Forma repetida.** Experimente outra ordem, escala ou perspectiva. Descarte a tentativa se ela esconder uma condição importante.
 
-| Problema | Método | Artefato e teste | Não usar quando |
-|---|---|---|---|
-| Tema saturado | Inversão de premissa ou contradição real do material | Frase invertida + evidência que a sustenta | Exige fato ausente |
-| Público não se reconhece | Mudar perspectiva para quem sofre, paga ou decide | Abertura na voz dessa pessoa | Perspectiva sem material |
-| Mecanismo obscuro | Analogia familiar com mecanismo visível | Analogia em 1 frase + onde ela quebra | Distorce o sentido |
-| Ângulo óbvio | Consequência esquecida ou detalhe negligenciado | Consequência + quem atinge | Especulação sem base |
-| Forma repetida | Restrição ou combinação inesperada (formato/tamanho/ponto de vista) | Esboço curto testado antes do todo | Esconde informação essencial |
-| Demanda incerta | Lente própria sobre tema validado | Lente em 1 frase testada em peça curta | Sem lente nem material próprio |
+## Escolha e teste
 
-Entregue o melhor por fidelidade, especificidade e público (opções só se pedido). Originalidade não inventa fato, conflito nem moral automática.
+Resuma para si o que o leitor descobrirá e por que isso importa. Verifique em que ponto da fonte está o apoio. Um título que pode trocar de tema sem perder nada ainda é genérico. Prefira a opção mais fiel e específica. Só entregue alternativas quando solicitadas.
 
-## Escolha de ideia, lente e efeito
-
-Busque ideia incomum ou tema comum com lente própria sustentada pelo material, nomeável em uma frase.
-- **Alcance e *outlier*:** procure tema endereçável sem perder identidade; *outlier* alheio sinaliza demanda mas não garante repetição, nunca copie sem lente e material próprios. Alterne peças de alcance e profundidade (`script-structure` monta roteiro).
-- **Ideia atômica:** precisa ser recontável em uma frase (com metáfora funcional quando couber), sem achatar nuance decisiva.
-- **Nomear só o conceito central:** dê rótulo curto ao núcleo depois de mostrá-lo funcionando; nomear cada etapa vira jargão e nome não cria prova ([copywriting.md](copywriting.md) (+~692 tokens est. fora da rota)).
-- **Efeito antes do mecanismo:** mostre primeiro o que muda na rotina/tela e depois como funciona, sem exagerar o efeito.
-
-Inclua no título os limites e as condições que mudam o alcance da afirmação.
-
-Surpresa nasce de dado ou mecanismo verificável no material; sem descoberta real, vá direto ao ponto sem forçar graça.
+Uma peça popular de outro autor pode indicar interesse. Não copie sua voz, promessa ou resultado. Teste a ideia mais simples antes de expandir. Para uma ação comercial, veja [copywriting.md](copywriting.md) (+~405 tokens est. fora da rota).

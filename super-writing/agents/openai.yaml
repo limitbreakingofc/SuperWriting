@@ -1,5 +1,3 @@
-# Camada opcional por host (Codex/OpenAI): o núcleo portátil é o SKILL.md;
-# hosts que não conhecem este arquivo simplesmente o ignoram.
 interface:
-  short_description: "Writes and revises clear, natural non-video text"
-  default_prompt: "Use $super-writing to write or revise this text, preserving verified facts and the author's voice."
+  short_description: "Escreve e revisa textos claros na voz do autor"
+  default_prompt: "Use $super-writing para dar clareza ao texto, preservar a voz do autor e facilitar a leitura rápida. Confira os fatos e passe a versão final por human-writing."

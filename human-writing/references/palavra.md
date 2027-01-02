@@ -1,38 +1,30 @@
-# Palavra: depois do inventário, só no livre
+# Palavras que parecem do autor
 
-Troque palavra só para remover traço de IA ou clarear, sem mudar travado, registro nem referente.
+Leia o parágrafo inteiro antes de trocar uma palavra. Procure o ponto em que a frase fica vaga, perde o tom ou exige releitura. Se a escolha tem função e faz sentido para o público, mantenha-a.
 
-```text
-troca válida ⇔ ganho nomeável ∧ sentido igual ∧ referente igual ∧ registro e carga iguais ∧ compreensão igual
-```
+## Reconheça a voz
 
-## Disparo e delta do gate
+Observe como a pessoa se dirige ao leitor, expressa dúvidas, escolhe verbos e marca pausas. Uma amostra autorizada ajuda a reconhecer esses hábitos. Deixe de fora fatos, opiniões e experiências que só aparecem na amostra.
 
-Anúncio vazio, decalque estranho, gerúndio avaliativo vazio, voz de assistente, falsa naturalidade, objeção fantasma ou autoridade vaga justificam revisão. Uma palavra isolada só justifica revisão quando há outro sinal forte próximo. Vale o gate global (`SKILL.md`). Preserve o grau de certeza, a conotação, o registro, a variedade linguística do autor, os termos técnicos exatos, as definições, as marcas e a avaliação do autor. Prefira palavras comuns quando forem equivalentes.
+Preserve a maneira de falar da região, o humor, o grau de intimidade e a conotação. Não acrescente gírias, hesitações, erros, opiniões ou sentimentos para simular espontaneidade. Uma palavra isolada não basta para atribuir um padrão ao texto.
 
-## Problemas e correção
+## Procure o ponto que se perdeu
 
-| problema no livre | correção | limite |
-|---|---|---|
-| genérico sem referente | nomeie o referente da fonte ou corte | não invente referente |
-| verbo inflado | escolha o verbo exato | preserve a distinção entre possibilidade e realização |
-| nominalização vazia | use o verbo da ação | não invente ator nem obrigação |
-| rodeio para evitar a cópula | simplifique a construção | mantenha a expressão se indicar função real |
-| anúncio vazio | corte o anúncio e diga o ponto | preserve relação ou ênfase real |
-| qualificador vago | procure equivalente ou fato da fonte | preserve o grau da avaliação |
-| decalque | use a forma natural do idioma | preserve termo técnico e marca |
-| rodízio de sinônimos / abstratos empilhados | um termo por conceito; desmonte nomeando relação | retomada clara e termo definido ficam |
-| gerúndio avaliativo vazio | corte o trecho livre e mantenha a avaliação real | preserve gerúndio com dado ou ação |
-| paralelismo negativo vazio | diga a relação diretamente | preserve soma, insuficiência, prioridade e exclusão como relações distintas |
-| falsa agência | nomeie o agente da fonte ou descreva o fato diretamente | não invente ator ausente |
-| frase portátil ou tautologia | corte o que couber em qualquer assunto ou recupere um dado da fonte | sem enchimento |
-| metáfora gasta | descreva o efeito presente na fonte | preserve a metáfora autoral concreta |
-| resumo abstrato apagando cena da fonte | use gesto, fala ou pensamento da fonte; nome do lugar basta | não inventar âncora ausente |
-| voz de assistente | corte a abertura ou o fecho servil | preserve a saudação genuína de carta ou e-mail |
-| falsa naturalidade | diga o ponto no registro do autor | preserve as marcas da voz original |
-| objeção fantasma | corte o adversário imaginário e diga o ponto | mantenha a resposta a uma objeção real |
-| tríade forçada | elimine redundâncias | mantenha os itens distintos da fonte |
-| autoridade emprestada vaga | nomeie a fonte disponível ou corte o apelo vazio | nunca invente estudo nem apague atribuição real |
-| metatexto sobre o documento | trate diretamente do assunto | preserve instruções necessárias para interpretar os dados |
+| Quando a frase… | Como decidir |
+| --- | --- |
+| anuncia o que vai dizer | Veja se o leitor perde algo ao começar pelo fato. Preserve a saudação e a cortesia que fazem parte da relação. |
+| esconde a ação em substantivos | Use o verbo exato e aproxime o responsável. Se a fonte omite o agente, mantenha a incerteza. |
+| poderia servir a qualquer assunto | Recupere o gesto, a fala, o dado ou a consequência presente na fonte. Sem apoio, corte só o enfeite. |
+| alterna nomes para a mesma coisa | Mantenha o termo que identifica o objeto com precisão. Repita-o se isso evitar dúvida. |
+| soa traduzida | Escolha a construção natural no idioma do autor. Preserve termos técnicos exatos e explique o indispensável com os dados disponíveis. |
+| apela a uma autoridade vaga | Identifique a fonte quando ela estiver disponível. Se faltar, sinalize a lacuna sem transformar opinião atribuída em fato. |
+| responde a uma objeção que ninguém fez | Retire a defesa desnecessária. Mantenha a posição original e qualquer discordância real. |
+| explica o que uma cena já mostrou | Retire o comentário redundante. Se o autor fez uma avaliação própria, preserve o juízo e sua intensidade. |
 
-Proibido sinônimo raro por raridade, gíria forçada, erro plantado e variação artificial.
+## Confira o alcance da troca
+
+Leia o trecho sem o termo suspeito. Se a mudança afetou a certeza, a obrigação, o alcance, a causa ou a possibilidade de algo acontecer, restaure o sentido.
+
+Não atribua intenção humana a estatísticas, fenômenos ou objetos para dar vida ao texto. Preserve a personificação deliberada em prosa autoral.
+
+Mantenha todos os itens distintos de uma enumeração. Corte uma repetição apenas quando ela ocupar o lugar de uma ideia sem acrescentar informação ou ênfase. Preserve as diferenças entre soma, exclusão, insuficiência e prioridade.

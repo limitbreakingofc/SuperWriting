@@ -1,17 +1,19 @@
-# Storytelling
+# Narrar pela descoberta
 
-Consultar quando o texto prende por sequência de eventos (narrativa, caso real, cena). Dispensar quando o leitor precisa decidir rápido. Estrutura de vídeo -> `script-structure`; abertura -> `hook-writing`; tema saturado -> [creativity.md](creativity.md) (se tema_saturado; senão +~621 tokens est. fora da rota).
+Use se o interesse depende do que muda ao longo do tempo. Para uma decisão urgente, responda de imediato. Encaminhe a estrutura de roteiro a `script-structure` e a abertura a `hook-writing`. Para um ângulo novo, consulte [creativity.md](creativity.md) (se tema_saturado; senão +~347 tokens est. fora da rota).
 
-## Motor, abertura e cena
+## Entre na cena
 
-História nasce de desejo e resistência (sistema, hábito, regra, escassez ou pessoa) ou de mudança de percepção. Não invente vilão nem force conflito em crônica de observação.
+Comece no primeiro instante em que algo muda. Situe quem age, onde e com qual objetivo. Um gesto, um objeto ou uma escolha observável pode transmitir a emoção. Evite explicar ao leitor o que deve sentir. Uma história de observação pode avançar pela descoberta de um detalhe, sem conflito ou vilão.
 
-- **Dentro da cena:** abra num momento concreto deixando claro quem fez o quê, onde e em que ordem; curiosidade fica no motivo ou consequência, nunca escondendo o sujeito. Mostre quando a cena carrega o sentido; explique direto quando narrar só atrasa.
-- **Contexto e conflito:** alterne contexto (situa) e conflito (move); corte contexto já mostrado na cena.
-- **Relação e decisão:** em caso real, preserve a ordem documentada. Só atribua causa quando houver prova do vínculo. Por cena: desejo, impedimento, escolha e consequência. Retorno de ação que muda de sentido na segunda vez não se corta.
+## Sustente o interesse
 
-## Fechamento e conferência
+1. Leve em conta o que o leitor já sabe. Dê informação suficiente para que ele imagine um resultado possível.
+2. Entregue o que aconteceu ou a prova que mudou a interpretação. Se o detalhe decisivo já está disponível, mostre-o. Pare de adiar a resposta.
+3. Dê espaço para perceber o efeito. Mostre qual decisão mudou ou qual dificuldade restou. Só abra outra questão se ela nascer dessa consequência.
 
-Prepare viradas antes; termine na imagem ou no fato quando a cena resolve o ponto (moral só quando pedida). Em análise, marque interpretação como interpretação apoiada em gesto concreto; em cena pura, descreva o gesto sem presumir o estado emocional da pessoa.
+Alterne a proximidade da cena com o contexto que permite entendê-la. Preserve a cronologia dos fatos e sinalize qualquer volta no tempo. Não atribua causalidade por simples sequência nem pensamentos a pessoas reais sem registro.
 
-Antes de entregar, reconte a mudança em uma frase, confirme cada elo no material, pague o que a abertura prometeu e preserve ambiguidade intencional.
+## Saiba onde terminar
+
+Confronte o desfecho com a expectativa inicial. Volte ao detalhe de abertura se ele ganhou outro sentido. Encerre na ação, na imagem ou na conclusão sustentada pelos fatos. Corte a moral que apenas repete a cena. Se a causa ficou em aberto, assuma esse limite.

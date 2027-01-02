@@ -1,24 +1,21 @@
-# Página do narrador
+# Página de leitura do narrador
 
-Consultar ao entregar roteiro para narração em tela, teleprompter ou leitura por blocos. Dispensar em roteiro só em texto. Relacionados: [roteiro.md](roteiro.md) (+~177 tokens est. fora da rota), [roteiro-entrega.md](roteiro-entrega.md) (+~669 tokens est. fora da rota), `spoken-writing` (forma falada) e modelo [../assets/narracao.html](../assets/narracao.html).
+Use o [teleprompter](../assets/narracao.html) quando a entrega exigir leitura em tela. Parta da fala aprovada em [roteiro-entrega.md](roteiro-entrega.md) (+~497 tokens est. fora da rota). O diretor mantém a sequência de [roteiro.md](roteiro.md) (+~286 tokens est. fora da rota).
 
-## Unidade e três telas separadas
+## Como dividir a fala
 
-A unidade é o bloco de respiração (2–3 linhas curtas, uma ideia por fôlego), mostrado um por vez sem rolagem (celular primeiro). Se a fonte reduzida ainda não couber, divida o bloco na edição.
+Cada bloco deve caber na tela sem rolagem e deixar a pessoa concluir uma ideia em um fôlego confortável. Se o bloco não couber, procure uma pausa de sentido. Preserve o sujeito perto da ação, a negação junto do verbo e o valor junto da unidade. Deixe a descoberta visível tempo suficiente para ser dita com naturalidade.
 
-Separe sempre as três vistas:
-- **Ler:** só o bloco atual, barra fina de progresso e botão discreto de sair (voltar/próximo ocultos por padrão). Âncora de cena e nº do bloco discretos; marcação mínima (`[pausa]`, **negrito** só na virada, `[pronúncia: ...]`).
-- **Editar:** editar palavra a palavra, criar, duplicar, dividir, excluir, reordenar e iniciar leitura de qualquer bloco, com aviso em bloco longo demais para celular.
-- **Configurar:** atalhos, velocidade, pausa, fonte, tema e modo de aparelho (antes de gravar).
+## Antes de gravar
 
-## Avanço, atalhos e dispositivos
+1. No editor, digite ou importe as falas. Valide o JSON antes de substituir o trabalho atual. Preserve `id`, `revision` e `title`. Guarde preferências separadas do roteiro. Ofereça a recuperação sem sobrescrever outro projeto.
+2. Configure fonte, tema, tela cheia e avanço na distância real de gravação. No celular, confira o alcance do polegar. No computador, confira foco da janela, teclado, pedal ou controle.
+3. Leia uma cena sem ensaio prévio. Confira a troca de bloco, a pronúncia e a retomada após pausa. Se só revisou o texto, deixe o teste de gravação pendente.
 
-Padrão: **manual** (no fôlego do narrador). Opções: **híbrido** (sinal visual de tempo, troca manual), **automático** (WPM + pausa, para ensaio) e **por voz** (experimental, só na sessão, com *lookahead* simples; exige HTTPS/localhost, pode enviar áudio à nuvem do navegador no Chrome e degrada para manual em erro; só prometa após testar no aparelho real).
+## Como avançar
 
-Atalhos configuráveis: toque nas laterais, deslize, teclado, *clicker*, pedal, Stream Deck / OpenDeck na janela em foco. Detecção automática com ajuste manual para **celular** (zona do polegar, sem rolagem) e **PC** (edição em 2 colunas, tela cheia).
+Manual é o padrão. O modo híbrido sinaliza o tempo e espera o comando. O automático usa ritmo e pausa para ensaio. Ajuste pela dificuldade da passagem.
 
-## Sincronia, persistência e teste real
+O modo por voz é opcional e experimental. Exige HTTPS ou localhost e permissão na sessão. O navegador pode enviar áudio à nuvem. Avise antes de ativar e volte ao manual se houver falha. Só confirme o funcionamento após teste no aparelho.
 
-A página é interface do arquivo de narração; o diretor continua fonte única ([roteiro.md](roteiro.md) (+~177 tokens est. fora da rota)). Toda edição de fala volta ao diretor e sobe a versão do par.
-
-No navegador: separe preferências do conteúdo; salve por projeto e revisão (`id`, `revision`, `title`) oferecendo recuperação sem sobrescrever outro roteiro; valide JSON importado antes de alterar o estado atual. Antes de fechar o formato, teste uma cena fria no aparelho e distância reais de gravação.
+Toda alteração de fala volta ao diretor e passa outra vez pela conferência do par.

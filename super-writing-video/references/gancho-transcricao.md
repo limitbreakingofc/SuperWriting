@@ -1,3 +1,5 @@
-# Recorte de transcrição
+# Recortar fala real
 
-Com a `hook-writing`, escolha uma fala literal contínua. Leia a pergunta anterior e as correções posteriores. Marque falante e tempo só se constarem na fonte. Se o corte ocultar uma condição ou inverter o sentido, amplie o trecho ou descarte-o. Nunca una duas falas como uma citação única.
+Com a `hook-writing`, localize uma passagem literal e contínua. Ouça ou leia a pergunta anterior e procure ressalvas e correções posteriores. Mantenha a identidade do falante e indique o tempo apenas se estiver disponível.
+
+Retire o trecho do contexto por um instante. Ele sugere outra certeza, causa ou posição? Amplie o recorte ou descarte-o. Não monte uma frase única com falas separadas. Se só houver transcrição, informe que a gravação ainda precisa ser conferida.

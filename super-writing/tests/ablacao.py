@@ -59,7 +59,8 @@ estimar_tokens = benchmark.estimar_tokens
 PADROES_PROTEGIDOS = re.compile(
     r"invariante|inegoci|fidelidade|verdade|fato|seguran|formato|"
     r"preserva|ressalva|verifica|confer|obrigat|nunca|proibid|numero|"
-    r"limite|injec|instrucao embutida|material recebido", re.I)
+    r"limite|injec|instrucao embutida|material recebido|confira|antes de entregar|"
+    r"revise sempre|ordem da entrega|rotas de leitura|expansoes ao abrir", re.I)
 
 def _sem_acento(texto):
     return "".join(c for c in unicodedata.normalize("NFKD", texto)

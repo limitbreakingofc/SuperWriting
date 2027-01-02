@@ -1,24 +1,24 @@
-# Imagem e fechamento
+# Cenas, ritmo e última fala
 
-Escolha o que o público precisa ver para entender a mudança e onde a história termina. Marque imagens decisivas e transições; efeitos e produção ficam com quem monta o vídeo.
+Escolha uma cena porque ela revela algo que importa. Faça o público acompanhar uma ação ou decisão. O lugar e o momento entram quando situam a mudança.
 
-## O que merece cena
+## O que mostrar e o que dizer
 
-Comprima tempo morto; desacelere na decisão ou descoberta decisiva. Recupere expectativa da fonte antes da descoberta e dê tempo para pousar.
+- Priorize o detalhe verificável que ajuda a perceber uma diferença. Evite descrever todos os elementos da cena.
+- Na tela, destaque a palavra-chave ou número que orienta o olhar. Mantenha unidade, base de comparação e fonte legíveis. Preserve legendas de acessibilidade.
+- Use a fala para esclarecer a relação entre a evidência e a consequência. Quando a imagem contiver a informação central, garanta que a narração também a comunique.
+- Identifique arquivo e reconstituição quando houver risco de confusão. Confira a origem das imagens. Dispense a cena sem registro ou indique a lacuna fora da fala.
 
-- Situe lugar e momento disponíveis; use objeto concreto que caracterize ou explique o risco e corte atrasos.
-- Só atribua pensamento, fala, gesto ou emoção confirmados na fonte.
-- Identifique imagem de arquivo ou reconstituição quando puder confundir; sem registro, declare lacuna ou dispense.
-- Acompanhe a mudança real de tom entre blocos vizinhos sem fabricar piada ou revés.
+## Onde desacelerar
 
-## Canais e fechamento
+Na mudança de tempo, lugar ou pessoa, reoriente o ouvinte antes de acrescentar outro dado. Preserve um instante para compreender uma decisão difícil ou uma descoberta. Ajuste a pausa ao sentido e ao ritmo da voz. Nunca separe uma condição da ação que ela limita.
 
-Confira o plano sem som (assunto e aposta legíveis?) e só em áudio (decisão, consequência e condição intactas?). A fala explica o que a imagem deixa aberto; no destaque visual, use uma palavra-chave ou número que oriente o olhar. Preserve legendas de acessibilidade.
+A emoção pode vir de uma fala literal, de um silêncio registrado ou do efeito de uma decisão. Só atribua pensamentos e reações confirmados. Evite aumentar a gravidade com adjetivos, trilha ou montagem enganosa.
 
-Sem acesso à gravação, marque a revisão como plano.
+## Onde terminar
 
-**Onde encerrar:** volte à pergunta principal e termine no fato, imagem ou consequência que a resolve (ou diga o que falta verificar). História pessoal fecha na voz/gesto final; serviço fecha na instrução acionável. Respeite o tom em assuntos graves e evite pedidos de reação.
+Em serviço, termine na ação praticável. Em investigação, indique o que ficou provado e o que falta verificar. Em narrativa, uma imagem da abertura pode voltar se agora significar algo novo. Retire a moral acrescentada a uma cena que já se explica.
 
 ## Conferência
 
-Origem das imagens, autoria das falas e cronologia conferidas; compreensão válida em cada canal isolado; resumo final repetitivo cortado.
+Confira o plano sem som e depois só em áudio. A tela permite acompanhar a mudança? A fala preserva a decisão, a prova e a ressalva? Sem gravação, registre a conferência como revisão do plano. Reserve a escuta real para o material gravado.

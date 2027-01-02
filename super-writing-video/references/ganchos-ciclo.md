@@ -1,3 +1,5 @@
-# Transição entre cenas
+# A passagem de uma cena para outra
 
-Use a consequência definida pela `script-structure` e a próxima pergunta da `hook-writing`. Confira se a montagem mostra a resposta anterior antes de abrir outra dúvida. Em tutorial, basta mostrar o resultado do passo e seguir para o próximo.
+Confronte a sequência da `script-structure` com a abertura da `hook-writing`. Antes de cortar, veja se a pessoa teve tempo de reconhecer o que mudou. Segure uma imagem útil ou deixe uma pausa quando uma nova fala apagaria o efeito da descoberta.
+
+A próxima cena pode nascer da resposta anterior, de uma decisão ou de uma mudança de lugar. Deixe esse vínculo perceptível. Em instruções, mostre o resultado antes de continuar. Evite terminar todo bloco com pergunta.

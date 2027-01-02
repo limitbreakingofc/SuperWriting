@@ -20,45 +20,35 @@ class TestNeuroConforto(unittest.TestCase):
         cls.roteiro = ler(VIDEO.parent / "script-structure", "references/imagem-fechamento.md")
 
     def test_principios_com_evidencia_e_limite(self):
-        for marca in ("Memória de trabalho pequena (evidência forte)",
-                      "Cérebro prevê", "Sintaxe incremental",
-                      "Sinalização e estrutura (evidência moderada",
-                      "Fluência e confiança", "Fala e prosódia",
-                      "Previsível é a forma", "surpresa no conteúdo",
-                      "fluência não é verdade",
-                      "esforço é produtivo"):
+        for marca in ("Memória de trabalho", "Previsão e sintaxe",
+                      "Sinalização", "Facilidade de leitura não comprova",
+                      "Fala e prosódia", "do conhecido ao novo",
+                      "sem obrigar a decifrar", "esforço que ajuda a raciocinar"):
             self.assertIn(marca, self.psy)
-        self.assertIn("muito dela de laboratório", self.psy)
-        self.assertIn("nunca como promessa", self.psy)
+        self.assertIn("laboratório e de campo sugerem hipóteses", self.psy)
 
     def test_sem_pseudociencia_nem_garantia(self):
-        self.assertIn("Evite atribuir efeitos automáticos", self.psy)
-        self.assertIn("Nenhum princípio acima autoriza pseudociência",
-                      self.psy)
-        self.assertIn("não garante clique, venda, retenção nem conforto",
-                      self.psy)
+        self.assertIn("Não prometa descargas de dopamina", self.psy)
+        self.assertIn("nem programe surpresas por intervalo fixo", self.psy)
+        self.assertIn("Nenhuma técnica garante retenção", self.psy)
         for proibido in ("ativa o cérebro do leitor",
                          "frequência que persuade o cérebro",
                          "garante conforto"):
             self.assertNotIn(proibido, self.psy)
 
     def test_fala_prosodia_e_velocidade_sem_numero_universal(self):
-        self.assertIn("fronteira no lugar errado induz a leitura errada",
+        self.assertIn("A pausa pode alterar o sentido",
                       self.psy)
-        self.assertIn("não há palavras-por-minuto universal", self.spoken)
-        self.assertIn("nunca acelera a voz", self.spoken)
+        self.assertIn("Não há um ritmo universal de palavras por minuto", self.spoken)
+        self.assertIn("nunca acelere a voz", self.spoken)
 
     def test_nucleo_e_video_aplicam_conforto(self):
-        self.assertIn("a carga deve ser só do assunto", self.nucleo)
-        self.assertIn("forma previsível, conteúdo pode surpreender",
+        self.assertIn("Aproxime sujeito e verbo", self.nucleo)
+        self.assertIn("Entregue uma descoberta cedo",
                       self.nucleo)
         self.assertLessEqual(round(len(self.nucleo) / 3.8), 5000)
         self.assertIn("spoken-writing", self.video)
         self.assertIn("palavra-chave ou número", self.roteiro)
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestNeuroAprofundado(unittest.TestCase):
@@ -69,19 +59,21 @@ class TestNeuroAprofundado(unittest.TestCase):
         cls.roteiro = ler(VIDEO.parent / "script-structure", "references/imagem-fechamento.md")
 
     def test_leitura_aprofundada(self):
-        for marca in ("Bloco não é palavra", "surprisal",
-                      "ordem dado antes do novo",
-                      "lacuna de informação específica com bordas",
-                      "Querer continuar não é gostar",
-                      "emoção que seleciona", "não é selo de verdade",
-                      "Qualquer ganho quantificado exige medição"):
+        for marca in ("bloco de sentido pode ter muitas palavras",
+                      "do conhecido ao novo", "qual pergunta concreta",
+                      "Dê uma pista", "Mostre a resposta", "o que ouviu uma única vez",
+                      "detalhe emotivo que desvia", "Só quantifique ganhos medidos",
+                      "intenção de compartilhar não equivale"):
             self.assertIn(marca, self.psy)
 
     def test_fala_aprofundada(self):
         for marca in ("uma ideia por fôlego",
                       "uma ênfase principal por grupo",
-                      "Velocidade segue a densidade",
-                      "Firmeza do tamanho da evidência"):
+                      "A velocidade acompanha a densidade",
+                      "Mantenha o grau de certeza da fonte"):
             self.assertIn(marca, self.spoken)
         self.assertIn("palavra-chave ou número", self.roteiro)
 
+
+if __name__ == "__main__":
+    unittest.main()

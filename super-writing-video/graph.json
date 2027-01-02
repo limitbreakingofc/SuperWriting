@@ -1,9 +1,9 @@
 {
  "versao": 1,
  "orcamento": {
-  "teto_rota_simples_tokens_est": 2140,
-  "teto_rota_completa_tokens_est": 4040,
-  "justificativa": "A rota entregar_roteiro_par consome cerca de 1977 tokens e escrever_roteiro com todas as condições, cerca de 3736. Margem aproximada de 8%."
+  "teto_rota_simples_tokens_est": 2287,
+  "teto_rota_completa_tokens_est": 4250,
+  "justificativa": "Maior custo estimado por caracteres/3,8, com margem de 8% para as rotas simples titulo_ou_descricao (~2118) e completa escrever_roteiro (~3935)."
  },
  "entradas": {
   "ajuste_local": [],
@@ -35,13 +35,13 @@
  "modulos": {
   "ganchos": {
    "caminho": "references/ganchos.md",
-   "finalidade": "abertura que decide ficar",
+   "finalidade": "coerência entre imagem, título e fala",
    "quando": "criar abertura que disputa atenção",
    "leitura_direta": true
   },
   "ganchos-ciclo": {
    "caminho": "references/ganchos-ciclo.md",
-   "finalidade": "progressão e rehook por trecho",
+   "finalidade": "transição pela consequência",
    "quando": "vários blocos disputam atenção",
    "leitura_direta": true
   },
@@ -53,7 +53,7 @@
   },
   "ganchos-formatos": {
    "caminho": "references/ganchos-formatos.md",
-   "finalidade": "comparar arquétipos e modelar estrutura sem copiar",
+   "finalidade": "escolha da abertura apoiada em evidência",
    "quando": "comparar abordagens ou adaptar estrutura fornecida pelo usuário",
    "leitura_direta": true
   },
@@ -71,7 +71,7 @@
   },
   "roteiro": {
    "caminho": "references/roteiro.md",
-   "finalidade": "estrutura e montagem de roteiro",
+   "finalidade": "montagem de cenas com evidência",
    "quando": "roteiro de vídeo ou áudio",
    "leitura_integral": true
   },
@@ -83,7 +83,7 @@
   },
   "youtube": {
    "caminho": "references/youtube.md",
-   "finalidade": "plataforma YouTube e CTA de abertura animado",
+   "finalidade": "título, capa e descrição fiéis ao conteúdo",
    "quando": "título, miniatura, descrição ou CTA animado",
    "secoes_integrais": [
     "cta-de-abertura-com-animacao-fixa"

@@ -1,25 +1,22 @@
-# Identidade verbal e voz
+# Preservar a voz
 
-Consultar com amostra do autor ou pedido de preservar/calibrar voz. Dispensar em texto de serviço direto sem amostra. Para entrevista, perfil CLI ou tabela de gêneros, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~624 tokens est. fora da rota).
+Use quando houver amostra ou pedido de calibração. Para entrevista, perfil persistente ou mudança de gênero, abra [voice-calibration.md](voice-calibration.md) (se perfil_ou_generos; senão +~489 tokens est. fora da rota).
 
-## Três camadas e calibração por amostra
+## O que reconhecer
 
-Adapte a embalagem ao meio, preserve tese e voz de base: **perspectiva intelectual** (teses e distinções), **estilo observável** (ritmo, pontuação, vocabulário, humor, formalidade) e **meio** (formato e canal).
+Leia o material do autor antes de editar. Identifique a posição, o caminho do raciocínio e o que ele faz questão de qualificar. Observe onde acelera, hesita, repete ou deixa uma frase curta sozinha. Conserve o efeito dessas escolhas.
 
-Amostra serve só para estilo, nunca para fatos novos; separe traços recorrentes de cacoete isolado.
-- **Mesma pessoa, registros diferentes:** ajuste formalidade ao canal sem repetir bordões nem virar caricatura.
-- **Amostra sobrepõe o padrão:** traço consistente da amostra autorizada vence preferência genérica da skill.
-- **Amostra curta (< 150 palavras):** use só registro e abertura inequívocos e declare a limitação.
-- **Amostra em outro idioma:** transfira estrutura, ritmo e formalidade, nunca decalques.
-- **Sem amostra:** preserve a voz recebida ou use linguagem natural, humana, simples e direta, clara para o público (sem frieza, palanque, intimidade fabricada nem humor gratuito).
-- **Teste de autoria:** nunca atualize perfil a partir de texto gerado por IA; em texto assinado, não plante metáforas marcantes ou frases de efeito fora das notas sem perguntar.
+Uma amostra autorizada vale mais que uma preferência genérica de estilo. Use primeiro as regras confirmadas e depois as amostras humanas do mesmo canal. Uma ocorrência isolada não define uma voz. Abaixo de 150 palavras, limite a leitura ao registro e aos sinais inequívocos. Informe a limitação se estiver avaliando o perfil.
 
-## Tom sóbrio e situações delicadas
+## O que transferir
 
-Comece pelo problema concreto e responda direto; humor ou leveza só entram quando o autor já trouxe ou pediu, nunca como enfeite nem brincadeira antes da resposta. Em dúvida de iniciante, explique a partir de algo conhecido sem condescendência nem gíria fabricada. Em frustração ou urgência, mantenha sobriedade sem ironia extra. Corrija premissa errada com calma e prova, sem bajular nem humilhar; em ajuste pontual, não adicione nem apague graça alheia.
+- Preserve ritmo, vocabulário, pontuação e relação com o público. A mesma pessoa pode mudar de registro ao mudar de canal.
+- Em outro idioma, procure o equivalente natural para a intenção. Evite transportar a construção palavra por palavra.
+- Não importe fatos, opiniões ou histórias da amostra. Não crie bordões, metáforas marcantes, intimidade ou reações pessoais para o autor.
+- Responda a uma dúvida de iniciante pelo que ele já conhece. Diante de erro ou frustração, trate o problema com respeito. Preserve a graça deliberada sem introduzir ironia.
 
-## Hierarquia e verificação numérica
+## Como conferir
 
-Ordem de confiança: regra fixa confirmada > amostras humanas do mesmo meio > de outro meio > tendência > observação isolada (confiança alta 3+, média 2, baixa 1/0; pergunte já com recomendação). N-grama repetido só vira traço se reaparecer em assuntos diferentes.
+Leia o trecho sem olhar a amostra. Ele se sustenta sozinho? O autor reconheceria a escolha das palavras e o que elas implicam? Desfaça a intervenção que apagou uma marca legítima. Não use texto gerado por IA para atualizar o perfil.
 
-Com Python, rode `scripts/analyze.py --against RASCUNHO AMOSTRAS...` (ritmo, MATTR, MTLD, ancoragem e Burrows Delta calibrado nas próprias amostras). Serve para flagrar desvio grosseiro, não meta numérica: leitura natural manda.
+A opção `--against` de `scripts/analyze.py` compara ritmo e vocabulário. A distância de Burrows precisa de várias amostras. Essas medidas ajudam a localizar desvios para revisão humana. Evite escrever para atingir números.

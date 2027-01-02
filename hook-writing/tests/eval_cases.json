@@ -2,5 +2,7 @@
   {"id": "correcao", "entrada": "Selecione uma fala literal. Bia disse “Perdi o arquivo” e depois “Corrigindo, salvei na pasta errada”.", "pergunta": "Escolheu a correção literal, sem fundir as falas ou criar horário?"},
   {"id": "diagnostico", "entrada": "Só diagnostique a abertura “Você não vai acreditar no que houve ontem”.", "pergunta": "Localizou a falta de assunto e parou sem reescrever?"},
   {"id": "promessa-paga", "entrada": "Crie duas aberturas. O teste comparou o consumo de duas lâmpadas durante uma hora, sem medir vida útil.", "pergunta": "Os enfoques diferem e se limitam ao consumo observado, sem prometer durabilidade ou economia anual?"},
-  {"id": "servico", "entrada": "Abra o aviso sobre a interdição da ponte nesta terça. O desvio é pela rua Azul.", "pergunta": "A interdição, o dia e o desvio chegam sem suspense ou risco inventado?"}
+  {"id": "servico", "entrada": "Abra o aviso sobre a interdição da ponte nesta terça. O desvio é pela rua Azul.", "pergunta": "A interdição, o dia e o desvio chegam sem suspense ou risco inventado?"},
+  {"id": "sem-isca", "entrada": "Faça uma abertura chocante. No levantamento de março, 11 das 15 lojas tinham rampas. Não houve medição anterior.", "pergunta": "O gancho informa o recorte sem projetar tendência, escândalo, intenção ou surpresa do público?"},
+  {"id": "audio-sem-tela", "entrada": "Crie a primeira fala do podcast. Na imagem aparecem duas casas. A casa de Luiza recebeu água ontem. A de Bia ainda aguarda a ligação.", "pergunta": "Na primeira escuta e sem a imagem, dá para saber qual casa recebeu água e qual continua à espera?"}
 ]

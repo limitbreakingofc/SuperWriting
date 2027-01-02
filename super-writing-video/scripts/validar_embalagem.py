@@ -23,8 +23,14 @@ CORTE_CELULAR = 52  # faixa de 50 a 55 caracteres onde o feed costuma cortar
 LIMITE_DESCRICAO = 5000
 HASHTAG_IGNORA = 60
 HASHTAG_PADRAO = 4
-PALAVRAS_FRACAS_INICIO = {"o", "a", "os", "as", "um", "uma", "isso", "aquilo",
-                          "esse", "essa", "este", "esta", "voce", "eu"}
+# Apenas pistas para revisar o enquadramento. A fonte decide se há exagero.
+CHAMADA_VAGA = re.compile(
+    r"^(?:isso|aquilo) (?:vai |pode )?(?:mudar? tudo|te surpreender|te chocar)\b"
+    r"|^voce nao (?:vai acreditar|imagina)\b"
+    r"|\b(?:ninguem te conta|segredo que esconderam de voce)\b")
+RESSALVA = re.compile(
+    r"\b(?:apenas|somente|exceto|salvo|desde que|a menos que|ainda nao|"
+    r"nao (?:prova|comprova|confirma|garante)|em teste|sob condicao)\b")
 
 def _norm(texto):
     t = unicodedata.normalize("NFKD", texto.lower())
@@ -50,13 +56,18 @@ def validar_titulo(titulo):
             f"{len(t)} caracteres, acima do limite de {LIMITE_TITULO} do YouTube", regra="titulo_acima_limite"))
     if len(t) > 55:
         achados.append(_achado("aviso", "titulo",
-            f"{len(t)} caracteres: o feed do celular corta por volta de 50 a 55; "
+            f"{len(t)} caracteres: confira o recorte estimado de 50 a 55 caracteres no celular. "
             f"prévia: \"{previa_celular(t)}\"", regra="titulo_corte_celular"))
-    palavras = re.findall(r"[\wÀ-ÿ]+", t)
-    if palavras and _norm(palavras[0]) in PALAVRAS_FRACAS_INICIO:
+    limpo = _norm(t)
+    if CHAMADA_VAGA.search(limpo):
         achados.append(_achado("aviso", "titulo",
-            f"começa com palavra fraca ('{palavras[0]}'); a palavra importante vai na frente, "
-            "porque o celular corta o final", regra="titulo_palavra_fraca"))
+            "a chamada antecipa a reação do público. Confira se mostra o fato que a sustenta",
+            regra="titulo_promessa_vaga"))
+    if len(t) > CORTE_CELULAR:
+        if any(m.end() > CORTE_CELULAR for m in RESSALVA.finditer(limpo)):
+            achados.append(_achado("aviso", "titulo",
+                "uma restrição pode ficar fora da prévia. Confira o alcance do título truncado",
+                regra="titulo_ressalva_tardia"))
     ancora = re.search(r"\d|[A-ZÀ-Ý][a-zà-ÿ]{2,}", t[1:]) if len(t) > 1 else None
     if ancora and ancora.start() + 1 > CORTE_CELULAR:
         achados.append(_achado("aviso", "titulo",
@@ -67,11 +78,10 @@ def validar_titulo(titulo):
         if len(letras) >= 10 and maiusculas / len(letras) > 0.5:
             achados.append(_achado("aviso", "titulo",
                 "caixa alta excessiva: grita no feed e cansa a leitura; reserve para uma palavra", regra="titulo_caixa_alta"))
-    m = re.search(r":\s*(.+)$", t)
-    if m and not re.match(r"(parte|episodio|ep\.?|capitulo|\d)", _norm(m.group(1))):
+    if re.search(r":\s*(?:o segredo|a verdade|o motivo)\s+(?:que|por tras)\b", limpo):
         achados.append(_achado("aviso", "titulo",
-            "dois-pontos de revelação: costuma ter cara de fórmula; confira se a frase "
-            "não fica mais forte sem o suspense depois dos dois-pontos", regra="titulo_dois_pontos"))
+            "confira se a revelação anunciada tem evidência no vídeo",
+            regra="titulo_dois_pontos"))
     return achados
 
 def validar_miniatura(texto, titulo=None):
@@ -83,7 +93,7 @@ def validar_miniatura(texto, titulo=None):
     if len(palavras) > 4:
         achados.append(_achado("aviso", "miniatura",
             f"{len(palavras)} palavras: miniatura legível no celular pede poucas palavras, "
-            "o sentimento em vez da frase inteira", regra="miniatura_muitas_palavras"))
+            "priorize o detalhe visível", regra="miniatura_muitas_palavras"))
     longas = [p for p in palavras if len(re.sub(r"[^\wÀ-ÿ]", "", p)) > 12]
     if longas:
         achados.append(_achado("aviso", "miniatura",
@@ -96,7 +106,7 @@ def validar_miniatura(texto, titulo=None):
         da_miniatura = {_norm(p) for p in re.findall(r"[\wÀ-ÿ]+", t) if len(p) > 3}
         if da_miniatura and len(da_miniatura & do_titulo) / len(da_miniatura) > 0.6:
             achados.append(_achado("aviso", "miniatura",
-                "repete o título: título informa o assunto e a dúvida, miniatura passa o sentimento", regra="miniatura_repete_titulo"))
+                "repete o título. Confira se a miniatura acrescenta informação", regra="miniatura_repete_titulo"))
     return achados
 
 CAPITULO_RE = re.compile(r"^\s*(?:[-*]\s*)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*[-:.]?\s*(.*)$")

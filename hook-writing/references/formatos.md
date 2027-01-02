@@ -1,19 +1,24 @@
-# Formatos
+# Como comparar aberturas
 
-Arquétipo é lente para pensar, nunca frase pronta nem rótulo visível. Abertura direta/indicativa sem arquétipo muitas vezes é a melhor. Ao comparar, varie o enfoque antes do fraseado; descarte arquétipo que exige prova, visual ou teste ausentes no material.
+Mude o ponto de entrada na história antes de mexer no vocabulário. Se duas versões destacam o mesmo fato pelo mesmo motivo, mantenha a mais clara. Evite multiplicar variações para preencher espaço.
 
-- **Indicativo:** assunto e para quem é, sem resumir o desfecho.
-- **Visual:** primeira imagem mostra conflito/resultado/anomalia; fala nomeia sem descrever o óbvio.
-- **Vidente:** futuro contra presente, marcado como leitura com base mostrada.
-- **Experimentador:** teste real com critério visível.
-- **Professor:** conceito ou erro que o público quer dominar, só o que o material ensina.
-- **Investigador:** pergunta ou bastidor apurado com pista/fonte.
-- **Contrário:** posição contra crença real do público, defensável a peça inteira.
-- **Lista:** itens independentes com pagamento próprio e contagem real.
-- **Problema:** dor atual e causa real antes da saída; sem causa apurada, sem diagnóstico.
+## Escolha conforme a apuração
 
-Modelar sem copiar: extraia blocos e ordem da previsão de outliers do nicho e substitua por material, lente e prova próprios; se trocados os substantivos a promessa ainda é do outro, é cópia.
+| Material disponível | O que pode abrir a peça | Cuidado |
+| --- | --- | --- |
+| Informação útil | Decisão, destinatário e efeito prático | Deixe visível qualquer condição que limite a ação |
+| Cena registrada | Ação ou objeto que muda a compreensão do caso | Confirme tempo, lugar e autoria |
+| Teste ou investigação | Achado e pergunta que ele permite explorar | Nomeie o critério e o limite do teste |
+| Aprendizado | Dificuldade reconhecível e primeiro passo útil | Ofereça só o que a peça ensina |
+| Previsão ou opinião | Posição atribuída e evidência disponível | Preserve a incerteza e a data de referência |
+| Lista | Assunto comum e utilidade dos itens | Confira a contagem e a independência dos itens |
+
+Com vídeo, confira o primeiro quadro. A fala pode acrescentar o que a imagem não explica. Garanta que o sentido sobreviva à escuta sem a tela.
+
+## Ao adaptar uma referência
+
+Observe o que o autor decidiu revelar primeiro e por que isso orienta o público. Encontre o ponto de partida no material próprio. Não importe a promessa, a experiência, a autoridade ou as frases de outro autor.
 
 ## Conferência
 
-Formato sustentado pelo material, zero fato inventado e sem molde repetido no canal.
+Elimine opções que dependam de informação omitida, prova ausente ou exagero. Entre as restantes, escolha a que entrega mais cedo uma informação útil e prepara melhor o que vem a seguir.

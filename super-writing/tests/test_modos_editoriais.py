@@ -69,7 +69,9 @@ class TestModosEditoriais(unittest.TestCase):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("**Precisão**", skill)
         self.assertIn("**Autoral**", skill)
-        self.assertIn("trava de fato continua dura", skill)
+        self.assertIn("Confira a fonte nos dois sentidos", skill)
+        for modo in ("autoral", "precisao"):
+            self.assertEqual(self.grafo["modos_editoriais"][modo]["trava_fato"], "dura")
 
     def test_cli_modo_e_genero(self):
         script = ROOT / "scripts" / "route.py"

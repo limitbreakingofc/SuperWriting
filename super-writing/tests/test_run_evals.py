@@ -42,8 +42,11 @@ class TestRunEvals(unittest.TestCase):
                 rc = run_evals.main(["--mode", "paired", "--reps", "1", "--out-dir", td,
                                      "--model-cmd", "stub", "--out", td + "/r.json"])
             self.assertEqual(rc, 1)
-            self.assertIn("# Human Writing", modelo.call_args_list[0].args[1])
-            self.assertNotIn("# Human Writing", modelo.call_args_list[1].args[1])
+            pasta = pathlib.Path(__file__).resolve().parents[2] / "human-writing"
+            texto = (pasta / "SKILL.md").read_text(encoding="utf-8")
+            titulo = next(l for l in texto.splitlines() if l.startswith("# "))
+            self.assertIn(titulo, modelo.call_args_list[0].args[1])
+            self.assertNotIn(titulo, modelo.call_args_list[1].args[1])
             resultados = json.loads((pathlib.Path(td) / "r.json").read_text())
             self.assertEqual(resultados["resumo"]["paired"]["saidas_salvas"], 0)
             self.assertIsNone(resultados["paired"][0]["output_file"])

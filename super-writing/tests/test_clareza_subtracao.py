@@ -50,7 +50,7 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
         cls.copy = ler("references/copywriting.md")
 
     def test_criterios_de_edicao_sem_modelos_preenchidos(self):
-        for operacao in ("Corrigir trecho", "Diagnosticar", "Reescrever/resumir", "Criar"):
+        for operacao in ("corrigir um trecho", "diagnosticar", "reescrever ou resumir", "criar"):
             self.assertIn(operacao, self.nucleo)
         self.assertIn("preservando caixa, espaços e pontuação", self.nucleo)
         self.assertIn("sem reescrever", self.nucleo)
@@ -67,69 +67,47 @@ class TestRegrasNoNucleoEModulos(unittest.TestCase):
         self.assertIn("## 4.10", changelog)
 
     def test_subtracao_primeiro_e_faixa_nao_e_meta(self):
-        self.assertIn("Subtração primeiro em reescrita e resumo", self.nucleo)
-        self.assertIn("implicação plausível sem fonte", self.nucleo)
-        self.assertIn("Faixa de palavras é limite, não meta", self.nucleo)
-        self.assertIn("Fusão e subtração", self.nucleo)
-        self.assertIn("conte frases e parágrafos contra a fonte", self.nucleo)
+        for trecho in ("Corte fórmulas de apresentação", "implicação plausível sem fonte",
+                       "limite de extensão sem preencher espaço",
+                       "frases e parágrafos contra a fonte", "Divida quando isso facilitar"):
+            self.assertIn(trecho, self.nucleo)
 
     def test_condicao_ressalva_e_disclaimer(self):
-        self.assertIn("condição, exceção ou ressalva ficam junto do fato",
-                      self.nucleo)
-        self.assertIn("Força e escopo inalterados", self.nucleo)
-        self.assertIn("disclaimer causal explícito só entra", self.nucleo)
+        for trecho in ("condição, exceção ou ressalva junto do fato",
+                       "se houver alegação de causa ou pedido de análise da evidência",
+                       "Se o sentido mudar, reúna as partes"):
+            self.assertIn(trecho, self.nucleo)
 
     def test_precisao_pt_segunda_pessoa_e_quebra_ancorada(self):
-        # Ajuste do diagnóstico: clareza/voz em precisao PT sem afrouxar
-        # a trava factual; quebra só ancorada e sem mudar escopo.
-        self.assertIn("trava de fato dura", self.nucleo)
-        self.assertIn("prefira 2ª pessoa direta", self.nucleo)
-        self.assertIn("leitor é destinatário ou ator", self.nucleo)
-        self.assertIn("relatório sobre terceiros e norma impessoal",
-                      self.nucleo)
-        self.assertIn("frase vizinha ancorada", self.nucleo)
-        self.assertIn("sem pronome ambíguo", self.nucleo)
-        self.assertRegex(
-            self.nucleo,
-            r"quando o escopo não muda nem alarga[.;] [Ss]e mudar, funda")
-        self.assertIn("Só aumente essas contagens com ganho concreto",
-                      self.nucleo)
+        for trecho in ("Conserve termos exatos", "Use a segunda pessoa só se",
+                       "ele é destinatário ou agente e o gênero permite",
+                       "relatório sobre terceiros ou de uma norma impessoal",
+                       "frase vizinha precisa repetir a referência sem ambiguidade",
+                       "Divida quando isso facilitar a leitura, a respiração ou a ênfase"):
+            self.assertIn(trecho, self.nucleo)
 
     def test_primeira_frase_e_grau_no_inventario(self):
-        self.assertIn("primeira frase nomeia a decisão, o risco, a data "
-                      "ou o valor decisivos", self.nucleo)
-        self.assertIn("título não substitui a conclusão", self.nucleo)
-        self.assertIn("Em qualquer idioma", self.nucleo)
-        self.assertIn("quantidade, intensidade, abrangência e prazo", self.nucleo)
+        for trecho in ("primeira frase dá a resposta", "destaque logo o público e o prazo",
+                       "título não substitui a conclusão", "Em qualquer idioma",
+                       "quantidade, intensidade, abrangência e prazo"):
+            self.assertIn(trecho, self.nucleo)
 
     def test_mecanismos_sem_importar_o_que_nao_pode(self):
-        self.assertIn("ordem, a posição relativa", self.nucleo)
-        self.assertIn("intenção, compromisso, tentativa e resultado", self.nucleo)
-        self.assertIn("conclusão do autor mandam", self.nucleo)
-        self.assertIn("humanização é da `human-writing`", self.nucleo)
-        self.assertIn("amostra autorizada sobrepõe o padrão", self.nucleo)
-        self.assertIn("Amostra sobrepõe o padrão", self.voice)
-        self.assertIn("Delta do leitor", self.copy)
-        self.assertIn("ficha de fragmentos", self.copy)
-        # Não importar: lista banida como regra, proibição absoluta de
-        # travessão, acrescentar fato ausente.
+        for trecho in ("ordem, posição relativa", "intenção, compromisso, tentativa e resultado",
+                       "posição do autor", "Todo texto passa por `human-writing`",
+                       "amostra autorizada orienta ritmo"):
+            self.assertIn(trecho, self.nucleo)
+        self.assertIn("amostra autorizada vale mais", self.voice)
+        self.assertIn("mostre uma situação reconhecível", self.copy)
+        self.assertIn("preço, condições, prova e próximo passo", self.copy)
+        self.assertIn("fragmentos que apenas acumulam ênfase", self.copy)
 
     def test_voz_clareza_reconstrucao_sem_comprar_voz(self):
-        # Reteste 2: fato ganhava, voz/clareza perdiam porque a subtração
-        # mantinha o esqueleto burocrático da fonte e o resumo repetia
-        # conclusão genérica antes do detalhe.
-        self.assertIn("sem manter o esqueleto burocrático da fonte",
-                      self.nucleo)
-        self.assertIn("ator nomeado, verbo forte e fato", self.nucleo)
-        self.assertIn("voz nasce desse arranjo", self.nucleo)
-        self.assertIn("não de benefício, intimidade ou informalidade",
-                      self.nucleo)
-        self.assertIn("Conclusão primeiro é número e risco concretos",
-                      self.nucleo)
-        self.assertIn("sequência uniforme de frases médias achata voz",
-                      self.nucleo)
-        self.assertIn("sujeito humano e verbo cedo", self.nucleo)
-        self.assertIn("sem inventar ator", self.nucleo)
+        for trecho in ("Reconstrua a frase burocrática a partir da ação",
+                       "Aproxime sujeito e verbo", "Se a fonte omite quem agiu",
+                       "Não acrescente intimidade, opinião, promessa ou emoção",
+                       "frases com a mesma batida", "Não enterre a data"):
+            self.assertIn(trecho, self.nucleo)
 
 
 if __name__ == "__main__":

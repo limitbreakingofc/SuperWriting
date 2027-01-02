@@ -1,23 +1,30 @@
-# Adaptador ElevenLabs: direção de atuação, não SSML
+# Fala no ElevenLabs
 
-Só entra com motor nomeado sobre o texto limpo fechado (regras comuns em `SKILL.md`). Não inventa intenção nem muda palavra sem voltar ao núcleo e à aprovação. Nomeie modelo e voz antes de marcar; voz clonada exige voz própria ou consentimento documentado.
+Confirme modelo, voz e idioma. Use somente voz própria ou voz clonada com consentimento documentado. Comece com a fala limpa aprovada. Só acrescente uma marca se a pontuação e a voz não resolverem a dificuldade.
 
-## Escolha de modelo
+## Escolha do modelo
 
-- **Eleven v4 / v3** (`elevenlabs-v4`, `elevenlabs-v3`): leitura expressiva com audio tags; no `v4`, *context stitching* emenda trechos longos sem quebra de ritmo ou timbre.
-- **Multilingual v2** (`elevenlabs-v2`): mais estável para long-form neutro sem atuação.
-- **Flash v2.5** (`elevenlabs-v2`): econômico para prévias de ritmo/pronúncia; revalide sempre o trecho crítico no modelo final.
+| Destino | Parâmetro local | Uso |
+|---|---|---|
+| Eleven v4 | `elevenlabs-v4` | Leitura expressiva com marcas de áudio e continuidade entre trechos quando disponível. |
+| Eleven v3 | `elevenlabs-v3` | Leitura expressiva com marcas de áudio. |
+| Multilingual v2 | `elevenlabs-v2` | Narração longa em registro estável. |
+| Flash v2.5 | `elevenlabs-v2` | Prévia econômica. Confirme a parte crítica na voz final. |
 
-## Modelos novos (`v4` e `v3`)
+Confira se a conta e a versão do serviço aceitam o recurso. O parâmetro local seleciona as verificações do script.
 
-Sem SSML e sem `<break>`. Audio tags entre colchetes — `[whispers]`, `[sighs]`, `[short pause]`, `[long pause]` — entram coladas ao trecho que modificam. Pausa também por pontuação; ênfase por caixa alta só na palavra marcada pela fonte.
+## Eleven v4 e v3
 
-Tag fora do repertório da voz pode falhar ou exagerar. Estabilidade baixa reage mais à tag com risco de exagero; estabilidade alta pode ignorar direção. Velocidade extrema cobra naturalidade. Pronúncia no `v4` aceita IPA (`/…/`) só em item ambíguo testado; nomes recorrentes vão em dicionário de pronúncia do projeto. Fatie texto longo em fronteira de frase.
+Use marcas de áudio entre colchetes. O contrato inclui `[short pause]`, `[long pause]`, `[whispers]` e `[sighs]`. Não use SSML ou `<break>`. Evite orientar a voz a expressar uma emoção ausente do texto. Reserve maiúsculas para uma palavra que a fonte já enfatiza.
 
-## Modelos antigos (`v2` e `Flash v2.5`) e números
+Se a direção dominar a fala, retire a marca e teste de novo. Estabilidade baixa pode exagerar o efeito. Estabilidade alta pode apagá-lo. Evite extremos de velocidade.
 
-Use a tag `<break>` com o atributo `time` de até 3 s. O excesso de pausas desestabiliza a leitura. Fonema SSML existe só no Flash v2 em inglês (não resolve português). Mantenha números e siglas por extenso vindos do núcleo: nunca delegue fato travado à normalização automática.
+No v4, confirme o suporte a IPA entre barras antes de testar a pronúncia de um item ambíguo. Para nomes recorrentes, prefira o dicionário de pronúncia do projeto. Divida a fala em fim de frase e confira a continuidade de timbre e ritmo nas emendas. Use `context stitching` quando o modelo oferecer o recurso.
+
+## Multilingual v2 e Flash v2.5
+
+A única marca prevista aqui é `<break>` com o atributo `time` de até três segundos. Muitas pausas podem desestabilizar a voz. O suporte a fonema SSML do Flash v2 em inglês não resolve a pronúncia do português.
 
 ## Conferência
 
-Confira: modelo, voz e consentimento (se clonada); sintaxe exclusiva do modelo; orçamento, linha de clareza e repertório da voz; números/siglas por extenso do núcleo; palavras iguais ao texto limpo (salvo caixa de ênfase); fatia em fronteira de frase; validação por `verificar_falado.py` com `--motor` e `--limpo`.
+Mantenha as quantidades por extenso e a leitura das siglas conforme o texto aprovado. Deixe dados decisivos livres de efeitos. Compare as palavras com `scripts/verificar_falado.py`, `--motor` e `--limpo`. Confira na gravação se a voz respeitou o ritmo e os literais sem ler a marcação.

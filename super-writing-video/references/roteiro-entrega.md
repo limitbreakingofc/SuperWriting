@@ -1,17 +1,23 @@
-# Entrega de roteiro: narração e diretor
+# Arquivos de direção e narração
 
-Consultar quando o vídeo narrado tem cenas/edição planejadas, narrador e editor distintos, teleprompter ou aprovação de roteiro longo. Dispensar em áudio sem cena ou peça curta feita por uma só pessoa (salvo pedido do par). Relacionados: [roteiro.md](roteiro.md) (+~177 tokens est. fora da rota), `spoken-writing`, [youtube.md](youtube.md) (+~661 tokens est. fora da rota) e [narracao.md](narracao.md) (+~613 tokens est. fora da rota).
+Use o par quando narrador e editor precisarem de versões próprias ou quando o pedido o exigir. Em áudio sem imagem, entregue só a narração. Se o apresentador usa tópicos, o diretor pode bastar. Para uma produção curta individual, um arquivo pode reunir o necessário.
 
-## Quando entregar o par e fonte única
+## Prepare o diretor primeiro
 
-- **Dois arquivos (padrão com cenas):** o roteiro do diretor é a fonte única da qual se extrai a narração, e ambos usam o mesmo cabeçalho (título, versão, data, duração) e numeração de cenas.
-- **Só narração:** áudio/podcast/locução sem cena. **Só diretor:** apresentador em tópicos ou fala provisória. **Arquivo único:** peça curta gravada e editada pela mesma pessoa.
+A versão do diretor é a fonte única das falas. Identifique título, versão, data, duração e destino. Preserve a ordem do [roteiro.md](roteiro.md) (+~286 tokens est. fora da rota). Para título e capa, consulte [youtube.md](youtube.md) (+~614 tokens est. fora da rota).
 
-Toda mudança de fala nasce no diretor e atualiza a narração (ajuste de gravação volta ao diretor); mudança só de edição ainda sobe a versão do par junta. Confira integralmente cena a cena e palavra a palavra com `scripts/check_sync.py` (divergência de fala, número, negação, autoria ou vazamento de produção bloqueia).
+Abra cada cena com número e função. Use apenas campos com material real.
 
-## Formatos dos dois arquivos
+- `Fala` contém as palavras exatas que o público ouvirá.
+- `Imagem` identifica a evidência visual, a origem e o crédito.
+- `Tela` indica o texto necessário para acompanhar ou conferir um dado.
+- `Áudio` e `Edição` orientam som, silêncio, duração e cortes.
+- `Prova/lacuna` registra o que sustenta a cena e o que falta confirmar.
 
-- **Narração:** cabeçalho curto + texto já humanizado (`human-writing`) e falável (`spoken-writing`), uma respiração por linha, linha em branco nas viradas e nº de cena discreto. Sem título de cena, imagem, link, fonte nem instrução de edição; marcação mínima (**negrito** só na virada, `[pausa]` e `[pronúncia: ...]` raros). Tela por blocos -> [narracao.md](narracao.md) (+~613 tokens est. fora da rota).
-- **Diretor:** cabeçalho (promessa, público, formato, duração, destino; título/miniatura via [youtube.md](youtube.md) (+~661 tokens est. fora da rota)) e, por cena, **só os campos com material real**: `Cena N / função`, `Fala` (idêntica à narração), `Imagem` (com origem/crédito/link conferido), `Tela`, `Áudio`, `Edição`, `Prova/lacuna` e contrato de promessa/pagamento em roteiro longo ([roteiro.md](roteiro.md) (+~177 tokens est. fora da rota)). Feche com checagem sem som, só áudio, links e sincronia.
+Identifique promessas, respostas e fontes conforme o roteiro. Mantenha os comentários de produção fora da fala.
 
-Notas de produção: em formato curto, distribua o arco entre tela, legenda e fim sem esconder o essencial nem repetir superfícies. Em série, cada vídeo paga a própria promessa sozinho (continuidade nunca é pedágio). Em vídeo longo sob aprovação, revise abertura e primeiro pagamento cedo e teste um blueprint sonoro provisório antes de filmar (não substitui a prova da `spoken-writing`).
+## Extraia e confira
+
+Depois de `human-writing` e `spoken-writing`, copie as falas na ordem, com o mesmo cabeçalho e a mesma numeração de cenas. Dê uma linha a cada fôlego e deixe espaço nas viradas. Use ênfase ou marcação de pausa e pronúncia só onde a leitura exigir. Retire rubricas, links, fontes e instruções de edição da versão do narrador. Para a tela, veja [narracao.md](narracao.md) (+~459 tokens est. fora da rota).
+
+Execute `scripts/check_sync.py` no par inteiro. Se faltar uma cena ou houver diferença de palavra, valor, negação ou autoria, corrija no diretor e extraia de novo. Confira também sem som e sem imagem quando houver mídia. Toda alteração de fala na gravação volta ao diretor. Atualize a versão dos dois arquivos até em mudança apenas de montagem.

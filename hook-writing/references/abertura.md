@@ -1,15 +1,21 @@
-# Abertura
+# O que deve vir primeiro
 
-Quem para decide ficar com duas respostas rápidas: do que trata e o que ganha ficando. O que prende é previsão concreta o bastante para imaginar um desfecho e conferir. Prática editorial, não garantia.
+Encontre a informação que muda o que a pessoa sabe, decide ou consegue fazer. Leia a abertura isolada. Se ela depender do título para fazer sentido, recupere o sujeito ou a ação que falta.
 
-- **Pilha de prioridade:** o que está em jogo e por que importa primeiro; quem/como depois; quando/onde por último, salvo se forem a aposta.
-- **Contexto que reconhece:** dor ou desejo já sentidos nas palavras daquele público antes do termo técnico. Com tela, a primeira imagem confirma o assunto antes de a fala terminar de nomeá-lo.
-- **Alça familiar:** assunto desconhecido pode entrar por referência que o público conhece seguida logo da diferença decisiva; proibido emprestar fama ou endosso sem base.
-- **Contraste sustentado:** declare os dois polos quando o público desconhece a base; só derrube crença que ele realmente tem.
-- **Abertura em cena e antes da ruptura (só em história):** lugar nomeado e ação em curso no último instante estável antes da ruptura, sem inventário de cenário nem anúncio da história. Evite superlativos sem prova.
-- **Objeto revalorizado pelo contexto:** peça julgamento antes do contexto quando o contexto verdadeiro muda a resposta (nunca invente história fora de ficção).
-- **Primeira dose cedo e 2ª pessoa na medida:** entregue um fato/imagem que já vale sozinho e abra a promessa do resto dele. Dirija-se ao público só quando o erro ou ganho é de quem assiste; história de personagem mantém o sujeito real.
+## Comece pelo que tem consequência
+
+Em notícia ou serviço, a pessoa pode interromper a leitura depois da primeira informação. Coloque o resultado, a restrição e o que fazer onde ela consegue encontrá-los. Se uma condição muda a ação, antecipe a condição.
+
+Em reportagem narrativa, prefira uma ação documentada que revele a dimensão do problema. Situe cedo a ligação entre o caso e o assunto maior. Um caso ilustra uma experiência individual. A extensão do fenômeno exige outra evidência.
+
+Em explicação, parta do que o leitor já reconhece. Introduza o termo técnico quando ele ajudar a nomear o que acabou de acontecer. Se uma comparação induzir uma conclusão errada, explicite o limite ou dispense a comparação.
+
+## Faça a curiosidade nascer da informação
+
+Procure uma diferença entre o que já se sabia e o que a apuração trouxe. Dê os dados necessários para perceber essa diferença. Se a explicação estiver disponível, chegue a ela assim que fizer sentido. A pergunta pode ficar implícita.
+
+Só contraste expectativas documentadas. Ajude a comparar números com a mesma base, unidade e período. Uma imagem marcante, sozinha, não demonstra causa.
 
 ## Conferência
 
-Confira os cinco critérios do núcleo. O assunto deve estar visível e a entrega precisa cumprir a promessa. Em comunicação direta, responda de imediato.
+Ouça mentalmente a primeira fala sem olhar a tela. Dá para identificar o assunto, a pessoa envolvida e a consequência? Se houver ambiguidade, aproxime o sujeito do verbo e recoloque o nome necessário. Preserve humor, ritmo e espontaneidade quando vierem do autor.

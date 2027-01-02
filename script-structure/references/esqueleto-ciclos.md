@@ -1,18 +1,29 @@
-# Esqueleto e ciclos
+# A ordem das descobertas
 
-Esqueleto mínimo (uma linha por item): núcleo/lente, promessa, aposta/pergunta, prova, blocos (aposta, pagamento, rehook) e destino. Em roteiro longo, confira o esqueleto antes de redigir; pare para aprovação só quando pedido. Ordem de escrita: meio primeiro (entrega), gancho depois (`hook-writing`), frase final por último.
+Antes de escrever um roteiro longo, percorra a estrutura pelos títulos dos blocos. Nomeie o acontecimento ou a ideia de cada um. A sequência precisa mostrar o percurso mesmo sem a narração.
 
-## Ciclos sem cota
+## Decida o que revelar
 
-Cada bloco: aposta real -> pergunta previsível -> pagamento -> rehook nascido da consequência. Sem cota de blocos, segundos ou rehooks. Bloco que não muda escala, consequência ou percepção corta ou funde.
+Identifique o que o público já sabe ao entrar no bloco. Localize o dado, o gesto, o documento ou a decisão que muda esse entendimento. Mostre a evidência no momento em que ela permite perceber a mudança. Diga a consequência se ela ainda não estiver clara.
 
-- **Relação entre blocos:** o bloco seguinte complica a situação ou decorre do anterior? Em relato cronológico, não invente causalidade. Em tutorial, respeite a ordem de dependência das instruções. Nomeie resistência/antagonista real pelo efeito concreto, sem caricatura nem intenção inventada. Distribua picos e liberações.
-- **Aposta bilateral (só com fato da fonte):** objetivo, perda concreta, ganho concreto e prazo real. Campo sem fato fica vazio; nunca fabrique melodrama.
-- **Arquitetura de investigação ou execução (só em processo/teste/auditoria):** objetivo cedo -> hipótese ou plano verificável -> achados e entraves reais -> conclusão -> implicação prática. Não force em análise ou resenha; omita etapa fraca; obstáculo só se real e cronológico.
-- **Relato pessoal (só em peça biográfica pedida):** problema específico -> método de enfrentar (sem pular o meio) -> desfecho curto e honesto (inclusive sem resolução completa). Nunca invente vitória nem force esse arco em pauta analítica.
-- **Modelo e licença:** escolha o modelo pelo material disponível. Comprimir/enfatizar não autoriza romantizar, fundir pessoas ou melhorar desfecho em peça factual.
-- **Rampa de complexidade e horizonte:** vá de contexto -> simples -> complexo conforme o público; otimização não apaga o valor central nem justifica bloco confuso. Em história vivida, revele no ponto em que quem viveu descobriu (não dispara em serviço, notícia ou instrução). Nomeie conceito depois de mostrá-lo funcionando; dúvida provável pede resposta logo em seguida.
+Uma revelação pode confirmar uma suspeita, reduzir uma incerteza ou mudar quem precisa agir. Só use surpresa se ela estiver nos fatos. Antes de apresentar outro dado, dê ao ouvinte tempo de entender o anterior. Não narre a reação que espera provocar.
+
+Responda à pergunta assim que houver base suficiente. Se essa resposta criar um novo problema, a consequência liga os blocos. Dispense a pergunta explícita quando a próxima ação já for compreensível. Sem algo novo a esclarecer, encerre.
+
+## Escolha a sequência pela tarefa
+
+- **Notícia com reconstrução.** Dê o resultado e as informações urgentes. Indique de quem vêm os registros antes de voltar ao início dos acontecimentos. Marque o retorno ao presente.
+- **Investigação ou teste.** Mostre o que se procurava saber e como a verificação foi feita. Preserve resultados contrários à hipótese, limites do método e dúvidas abertas. Diferencie coincidência, sequência e causa.
+- **História pessoal.** Acompanhe a escolha e o que a pessoa fez para lidar com o problema. Só atribua motivos declarados. Respeite um final inconclusivo.
+- **Explicação.** Relacione o termo novo a algo já compreendido. Defina a referência antes da comparação e diga por que a diferença importa.
+- **Tutorial ou lista.** Respeite dependências e segurança. Agrupe itens independentes por utilidade. Evite construir um conflito para ligar etapas.
+
+## Como dar peso à revelação
+
+Na montagem, aproxime dois fatos cuja relação o público consegue perceber. Dê espaço ao dado que muda a dimensão do problema. Se a informação mais importante estiver escondida numa enumeração, deixe-a concluir uma frase. Uma descoberta pode resolver a dúvida ou tornar visível uma dificuldade nova.
+
+Leia apenas as ações, sem os comentários do narrador. Quando a mudança se entende sozinha, corte a explicação repetida. Se parecer que um evento causou o seguinte sem base para isso, recoloque a ligação temporal precisa.
 
 ## Conferência
 
-Cada pergunta tem pagamento marcado, cada bloco muda algo, a ordem se sustenta sem conectivos e nenhum molde de bloco se repete.
+Retire mentalmente cada bloco. Se nada mudar na compreensão, na emoção documentada ou na capacidade de agir, corte ou una o trecho. Preserve prova, autoria, condições e pausas necessárias. Se dois blocos puderem trocar de lugar, verifique se são independentes antes de inventar uma ligação.

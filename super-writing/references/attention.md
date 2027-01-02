@@ -1,13 +1,21 @@
-# Atenção e retenção
+# Onde a leitura perde força
 
-Consulte se um texto perde ritmo no meio. Abertura de vídeo cabe a `hook-writing`. Para escolher um recurso de atenção, consulte [psychology.md](psychology.md) (+~858 tokens est. fora da rota).
+Use quando o texto fica difícil de acompanhar ou deixa de avançar. Para escolher uma intervenção, veja [psychology.md](psychology.md) (+~596 tokens est. fora da rota).
 
-## Riscos de queda no meio
+## Localize o primeiro tropeço
 
-Localize a primeira frase que interrompe o raciocínio. Ela repete uma conclusão, adia a resposta ou pressupõe informação ausente? Teste o menor reparo. Retire a repetição, antecipe a resposta ou restaure o elo. Preserve retornos que mudam a leitura.
+Leia até o instante em que surge uma dúvida involuntária. O leitor perdeu o sujeito, o tempo, o lugar ou a ligação entre os fatos? Recupere essa referência antes de mexer no ritmo.
 
-Aproxime o diagnóstico do evento. Só declare causa se a fonte confirmar o vínculo.
+Se é possível acompanhar tudo, compare o início e o fim do trecho. O que a pessoa aprendeu, percebeu ou passou a poder fazer?
 
-## Diagnóstico honesto
+| Se o trecho… | Experimente |
+| --- | --- |
+| repete o ponto anterior | Funda os dois. Preserve o retorno se ele muda o sentido ou dá ênfase deliberada. |
+| anuncia uma descoberta distante | Antecipe a primeira evidência. Deixe a consequência sustentar a continuação. |
+| acumula informação | Mostre primeiro a relação essencial. Aproxime o detalhe do momento em que ele será usado. |
+| salta de uma cena a outra | Recupere o último resultado e mostre o que ele mudou na situação seguinte. |
+| parece sempre urgente | Preserve a gravidade do fato e abra espaço para entender a consequência. |
 
-Sem dado real de retenção, clique ou conversão, o diagnóstico é uma estimativa editorial e deve ser rotulado como hipótese. Aponte o trecho, o motivo provável, a intervenção concreta e como verificar o efeito, sem atribuir causalidade a uma métrica sem teste nem prometer resultado.
+## Verifique a hipótese
+
+Releia com o menor reparo possível. Se a pergunta que move o trecho continua sem resposta, procure a informação na fonte ou reduza a promessa. Sem dados, descreva a queda de atenção como hipótese editorial. Mesmo com dados, identifique o intervalo e teste uma mudança por vez antes de atribuir causa.

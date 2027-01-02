@@ -1,5 +1,3 @@
-# Camada opcional por host (Codex/OpenAI): o núcleo portátil é o SKILL.md;
-# hosts que não conhecem este arquivo simplesmente o ignoram.
 interface:
-  short_description: "YouTube packaging, narration pairs and teleprompter pages"
-  default_prompt: "Use $super-writing-video to prepare the requested video materials, preserving facts, quotes and narration across files."
+  short_description: "Prepara vídeos, falas sincronizadas e teleprompter"
+  default_prompt: "Use $super-writing-video para preparar o material de vídeo pedido. Mantenha a promessa fiel ao conteúdo, a fala clara e os arquivos em sincronia."

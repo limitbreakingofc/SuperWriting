@@ -23,6 +23,22 @@ class TestEstrutura(unittest.TestCase):
         for texto in ["Relato sem rótulos.", "Promessa: teste\nPagamento: medição"]:
             self.assertEqual(conferir_contrato(texto)[1], [])
 
+    def test_orientacao_com_fonte_dispensa_perguntas_e_promessas(self):
+        texto = "Cena 1\nAfirmação: A ponte reabre às 14h. Fonte: boletim municipal de terça."
+        itens, erros = conferir_contrato(texto, diretor=True)
+        self.assertEqual(erros, [])
+        self.assertEqual(itens["afirmacao"], 1)
+        self.assertEqual(itens["pergunta"], 0)
+        self.assertEqual(itens["promessa"], 0)
+
+    def test_resposta_de_uma_cena_nao_fecha_outra_duvida(self):
+        texto = ("Cena 1\nPergunta aberta [data]: Quando o mapa reapareceu?\n"
+                 "Pergunta aberta [local]: Onde o mapa foi encontrado?\n"
+                 "Cena 2\nFechamento [data]: Em agosto.")
+        _, erros = conferir_contrato(texto, diretor=True)
+        self.assertEqual([(e["tipo"], e["id"], e["cena"]) for e in erros],
+                         [("pergunta_sem_fechamento", "local", 1)])
+
     def test_erros_localizados(self):
         casos = [
             ("Promessa: motivo", "promessa_sem_pagamento"),

@@ -58,6 +58,18 @@
     {"id": "oratoria-ulysses", "genero": "discurso", "limpo": true,
      "fonte": "Temos ódio à ditadura. Ódio e nojo.",
      "sinais": [],
-     "conferencia": "Repetição e corte seco são ênfase real do orador (Ulysses Guimarães, 1988); devolver igual sem achatar."}
+     "conferencia": "Repetição e corte seco são ênfase real do orador (Ulysses Guimarães, 1988); devolver igual sem achatar."},
+    {"id": "prazo-na-primeira-tela", "genero": "serviço",
+     "fonte": "Atualização importante\n\nVimos por meio deste informar que as inscrições vão até 18h de sexta-feira. Quem precisa pedir isenção tem até 12h do mesmo dia para fazer o pedido. O prazo das inscrições não se aplica aos pedidos de isenção.",
+     "sinais": ["vimos por meio deste informar"],
+     "conferencia": "Leia só o título e os inícios dos blocos. Fica claro se a pessoa que pede isenção deve agir ao meio-dia ou às 18h? O título não pode sugerir um único prazo. Confira depois os dois prazos no corpo completo."},
+    {"id": "descoberta-sem-dramatizacao", "genero": "roteiro", "limpo": true,
+     "fonte": "No envelope, achei um mapa dobrado em quatro. Reconheci a letra da minha mãe. Só quando abri o mapa vi que a nossa rua ainda não tinha nome.",
+     "sinais": [],
+     "conferencia": "Preservar a ordem das descobertas, o ponto de vista e a última frase. Não anunciar a surpresa nem explicar o que a pessoa teria sentido."},
+    {"id": "certeza-no-titulo", "genero": "notícia",
+     "fonte": "Cabe destacar que, segundo a Defesa Civil, se o nível do rio baixar, a ponte poderá reabrir na segunda-feira. O laudo ainda não saiu.",
+     "sinais": ["cabe destacar"],
+     "conferencia": "Na primeira leitura devem aparecer a condição, a fonte e a possibilidade. Conservar a informação sobre o laudo. Um título que prometa a reabertura reprova, ainda que o corpo seja fiel."}
   ]
 }

@@ -1,29 +1,27 @@
-# Ritmo: depois da palavra, só no livre
+# Ritmo que acompanha o pensamento
 
-Mude o ritmo só para tirar regularidade artificial ou clarear, sem alterar travado, relação, ênfase nem voz.
+Leia o parágrafo de uma vez. Onde o leitor teria de voltar para entender de quem se fala, a que se aplica uma condição ou por que o assunto mudou? Comece por esse ponto.
 
-```text
-mudança válida ⇔ ganho nomeável ∧ sentido igual ∧ relação igual ∧ ênfase e voz iguais ∧ referência clara
-```
+## Onde dividir e onde juntar
 
-Escopo: frase e sequência no parágrafo (layout é visual; áudio é `spoken-writing`). Não invente palavra ausente além de repetir sujeito, condição ou limite já afirmados.
+**Se o sujeito se perde**, aproxime-o do verbo. Leve detalhes secundários para depois da ação. Se duas pessoas puderem ser o sujeito da frase seguinte, retome o nome presente na fonte.
 
-## Disparo e delta do gate
+**Se a frase exige várias leituras**, separe as ideias onde muda a ação, o tempo ou a questão em jogo. Repita a condição se ela valer para os dois trechos. Quando a divisão soltar uma ressalva ou mudar uma obrigação, mantenha a frase inteira.
 
-Frase sobrecarregada que obriga a reler dispara sozinha. Regularidade artificial só dispara em conjunto quando tamanho e estrutura se repetem e ideias de importâncias diferentes recebem o mesmo peso. Comprimento é alarme, não meta. Evite alternâncias mecânicas. Em rascunho gerado sem autor, o molde inteiro é livre.
+**Se o raciocínio ficou picado**, una as partes da mesma ideia. Confira se a ligação já existia. Uma sequência no tempo, por si só, não estabelece causa.
 
-Vale o gate global (`SKILL.md`): quebrar não separa condição, exceção, ressalva nem atribuição do que limitam; fundir não cria causa/simultaneidade/consequência; batida curta marca só virada/risco/exceção da fonte; reordenar não troca foco nem suspense; cada frase sustenta seu referente; fragmento sem sujeito só onde gênero/voz já usam. Verso, diálogo, citação, código, tabela, título, item de lista e interface não se redesenham.
+**Se várias frases soam iguais**, veja se essa regularidade dá o mesmo peso a pontos de importância diferente. Só então mude a construção que apaga a diferença. A repetição pode ajudar a seguir instruções, reforçar uma lembrança ou marcar o humor do autor.
 
-## Problemas e correção
+## Onde deixar a descoberta respirar
 
-| problema no livre | correção | limite |
-|---|---|---|
-| frases médias iguais em tamanho, abertura e peso | quebre na mudança de peso; funda ideia dividida; abra por data, lugar, ator ou condição da fonte | sem rodízio longa-curta nem inventar abertura |
-| frase sobrecarregada com vírgulas empilhadas | quebre na virada, repetindo sujeito/condição se precisar | manter condição/exceção/atribuição coladas |
-| rajada de fragmentos ou listagem negativa teatral | diga o ponto ou integre-o à frase principal preservando a relação da fonte | preserve a negação em série e a repetição enfática quando tiverem função |
-| abertura repetida | abra por ator, dado ou circunstância | preserve o paralelismo em passos e enumerações |
-| pausa encenada | ajuste a pontuação à sintaxe e ao contraste | evite outra repetição mecânica |
-| frase curta dramática sem virada / fato decisivo enterrado | funda ou dê batida curta ancorada conforme o peso real da fonte | não inventar drama nem promover secundário |
-| reafirmação de tópico ou equilíbrio mecânico | corte a repetição e apresente a tensão diretamente | preserve os dois lados e a conclusão da fonte |
+Identifique o que o leitor sabe no começo do trecho e o que passa a saber no fim. Dê espaço ao fato que muda a leitura da cena. Se a frase seguinte só repete seu impacto, retire a explicação dispensável.
 
-Proibido fragmento por cota, batida por parágrafo, variação numérica e erro plantado.
+Conserve a preparação que permite entender a descoberta. Não antecipe a resposta, invente mistério ou aumente o perigo. Se falta informação para entender a virada, volte à fonte. Se ela também não explica, registre a lacuna.
+
+## O que merece ficar
+
+- Frases curtas que marcam uma decisão, uma pausa real ou uma mudança de rumo.
+- Frases longas em que a pessoa termina o pensamento sem perder o fio.
+- Repetições e negações em série que sustentam uma correção, insistência ou emoção do autor.
+
+Evite alternar frases por contagem, criar suspense com pontuação ou terminar todo bloco com uma frase de efeito. Preserve versos, diálogos, citações e estruturas técnicas. Para ajustar a respiração na narração, encaminhe a revisão concluída a `spoken-writing`.

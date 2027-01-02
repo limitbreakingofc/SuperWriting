@@ -1,28 +1,22 @@
-# Adaptador Muse: texto puro, intenção em pontuação e palavra
+# Fala no Muse
 
-Só entra com destino nomeado sobre o texto limpo fechado (regras comuns em `SKILL.md`). O contrato de síntese aceita apenas texto puro (`pt_BR`), sem SSML, audio tags nem campo de estilo; velocidade padrão no meio da faixa; texto longo fatiado em fronteira de frase.
+O destino `muse` em `pt_BR` aceita apenas texto puro. A fala limpa aprovada já é a entrada do motor. O contrato de síntese não prevê SSML, marcas de atuação ou campo de estilo. Uma instrução inserida no texto pode ser lida em voz alta. Não presuma que a conversa ao vivo use o mesmo motor.
 
-Toda intenção de pausa, ênfase e pronúncia cabe em pontuação, quebra e escolha de palavra. Tag de outro motor aqui vira texto comum e pode ser lida em voz alta. Conversa ao vivo é outra superfície: não presuma o mesmo motor.
+## Faça a direção pela escrita
 
-## Tradução da intenção
-
-| intenção | aqui |
+| Se a voz precisar de ajuda | Ajuste na fala limpa |
 |---|---|
-| pausa curta / longa | vírgula sintática ou travessão de aparte; ponto final e frase nova / parágrafo para pausa maior |
-| ênfase | palavra forte no fim da frase com respiro antes; sem caixa alta por padrão |
-| número, hora, sigla | quantidade por extenso, identificador literal e sigla vindos do núcleo |
-| pronúncia ambígua | equivalente ou contexto claro; respelling só como hipótese testada ouvindo |
-| estilo e duração | escolha de palavra e ritmo; corte livre para caber no tempo, velocidade só ajuste fino |
+| Pausa breve | Confira a sintaxe. Use vírgula onde ela cabe ou desloque o aparte. |
+| Pausa maior | Termine a ideia antes do ponto ou comece outro parágrafo na mudança de assunto. |
+| Ênfase | Aproxime do fim da frase a palavra importante, sem alterar a intenção nem recorrer a maiúsculas em série. |
+| Quantidade ou hora | Diga o valor por extenso com a unidade. Preserve a forma de identificadores e siglas protegidas. |
+| Pronúncia | Dê contexto antes do termo ambíguo. Teste uma grafia alternativa apenas se a forma estiver livre e puder ouvi-la. |
+| Tempo fechado | Corte redundâncias. Parta da velocidade média da voz e use ajustes finos sem sacrificar a compreensão. |
 
-Markdown, link, tabela e artefato de página ficam fora da fala (o que precisar acompanhar vai em `Notas acompanhantes:`). Endereço e abreviatura vão como devem soar.
-
-## Regras
-
-- **Texto limpo é a entrega.** Sem marcação para acrescentar; inventar colchete, asterisco ou caixa alta em série gera ruído.
-- **Fatia em fronteira de frase.** Divida onde a ideia fecha, mantendo referente claro em cada trecho.
-- **Ouvir quando importa.** Pronúncia e ritmo decisivos só se confirmam ouvindo na prova; sem ouvir, não prometa resultado.
-- **Velocidade comedida.** Ajuste extremo tira naturalidade e não resolve texto longo.
+Retire da fala as instruções visuais, as tabelas e a formatação. Guarde o material de consulta em `Notas acompanhantes:`. Se um endereço for necessário para agir, confira se é possível reconhecê-lo pelo som.
 
 ## Conferência
 
-Confira: zero sintaxe de outro motor (valide em `verificar_falado.py` com `--motor` e `--limpo`), pausa/ênfase só por pontuação e posição, quantidades por extenso, links fora da fala, fatias em fronteira de frase, pronúncia conferida ou risco declarado e palavras idênticas ao texto limpo.
+Divida textos longos no fim de uma frase. Confira se o primeiro substantivo da parte seguinte ainda tem um referente claro. Escute as emendas. Se mudar a fala, atualize a versão limpa e refaça a aprovação antes de gerar.
+
+Use `scripts/verificar_falado.py` com `--motor` e `--limpo`. Confira a identidade do texto e a ausência de marcações de outros sistemas. Se não houver gravação, deixe a pronúncia e a duração como pendentes.

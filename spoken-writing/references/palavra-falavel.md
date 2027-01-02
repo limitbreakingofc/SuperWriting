@@ -1,17 +1,29 @@
-# Palavra falável: o que a boca diz e o ouvido reconhece
+# Pronúncia e precisão
 
-No ouvido a palavra passa uma vez. Troque só onde a boca tropeça ou o ouvido perde; palavra boa e termo técnico exato ficam.
+Preserve a palavra do autor quando o ouvinte a reconhece. Se um termo técnico for indispensável, mantenha-o e esclareça sua função só com o que a fonte sustenta.
 
-## Regras
+## Conversão por extenso
 
-1. **Conversão por extenso:** número, moeda, porcentagem, data, hora e unidade saem falados com valor/precisão/unidade intactos. Número decisivo não arredonda nem colide com outro. Fração, intervalo, ordinal, negativo e unidade saem inteiros. Um registro de hora por texto. Código, placa e telefone saem dígito a dígito, agrupados.
-2. **Sigla e marca normais primeiro:** sigla conhecida e marca ficam normais; desconhecida expande na primeira vez e segue curta. Siga o uso real ou leitura combinada.
-3. **Respelling é hipótese:** grafia fonética inventada não entra no texto limpo sem confirmação na voz real; declare o risco fora do texto.
-4. **Homófono e choque sonoro:** desambigue por contexto ou equivalente no mesmo grau. Mantenha a negação perto do que nega; não converta negação em afirmação se mudar grau/escopo/ênfase.
-5. **Cacofonia:** tire sibilantes empilhadas, rima involuntária e eco quando houver equivalente fiel; sem equivalente honesto, mantenha.
-6. **Registro oral do autor:** contração só onde o registro permite; forma cheia em aviso/luto/sentença. Sem gíria, hesitação ou intimidade inventadas. Firmeza do tamanho da evidência: fato sustentado sai sem hesitação automática; incerteza real fica explícita.
-7. **Artefatos visuais:** referências visuais, link, tabela, código e parêntese não se ouvem; em áudio puro, vire instrução ouvível ou mova para `Notas acompanhantes:`. Parêntese vira frase ou travessão curto.
+- **Quantidade.** Diga por extenso valor, sinal e unidade, inclusive em frações, intervalos, ordinais, moedas, porcentagens e medidas. Conserve a precisão original. Confira se o número expressa total, variação, limite ou estimativa.
+- **Tempo.** Resolva dia, mês, ano, hora e fuso conforme a fonte. Mantenha uma convenção de horário ao longo da fala. Se a forma abreviada admitir leituras diferentes, confirme o valor antes de expandir.
+- **Identificador.** Preserve a grafia de códigos, placas e telefones. Oriente a leitura de dígito em dígito e em grupos, sem perder zeros. Registre a pronúncia no inventário. Verifique se a voz escolheu a mesma leitura.
+
+Reconstrua a quantidade a partir da versão falada e compare com a fonte. Se houver duas grandezas próximas, repita a unidade ou o nome da medida para desfazer a ambiguidade. Jamais arredonde para caber no tempo.
+
+## Nomes, siglas e palavras parecidas
+
+Use primeiro a grafia habitual da sigla ou marca. Se o público desconhecer a sigla, dê o nome completo na primeira ocorrência quando estiver confirmado. Respeite a leitura usada pela pessoa ou organização.
+
+Uma grafia adaptada à pronúncia é hipótese até ser ouvida na voz final. Mantenha-a fora da versão limpa enquanto houver dúvida. Preserve o literal protegido mesmo que o motor exija um dicionário de pronúncia.
+
+Desfaça homófonos pelo contexto. Se a boca tropeçar em sons repetidos, troque só a palavra livre por outra de sentido e intensidade equivalentes. Preserve repetições intencionais.
+
+## Registro e significado
+
+Mantenha o grau de certeza da fonte. Preserve a negação e seu alcance. Respeite as contrações do autor e a formalidade de avisos e ocasiões solenes. Não acrescente hesitação ou gíria para sugerir espontaneidade.
+
+Em áudio puro, transforme a informação essencial de tabelas e parênteses em frases. Guarde links, código e material de consulta em `Notas acompanhantes:`. Quando uma ação depender de acesso ao material, só indique um destino que esteja confirmado.
 
 ## Conferência
 
-Pronúncia inequívoca, extenso fiel, sigla/marca normais, zero respelling não confirmado, homófonos desambiguados, registro preservado e artefatos visuais fora da fala.
+Ouça nomes, negações e quantidades na frase inteira. Se o som permitir duas leituras, dê contexto. Se a fonte também for ambígua, exponha a dúvida fora da fala.

@@ -1,21 +1,21 @@
-# Manutenção da skill
+# Como revisar o conjunto de skills
 
-Consultar só ao evoluir a própria skill. Sem permissão de escrita, entregue apenas proposta e teste.
+Use ao modificar o projeto. Edite a regra na pasta responsável. Para scripts compartilhados, altere o arquivo de origem. Mantenha o grafo de cada skill em sua própria pasta. Sem permissão de escrita, forneça proposta e teste.
 
-## Processo e validação
+## Parta de uma falha observável
 
-1. Reproduza a falha com dados de teste. Separe falha universal de preferência pessoal e enxugue antes de crescer.
-2. Crie teste reproduzível, faça a menor mudança eficaz, confira controles (canal, vídeo, mensagem curta, preservação de voz) e documente no `CHANGELOG.md`.
-3. Antes de mudar descrição, rota ou núcleo, valide em modelo fresco: 3 disparos + 3 *near-misses* por skill (falhas vão em `tests/triggers.json`), simulação passo a passo só com `SKILL.md` e 3–5 casos extremos.
+Localize o primeiro ponto em que a saída deixou de atender ao pedido. Registre a causa, o impacto, a menor mudança possível e como revertê-la. Separe preferência de falha recorrente. Mantenha os casos de teste fora das instruções e da instalação.
 
-Registro: `ID | falha | causa | escopo | teste | mudança | resultado | reversão`.
+Ao mudar descrição, núcleo ou rota, examine com um modelo novo ao menos três pedidos da área e três pedidos vizinhos por skill. Percorra o núcleo isolado e verifique entre três e cinco casos difíceis. Registre falhas de seleção em `tests/triggers.json`. Proteja textos que já funcionam, voz, fatos, citações, segurança, formato e revisão final.
 
-Rejeitadas (só reabrem com evidência nova): dependência fora da stdlib; bootstrap carregando todas as skills sempre; placar sem incerteza (`tests/benchmark.py` usa bootstrap/teste de sinal).
+## Teste o projeto e o pacote
 
-## CI, ablação e travessia local
+Na raiz do clone, rode `python3 super-writing/scripts/ci_check.py --ci --with-sibling --strict-version` para conferir grafos, versões, testes e arquivos. A opção `--check-external-links` exige rede. Use `tools/empacotar.py` com `--validar` para testar o ZIP extraído. Documente a alteração e os limites do teste no histórico.
 
-Na raiz do repo: `python3 super-writing/scripts/ci_check.py --ci --with-sibling --strict-version` (valida grafos, testes, prefixos e alinhamento das 6 skills; `--check-external-links` só com rede). Evals com modelo (`tests/run_evals.py`) exigem comando configurado fora do repo.
+## Meça o que mudou
 
-Poda só com medição (`tests/ablacao.py`): dev + held_out com piso do IC95% bootstrap acima de `-0,02`, nunca ablar protegidas (invariantes, fidelidade, segurança, formato, conferência final), revalidar ao trocar geração do modelo (`grupos_expirados`). `tests/benchmark.py` mede `tokens_por_caso_aprovado` e `tokens-gate --limiar-pct 10`.
+Separe verificações automáticas da avaliação por leitores. Para medir compreensão, peça uma decisão após leitura rápida ou um relato depois de uma escuta. Em roteiro, verifique se a pessoa sabe o que mudou e qual prova sustentou cada descoberta. Compare versões sem revelar sua origem aos avaliadores.
 
-`scripts/travessia.py` é registro local **opt-in desligado por padrão** (`SUPERWRITING_TRAVESSIA=1`, `ativar` ou `--ativar`), grava JSONL fora da skill sem conteúdo do usuário (allowlist fechada) e alimenta a ablação via `resumo`/`exportar`.
+O avaliador de `tests/run_evals.py` é configurado fora do projeto. Em `tests/ablacao.py`, exija que o limite inferior do intervalo de 95% por reamostragem fique acima de -0,02 nos grupos de desenvolvimento e reserva. Reavalie os grupos expirados ao trocar de modelo. Confira custo por caso aprovado em `tests/benchmark.py`. Nunca suprima garantias protegidas em busca de economia.
+
+O registro de uso de `scripts/travessia.py` fica desligado por padrão. Com autorização, registre apenas os campos permitidos, fora da skill e sem conteúdo do usuário. Use `resumo` ou `exportar` para a análise local.

@@ -1,16 +1,15 @@
-<div align="center">
-
 # script-structure
 
-**Parte da SuperWriting.**
+**SuperWriting 4.43** · [Instruções](SKILL.md) · [Licença MIT](LICENSE)
 
-[![Versão](https://img.shields.io/badge/versão-4.42-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
-[![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
+Organiza roteiros para vídeo, podcast e narração. Define a ordem das cenas, confere a origem das descobertas e escolhe onde encerrar. Em instruções e avisos, prioriza o que a pessoa precisa fazer.
 
-</div>
+## Como usar
 
-Todo texto entregue a partir desta parte passa sempre pela [`human-writing`](../human-writing/SKILL.md) antes da entrega, mesmo quando parece limpo: nenhum texto sai sem essa passagem. Consulte o [núcleo](SKILL.md) para decidir quando usar a skill. Para instalar a versão completa, extraia o ZIP portátil desta revisão e indique o diretório ao instalador.
+Instale as seis pastas do ZIP portátil no diretório de skills. Informe público, formato e material disponível. Se houver duração prevista ou trechos aprovados, inclua essas restrições.
 
-## Conferir um esqueleto
+Peça uma estrutura curta, um roteiro completo, uma auditoria com fontes ou apenas um diagnóstico. A [hook-writing](../hook-writing/SKILL.md) cuida da abertura. A [human-writing](../human-writing/SKILL.md) revisa toda entrega. Para áudio, a [spoken-writing](../spoken-writing/SKILL.md) vem depois.
 
-Siga as [regras de marcação](references/conferencia.md) e passe o caminho do roteiro ao [verificador](scripts/verificar_estrutura.py). O programa indica a linha de um vínculo quebrado ou de uma fonte ausente. Confira também se a resposta de cada bloco realmente cumpre a promessa.
+## Conferência opcional
+
+Siga as [regras de marcação](references/conferencia.md) e passe o caminho do roteiro ao [verificador](scripts/verificar_estrutura.py) com Python 3. Ele localiza vínculos quebrados e fontes ausentes. Confira na apuração se os dados sustentam as conclusões. O programa só avalia linhas marcadas.

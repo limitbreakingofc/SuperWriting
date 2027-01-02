@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.43
+
+- Reescrevemos os seis núcleos e as 44 referências. Avisos destacam público, prazo e exceções. Reportagens podem abrir com uma cena apurada e logo situar seu alcance. Os roteiros ligam cada descoberta às consequências para quem vive a história.
+- A revisão de leitura rápida confere o que se entende ao percorrer títulos e inícios de bloco. Para áudio, a revisão confere quem age, a ordem dos fatos e o que é possível recontar na primeira escuta. O verificador de fala alerta para indicações de produção e pausas que separam uma negação do verbo.
+- A nota de abertura considera sujeito, ação, especificidade e clareza. Use `--incluir` para exigir estado final, contraste ou previsão e `--nao-aplica` para excluir critérios. A calibração mantém separadas as notas de critérios diferentes. Na avaliação de títulos, os alertas passam a procurar promessas vagas e ressalvas que podem sumir no corte da tela.
+- Atualizamos as rotas de leitura, os limites de contexto e os testes de regressão. O pacote portátil conserva as instruções sem exemplos. Consulte o [piloto com avaliação por IA](research/PILOTO-4.43.md).
+
 ## 4.42 em revisão
 
 - Retiramos os exemplos de redação, as comparações prontas e os modelos preenchidos das instruções, referências, guias e mensagens de ajuda das seis skills.

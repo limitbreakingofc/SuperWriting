@@ -1,3 +1,3 @@
 interface:
-  short_description: "Creates and diagnoses hooks that earn staying"
-  default_prompt: "Use $hook-writing to create or diagnose this hook: subject and gain clear at once, a concrete prediction, contrast the material sustains, and a first dose of value, without inventing facts or promising clicks."
+  short_description: "Cria e avalia aberturas claras e fiéis à fonte"
+  default_prompt: "Use $hook-writing para criar ou avaliar a abertura. Mostre cedo o assunto e sua consequência. Dê a resposta direta quando ela for útil. Use somente descobertas sustentadas pelo material e preserve a voz do autor."

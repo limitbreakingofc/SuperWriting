@@ -111,9 +111,27 @@ class TestValidarEmbalagem(unittest.TestCase):
         res = validar_embalagem.validar(titulo="X" * 101)
         self.assertFalse(res["ok"])
         res2 = validar_embalagem.validar(titulo="Backup vazio: o defeito não era do aparelho")
-        self.assertTrue(any("dois-pontos de revelação" in a["detalhe"] for a in res2["avisos"]))
+        self.assertFalse(res2["avisos"])
+        alerta = validar_embalagem.validar(titulo="Estudo: a verdade que nunca contaram")
+        self.assertIn("titulo_dois_pontos", {a["regra"] for a in alerta["avisos"]})
         res3 = validar_embalagem.validar(titulo="BACKUP VAZIO DEPOIS DE SEIS MESES")
         self.assertTrue(any("caixa alta" in a["detalhe"] for a in res3["avisos"]))
+
+    def test_artigo_e_pronome_nao_bastam_para_gerar_alerta(self):
+        for titulo in ("A ponte abre amanhã", "Eu voltei à cidade", "Aula às 14:30"):
+            self.assertEqual(validar_embalagem.validar_titulo(titulo), [])
+
+    def test_linguagem_sensacionalista_gera_aviso_sem_proibir(self):
+        res = validar_embalagem.validar(titulo="Você não vai acreditar no que aconteceu")
+        self.assertTrue(res["ok"])
+        self.assertIn("titulo_promessa_vaga", {a["regra"] for a in res["avisos"]})
+
+    def test_restricao_sumiria_da_previa(self):
+        titulo = "O novo horário de atendimento vale a partir de segunda apenas para inscritos"
+        avisos = validar_embalagem.validar_titulo(titulo)
+        self.assertIn("titulo_ressalva_tardia", {a["regra"] for a in avisos})
+        proximo = "Apenas inscritos terão horário novo de atendimento a partir da próxima segunda"
+        self.assertNotIn("titulo_ressalva_tardia", {a["regra"] for a in validar_embalagem.validar_titulo(proximo)})
 
     def test_capitulo_morto_reprova(self):
         morto = "00:05 Começo fora do zero\n00:08 Cedo demais\n"
@@ -155,7 +173,7 @@ class TestValidarEmbalagem(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
         self.assertNotIn("Traceback", r.stderr)
-        r2 = subprocess.run([sys.executable, str(script), "--titulo", "Backup vazio: a causa real",
+        r2 = subprocess.run([sys.executable, str(script), "--titulo", "Você não vai acreditar no que aconteceu",
                              "--estrito"], capture_output=True, text=True)
         self.assertEqual(r2.returncode, 1)  # aviso vira reprovação no modo estrito
 

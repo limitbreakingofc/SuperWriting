@@ -1,26 +1,26 @@
-# Calibração ativa, perfil persistente e preservação por gênero
+# Calibrar a voz por gênero
 
-Consultar para montar perfil do zero, gerenciar cartão CLI ou adaptar voz entre gêneros. Dispensar quando uma amostra simples bastar.
+Use ao montar um perfil com autorização ou levar a voz de uma pessoa para outro canal. Em correção pontual, preserve a frase e limite a intervenção ao pedido.
 
-## Entrevista rápida e perfil CLI
+## Recolha somente o necessário
 
-Só quando faltar amostra e o autor pedir calibração, pergunte o que soa falso para ele, como costuma se expressar, que erro do público mais corrige e que conselho genérico evita. Dispense a entrevista em ajuste pontual.
+Prefira amostras escritas pela pessoa para o mesmo público. Se o autor pediu calibração e faltam dados, pergunte como costuma se dirigir ao leitor, que tom evita e em que ponto costuma discordar de outros autores da área. Aproveite notas e transcrições autorizadas.
 
-Separe confirmados de hipóteses (`perspectiva | público | registro | vocabulário | humor | ritmo | aberturas/fechamentos | material do autor | regras fixas | tendências (2+ amostras) | observações | evitar`). Só confirmação explícita vira regra fixa; registre variação por canal. CLI: `scripts/voice_profile.py` (`criar`, `atualizar`, `promover`, `prompt`, `comparar`) exporta cartão (~150–250 tokens); sem perfil, use `scripts/analyze.py --against RASCUNHO AMOSTRAS...`.
+Separe preferências confirmadas de hábitos observados. Registre perspectiva, público, formalidade, vocabulário, humor, ritmo, início e fecho apenas onde houver base. Uma expressão repetida no mesmo assunto pode pertencer ao tema. Procure recorrência em assuntos diferentes.
 
-Perfil é dado pessoal: exige consentimento explícito (onde fica, quem lê, como apaga), `--confirmar-destino` em repo git e `--sobrescrever` com backup `.bak`; nunca salve dentro da skill. `completude` conta fontes (alta 3+, média 2, baixa 1/0): campo vazio não é traço neutro; n-grama fica só como observação.
+## Ajuste ao meio
 
-## Preservação por gênero
+| Destino | O que deve permanecer reconhecível |
+| --- | --- |
+| Conversa ou e-mail | Relação com o destinatário, abreviações naturais e intenção |
+| Relatório ou proposta | Decisão, valores, escopo, prazos e condições |
+| Documentação ou código | Termos, identificadores, parâmetros, ordem e efeito |
+| Ensino ou pesquisa | Progressão do conhecido ao novo, método, evidência e limites |
+| Campanha ou interface | Promessa, ação e vocabulário usado pelo público |
+| Ensaio ou ficção | Ponto de vista, subtexto, ritmo, silêncio e detalhe relevante |
 
-| Gênero | Preservar | Não fazer |
-| :--- | :--- | :--- |
-| E-mail / chat | Direto, tom relacional, abreviações naturais | Formalizar ou estruturar como artigo |
-| Relatório executivo | Conclusão primeiro, números exatos, recomendações | Diluir em narrativa longa |
-| Docs técnica / API | Parâmetros, termos exatos, ordem previsível | Trocar termo por sinônimo impreciso |
-| Revisão de código / PR | Foco no defeito, escopo objetivo, código intacto | Suavizar até esconder erro |
-| Didático | Progressão do familiar ao técnico com aplicação concreta | Pular etapas intermediárias |
-| Acadêmico / científico | Metodologia, limites, citações, cautela epistêmica | Virar hipótese em certeza |
-| Post / campanha | Ângulo claro, promessa fiel, ritmo de tela | Chavão motivacional ou *broetry* |
-| Proposta comercial | Problema, escopo, preço e condição real | Adjetivo no lugar de prova |
-| Ficção / literário | Subtexto, detalhe sensorial, pausa, ritmo | Explicar emoções ou cortar atmosfera |
-| Microcopy / docstring | Consistência terminológica, brevidade, ação clara | Variar rótulos ou pôr humor em erro |
+## Guarde o perfil com consentimento
+
+Explique local, acesso e remoção. Salve fora da skill. Em `scripts/voice_profile.py`, use `criar` ou `atualizar`, confirme regras fixas antes de `promover` e confira o resultado com `prompt` ou `comparar`. Em repositório Git, exija `--confirmar-destino`. A opção `--sobrescrever` guarda uma cópia `.bak`.
+
+A completude indica apenas quantas fontes há. Três ou mais dão cobertura alta, duas dão média e menos de duas dão baixa. Um campo vazio significa que a preferência é desconhecida.

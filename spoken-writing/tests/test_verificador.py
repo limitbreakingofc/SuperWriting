@@ -119,6 +119,28 @@ class TestVerificador(unittest.TestCase):
 
 
 class TestAdaptadorEInventario(unittest.TestCase):
+    def test_notas_ficam_fora_da_locucao_em_todas_as_versoes(self):
+        texto = "A inscrição termina hoje.\nNotas acompanhantes: regulamento."
+        self.assertEqual(tipos(texto).get("notas-na-fala"), "erro")
+        self.assertEqual(tipos_motor(texto, "muse").get("notas-na-fala"), "erro")
+        ssml = "<speak><p>Notas acompanhantes: material adicional.</p></speak>"
+        self.assertEqual(tipos_motor(ssml, "google-cloud").get("notas-na-fala"), "erro")
+        for fala in ("Confira as notas acompanhantes.", "Notas acompanhantes do programa."):
+            self.assertNotIn("notas-na-fala", tipos(fala))
+
+    def test_pausa_dentro_da_negacao_pede_escuta(self):
+        for motor, pausa in (("elevenlabs-v2", "<break time='1s'/>"),
+                             ("elevenlabs-v4", "[pause]"),
+                             ("google-cloud-chirp", "[pause short]"),
+                             ("google-gemini-cloud", "[short pause]"),
+                             ("google-gemini-api", "<long pause>")):
+            with self.subTest(motor=motor):
+                aviso = tipos_motor(f"Ela não {pausa} autorizou a entrada.", motor)
+                self.assertEqual(aviso, {"pausa-apos-negacao": "aviso"})
+                self.assertEqual(tipos_motor(f"Não. {pausa} A entrada está fechada.", motor), {})
+        self.assertEqual(tipos_motor("Ela não [pause] autorizou.", "muse"),
+                         {"sintaxe-incompativel": "erro"})
+
     def test_schema_inventario_falado(self):
         bom = [{
             "item": "nome da agência", "marca": "travado na forma",

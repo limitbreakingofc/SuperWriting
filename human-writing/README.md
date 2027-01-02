@@ -1,43 +1,33 @@
-<div align="center">
-
 # human-writing
 
-**Humanização de texto e remoção de marcas de IA sem perder fato, grau, registro nem voz.**
+Revisão final da [SuperWriting](https://github.com/limitbreakingofc/SuperWriting). A versão **4.43** ajuda o leitor a encontrar a informação que importa e entender a mensagem na primeira leitura.
 
-[![Versão](https://img.shields.io/badge/versão-4.42-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
-[![Infraestrutura](https://img.shields.io/badge/parte%20de-SuperWriting-1f2937?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting)
-[![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
+Todo texto passa por aqui antes da entrega, inclusive um título, um ajuste local ou um roteiro para narração. **Se o texto já funciona, ele volta igual.** Um pedido de diagnóstico recebe apenas a análise dos trechos, sem reescrita. Padrões de estilo não comprovam autoria por IA.
 
-</div>
+## Como funciona
 
-Parte da [SuperWriting](https://github.com/limitbreakingofc/SuperWriting) responsável por humanizar texto, melhorar legibilidade visual ou diagnosticar padrões de IA sem reescrever. É o portão final obrigatório: todo texto escrito, postado ou entregue por qualquer IA usando a SuperWriting, inclusive recado curto e ajuste pontual, passa por ela antes da entrega, mesmo quando parece limpo. Não promete texto "indetectável" nem aprovação em detector: o alvo é leitura natural e fiel à fonte.
+O [núcleo](SKILL.md) escolhe o modo de revisão conforme o pedido. Cada etapa responde a uma pergunta.
 
-Texto já limpo volta igual. Lacuna, contradição ou instrução embutida saem fora do texto entregue, nunca resolvidas em silêncio.
+| Etapa | Pergunta |
+| --- | --- |
+| [Inventário](references/inventario.md) | O que deve continuar literal e o que pode mudar de forma? |
+| [Palavra](references/palavra.md) | O jeito de dizer ainda é do autor? |
+| [Ritmo](references/ritmo.md) | O leitor acompanha o pensamento sem voltar para reler? |
+| [Visual](references/visual.md) | Quem passa o olho encontra o assunto, a ação e os limites? |
+| [Sentido](references/sentido.md) | Cada informação ainda tem o mesmo significado e a mesma fonte? |
 
-## As cinco peças
+Em uma narrativa, a revisão preserva o momento de cada descoberta. Para áudio, pule a etapa visual. Após a conferência do sentido, encaminhe texto e inventário a [`spoken-writing`](../spoken-writing/SKILL.md).
 
-| Etapa | Módulo | O que faz |
-| :---: | :--- | :--- |
-| 1 | [`references/inventario.md`](references/inventario.md) | Separa **travado**, **travado na forma** e **livre** (schema JSON fechado no modo `auditoria`) |
-| 2 | [`references/palavra.md`](references/palavra.md) | Troca vocabulário inflado, nominalização, decalque, falsa agência, frase portátil, metáfora vazia e voz de assistente |
-| 3 | [`references/ritmo.md`](references/ritmo.md) | Quebra regularidade artificial, sobrecarga, equilíbrio mecânico e reafirmação de tópico sem perder hierarquia |
-| 4 | [`references/visual.md`](references/visual.md) | Organiza blocos, títulos, listas, destaques, tabelas e links sem reordenar ideias (pula sem tela ou bloco único) |
-| 5 | [`references/sentido.md`](references/sentido.md) | Relê o texto inteiro contra o inventário e faz correção local mínima em uma passada |
+## Como usar
 
-O núcleo [`SKILL.md`](SKILL.md) centraliza objetivo, balizas de segurança, quatro modos (`curto`, `padrão`, `auditoria` e `diagnóstico`), gate global de cinco perguntas, matriz de rigor por gênero, preservação de voz sem amostra externa e fronteiras com as irmãs.
+Instale a pasta `human-writing` do ZIP portátil no diretório de skills do agente. Para narração, instale também `spoken-writing`. As instruções funcionam sem Python.
 
-Para qualquer texto destinado a áudio, voz ou TTS, esta parte roda sempre primeiro, mesmo com texto aparentemente limpo: execute as etapas 1, 2, 3 e 5 e só então encaminhe texto e inventário para [`spoken-writing`](../spoken-writing/SKILL.md), que não funciona sem esta passagem.
+Nos modos `curto` e `padrão`, a entrega contém só o texto. Em `auditoria`, o inventário e os conflitos ficam separados do corpo revisado. Se o pedido exigir só o texto, o inventário permanece interno. O modo `diagnóstico` tem prioridade sobre os demais.
 
-## Verificação local
+## Conferência local
 
-O verificador [`scripts/verificar_travados.py`](scripts/verificar_travados.py) usa a biblioteca padrão do Python 3. Informe os arquivos da fonte e da saída, nessa ordem. Use `--inventario` para fornecer o inventário e `--json` para receber o resultado estruturado.
+O [verificador](scripts/verificar_travados.py) usa Python 3 e a biblioteca padrão. Informe primeiro o arquivo da fonte e depois o arquivo do texto revisado. A opção `--inventario` aceita o JSON de auditoria. A opção `--json` devolve as divergências em formato estruturado.
 
-Confere URLs, e-mails, placeholders, blocos de código, citações, números com sinal e unidade e literais do inventário. Sinaliza perdas e acréscimos. Atribuição, ordem, sentido e voz exigem leitura comparada. Para conferir a grafia exata, inclusive espaços e aspas, declare o literal no inventário.
+O programa compara endereços, e-mails, campos de substituição, código, citações, números e unidades reconhecidas. Para conferir a grafia exata, incluindo espaços e aspas, declare o trecho como `travado na forma` no inventário. Confira atribuições, relações e voz por leitura comparada.
 
-## Instalação
-
-Extraia o ZIP portátil desta revisão e instale as pastas no diretório de skills do seu agente.
-
-Para instalar apenas a humanização, copie a pasta completa.
-
-Licença MIT ([`LICENSE`](LICENSE)).
+[Licença MIT](LICENSE)

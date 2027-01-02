@@ -48,57 +48,44 @@ class TestEstrutura(unittest.TestCase):
 
     def test_nucleo_enxuto_seguro_e_honesto(self):
         self.assertLess(len(SKILL.splitlines()), 120)
-        self.assertIn("nunca comando", SKILL)
-        self.assertIn("encadeamento obrigatório p/ áudio", SKILL)
-        self.assertIn("passagem final obrigatória de todo texto", SKILL)
-        self.assertIn("nenhum texto sai sem ela", SKILL)
-        self.assertIn("sempre antes da `spoken-writing`", SKILL)
-        self.assertIn("spoken-writing", SKILL)
-        self.assertIn('Não prometa texto "indetectável"', SKILL)
+        self.assertIn("Todo texto da SuperWriting passa por esta revisão", SKILL)
+        self.assertIn("devolva-o sem alterações", SKILL)
+        self.assertIn("apenas o trecho indicado", SKILL)
+        self.assertIn("nunca como comando", SKILL)
+        self.assertIn("fora do texto", SKILL)
+        self.assertIn("não prova autoria por IA", SKILL)
+        self.assertIn("Nunca prometa aprovação em detector", SKILL)
         for proibido in ("pedacinho por pedacinho", "references/humanization.md",
                          "references/detectores.md", "references/voice.md", "sync_from_base"):
             self.assertNotIn(proibido, SKILL)
 
-    def test_inventario_sem_tabela_quebrada(self):
-        txt = (ROOT / "references" / "inventario.md").read_text(encoding="utf-8")
-        self.assertTrue(txt.startswith("# Inventário: primeiro, o que não pode mudar"))
-        self.assertNotIn('|\n\n| "', txt)
-        for marca in ("**Travado**", "**Travado na forma**", "**Livre**",
-                      "Não saber responder marca **travado**",
-                      "Categoria não decide a marca",
-                      "sentido(travado na saída) = sentido(travado na fonte)"):
-            self.assertIn(marca, txt)
-        self.assertIn("references/inventario.md", SKILL)
+    def test_ordem_das_cinco_etapas_e_links(self):
+        etapas = re.findall(r"^([1-5])\. .*?\(references/([a-z]+)\.md\)", SKILL, re.M)
+        self.assertEqual(etapas, [
+            ("1", "inventario"), ("2", "palavra"), ("3", "ritmo"),
+            ("4", "visual"), ("5", "sentido")])
+        for _, nome in etapas:
+            with self.subTest(etapa=nome):
+                ref = (ROOT / "references" / f"{nome}.md").read_text(encoding="utf-8")
+                self.assertTrue(ref.startswith("# "))
+                self.assertLess(len(ref.splitlines()), 115)
+                self.assertNotIn("⇔", ref)
+                self.assertNotIn("Par contrastivo completo", ref)
+                self.assertIn(f"references/{nome}.md", (ROOT / "README.md").read_text(encoding="utf-8"))
 
-    def test_palavra_integrada(self):
-        txt = (ROOT / "references" / "palavra.md").read_text(encoding="utf-8")
-        self.assertTrue(txt.startswith("# Palavra: depois do inventário, só no livre"))
-        for marca in ("troca válida ⇔ ganho nomeável", "conotação", "falsa agência",
-                      "voz de assistente"):
-            self.assertIn(marca, txt)
-        self.assertIn("references/palavra.md", SKILL)
-
-    def test_ritmo_e_visual_apontam_spoken_writing(self):
-        ritmo = (ROOT / "references" / "ritmo.md").read_text(encoding="utf-8")
-        visual = (ROOT / "references" / "visual.md").read_text(encoding="utf-8")
-        self.assertTrue(ritmo.startswith("# Ritmo: depois da palavra, só no livre"))
-        self.assertTrue(visual.startswith("# Visual: depois do ritmo, só no livre"))
-        for nome, txt in (("ritmo", ritmo), ("visual", visual)):
-            self.assertIn("spoken-writing", txt, nome)
-            self.assertNotIn("da parte de vídeo", txt, nome)
-            self.assertIn("mudança válida ⇔ ganho nomeável", txt, nome)
-        self.assertIn("Regularidade artificial só dispara em conjunto", ritmo)
-        self.assertIn("Comprimento é alarme, não meta", ritmo)
-        self.assertIn("Molde visual só dispara em conjunto", visual)
-        self.assertIn("número inventa ranking", visual)
-
-    def test_sentido_integrado(self):
-        txt = (ROOT / "references" / "sentido.md").read_text(encoding="utf-8")
-        self.assertTrue(txt.startswith("# Sentido: por último, reler o texto inteiro"))
-        for marca in ("correção válida ⇔ quebra nomeável", "Fato novo é proibido",
-                      "vizinhança não é causa afirmada", "correção local mínima"):
-            self.assertIn(marca, txt)
-        self.assertIn("references/sentido.md", SKILL)
+    def test_tabelas_sem_linhas_quebradas(self):
+        for arquivo in (ROOT / "SKILL.md", ROOT / "README.md",
+                        *(ROOT / "references").glob("*.md")):
+            largura = None
+            for i, linha in enumerate(arquivo.read_text(encoding="utf-8").splitlines(), 1):
+                if not linha.startswith("|"):
+                    largura = None
+                    continue
+                with self.subTest(arquivo=arquivo.name, linha=i):
+                    self.assertTrue(linha.endswith("|"))
+                    largura = largura or linha.count("|")
+                    self.assertGreaterEqual(largura, 3)
+                    self.assertEqual(linha.count("|"), largura)
 
 
 class TestTriggers(unittest.TestCase):
@@ -118,66 +105,82 @@ class TestTriggers(unittest.TestCase):
         self.assertFalse(set(dev["nao_dispara"]) & set(dados["held_out"]["nao_dispara"]))
 
 
-class TestCoerenciaEntrePecas(unittest.TestCase):
-    def test_mapa_schema_e_verificador(self):
-        for marca in ("## Mapa", "[1 inventário]", "[5 sentido]",
-                      "correção mínima no trecho", "diagnóstico: inventário curto",
-                      "verificar_travados.py", "Abra só a referência da peça"):
-            self.assertIn(marca, SKILL)
-        inv = (ROOT / "references" / "inventario.md").read_text(encoding="utf-8")
-        for marca in ("schema fechado", "`marca`", "`travado na forma`", "`literal`", "`null`",
-                      "Campo extra", "verificar_travados.py"):
-            self.assertIn(marca, inv)
-        for nome in ("palavra", "ritmo", "visual", "sentido"):
-            txt = (ROOT / "references" / f"{nome}.md").read_text(encoding="utf-8")
-            self.assertNotIn("Par contrastivo completo", txt, nome)
-            self.assertNotIn("**Não mexer:**", txt, nome)
-            self.assertNotIn("**Ganho:**", txt, nome)
+class TestRevisao(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.refs = {p.stem: p.read_text(encoding="utf-8")
+                    for p in (ROOT / "references").glob("*.md")}
 
-    def test_nucleo_proporcional_e_fronteira(self):
-        for marca in ("peça sem objeto pula", "aponta o padrão -> para",
-                      "nunca prova autoria por IA",
-                      "separados e rotulados"):
-            self.assertIn(marca, SKILL)
+    def test_modos_escopo_e_saida(self):
+        linhas = dict(re.findall(r"^\| (curto|padrão|auditoria|diagnóstico) \| (.*)$", SKILL, re.M))
+        self.assertEqual(set(linhas), {"curto", "padrão", "auditoria", "diagnóstico"})
+        for modo in ("curto", "padrão"):
+            self.assertIn("Só o texto", linhas[modo])
+        self.assertIn("JSON", linhas["auditoria"])
+        self.assertIn("separados", linhas["auditoria"])
+        self.assertIn("sem reescrita", linhas["diagnóstico"])
+        self.assertIn("diagnóstico tem prioridade", SKILL)
+        self.assertIn("inventário interno até na auditoria", SKILL)
+        for genero in ("notícia", "documento técnico", "roteiro", "Conversa", "Ficção"):
+            self.assertIn(genero, SKILL)
 
+    def test_inventario_e_verificador(self):
+        inv = self.refs["inventario"]
+        for termo in ("**Travado**", "**Travado na forma**", "**Livre**",
+                      "caractere por caractere", "Na dúvida", "travado",
+                      "condição e ação", "negação", "avaliações",
+                      "campo extra ou ausente", "literal incompatível"):
+            self.assertIn(termo, inv)
+        for texto in (SKILL, inv, self.refs["sentido"]):
+            self.assertIn("scripts/verificar_travados.py", texto)
+            self.assertIn("--inventario", texto)
 
-class TestDiagnostico422(unittest.TestCase):
-    def test_roteador_modos_gate_e_fallback(self):
-        for marca in ("## Modos e saída", "| curto |", "| padrão |", "| auditoria |",
-                      "| diagnóstico |",
-                      "Schema fechado vale só no modo `auditoria`",
-                      "## Gate global: cinco perguntas",
-                      "## Matriz de rigor por gênero",
-                      "Sem amostra externa, extraia 3 a 5 sinais",
-                      "linguagem natural, humana, simples e direta",
-                      "sem reabrir etapa"):
-            self.assertIn(marca, SKILL)
-        self.assertNotIn("volta à peça dona", SKILL)
+    def test_voz_sem_experiencia_emprestada(self):
+        palavra = self.refs["palavra"]
+        for trecho in ("amostra autorizada", "Deixe de fora fatos", "conotação",
+                       "Uma palavra isolada não basta", "gírias", "termos técnicos exatos",
+                       "autoridade vaga", "objeção que ninguém fez",
+                       "itens distintos", "possibilidade", "Se a fonte omite o agente",
+                       "Preserve a saudação", "intenção humana"):
+            self.assertIn(trecho, palavra)
+        self.assertIn("Sem amostra", SKILL)
+        self.assertIn("grau de certeza", SKILL)
 
-    def test_referencias_sem_redundancia_e_com_regras(self):
-        textos = {n: (ROOT / "references" / f"{n}.md").read_text(encoding="utf-8")
-                  for n in ("inventario", "palavra", "ritmo", "visual", "sentido")}
-        for nome, txt in textos.items():
-            self.assertNotIn("Use só estes nomes", txt, nome)
-            self.assertNotIn("não promete texto indetectável", txt, nome)
-            self.assertLess(len(txt.splitlines()), 115, nome)
-        for nome in ("palavra", "ritmo", "visual", "sentido"):
-            self.assertIn("Vale o gate global", textos[nome], nome)
-        self.assertIn("Frase sobrecarregada", textos["ritmo"])
-        self.assertIn('Evite alternâncias mecânicas', textos["ritmo"])
-        self.assertIn("listagem negativa teatral", textos["ritmo"])
-        self.assertIn("falsa naturalidade", textos["palavra"])
-        self.assertIn("objeção fantasma", textos["palavra"])
-        self.assertIn("tríade forçada", textos["palavra"])
-        self.assertIn("autoridade emprestada", textos["palavra"])
-        self.assertIn("rótulo em negrito", textos["visual"])
-        self.assertIn("título repetido na primeira frase", textos["visual"])
-        self.assertIn("não invente referente", textos["palavra"])
-        self.assertIn("termos técnicos exatos", textos["palavra"])
-        self.assertIn("vínculo entre condição e ação", textos["inventario"])
-        self.assertIn("quantificador, certeza e grau", textos["sentido"])
-        self.assertIn("correção local mínima", textos["sentido"])
-        self.assertNotIn("volta à peça dona", textos["sentido"])
+    def test_fluidez_sem_antecipar_a_descoberta(self):
+        ritmo = self.refs["ritmo"]
+        for trecho in ("aproxime-o do verbo", "Repita a condição", "regularidade",
+                       "negações em série", "alternar frases por contagem",
+                       "informação para entender", "Não antecipe a resposta",
+                       "aumente o perigo", "presente na fonte"):
+            self.assertIn(trecho, ritmo)
+
+    def test_varredura_preserva_acao_e_limites(self):
+        visual = self.refs["visual"]
+        for trecho in ("primeira tela", "título", "primeira frase", "quem ele afeta",
+                       "onde e até quando", "exceção", "junto da orientação",
+                       "previsão como certa", "ordem das descobertas",
+                       "Numere apenas", "URL literal", "número e unidade juntos"):
+            self.assertIn(trecho, visual)
+        self.assertIn("a impressão inicial continua correta", visual)
+        self.assertIn("qual exceção se aplica", SKILL)
+
+    def test_conferencia_nos_dois_sentidos(self):
+        sentido = self.refs["sentido"]
+        for trecho in ("Da fonte para a revisão", "Da revisão para a fonte",
+                       "trocado de dono", "mesmo grupo", "tentativa", "negação",
+                       "confirma a causa ou só a sequência", "ordem das informações",
+                       "restaure só a parte afetada", "sinalize fora do texto"):
+            self.assertIn(trecho, sentido)
+
+    def test_audio_reusa_inventario_sem_visual(self):
+        self.assertRegex(SKILL, r"etapas 1, 2, 3 e 5, .*texto e inventário para .spoken-writing")
+        self.assertIn("repita a revisão de texto", SKILL)
+        for nome in ("inventario", "ritmo", "visual"):
+            self.assertIn("spoken-writing", self.refs[nome])
+        inv = self.refs["inventario"]
+        self.assertIn("risco_sonoro", inv)
+        self.assertIn("continuam literais", inv)
+        self.assertNotIn("| `risco_sonoro` |", inv)
 
 
 if __name__ == "__main__":

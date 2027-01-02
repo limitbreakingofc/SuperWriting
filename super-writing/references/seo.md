@@ -1,7 +1,7 @@
-# SEO sem sujeira
+# Responder a quem chega pela busca
 
-Consultar em texto público que precisa ser encontrado por busca. Dispensar em mensagem privada, chat ou documento interno.
+Use em páginas públicas. Identifique a pergunta real e o vocabulário de quem procura. Ponha o assunto e o limite decisivo no título. Responda no início, mesmo que a pessoa chegue diretamente à página.
 
-Identifique a pergunta que levou a pessoa à página. Responda cedo com os termos usados pelo público. Preserve títulos, links e intertítulos úteis. Repita o termo quando ajudar a localizar uma seção ou desfazer ambiguidade. Evite metas de densidade. Consulte documentação oficial atual antes de atribuir uma regra ao buscador.
+Organize as seções pelas dúvidas seguintes. Leia só os intertítulos. O leitor consegue localizar a parte que precisa sem ler todas as outras? Reponha o nome do assunto quando uma seção isolada perder o referente.
 
-Informe os requisitos antes de pedir uma ação. O texto do link deve indicar com precisão o que o destino permite fazer.
+Use termos de busca com naturalidade. Dispense metas de repetição. Preserve links úteis e identifique o destino pela ação ou pelo conteúdo. Exponha requisitos antes de pedir uma ação. Consulte a documentação oficial atual antes de atribuir uma regra ao buscador.

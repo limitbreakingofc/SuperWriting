@@ -107,6 +107,23 @@ class TestVerificador(unittest.TestCase):
 
 
 class TestEval(unittest.TestCase):
+    def test_duas_acoes_com_prazos_distintos(self):
+        casos = json.loads((ROOT / "tests" / "eval_cases.json").read_text(encoding="utf-8"))["casos"]
+        fonte = next(c["fonte"] for c in casos if c["id"] == "prazo-na-primeira-tela")
+        saida = ("## Inscrição e pedido de isenção\n\n"
+                 "**Inscrições até 18h de sexta-feira.**\n\n"
+                 "**Pedidos de isenção até 12h do mesmo dia.**")
+        self.assertEqual(comparar(fonte, saida), [])
+        self.assertTrue(comparar(fonte, saida.replace("12h", "18h")))
+        self.assertTrue(comparar(fonte, saida.split("**Pedidos")[0]))
+
+    def test_link_com_rotulo_preserva_destino_e_parametros(self):
+        destino = "https://exemplo.org/edital?tipo=bolsa&ano=2026"
+        fonte = f"Confira {destino}."
+        saida = f"[Consultar edital]({destino})"
+        self.assertEqual(comparar(fonte, saida), [])
+        self.assertTrue(comparar(fonte, saida.replace("2026", "2025")))
+
     def test_campos_do_inventario_conferem_com_o_verificador(self):
         doc = (ROOT / "references" / "inventario.md").read_text(encoding="utf-8")
         campos = [linha.split("`")[1] for linha in doc.splitlines() if linha.startswith("| `")]

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Versão 4.42 em revisão](https://img.shields.io/badge/vers%C3%A3o-4.42%20em%20revis%C3%A3o-17665e?style=flat-square)](super-writing/CHANGELOG.md)
+[![Versão 4.43](https://img.shields.io/badge/vers%C3%A3o-4.43-17665e?style=flat-square)](super-writing/CHANGELOG.md)
 [![Validação](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-17665e?style=flat-square)](https://agentskills.io/)
 [![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17665e?style=flat-square)](super-writing/LICENSE)
@@ -11,11 +11,17 @@
 
 </div>
 
-O **SuperWriting** ajuda agentes de IA a escrever e revisar textos, estruturar roteiros e preparar falas para narração. Cada skill trabalha com o material do autor e preserva fatos, ressalvas e voz. Você pode combinar as seis. Seja qual for o caminho, todo texto escrito, postado ou entregue — inclusive recado curto e ajuste pontual — passa sempre pela `human-writing` antes da entrega, mesmo quando parece limpo. Nenhum texto sai sem essa passagem.
+O **SuperWriting** reúne seis skills para escrever, revisar e narrar. Elas preservam a voz do autor e conferem os fatos na fonte original.
+
+- **Para ler de relance**, o aviso destaca quem precisa agir, o prazo e as exceções.
+- **Para entender de primeira**, a fala identifica quem age e separa as informações que o ouvinte precisa guardar.
+- **Para acompanhar uma história**, o roteiro mostra cedo o que está em jogo. Cada descoberta muda o que o público entende e conduz à próxima cena.
+
+A versão 4.43 mantém as instruções sem exemplos prontos. O [relatório do piloto](super-writing/research/PILOTO-4.43.md) explica o que mudou depois dos testes e o que ainda falta medir.
 
 ## Instalação
 
-1. Use o ZIP portátil da revisão **4.42**. Para gerá-lo, execute [`tools/empacotar.py`](tools/empacotar.py) com Python na raiz do clone e passe o caminho de um arquivo ZIP novo. O pacote inclui os scripts compartilhados como arquivos comuns.
+1. Baixe `SuperWriting-4.43.zip` na [página de versões](https://github.com/limitbreakingofc/SuperWriting/releases). Para gerar o mesmo pacote a partir do código, execute [`tools/empacotar.py`](tools/empacotar.py) com Python na raiz do clone e passe o caminho de um arquivo ZIP novo. O pacote inclui os scripts compartilhados como arquivos comuns.
 2. Extraia as seis pastas diretamente no diretório de skills do seu agente. Para atualizar uma instalação, guarde uma cópia das pastas antigas e substitua apenas as do SuperWriting.
 3. Abra uma nova sessão para carregar as skills instaladas.
 
@@ -56,12 +62,12 @@ Escolha as etapas conforme o pedido. A revisão final pela `human-writing` é ob
 ```mermaid
 flowchart LR
   SW["super-writing · texto"] -->|humanizar| HW["human-writing · revisão"]
-  ST["script-structure · roteiro"] -->|abertura| HK["hook-writing · gancho"]
+  ST["script-structure · roteiro"] -->|se precisar de abertura| HK["hook-writing · gancho"]
   HK -->|revisar sempre| HW
-  ST -->|revisar sempre| HW
+  ST -->|abertura já definida| HW
   HW -->|narrar| SP["spoken-writing · fala"]
   SP -->|par de arquivos| VI["super-writing-video · produção"]
-  VI -->|texto final sempre| HW
+  VP["super-writing-video · título e descrição"] --> HW
 ```
 
 Passe adiante o pedido, a fonte original, as restrições e o texto atual. Na preparação para áudio, pule a organização visual e reaproveite o inventário.
@@ -69,9 +75,10 @@ Passe adiante o pedido, a fonte original, as restrições e o texto atual. Na pr
 ## Como conferir a entrega
 
 - **Fidelidade.** Confronte a versão final com a fonte original. Confira a atribuição de cada dado e o alcance de cada condição.
+- **Leitura rápida.** Leia só o título e o início de cada bloco. Confira se a impressão que fica respeita as condições da fonte.
 - **Voz.** Se o texto já funciona, preserve-o. Antes de cortar uma repetição, confira se ela expressa humor, ritmo ou ênfase.
 - **Escopo.** Se o pedido for um diagnóstico, indique o problema e pare. Separe observações e dúvidas do texto pronto para copiar.
-- **Narração.** Escute o áudio final para conferir a pronúncia, o ritmo e o sentido. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
+- **Narração.** Escute uma vez sem acompanhar o texto. Confira se dá para recontar a ação, os prazos e os limites. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
 
 ## Os 44 módulos de referência
 
@@ -84,7 +91,7 @@ Passe adiante o pedido, a fonte original, as restrições e o texto atual. Na pr
 | **Ganchos** (`hook-writing`) | 4 | Abertura, ciclos, diagnóstico e formatos |
 | **Vídeo** (`super-writing-video`) | 10 | Ganchos e ciclo de retenção, diagnóstico de abertura, formatos, dados, transcrição, roteiro, entrega diretor/narração, YouTube e página do narrador |
 
-A página do narrador ([`assets/narracao.html`](super-writing-video/assets/narracao.html)) abre direto no navegador, sem servidor: mostra um bloco de respiração por vez, sem rolagem, com leitura, edição e configuração separadas.
+A página do narrador ([`assets/narracao.html`](super-writing-video/assets/narracao.html)) abre direto no navegador, sem servidor. Mostra um bloco de respiração por vez, sem rolagem, com leitura, edição e configuração separadas.
 
 ## Ferramentas locais
 

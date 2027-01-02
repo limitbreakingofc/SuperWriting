@@ -1,26 +1,26 @@
-# Psicologia e neurociência da leitura
+# Atenção, compreensão e memória
 
-Consultar quando o texto precisa ser confortável de ler, prender, ser lembrado ou levar a agir (forma falada é `spoken-writing`). Dispensar em recado simples ou ajuste pontual. Use só o mecanismo que o problema pede, sem cota.
+Escolha uma intervenção pelo problema observado. Pesquisas de laboratório e de campo sugerem hipóteses. O efeito depende do público, do material e do meio.
 
-## Conforto neurocognitivo
+## Quando a pessoa precisa reler
 
-Gaste o esforço de quem lê no assunto, não na forma: surpresa e esforço produtivo ficam no conteúdo; sintaxe, referente e ordem são previsíveis. Evidência cognitiva, muito dela de laboratório; use como princípio de desenho, nunca como promessa.
+- **Memória de trabalho.** Diminua o número de relações novas que precisam ficar na cabeça ao mesmo tempo. Um bloco de sentido pode ter muitas palavras. Explique cada termo antes de combinar vários.
+- **Previsão e sintaxe.** Vá do conhecido ao novo. Mantenha sujeito e verbo próximos e identifique o referente antes de mudar de pessoa, tempo ou lugar. Uma descoberta pode surpreender sem obrigar a decifrar a frase.
+- **Sinalização.** Faça o título da seção antecipar a resposta ou a decisão. Preserve o esforço que ajuda a raciocinar. Facilidade de leitura não comprova uma afirmação.
+- **Fala e prosódia.** A pausa pode alterar o sentido. Não aponte uma ação como obrigatória antes de explicar a condição. Confira o trecho sem imagem com a `spoken-writing`.
 
-- **Memória de trabalho pequena (evidência forte):** ~4 blocos novos por vez; uma relação nova por vez, do conhecido ao novo, cortando carga extrânea. Bloco não é palavra: termo conhecido é 1 bloco, termo novo são vários; nomeie e defina os termos antes de combiná-los. Calibre coesão explícita pelo domínio do leitor.
-- **Cérebro prevê (evidência forte):** dê cedo o esquema (quem, onde, para quê), mantenha termos consistentes e sinalize viradas. Previsível é a forma, não a ideia; palavra imprevisível custa tempo (*surprisal*): ordem dado antes do novo, termo raro após pista.
-- **Sintaxe incremental (evidência forte):** sujeito e verbo perto, dependência curta, peso no fim, sem encaixe duplo nem *garden path*. Conectivo de causa/contraste ajuda em texto difícil; excesso aditivo piora. Repita o substantivo se o referente arriscar sumir.
-- **Sinalização e estrutura (evidência moderada):** título, prévia e destaque guiam em material complexo; um destaque por vez, sem decoração.
-- **Fluência e confiança (evidência moderada):** forma fluida aumenta confiança percebida, mas fluência não é verdade nem substitui evidência. Em texto analítico/didático, algum esforço é produtivo: remova atrito, não o pensamento.
-- **Fala e prosódia:** pausa e melodia definem sintaxe no ouvido; fronteira no lugar errado induz a leitura errada (aplicação em `spoken-writing`).
+## Quando falta interesse
 
-## Escolha pelo problema
+Identifique o que o leitor já entende e qual pergunta concreta o fato desperta. Dê uma pista que permita formar uma expectativa. Mostre a resposta e explique por que ela importa. Se a fonte não sustenta surpresa, ofereça compreensão ou utilidade. Em serviço, jamais retenha a resposta.
 
-- **Não entende:** corte complexidade gratuita e detalhes sedutores fora do ponto; forma invisível, surpresa no conteúdo.
-- **Não continua:** lacuna de informação específica com bordas, base para apostar e pagamento no prazo. Querer continuar não é gostar: entregue clareza ou desfecho (`hook-writing` para abertura; `script-structure` para progressão).
-- **Não lembra:** primazia/recência, pico/fim, isolamento (um destaque por vez), concretude real e limite de ~4 blocos.
-- **Não age:** mostre o próximo passo e o custo real da inação, sem estatística inventada nem medo fabricado.
-- **Absorve:** cena verossímil com personagem identificável e emoção que seleciona (cole o pico no fato central e simplifique a periferia). Concreto gera imagem, mas não é selo de verdade; corte inventário sensorial decorativo.
+Torne a relevância visível. Quem tem uma decisão a tomar? O que a informação permite fazer por alguém? Preserve a liberdade de escolha. Uma intenção de compartilhar não equivale a compartilhamento, compreensão ou aprovação.
 
-## Limites e ética
+## Quando a história se perde na memória
 
-Efeito de laboratório não garante clique, venda, retenção nem conforto. Nenhum princípio acima autoriza pseudociência. Evite atribuir efeitos automáticos a mecanismos biológicos ou recursos de escrita. Qualquer ganho quantificado exige medição. Prova, escassez, urgência ou autoridade falsas zeram a peça; prazo/escassez reais entram com motivo nomeado. Teste de transparência: se o leitor soubesse do mecanismo e da intenção, ainda acharia justo agir? O que só funciona escondido reprova.
+Faça cada mudança de objetivo, lugar ou tempo ficar perceptível. Um detalhe concreto ligado à escolha da pessoa ajuda a imaginar a cena. Um detalhe emotivo que desvia do fato central pode competir com ele. Não fabrique medo, intimidade ou urgência.
+
+## Como verificar
+
+Teste em separado o que a pessoa entendeu ao passar os olhos, o que conseguiu recontar depois e o que ouviu uma única vez. Compare com a fonte. Clique e retenção medem outros comportamentos.
+
+Nenhuma técnica garante retenção, venda ou lembrança. Não prometa descargas de dopamina nem programe surpresas por intervalo fixo. Só quantifique ganhos medidos. Uma leitura simulada fornece uma hipótese, sem validar o efeito no público.

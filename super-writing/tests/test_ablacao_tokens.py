@@ -50,11 +50,11 @@ def avaliador_mentira(registro=None):
 class TestInventarioProtecao(unittest.TestCase):
     def test_invariantes_protegidas_nunca_candidatas(self):
         grupos = ablacao.inventario()
-        invariantes = [g for g in grupos if "invariantes" in g["id"]]
-        self.assertTrue(invariantes)
-        self.assertTrue(all(g["protegido"] for g in invariantes))
         ids_candidatos = {g["id"] for g in ablacao.candidatos(grupos)}
-        self.assertFalse(any("invariantes" in i for i in ids_candidatos))
+        for titulo in ("Confira a fonte nos dois sentidos", "Antes de entregar", "Rotas de leitura"):
+            grupo = next(g for g in grupos if g["arquivo"] == "SKILL.md" and g["titulo"] == titulo)
+            self.assertTrue(grupo["protegido"], titulo)
+            self.assertNotIn(grupo["id"], ids_candidatos)
         self.assertTrue(all(g["tokens_est"] > 0 for g in grupos))
 
     def test_remover_protegido_e_erro(self):

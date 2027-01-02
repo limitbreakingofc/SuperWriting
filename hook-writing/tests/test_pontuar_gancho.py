@@ -15,6 +15,66 @@ class TestPontuarGancho(unittest.TestCase):
              "a pasta voltou vazia. Não foi defeito do aparelho.")
     FRACO = "Você não vai acreditar no segredo chocante que muda tudo."
 
+    def test_resposta_direta_dispensa_contraste_pergunta_e_estado_final(self):
+        av = pontuar_gancho.pontuar("A ponte fecha às 14h.")
+        self.assertEqual(av["nota"], 2)
+        for nome in ("estado_final", "contraste", "previsao"):
+            crit = av["criterios"][nome]
+            self.assertFalse(crit["conta_na_nota"])
+            self.assertIsNone(crit["conserto"])
+            self.assertNotIn(crit["rotulo"], av["elo_mais_fraco"])
+            self.assertNotIn(f"[{nome}]", pontuar_gancho.texto_conciso(av))
+
+    def test_isca_vaga_nao_ganha_pontos_por_ter_uma_pergunta(self):
+        av = pontuar_gancho.pontuar("A ponte fecha às 14h. Você não vai acreditar?")
+        self.assertTrue(av["criterios"]["previsao"]["conta_na_nota"])
+        self.assertEqual(av["nota"], 0)
+        self.assertIn("[previsao]", pontuar_gancho.texto_conciso(av))
+        self.assertLess(pontuar_gancho.pontuar("E aí?")["criterios"]["previsao"]["nota"], 2)
+
+    def test_opcional_somente_por_escolha_e_exclusao_prevalece(self):
+        aviso = "A ponte fecha às 14h."
+        av = pontuar_gancho.pontuar(aviso, incluir=["contraste"])
+        self.assertEqual(av["nota"], 0)
+        self.assertEqual(av["elo_mais_fraco"], ["contraste"])
+        manual = pontuar_gancho.pontuar(aviso, notas_manuais={"previsao": 1})
+        self.assertEqual(manual["nota"], 1)
+        sem = pontuar_gancho.pontuar(aviso, nao_aplica=["contraste"], incluir=["contraste"])
+        self.assertIsNone(sem["criterios"]["contraste"]["nota"])
+        self.assertEqual(sem["nota"], 2)
+        nenhum = pontuar_gancho.pontuar(aviso, nao_aplica=pontuar_gancho.CRITERIOS)
+        self.assertIsNone(nenhum["nota"])
+        self.assertEqual(nenhum["elo_mais_fraco"], [])
+        self.assertIn("Sem critérios aplicáveis", pontuar_gancho.texto_painel(nenhum))
+
+    def test_cli_considera_escolha_no_hash(self):
+        cmd = [sys.executable, str(ROOT / "scripts/pontuar_gancho.py"),
+               "A ponte fecha às 14h.", "--conciso"]
+        saida = subprocess.check_output(cmd, text=True)
+        anterior = saida.split("hash=")[1].split()[0]
+        saida = subprocess.check_output(
+            cmd + ["--incluir", "contraste", "--hash-anterior", anterior], text=True)
+        self.assertIn("[contraste]", saida)
+        self.assertIn("nota=0/2", saida)
+
+    def test_calibracao_nao_mistura_criterios_ou_versoes(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            arquivo = pathlib.Path(pasta) / "dados.json"
+            a = pontuar_gancho.pontuar(self.FORTE)
+            b = pontuar_gancho.pontuar(self.FRACO)
+            self.assertEqual(a["rubrica"], b["rubrica"])
+            pontuar_gancho.registrar(arquivo, a, 1.2, 7, "a", None)
+            pontuar_gancho.registrar(arquivo, b, 0.8, 7, "b", None)
+            salvo = arquivo.read_bytes()
+            c = pontuar_gancho.pontuar(self.FORTE, incluir=["previsao"])
+            with self.assertRaisesRegex(ValueError, "rubricas diferentes"):
+                pontuar_gancho.registrar(arquivo, c, 0.6, 7, "c", None)
+            self.assertEqual(arquivo.read_bytes(), salvo)
+            antigo = {"janela_dias": 7, "nota": 2, "resultado": 1}
+            with self.assertRaisesRegex(ValueError, "rubricas diferentes"):
+                pontuar_gancho.calibrar(json.loads(salvo) + [antigo])
+            self.assertEqual(pontuar_gancho.calibrar([antigo])["registros"], 1)
+
     def test_elo_mais_fraco_manda_na_nota(self):
         forte = pontuar_gancho.pontuar(self.FORTE)
         fraco = pontuar_gancho.pontuar(self.FRACO)

@@ -1,3 +1,5 @@
-# Diagnóstico da abertura
+# Onde a abertura se perde
 
-Registre a primeira divergência entre o que a capa promete e o que a fala ou a imagem entrega. Se a abertura se sustenta, preserve-a e examine a passagem para o primeiro bloco. A `hook-writing` trata da frase. Em diagnóstico puro, entregue o trecho, o problema e o efeito provável, sem reescrever.
+Compare a promessa do título com a primeira fala, o primeiro quadro e a primeira evidência. Marque o instante da divergência. Verifique se uma referência depende da tela, se a imagem sugere outro resultado ou se o vídeo demora a dizer do que trata.
+
+Se a abertura funciona, investigue a passagem para o primeiro bloco. Para diagnosticar, devolva o trecho, o obstáculo e seu efeito provável. Reescreva com a `hook-writing` apenas se o pedido incluir correção.

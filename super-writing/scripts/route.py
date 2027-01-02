@@ -442,7 +442,8 @@ def indice_texto(grafo):
     """
     linhas = [
         "<!-- rotas:inicio (gerado de graph.json; não editar à mão) -->",
-        "Rotas (obrigatório primeiro; complemento só com a condição; reaplicar condições pelas expansões ao abrir cada módulo, sem repetir; bloqueio e verificação de módulo aberto valem):",
+        "## Rotas de leitura", "",
+        "Abra a rota do pedido. Inclua complementos só se a condição valer. Aplique as regras de cada módulo uma vez, inclusive bloqueios e verificações.", "",
     ]
     destinos_indiretos = set()
     for lig in grafo.get("ligacoes", []):
@@ -459,7 +460,8 @@ def indice_texto(grafo):
             for item in _regras_modulo(grafo, m, excluir_destinos=set(mods)):
                 if item not in extras:
                     extras.append(item)
-        linhas.append(f"- `{entrada}`: {links}" + ("; " + "; ".join(extras) if extras else "") + ".")
+        linhas.append(f"- `{entrada}`: {links}.")
+        linhas.extend(f"  - {item}." for item in extras)
 
     por_modo = {}
     for entrada in grafo["entradas"]:
@@ -469,6 +471,7 @@ def indice_texto(grafo):
     if por_modo:
         partes = "; ".join(f"{m} em {', '.join(por_modo[m])}"
                            for m in MODOS_EDITORIAIS if m in por_modo)
+        linhas.append("")
         linhas.append(f"Modo editorial padrão: {partes}. Gênero conhecido "
                       "e pedido explícito sobrescrevem o padrão; rotas de "
                       "padrões opostos combinam fato em precisao com voz "
@@ -481,7 +484,7 @@ def indice_texto(grafo):
         if regras:
             expansoes.append(f"- ao abrir `{mid}`: " + "; ".join(regras) + ".")
     if expansoes:
-        linhas.append("Expansões ao abrir módulo (reaplicar condições sem repetir):")
+        linhas.extend(["", "### Expansões ao abrir módulo", ""])
         linhas.extend(expansoes)
 
     linhas.append("<!-- rotas:fim -->")

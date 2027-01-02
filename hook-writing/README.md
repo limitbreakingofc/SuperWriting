@@ -1,18 +1,19 @@
-<div align="center">
-
 # hook-writing
 
-**Parte da SuperWriting.**
+**SuperWriting 4.43** · [Instruções](SKILL.md) · [Licença MIT](LICENSE)
 
-[![Versão](https://img.shields.io/badge/versão-4.42-f59e0b?style=flat-square)](https://github.com/limitbreakingofc/SuperWriting/blob/main/super-writing/CHANGELOG.md)
-[![Licença](https://img.shields.io/badge/licença-MIT-10b981?style=flat-square)](LICENSE)
+Cria, compara e avalia aberturas. Também seleciona trechos literais de entrevistas. Em um aviso, entrega a informação que permite agir. Em uma história, começa pelo que muda a compreensão do caso.
 
-</div>
+## Como usar
 
-Todo texto entregue a partir desta parte passa sempre pela [`human-writing`](../human-writing/SKILL.md) antes da entrega, mesmo quando parece limpo: nenhum texto sai sem essa passagem. Consulte o [núcleo](SKILL.md) para decidir quando usar a skill. Para instalar a versão completa, extraia o ZIP portátil desta revisão e indique o diretório ao instalador.
+Instale as seis pastas do ZIP portátil no diretório de skills. Informe o público, o formato e as fontes disponíveis. Para selecionar fala real, inclua a transcrição com o contexto de cada trecho.
 
-## Avaliar uma abertura
+O modo curto entrega apenas a abertura. O diagnóstico preserva o texto. A [human-writing](../human-writing/SKILL.md) revisa toda entrega. Para voz, a [spoken-writing](../spoken-writing/SKILL.md) vem depois.
 
-O [painel de triagem](scripts/pontuar_gancho.py) recebe o texto do gancho em português. A opção `--conciso` mostra apenas os critérios que pedem revisão. Confira as sugestões contra a fonte antes de mexer na frase.
+## Conferência opcional
 
-Para calibrar com resultados do canal, informe o arquivo a `--calibrar` e selecione uma janela de 7 ou 28 dias em `--janela`. Compare apenas resultados da mesma métrica e do mesmo período. A nota mede sinais do texto e pode errar.
+O [painel de abertura](scripts/pontuar_gancho.py) usa Python 3 e a biblioteca padrão. Consulte `--help` para os argumentos. A opção `--conciso` lista apenas os critérios aplicáveis que pedem revisão. O programa não conhece a apuração, a intenção do autor nem a resposta do público.
+
+O painel mostra todos os sinais. O campo `conta_na_nota` indica quais entram na nota. Use `--incluir` apenas quando o objetivo exigir `estado_final`, `contraste` ou `previsao`. A opção `--nota-manual` também ativa o critério. Uma exclusão por `--nao-aplica` prevalece.
+
+Para comparar com dados reais, use `--registrar`, `--calibrar` e `--janela` de 7 ou 28 dias. Registros anteriores à 4.43 ainda podem ser lidos. Use um novo arquivo quando mudar a versão da pontuação ou os critérios. Separe também por formato e métrica. Consulte o [guia de diagnóstico](references/diagnostico-dados.md) antes de interpretar os resultados.

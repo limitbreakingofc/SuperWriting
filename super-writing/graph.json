@@ -1,9 +1,9 @@
 {
  "versao": 1,
  "orcamento": {
-  "teto_rota_simples_tokens_est": 3220,
-  "teto_rota_completa_tokens_est": 3670,
-  "justificativa": "Estimativa por caracteres/3,8 com margem de 8%. A maior rota simples é efeito_psicologico (~2983 tokens) e a maior completa é calibrar_voz com perfil_ou_generos (~3397 tokens)."
+  "teto_rota_simples_tokens_est": 2877,
+  "teto_rota_completa_tokens_est": 3294,
+  "justificativa": "Maior custo estimado por caracteres/3,8, com margem de 8% para as rotas simples efeito_psicologico (~2664) e completa calibrar_voz (~3050)."
  },
  "entradas": {
   "ajuste_local": [],
@@ -55,7 +55,7 @@
   },
   "storytelling": {
    "caminho": "references/storytelling.md",
-   "finalidade": "sequência e cena",
+   "finalidade": "cena e sequência de descobertas",
    "quando": "narrativa ou caso"
   },
   "copywriting": {
@@ -70,19 +70,18 @@
   },
   "psychology": {
    "caminho": "references/psychology.md",
-   "finalidade": "efeito por problema",
+   "finalidade": "compreensão, interesse e memória",
    "quando": "escolher mecanismo de atenção"
   },
   "attention": {
    "caminho": "references/attention.md",
-   "finalidade": "diagnóstico de perda",
+   "finalidade": "reparar uma interrupção de leitura",
    "quando": "texto perde no meio"
   },
   "journalism": {
    "caminho": "references/journalism.md",
-   "finalidade": "texto jornalístico",
-   "quando": "notícia ou reportagem",
-   "leitura_direta": true
+   "finalidade": "notícia, reportagem e reconstrução com fontes",
+   "quando": "notícia ou reportagem"
   },
   "argumentation": {
    "caminho": "references/argumentation.md",
@@ -91,7 +90,7 @@
   },
   "seo": {
    "caminho": "references/seo.md",
-   "finalidade": "busca sem sujeira",
+   "finalidade": "resposta a uma busca",
    "quando": "texto precisa ser encontrado",
    "leitura_direta": true
   },

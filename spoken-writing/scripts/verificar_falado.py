@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Verificador determinístico de prontidão falada e linter de adaptadores.
 
-No texto limpo, caça marcação vazada, artefato visual, referência a tela,
-número/moeda/hora/data/ordinal não expandido, dígito, sigla crua, caixa alta
+Na fala, bloqueia as notas de acompanhamento. No texto limpo, detecta
+marcação vazada, artefato visual, referência a tela, número, moeda, hora,
+data ou ordinal sem expansão, dígito, sigla crua, caixa alta
 em sequência, símbolo, frase longa, ritmo uniforme, bloco longo e cotas de
 vírgula, reticências e exclamação. Com --inventario, valida o schema de sete
 campos e literais travados na forma. Com --motor, valida compatibilidade da
-marcação, orçamento de tags, linha de clareza limpa, limite de bytes e, com
+marcação, pausa após negação, quantidade de tags, limite de bytes e, com
 --limpo, divergência de palavras entre texto limpo e versão marcada.
 
 Saída: 0 = sem erro (avisos exigem justificativa); 1 = erro; 2 = uso/leitura/schema.
@@ -55,6 +56,11 @@ BRACKET_KNOWN_RE = re.compile(
 BRACKET_ANY_RE = re.compile(r"\[[^\]\n]+\]")
 CHIRP_MARKUP_RE = re.compile(r"^\[(?:pause short|pause|pause long)\]$", re.I)
 IPA_RE = re.compile(r"/[^/\s]*[ˈˌːəɛɔɪʊʃʒθðŋɲʎɾʁɐɑæʌɜɒʔ][^/\s]*/")
+NOTAS_RE = re.compile(r"^[ \t]*Notas acompanhantes[ \t]*:", re.M | re.I)
+PAUSA_NEGACAO_RE = re.compile(
+    r"\bnão\s*(?P<pausa><break\b[^>]*>|<(?:short |long )?pause>"
+    r"|\[(?:short pause|long pause|pause(?: short| long)?)\])\s*(?=\w)", re.I,
+)
 
 MARCACAO_VAZADA_RE = re.compile(
     rf"{SSML_TAG_RE.pattern}|{GEMINI_ANGLE_RE.pattern}|{BRACKET_KNOWN_RE.pattern}|{IPA_RE.pattern}",
@@ -96,6 +102,14 @@ def _trecho(texto, inicio, fim):
     a = max(0, inicio - 30)
     b = min(len(texto), fim + 30)
     return " ".join(texto[a:b].split())
+
+
+def _checar_notas(texto):
+    return [
+        {"tipo": "notas-na-fala", "severidade": "erro", "trecho": m.group().strip(),
+         "detalhe": "separe as notas do arquivo que será lido em voz alta"}
+        for m in NOTAS_RE.finditer(texto)
+    ]
 
 
 def _mascarar_spans(resto, spans):
@@ -172,7 +186,7 @@ def verificar(texto, sem_tela=False, inventario=None):
     if not texto.strip():
         return [{"tipo": "texto-vazio", "severidade": "erro", "trecho": "",
                  "detalhe": "não há texto para narrar"}]
-    achados = []
+    achados = _checar_notas(texto)
     resto = texto
 
     def consumir(padrao, tipo, severidade, detalhe, filtro=None):
@@ -428,6 +442,17 @@ def verificar_adaptador(texto_marcado, motor, texto_limpo=None, inventario=None)
 
     spans = [(a, b) for a, b, _, _ in validas + invalidas]
     sem_tags = _mascarar_spans(texto_marcado, spans)
+    achados.extend(_checar_notas(sem_tags))
+    # Uma pausa depois da negação pode soar como uma resposta independente.
+    # Confira apenas marcas aceitas pela rota e preserve a decisão do narrador.
+    posicoes = {a for a, _, _, _ in validas}
+    for pausa in PAUSA_NEGACAO_RE.finditer(texto_marcado):
+        if pausa.start("pausa") in posicoes:
+            achados.append({
+                "tipo": "pausa-apos-negacao", "severidade": "aviso",
+                "trecho": _trecho(texto_marcado, pausa.start(), pausa.end()),
+                "detalhe": "confira se a pausa separa a negação daquilo que ela nega",
+            })
     # Estrutura SSML não conta como atuação. Fechar um par também não
     # acrescenta uma segunda intenção de ênfase ou de velocidade.
     tags_nao_estruturais = [

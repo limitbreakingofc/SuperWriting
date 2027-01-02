@@ -60,21 +60,21 @@ class TestRegrasDeFidelidadeFina(unittest.TestCase):
         self.assertNotIn("references/humanization.md", self.nucleo)
 
     def test_subtracao_nao_apaga_avaliacao(self):
-        self.assertIn("Subtração apaga encenação, não avaliação",
+        self.assertIn("Preserve a avaliação do autor, inclusive o grau",
                       self.nucleo)
 
     def test_polaridade_da_posicao_preservada(self):
-        self.assertIn("polaridade da posição do autor", self.nucleo)
+        self.assertIn("Mantenha a posição do autor", self.nucleo)
         self.assertIn("distinção entre adição e insuficiência", self.nucleo)
 
     def test_registro_manda_na_pessoa_gramatical(self):
         self.assertIn("aviso formal ou institucional", self.nucleo)
-        self.assertIn("a fonte já se dirige a ele", self.nucleo)
+        self.assertIn("a fonte já se dirige ao leitor", self.nucleo)
 
     def test_ritmo_de_copy_preservado(self):
-        self.assertIn("batida curta de copy", self.nucleo)
-        self.assertIn("Ritmo de copy se preserva", self.copy)
-        self.assertIn("rajada vazia", self.copy)
+        self.assertIn("cadência curta da oferta", self.nucleo)
+        self.assertIn("Preserve a cadência curta", self.copy)
+        self.assertIn("fragmentos que apenas acumulam ênfase", self.copy)
 
     def test_sem_nome_de_concorrente_e_com_versao(self):
         # Princípios generalizados, sem copiar texto nem citar quem

@@ -1,29 +1,30 @@
-# Sentido: por último, reler o texto inteiro
+# O que mudou na leitura
 
-Releia o texto inteiro após inventário, palavra, ritmo e visual; corrija só onde o sentido quebra, sem mudar travado nem inventar fato.
+Releia o texto inteiro antes de entregar. Compare o resultado com a fonte original, mesmo que outras skills já tenham trabalhado no rascunho.
 
-```text
-correção válida ⇔ quebra nomeável ∧ sentido da fonte restaurado ∧ nenhum fato novo ∧ voz igual
-```
+## Confira nos dois sentidos
 
-Faça a correção local mínima, numa passada, sem reabrir etapa. Se arriscar item travado, anote o conflito fora do texto. Confere-se sentido contra a fonte, não verdade do mundo.
+1. **Da fonte para a revisão.** Localize cada afirmação, sua autoria e seus limites. Procure perdas de informação, humor, hesitação ou ênfase.
+2. **Da revisão para a fonte.** Identifique o apoio de cada detalhe. Verifique se a nova redação criou um fato, uma relação, uma promessa ou uma opinião que a fonte não sustenta.
 
-## Leitura e delta do gate
+## Examine as diferenças
 
-Releia o texto e compare cada trecho com o inventário. Corrija o que obriga a reler, respeitando a estranheza intencional do autor. Reconstrua as ligações entre sujeitos, valores e obrigações para localizar trocas silenciosas. Distinga previsão de prazo oficial.
+| Ponto de risco | O que conferir |
+| --- | --- |
+| Sujeito e atribuição | Quem agiu, quem informou e quem foi afetado continuam os mesmos? |
+| Quantidade | Cada valor ainda pertence ao mesmo grupo, período e unidade? A comparação parte da mesma base? |
+| Certeza | Uma estimativa virou compromisso? Uma tentativa passou a ser tratada como resultado? |
+| Condição e exceção | A pessoa que lê sabe se a regra vale para ela? A negação ainda atinge o mesmo trecho? |
+| Tempo e causa | O que aconteceu primeiro continua claro? A fonte confirma a causa ou só a sequência? |
+| Voz | O vocabulário e o ritmo mantêm a posição, o registro e a intenção do autor? |
+| Descoberta | A ordem das informações preserva o que o leitor sabia em cada momento? O fecho sustenta o que a abertura prometeu? |
 
-Vale o gate global (`SKILL.md`): a correção restaura a fonte; explicite só ligação afirmada (vizinhança não é causa afirmada); dado ausente se aponta ou pergunta; clareza que apaga ênfase, suspense ou ambiguidade construída reprova.
+Se a edição introduziu um problema, restaure só a parte afetada e releia o trecho com as frases vizinhas. Desfaça mudanças que não trouxeram ganho. Se a falta, contradição ou ambiguidade vem da fonte, pergunte ou sinalize fora do texto. Respeite a ambiguidade deliberada.
 
-## Quebras e correção
+A comparação mede fidelidade ao material recebido. Verificar a verdade das alegações exige apuração própria.
 
-| quebra no texto | correção | limite |
-|---|---|---|
-| referência sem dono | repita o nome da fonte | se a fonte não resolve, declare dúvida |
-| ligação ausente / tempo ou ordem invertidos | explicite relação afirmada; restaure ordem dos fatos | duas frases vizinhas não viram causa; suspense fica |
-| salto ou promessa não paga / fecho extrapolado | aponte; ajuste só se nasceu na edição ou pedido autoriza | não inventar premissa/entrega nem apagar conclusão do autor |
-| contradição interna | restaure o lado do inventário | contradição da fonte se declara ou pergunta |
-| condição, exceção ou ressalva solta | devolva junto da ação limitada | condição antes da ação se obrigação depende dela |
-| quantificador ou grau trocado | restaure quantificador, certeza e grau | sem reforçar nem enfraquecer |
-| sujeito longe do verbo / negação incerta / pergunta desencontrada | correção local mínima aproximando termos ou nomeando objeto | risco em travado vira nota fora |
+## Confira os itens literais
 
-Fato novo é proibido. Declare a contradição ou ambiguidade da fonte. Use `scripts/verificar_travados.py` com Python 3 e informe `--inventario` em auditoria.
+Use `scripts/verificar_travados.py` com Python 3, passando a fonte e o corpo revisado, sem o inventário nem as notas. Em auditoria, forneça a lista separada com `--inventario`.
+
+O verificador aponta perdas, alterações e acréscimos em dados reconhecidos. Examine cada alerta. Mesmo quando os números continuam iguais, eles podem ter trocado de dono. A conferência de sentido depende da leitura.

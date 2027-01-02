@@ -1,3 +1,3 @@
 interface:
-  short_description: "Humanizes text preserving meaning, voice, and facts"
-  default_prompt: "Use $human-writing to inventory this text first, humanize only free word choice, sentence rhythm, and visual organization, and check whole-text meaning against the source without changing meaning, register, referent, relation, order, or emphasis."
+  short_description: "Revisa clareza, ritmo e leitura sem apagar a voz do autor"
+  default_prompt: "Use $human-writing para revisar este texto. Preserve os fatos, as condições, a voz e a ordem das descobertas. Confira se o essencial fica claro de relance e se a leitura completa confirma a primeira impressão. Mantenha o que já funciona."

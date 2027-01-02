@@ -1,15 +1,21 @@
-# Contrato, núcleo e lente
+# O que o roteiro precisa esclarecer
 
-Contrato curto antes da estrutura: formato, duração, público, tela ou só áudio, material disponível e se há aposta real. Linguagem padrão: **natural, humana, simples e direta**, clara para o público (humor, informalidade ou relato íntimo só entram se o autor ou o gênero pedirem). Peça direta sem aposta dispensa ciclos. Preserve a ordem lógica ou cronológica do material.
+Leia o pedido e os registros disponíveis. Defina internamente quem vai acompanhar o roteiro, o que essa pessoa já sabe e o que deve conseguir entender ou fazer ao final.
 
-- **Núcleo numa frase:** ideia repetível que um leitor ou espectador diria a outro. Não cabe numa frase -> são duas peças.
-- **Lente:** ângulo concreto sustentado pelo material. Em relato de decisão, use o motivo declarado pela fonte — nunca invente motivação emocional nem roteirize desfecho ainda aberto.
-- **Objetivo comum:** interseção entre por que o público chegou e por que o autor faz a peça. Sem interseção honesta, reenquadre; não disfarce venda de ensino nem retenção de valor.
-- **Destino cedo:** o que quem assiste leva no fim. Se for ação, declare a ação única e a objeção real que trava a decisão; escolha o caso pela objeção respondida com prova (`super-writing` copywriting cuida de prova/oferta).
-- **Problema adjacente e confiança proporcional:** quando o objetivo final soa amplo demais, entre pelo problema concreto um passo antes que a peça resolve. Confiança vem antes do plano, por ordem de força: caso parecido, resultado verificável, experiência vivida ou terreno comum. Sinalize caminho demonstrável antes de aprofundar o risco; proibido medo, inveja ou urgência sem fato.
-- **Recorte e peso desigual:** anote o que o material existente ainda não explica (ângulo próprio). Item sem fonte sai ou vira lacuna declarada. Núcleo e viradas respiram; contexto passa rápido.
-- **Relato pessoal (só em peça biográfica/autoral pedida):** use apenas quando o gênero exigir; foque no episódio que mudou uma decisão ou percepção (sem inventar luta emocional, camada oculta nem confissão, e sem expor terceiros). Em pauta técnica, analítica, jornalística ou de negócios, dispense escavação pessoal e fique nos fatos.
+## Escolha o recorte
+
+Resuma a ideia principal numa frase que o público conseguiria repetir. Se competir com outra ideia, escolha a que responde melhor ao pedido. Dê à outra apenas o espaço de que a explicação precisa. Preserve informações indispensáveis, mesmo quando aumentam o texto.
+
+Procure uma consequência concreta. Confira quem a viveu, quem a documentou e em que condições. Se o assunto for amplo, entre pela decisão ou dificuldade que o material consegue esclarecer. Não atribua uma experiência pessoal ao autor sem registro.
+
+Em uma oferta, deixe clara a intenção comercial e sustente a promessa com dados comparáveis. Em um relato pessoal, mantenha a perspectiva de quem viveu a história. Proteja a privacidade de terceiros. Só use ficção quando solicitada e separe a invenção do relato factual.
+
+## Respeite o formato
+
+Considere o tempo solicitado, a disponibilidade de imagens, a necessidade de narração e o ponto de vista. Se o conteúdo não couber, reduza o recorte antes de acelerar a fala. Explique fora do roteiro qualquer incompatibilidade que impeça o pedido.
+
+Separe o que a fonte comprova, o que alguém interpreta e o que falta descobrir. Pergunte apenas pelo que impede uma decisão necessária. Se o desfecho ainda estiver aberto, planeje como registrar o resultado sem antecipá-lo.
 
 ## Conferência
 
-Contrato declarado, núcleo numa frase, lente sustentada, destino nomeado e lacunas fora do roteiro.
+É possível dizer qual informação justifica este roteiro e apontar a fonte que a sustenta? Se a resposta só descreve o assunto, localize a mudança, a decisão ou a dúvida específica do público.

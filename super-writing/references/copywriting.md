@@ -1,27 +1,19 @@
-# Copywriting e persuasão ética
+# Ajudar o leitor a decidir
 
-Consultar quando o texto precisa levar a uma ação concreta. Dispensar em texto informativo ou ajuste pontual. Abertura de vídeo -> `hook-writing`; narrativa -> [storytelling.md](storytelling.md) (+~414 tokens est. fora da rota).
+Use quando há uma oferta ou uma ação concreta. Identifique quem decide, o que essa pessoa já sabe e qual dúvida ainda a impede de escolher. Trabalhe com dados autorizados. Para uma história que esclareça a oferta, consulte [storytelling.md](storytelling.md) (+~420 tokens est. fora da rota).
 
-## Diagnóstico e fundamentos
+## Comece pelo que muda
 
-Defina antes com o material disponível (pergunte só lacuna bloqueante): quem lê, nível de consciência, objeção principal, prova real e ação única. Se houver registro autorizado do projeto, reutilize; não crie perfil sem permissão.
+Quando o problema ainda não está claro, mostre uma situação reconhecível. Se o leitor já conhece o problema, explique como a oferta funciona. Se está pronto para decidir, priorize preço, condições, prova e próximo passo.
 
-- **Desejo e consciência:** canalize desejo real nas palavras do leitor (uma pessoa por vez). Sem consciência do problema -> cena/dor; conhece o problema -> mecanismo; conhece a oferta -> prova e condição. Em mercado sofisticado: afirmação direta -> mecanismo -> identificação.
-- **Headline e parágrafos:** detalhe específico vence afirmação vaga; uma ideia central, uma ação. Cada parágrafo aumenta desejo, tira dúvida ou prova; o resto sai.
-- **Delta do leitor:** mostre o que muda para quem lê e converta número/prazo em ação quando a fonte permite (sem inventar cálculo).
-- **Ritmo e frameworks:** Ritmo de copy se preserva: batida curta com fato/função (oferta, prazo, preço, garantia, chamada) fica; o que sai é a ficha de fragmentos (rajada vazia sem fato). AIDA/PAS/BAB ficam invisíveis.
+Cada parágrafo deve responder a uma dúvida, mostrar o efeito ou sustentar a oferta. Preserve a cadência curta de uma campanha quando cada frase faz algo útil. Una fragmentos que apenas acumulam ênfase. Não transforme o leitor numa caricatura nem presuma como ele se sente.
 
-## Prova honesta e risco percebido
+## Escolha a prova
 
-Escolha a evidência pela objeção do leitor. Verifique a semelhança das condições para sustentar a aplicabilidade, o histórico para comprovar experiência e a demonstração para comprovar capacidade. Informe os termos reais da garantia. Nunca fabrique prova, depoimento, número, escassez, urgência ou autoridade.
+Demonstre capacidade com uma ação observável. Para alegar um resultado, compare públicos, prazo e condições. Apresente somente o benefício medido e a base do cálculo. Se trouxer um caso, descreva a dificuldade, a escolha e o resultado real. Deixe claro quando a solução não serve.
 
-Limite a promessa ao que o material comprova e registre a evidência que falta fora da peça. Só quantifique um benefício medido em condições comparáveis. O rótulo do botão deve corresponder à ação que ele inicia.
+Não invente autoridade, urgência, escassez, depoimento ou garantia. Se faltar a prova, reduza a promessa e informe a lacuna fora da peça.
 
-## Storytelling para conversão (opcional)
+## Confira a ação
 
-Só quando a história ajuda a agir (em B2B/técnico objetivo, vá direto a escopo, prova e preço).
-- **Avatar e exclusão:** dor concreta de pessoa específica + para quem não serve (nunca persona genérica).
-- **Amplo -> específico:** contexto, aposta, estratégia, táticas, aplicação e princípio (só os níveis necessários).
-- **Duplo aha:** até dois insights reais utilizáveis sem comprar (teaser não conta).
-- **Transformação:** dor em cena, por que o método tradicional falhou sem culpar, mecanismo real, resultados comparáveis com limites e ação proporcional.
-- **Modelar sem copiar:** extraia o princípio de referências alheias (por que funciona para aquele avatar/mercado), nunca frase, promessa ou dado.
+Passe os olhos pela oferta, custo, prazo, restrições e chamada. É possível decidir sem abrir uma nota escondida? Ponha a condição onde a pessoa decide. O rótulo do botão deve descrever a ação que ele inicia. Evite pedidos concorrentes.

@@ -1,43 +1,43 @@
-# Contrato de escuta e inventário falado
+# O que o ouvinte precisa entender
 
-Antes de adaptar: contrato define para quem soa; inventário separa **travado** de **livre** e marca **risco sonoro**. Mexa só no livre.
+Retome a fonte e a revisão da `human-writing`. Defina o que a pessoa deve reconhecer, decidir ou fazer ao ouvir. Se o pedido deixar uma questão decisiva em aberto, pergunte. Para o restante, assuma uma escuta, sem tela, uma voz, sem tempo fechado e no registro do autor. Informe a suposição se ela alterar a entrega.
 
-```text
-sentido(saída) = sentido(revisado)  ∧  literal idêntico  ∧  fato novo = ∅  ∧  risco sonoro resolvido ou declarado
-```
+## Condições da escuta
 
-Interno por padrão; JSON só em `auditoria` ou se pedido. Texto já falável volta igual.
-
-## Contrato
-
-Preencha só o que o pedido dá ou o destino implica (falta central vira pergunta; no resto, assuma padrão declarado: uma escuta, sem tela, sem duração fechada, monólogo, registro do autor).
-
-| campo | decide |
+| Decisão | Efeito na fala |
 |---|---|
-| quem ouve / uma vez | contexto, densidade, repetição de referente e respiro em números (sem simplificar fato) |
-| tela ou só áudio | referência visual fica, vira instrução ouvível ou vai para `Notas acompanhantes:` |
-| participantes | monólogo ou diálogo/multi-speaker (identificação de falante, turno curto, API) |
-| duração / humano ou TTS | cortar livre (nunca acelerar); no TTS, pontuação e palavra carregam tudo |
-| registro e motor | contração só no registro do autor; motor só entra no adaptador |
+| Familiaridade do público | Explique só o que falta para acompanhar a ideia seguinte. |
+| Presença de imagem | Sem tela, diga o que a imagem prova e de onde veio a informação. |
+| Participantes | Em diálogo, distinga as vozes e confira quem é responsável por cada afirmação. |
+| Duração | Descubra se o tempo é uma meta ou um limite. Preserve todas as condições decisivas. |
+| Narrador ou motor | Confirme o registro, a variante de português e as pronúncias que exigem teste. |
 
-## Reuso do inventário e JSON de 7 campos
+## Como aproveitar o inventário
 
-Reaproveite o inventário da `human-writing` acrescentando `risco_sonoro`. No handoff, número, hora, moeda e porcentagem migram de `travado na forma` para `travado` + `risco_sonoro` (por extenso, valor exato; guarde valor com unidade/sinal em `item`, `literal: null` e leitura em `risco_sonoro`); código, placa, telefone e sigla/marca literal seguem `travado na forma`. Separe itens movidos para `Notas acompanhantes:` antes de rodar o verificador.
+Reaproveite os seis campos da `human-writing` e acrescente `risco_sonoro`. Registre o que o ouvido pode confundir e, quando conhecida, a leitura pretendida. Se a revisão anterior foi mental, reconstrua as restrições a partir da fonte.
 
-Sem inventário prévio, marque **travado** (sentido, atribuição, quantidade, tempo, condição, certeza/obrigação, negação/alcance, avaliação, relação, voz — na dúvida, travado), **travado na forma** (literal) ou **livre**. Pergunta do ouvido: ouvido uma vez, sem ver, entende-se e pronuncia-se sem ambiguidade? Não ou dúvida -> `risco_sonoro` nomeado.
+- **Travado.** Preserve o sentido, a autoria, o referente, o tempo, a certeza, a obrigação, a negação, a ordem e a relação entre os fatos. Inclua a opinião do autor com a mesma força. Na dúvida, trate o item como travado.
+- **Travado na forma.** Copie exatamente citações, códigos, placas, telefones, siglas e marcas que exigem grafia literal. Registre separadamente como devem soar.
+- **Livre.** Ajuste só a parte cuja forma pode mudar sem mexer no conteúdo nem na voz.
 
-Em `auditoria` ou por solicitação, entregue uma lista JSON de objetos. Cada objeto tem exatamente os 7 campos a seguir.
+Para narrar número, hora, data, moeda ou porcentagem, passe o item de `travado na forma` para `travado` quando a quantidade for o que importa. Mantenha valor, precisão, sinal e unidade em `item`. Use `null` em `literal` e descreva a leitura por extenso em `risco_sonoro`. Um número que identifica algo continua literal.
 
-| Campo | Valor |
-| --- | --- |
+Separe os itens exclusivos de `Notas acompanhantes:` antes de verificar a fala. Confira depois se os originais continuam disponíveis nas notas e se a informação necessária para agir permaneceu audível.
+
+## JSON para auditoria
+
+Use uma lista de objetos com exatamente sete campos. Mantenha a lista fora do áudio.
+
+| Campo | Conteúdo |
+|---|---|
 | `item` | descrição em texto não vazio |
 | `marca` | `travado`, `travado na forma` ou `livre` |
-| `literal` | trecho exato e não vazio para `travado na forma`, `null` nos demais casos |
-| `referente` | texto ou `null` |
-| `relacao` | texto ou `null` |
-| `restricao` | texto ou `null` |
-| `risco_sonoro` | texto ou `null` |
+| `literal` | texto exato não vazio se `travado na forma`, caso contrário `null` |
+| `referente` | pessoa ou assunto em texto, ou `null` |
+| `relacao` | vínculo em texto, ou `null` |
+| `restricao` | limite em texto, ou `null` |
+| `risco_sonoro` | dificuldade ou leitura em texto, ou `null` |
 
 ## Conferência
 
-Exige passagem prévia pela `human-writing` (IA residual volta para lá); não cria gancho nem inventa gíria/hesitação/intimidade. Confira contrato, travados, `risco_sonoro`, `Notas acompanhantes:` e devolução igual de texto já falável.
+Compare cada dado com a fonte. A saída preserva o sentido, a grafia protegida e o alcance de cada condição? Registre qualquer pronúncia incerta fora da fala antes de avançar.

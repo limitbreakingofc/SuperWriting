@@ -1,19 +1,30 @@
-# Orientação: o mapa que o ouvido recebe
+# Como situar quem escuta
 
-Quem ouve não volta o olho: orientação situa assunto, dono da afirmação, virada e fecho. Só mexe no livre; fato travado e revelação do autor vencem.
+Dê ao ouvinte o contexto que ele precisa para entender a próxima frase. Se a história já está clara, prossiga. Uma explicação repetida pode interromper justamente o momento em que algo acontece.
 
-## Regras
+## Antes do detalhe
 
-1. **Quadro antes do detalhe:** assunto e aposta antes de número/detalhe, sem repetir no mesmo fio. Com imagem, aponte onde olhar sem descrever o óbvio; só áudio, nomeie pessoa, gesto e mudança sem depender de referências visuais.
-2. **Pessoa entra com papel:** nome decisivo chega com função e só fica se voltar; nome descartável vira papel se não for travado. Em diálogo/multi-speaker, identifique trocas e mantenha turnos enxutos.
-3. **Atribuição antes da afirmação:** fonte antes do dado (atribuição longa ganha frase própria); nunca apague dono de possibilidade atribuída.
-4. **Sinal só onde a estrutura muda:** sinal curto só em viradas; silêncio no mesmo fio. Proteja lacunas do autor.
-5. **Um nome por coisa:** repita o substantivo quando o pronome perde o dono; sinônimo elegante soa outro objeto. Dado conhecido cedo; informação nova no fim.
-6. **Lista vira contagem ou frases:** 2–3 itens cabem numa frase com conjunção aditiva; acima disso, anuncie a contagem e dê frase própria a cada item. Número decisivo fica separado.
-7. **Fecho que pousa:** última ideia completa, palavra forte no fim, sem resumo mecânico nem frase de pouso inventada por item.
-8. **Fronteira de cena:** mudou lugar, tempo, pessoa ou causa -> pausa maior e reancoragem curta. Cena entra por lugar e ação, sem inventário de cenário; fala/pensamento ficam curtos e literais.
-9. **Uma pessoa, não plateia:** fale claro para uma pessoa concreta: assunto cedo, palavra comum e consequência sem rodeio, sem retórica de palco nem intimidade ou gíria fabricadas; 2ª pessoa só onde o ganho ou erro é dela (não dispara em cerimônia, notícia ou formal).
+**Quem age.** Aproxime o sujeito do verbo. Ao introduzir uma pessoa, use a função que a fonte confirma se ela ajudar a entender a ação. Em diálogos, mantenha turnos fáceis de distinguir. Repita o nome ou a função quando houver dois referentes possíveis. Mantenha o mesmo termo para o mesmo objeto.
+
+**Atribuição antes da afirmação.** Quem ouve precisa saber se está diante de uma afirmação, uma hipótese ou um depoimento. Se a atribuição for longa, dê a ela uma frase própria. Nunca transforme uma opinião atribuída em certeza do narrador.
+
+**Primeira fala.** Se a abertura reúne vários nomes, medidas e a conclusão, divida a fala. Identifique a fonte e o grupo observado antes de introduzir o resultado. Mantenha a ressalva junto dele.
+
+**Número com contexto.** Primeiro deixe claro o que foi medido. Identifique o período e a base de comparação. Separe resultados concorrentes para que cada número fique ligado ao grupo certo.
+
+## Quando a cena muda
+
+- Indique a mudança de lugar, tempo ou pessoa antes da ação que depende dela. Uma referência breve pode bastar. Se nada mudou, poupe a introdução.
+- Mantenha a ação que conduz à descoberta. Deixe o detalhe decisivo no momento escolhido pelo autor e dê espaço para a consequência. Evite anunciar a surpresa ou explicar uma emoção já perceptível.
+- Preserve a diferença entre sucessão e causa. Confira se o conector corresponde à relação apurada. Respeite uma incerteza deliberada do autor.
+- Sem tela, nomeie o gesto e o que se alterou. Com imagem, dirija o olhar só se a pessoa puder se perder. Não crie fala, pensamento nem detalhe de cena.
+
+## Em explicações e instruções
+
+Apresente a condição antes da ação quando ela define quem pode agir. Para listas curtas, una itens relacionados. Acima de três itens, indique a quantidade, se ela estiver estabelecida, e distribua a lista em frases claras. Preserve ordem, exceções e prioridades.
+
+Fale com uma pessoa no registro adequado à situação. Use a segunda pessoa apenas quando a escolha ou consequência for dela. Encerre na última ideia completa. Respeite o desfecho do roteiro sem acrescentar um comentário que dite o que sentir.
 
 ## Conferência
 
-Referente claro numa escuta, atribuição antes da afirmação, sinais só nas viradas sem inventar relação nem alterar os nexos de conclusão e oposição, listas longas quebradas e fecho que pousa.
+Comece a leitura na mudança de cena. Dá para reconhecer quem age e onde está? Volte uma frase. A transição ainda parece natural? Se faltar uma pista, recupere apenas a que a fonte oferece.

@@ -1,17 +1,23 @@
-# Diagnóstico e dados
+# Diagnóstico de uma abertura
 
-Localize a causa antes de mexer (conserto errado piora outra falha): atraso de contexto -> suba o que está em jogo; confusão -> nomeie e ancore; irrelevância -> conecte ao desejo ou filtre com abertura indicativa; desinteresse -> consequência real ou pergunta concreta. Diagnóstico pedido sozinho para sem reescrever.
+Leia ou ouça a abertura sem o contexto do restante da peça. Marque o primeiro ponto em que alguém pode entender outra coisa, perder a referência ou esperar uma entrega diferente.
 
-- **Auditoria de encaixes (só em promessa/transformação):** quem age, ação, estado final e base de contraste (prova/tempo só se reais e úteis). Não é obrigatório em cena, pergunta, notícia ou abertura indicativa; prova emprestada, prazo inventado ou promessa inflada reprovam mesmo completos.
-- **Teste a frio:** quem chega sem contexto pode entender errado tema, sujeito ou promessa de primeira? Reancore na abertura.
-- **Observação ≠ hipótese:** em queda de retenção entre duas medições, liste tudo o que mudou (imagem, som, promessa) sem cravar causa só pelo gráfico.
+## Escolha a menor intervenção
 
-## Dados com freio
+- **Assunto tardio.** Antecipe quem faz o quê e a consequência que importa.
+- **Referente ambíguo.** Recupere o nome necessário e aproxime a condição da ação.
+- **Exagero.** Compare a promessa com a passagem que a sustenta. Recue até o resultado observado, com a atribuição e os limites.
+- **Interesse baixo.** Procure no material uma decisão, um achado ou uma consequência específica. Se a resposta já é útil, preserve a abertura direta.
+- **Queda após a abertura.** Confira o encaixe com o próximo bloco, a imagem e o som antes de trocar a primeira fala.
 
-Rubrica só inclui critérios personalizados com fonte (canal, vencedores/perdedores, período e amostra), validados em peças reservadas na mesma métrica/período (`--janela 7` ou `28`). Nota de `scripts/pontuar_gancho.py` é triagem pelo elo mais fraco, sem promessa de resultado. Em fala real de transcrição, respeite contexto e correções posteriores; frase criada nunca vira citação.
+Em diagnóstico puro, indique trecho, dificuldade e efeito provável. Pare sem reescrever. Separe o que o gráfico mostra das hipóteses sobre a causa.
 
-Não acrescente blocos se a previsão já está clara. Descarte critérios sem fonte antes de alterar uma abertura bem sustentada.
+## Painel opcional
+
+`scripts/pontuar_gancho.py` procura sinais na escrita em português. A nota é o menor valor entre os critérios aplicáveis. Use `--incluir` para avaliar resultado, contraste ou previsão somente quando o objetivo exigir. Um sinal de isca vaga continua pedindo revisão. Confira cada alerta no contexto e corrija a leitura mecânica quando necessário.
+
+Compare peças do mesmo canal, formato, métrica, critério e período. Registre a fonte dos dados e confira a hipótese em peças reservadas. Use a mesma janela de 7 ou 28 dias. Se a nota não acompanhar os resultados, descarte a nota. Nenhum gráfico isolado identifica a frase responsável por uma queda.
 
 ## Conferência
 
-Causa nomeada antes do conserto, critério com fonte e diagnóstico sem reescrita quando pedido sozinho.
+Aponte a evidência de cada conclusão. Diferencie visualização, permanência, compreensão e lembrança. Sem medida direta, trate o efeito esperado como hipótese.
