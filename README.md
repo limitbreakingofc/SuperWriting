@@ -1,42 +1,33 @@
 ![SuperWriting · Seis skills para escrita, roteiro e narração](.github/assets/superwriting.svg)
 
-<div align="center">
+[Instalação](#instalação) · [Qual skill usar](#qual-skill-usar) · [Referências](#referências) · [Histórico da versão 4.43](super-writing/CHANGELOG.md)
 
-[![Versão 4.43](https://img.shields.io/badge/vers%C3%A3o-4.43-17665e?style=flat-square)](super-writing/CHANGELOG.md)
-[![Validação](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml/badge.svg?branch=main)](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml)
-[![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-17665e?style=flat-square)](https://agentskills.io/)
-[![MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-17665e?style=flat-square)](super-writing/LICENSE)
-
-[Instalar](#instalação) · [Escolher uma skill](#qual-skill-usar) · [Histórico](super-writing/CHANGELOG.md)
-
-</div>
-
-O **SuperWriting** reúne seis skills para escrever, revisar e narrar. Elas preservam a voz do autor e conferem os fatos na fonte original.
-
-- **Para ler de relance**, o aviso destaca quem precisa agir, o prazo e as exceções.
-- **Para entender de primeira**, a fala identifica quem age e separa as informações que o ouvinte precisa guardar.
-- **Para acompanhar uma história**, o roteiro mostra cedo o que está em jogo. Cada descoberta muda o que o público entende e conduz à próxima cena.
-
-A versão 4.43 mantém as instruções sem exemplos prontos. O [relatório do piloto](super-writing/research/PILOTO-4.43.md) explica o que mudou depois dos testes e o que ainda falta medir.
+O **SuperWriting** ajuda a escrever e revisar textos, montar roteiros e preparar a narração. Na revisão, as seis skills orientam o agente a preservar a voz do autor e conferir os fatos na fonte original.
 
 ## Instalação
 
-1. Baixe `SuperWriting-4.43.zip` na [página de versões](https://github.com/limitbreakingofc/SuperWriting/releases). Para gerar o mesmo pacote a partir do código, execute [`tools/empacotar.py`](tools/empacotar.py) com Python na raiz do clone e passe o caminho de um arquivo ZIP novo. O pacote inclui os scripts compartilhados como arquivos comuns.
-2. Extraia as seis pastas diretamente no diretório de skills do seu agente. Para atualizar uma instalação, guarde uma cópia das pastas antigas e substitua apenas as do SuperWriting.
-3. Abra uma nova sessão para carregar as skills instaladas.
+1. Baixe [`SuperWriting-4.43.zip`](https://github.com/limitbreakingofc/SuperWriting/releases). Se estiver atualizando, faça uma cópia das seis pastas antigas antes de substituí-las.
+2. Use a tabela para escolher o destino e extraia ali as seis pastas. Confira se o arquivo `SKILL.md` está na raiz de cada uma.
+3. Abra uma nova sessão para carregar as skills.
 
 | Onde usar | Diretório de destino |
 | --- | --- |
-| Codex, todos os projetos do usuário | `~/.agents/skills/` |
+| Codex, todos os projetos | `~/.agents/skills/` |
 | Codex, só no projeto atual | `.agents/skills/` na raiz do projeto |
-| Claude Code, todos os projetos do usuário | `~/.claude/skills/` |
+| Claude Code, todos os projetos | `~/.claude/skills/` |
 
-Cada pasta de skill deve conter seu próprio `SKILL.md`. A leitura das instruções dispensa Python. Os verificadores usam a biblioteca padrão do Python 3.9 ou superior.
+Você só precisa de Python 3.9 ou superior para usar os verificadores ou gerar o pacote.
 
 <details>
-<summary>Instalar pela CLI e escolher as skills do pacote</summary>
+<summary>Gerar o ZIP, instalar pela CLI ou usar apenas o texto</summary>
 
-Com Node.js, use a CLI `skills add` e indique a pasta extraída. No empacotador, a opção `--skill` limita o pacote às skills escolhidas. Para testar o pacote completo, use `--validar`. Os testes rodam em uma pasta temporária.
+Na raiz do clone, escolha um nome de arquivo novo e execute o [empacotador](tools/empacotar.py).
+
+```sh
+python3 tools/empacotar.py SuperWriting-4.43.zip --validar
+```
+
+O pacote inclui os scripts compartilhados como arquivos comuns. Com Node.js, use a CLI `skills add` e indique a pasta extraída. No empacotador, a opção `--skill` limita o pacote às skills escolhidas. Para testar o pacote completo, use `--validar`. Os testes rodam em uma pasta temporária.
 
 O empacotador inclui as edições locais de arquivos rastreados. O botão **Code → Download ZIP** do GitHub entrega o código-fonte e pode preservar links como texto. Prefira o pacote portátil para instalar.
 
@@ -55,9 +46,10 @@ Se o agente só aceita texto, cole o corpo do `SKILL.md` desejado sem o cabeçal
 | Adaptação para narração humana ou TTS | [`spoken-writing`](spoken-writing/README.md) |
 | YouTube, arquivos de direção e narração, teleprompter | [`super-writing-video`](super-writing-video/README.md) |
 
-### Como combinar as etapas
+Passe o pedido, a fonte original, as restrições e o texto atual para a próxima etapa. **Todo texto passa por `human-writing` antes da entrega.** Para áudio, pule a organização visual nessa revisão e leve o inventário para `spoken-writing`.
 
-Escolha as etapas conforme o pedido. A revisão final pela `human-writing` é obrigatória em todas as entregas. Para áudio, faça essa revisão antes da adaptação pela `spoken-writing`.
+<details>
+<summary>Fluxo de trabalho por tipo de entrega</summary>
 
 ```mermaid
 flowchart LR
@@ -70,9 +62,14 @@ flowchart LR
   VP["super-writing-video · título e descrição"] --> HW
 ```
 
-Passe adiante o pedido, a fonte original, as restrições e o texto atual. Na preparação para áudio, pule a organização visual e reaproveite o inventário.
+</details>
 
-## Como conferir a entrega
+A página do narrador ([`assets/narracao.html`](super-writing-video/assets/narracao.html)) abre direto no navegador, sem servidor. Mostra um bloco de respiração por vez, sem rolagem, com leitura, edição e configuração separadas.
+
+## Referências
+
+<details>
+<summary>Como conferir a entrega</summary>
 
 - **Fidelidade.** Confronte a versão final com a fonte original. Confira a atribuição de cada dado e o alcance de cada condição.
 - **Leitura rápida.** Leia só o título e o início de cada bloco. Confira se a impressão que fica respeita as condições da fonte.
@@ -80,7 +77,10 @@ Passe adiante o pedido, a fonte original, as restrições e o texto atual. Na pr
 - **Escopo.** Se o pedido for um diagnóstico, indique o problema e pare. Separe observações e dúvidas do texto pronto para copiar.
 - **Narração.** Escute uma vez sem acompanhar o texto. Confira se dá para recontar a ação, os prazos e os limites. O verificador identifica problemas de marcação, mas a resposta de cada motor pode variar.
 
-## Os 44 módulos de referência
+</details>
+
+<details>
+<summary>44 módulos de referência</summary>
 
 | Parte | Módulos | Destaques |
 | :--- | :---: | :--- |
@@ -91,9 +91,10 @@ Passe adiante o pedido, a fonte original, as restrições e o texto atual. Na pr
 | **Ganchos** (`hook-writing`) | 4 | Abertura, ciclos, diagnóstico e formatos |
 | **Vídeo** (`super-writing-video`) | 10 | Ganchos e ciclo de retenção, diagnóstico de abertura, formatos, dados, transcrição, roteiro, entrega diretor/narração, YouTube e página do narrador |
 
-A página do narrador ([`assets/narracao.html`](super-writing-video/assets/narracao.html)) abre direto no navegador, sem servidor. Mostra um bloco de respiração por vez, sem rolagem, com leitura, edição e configuração separadas.
+</details>
 
-## Ferramentas locais
+<details>
+<summary>Ferramentas locais</summary>
 
 Os scripts das seis skills usam a biblioteca padrão do Python. Consulte a opção `--help` de cada ferramenta para ver os argumentos.
 
@@ -107,12 +108,19 @@ Os scripts das seis skills usam a biblioteca padrão do Python. Consulte a opç�
 | [Estrutura](script-structure/scripts/verificar_estrutura.py) | Promessas, respostas e fontes |
 | [Sincronia](super-writing-video/scripts/check_sync.py) | Correspondência das falas por cena |
 
-## Arquitetura e manutenção
+</details>
+
+<details>
+<summary>Arquitetura e manutenção</summary>
 
 - Cada pasta instalada traz `SKILL.md`, referências, scripts, licença e configuração do agente. Testes, relatórios de pesquisa e histórico ficam no repositório, fora do pacote de uso. O [guia de roteamento](AGENTS.md) define a responsabilidade de cada parte.
 - Os grafos de [escrita](super-writing/graph.json) e [vídeo](super-writing-video/graph.json) definem entradas, dependências, restrições e orçamentos. Edite o motor comum em `super-writing/scripts/`. O caminho usado para a chamada seleciona o grafo local. A escrita aceita modos editoriais, o vídeo mantém seu contrato de saída.
 - O contrato de alertas atende escrita, vídeo e ganchos. A verificação de promessas e fontes fica em `script-structure/scripts/verificar_estrutura.py`. O vídeo usa o mesmo verificador antes de comparar falas.
 - O [workflow](.github/workflows/validar.yml) valida o checkout e a distribuição extraída. Os [testes](super-writing/tests/README.md) separam verificações determinísticas da avaliação por modelo.
+
+</details>
+
+[Relatório do piloto 4.43](super-writing/research/PILOTO-4.43.md) · [Validação contínua](https://github.com/limitbreakingofc/SuperWriting/actions/workflows/validar.yml) · [Agent Skills](https://agentskills.io/)
 
 ## Licença
 
